@@ -92,7 +92,50 @@ The change has no visible choice: it adds tests only, and no name, default or ou
 
 Every in-JVM test class runs on the latest configuration, on Java 17, the one JDK of the line. The upgrade test reads Apache Cassandra 5.0.9 from `build/dtest-5.0.9.jar`, as `ApacheReleaseUpgradeTest` does. The Python distributed test runs from Apache Cassandra's cassandra-dtest and ccm at the commits that the line's changed tests workflow pins.
 
-The surface matrix, the impact analysis, the edge cases and the exceptions are the tester's parts of this section, written after the author's tests.
+The surface matrix, by rule 3 of [Test depth](../../process/testing.md#test-depth):
+
+- CQL or the native protocol: applies. Each view is read with CQL through the driver on several nodes, with paging, prepared statements and every refusal a client sees. TEST-1 to TEST-8 and TEST-19 to TEST-24.
+- Schema, system keyspaces or the lists of virtual tables: applies. Both views are tables of `system_views`. `DESCRIBE`, the driver's metadata, `system_virtual_schema` and schema agreement are TEST-6, TEST-7 and TEST-20. No stock test pins the list of the tables of `system_views`. The two lists that pin it are the project's own, `JvmMemoryPoolsTableTest.STOCK_SYSTEM_VIEWS` and `JvmGarbageCollectorsTableTest.TABLES_BEFORE_THE_VIEW`, and both classes run in the impact analysis.
+- Data on disk: does not apply. The views write nothing. Each read builds its rows from the beans of the JVM, in `JvmMemoryPoolsTable.data`, `src/java/org/chronitondb/virtual/JvmMemoryPoolsTable.java:82`, and `JvmGarbageCollectorsTable.data`, `src/java/org/chronitondb/virtual/JvmGarbageCollectorsTable.java:77`, ChronitonDB chronitondb-sandbox at `f591768aa9`. So no sstable, commit log segment, hint or batchlog entry holds a row of them.
+- Between nodes: does not apply. A read of a virtual table runs on the node the client reached and sends no message to another node: `SinglePartitionReadCommand.VirtualTableSinglePartitionReadCommand.execute`, `src/java/org/apache/cassandra/db/SinglePartitionReadCommand.java:1407`, and `PartitionRangeReadCommand.VirtualTablePartitionRangeReadCommand.execute`, `src/java/org/apache/cassandra/db/PartitionRangeReadCommand.java:547`, ChronitonDB chronitondb-sandbox at `f591768aa9`. The views add no message, no gossip state and no replication, so replication factors and data centres do not reach them. A node down and back and a cluster of mixed versions are still tested: TEST-12, TEST-14 and TEST-17.
+- Security: applies. Reads with `PasswordAuthenticator` and `CassandraAuthorizer` on, every grant and refusal, through the driver and cqlsh: TEST-9 to TEST-11 and TEST-18.
+- Settings, startup and nodetool: does not apply. The views add no setting, no yaml key and no nodetool or JMX control. Each node builds them at startup with the other tables of `system_views`, in `CassandraDaemon.setupVirtualKeyspaces`, `src/java/org/apache/cassandra/service/CassandraDaemon.java:534`, ChronitonDB chronitondb-sandbox at `f591768aa9`, and the restart tests prove that: TEST-11 to TEST-13, TEST-17 and TEST-26.
+- Tools, real node processes and packaging: applies, for cqlsh and node processes of their own. TEST-15 to TEST-18, TEST-25 and TEST-26. No other tool, such as nodetool or the sstable tools, reads the views, and no package changes.
+- Concurrency or shared state: applies, for concurrent clients: TEST-8. No order of events matters, since a view keeps nothing between reads and builds a new data set at each read, so no simulator run is needed. TEST-24 proves that each read shows the beans at that read.
+
+The impact analysis. The change edits no source file, so no caller of a changed method exists. It reaches the code its tests read, a merged test of the project and the build of the tests.
+
+| Area or surface reached | How the change reaches it | Proving tests | Existing or new |
+|---|---|---|---|
+| `observability`: the view `system_views.jvm_memory_pools` | The new tests read it on running nodes. No line of its code changes | org.chronitondb.virtual.JvmMemoryPoolsTableTest, org.chronitondb.virtual.JvmMemoryPoolsPageTest, org.chronitondb.virtual.test.JvmMemoryPoolsNodesTest, org.chronitondb.virtual.test.JvmViewsDriverTest, org.chronitondb.virtual.test.JvmViewsStandInBeansTest | Existing and new |
+| `observability`: the view `system_views.jvm_garbage_collectors` | The new tests read it on running nodes. No line of its code changes | org.chronitondb.virtual.JvmGarbageCollectorsTableTest, org.chronitondb.virtual.JvmGarbageCollectorsRowsTest, org.chronitondb.virtual.JvmGarbageCollectorsPageTest, org.chronitondb.virtual.test.JvmGarbageCollectorsNodesTest, org.chronitondb.virtual.test.JvmViewsDriverTest, org.chronitondb.virtual.test.JvmViewsStandInBeansTest | Existing and new |
+| `build-and-test`: the merged test class `JvmMemoryPoolsTableTest` | Two of its constants become public, and the in-JVM tests read them | org.chronitondb.virtual.JvmMemoryPoolsTableTest | Existing |
+| `observability`: the pinned lists of the tables of `system_views` | The new tests compare the tables each node lists with the list the merged tests pin | org.chronitondb.virtual.JvmMemoryPoolsTableTest, org.chronitondb.virtual.JvmGarbageCollectorsTableTest, org.chronitondb.virtual.test.JvmViewsDriverTest, org.chronitondb.virtual.test.JvmViewsRestartTest | Existing and new |
+| `observability`: the registry of `system_views` that each node fills at startup | The restart tests start nodes again, and one class gives node 1 views on beans of its own and restores them | org.chronitondb.virtual.test.JvmMemoryPoolsNodesTest, org.chronitondb.virtual.test.JvmGarbageCollectorsNodesTest, org.chronitondb.virtual.test.JvmViewsRestartTest, org.chronitondb.virtual.test.JvmViewsStandInBeansTest | Existing and new |
+| `observability`: the permission check of a read of `system_views` | The new tests read both views with authentication and authorization on | org.chronitondb.virtual.JvmMemoryPoolsPermissionsTest, org.chronitondb.virtual.JvmGarbageCollectorsPermissionsTest, org.chronitondb.virtual.test.JvmViewsAuthTest | Existing and new |
+| `observability`: the stock read path of a virtual table | The new tests read through it. The change leaves it as it is | org.apache.cassandra.cql3.validation.entities.VirtualTableTest | Existing |
+| `build-and-test`: the jar of Apache Cassandra 5.0.9 at `build/dtest-5.0.9.jar` | The new upgrade test reads the jar that the line's other upgrade test reads | org.chronitondb.cluster.upgrade.ApacheReleaseUpgradeTest, org.chronitondb.virtual.upgrade.JvmViewsUpgradeTest | Existing and new |
+| `build-and-test`: the changed tests workflow and the Python distributed tests of the line | The workflow picks up the new in-JVM classes and the two new Python test files, `jvm_views_test.py` and `jvm_views_each_process_test.py`, the first Python distributed tests of the line | org.chronitondb.virtual.test.JvmViewsDriverTest, org.chronitondb.virtual.test.JvmViewsAuthTest, org.chronitondb.virtual.test.JvmViewsRestartTest, org.chronitondb.virtual.test.JvmViewsStandInBeansTest | New |
+
+The edge cases:
+
+- REQ-1 and REQ-2, no rows: a view whose JVM lists no pool or no collector answers every read with no rows, and `COUNT(*)` gives 0. TEST-20.
+- REQ-1 and REQ-2, one row: a read by name gives that one row. TEST-3, TEST-23 and TEST-24.
+- REQ-1, REQ-2 and REQ-3, many rows and the limit: 2,000 rows read in pages of 1, 7, 1,999, 2,000 and 2,001 rows, and with `LIMIT` 1, 10, 2,000 and 2,001. TEST-21.
+- REQ-1, missing values: a pool with no usage shows null sizes. TEST-19. The real JVM gives every pool it lists a usage, so the null sizes come from a pool of the test's own.
+- REQ-1 and REQ-2, undefined values: a maximum, a count and a time of -1 show as -1, and the largest value a bean gives shows as it is. TEST-19. The real JVM gives a maximum of -1 for a pool with no maximum, and TEST-1 compares it with the bean.
+- REQ-1 and REQ-2, repeated names: two beans of one name fail every read of that view with the reason, and the other tables of `system_views` and the other node still answer. TEST-22. The real JVM names each pool and each collector once.
+- REQ-1 and REQ-3, names that need quoting: the pools of the code cache are named with single quotes, such as `CodeHeap 'non-nmethods'`, and each is read back by name through a prepared statement. TEST-3.
+- REQ-1 and REQ-2, a failure of the dependency: a bean that throws fails the read with the reason, and the next read answers from the beans as they are then. TEST-23.
+- REQ-1 and REQ-2, the values of each read: each read shows the beans at that read, with nothing kept from the read before. TEST-24.
+- REQ-1 and REQ-2, the JVM of each node: two node processes started with different garbage collectors each show their own collectors and heap pools, also after a node restarts with another collector. TEST-25 and TEST-26.
+- REQ-7, concurrent use: eight clients read both views at once. TEST-8.
+- REQ-8 and REQ-9, a failure of a dependency: the roles and permissions come from `system_auth` through the stock checks, which the change does not reach. A restart of a node with authentication on is TEST-11.
+- REQ-10, a node down: TEST-12 and TEST-17.
+- REQ-11 and REQ-12, a restart: TEST-11, TEST-13, TEST-17 and TEST-26.
+- REQ-13 to REQ-15, mixed versions: reads of both views and of a table of rows through a node of each version, and every row read back after the rollback. TEST-14.
+- REQ-14, a missing jar: without `build/dtest-5.0.9.jar` the upgrade test fails to start, and never passes without the release.
+- A large input other than many rows cannot occur: a statement on a view reads at most the rows its JVM lists, and the views take no input but the statement.
 
 The tests the author wrote:
 
@@ -114,6 +157,23 @@ The tests the author wrote:
 - TEST-16: `test/distributed/org/chronitondb/virtual/python/jvm_views_test.py::TestJvmViews::test_cqlsh_shows_each_refusal_of_a_write`, Python distributed, two node processes, proves REQ-12 and REQ-4, written by the author.
 - TEST-17: `test/distributed/org/chronitondb/virtual/python/jvm_views_test.py::TestJvmViews::test_both_views_after_a_node_process_restarts`, Python distributed, two node processes, proves REQ-12 and REQ-10, written by the author.
 - TEST-18: `test/distributed/org/chronitondb/virtual/python/jvm_views_test.py::TestJvmViews::test_cqlsh_with_authentication_and_authorization_on`, Python distributed, two node processes, proves REQ-12 and REQ-8, written by the author.
+
+The tests the tester added:
+
+- TEST-19: `org.chronitondb.virtual.test.JvmViewsStandInBeansTest.testMissingAndUndefinedValuesReachTheClientAsTheBeansGiveThem`, in-JVM distributed, two nodes, proves REQ-1 and REQ-2 for the edge cases of missing and undefined values, written by the tester.
+- TEST-20: `org.chronitondb.virtual.test.JvmViewsStandInBeansTest.testViewsWithNoRowsAnswerEveryReadWithNoRows`, in-JVM distributed, two nodes, proves REQ-1, REQ-2, REQ-3 and REQ-6 for the edge case of no rows, written by the tester.
+- TEST-21: `org.chronitondb.virtual.test.JvmViewsStandInBeansTest.testLargeViewsGiveEveryRowOnceInEveryPageSizeAndLimit`, in-JVM distributed, two nodes, proves REQ-3 for the edge case of many rows and the limit, written by the tester.
+- TEST-22: `org.chronitondb.virtual.test.JvmViewsStandInBeansTest.testTwoBeansOfOneNameFailTheReadOfThatViewOnly`, in-JVM distributed, two nodes, proves REQ-1, REQ-2 and REQ-6 for the edge case of repeated names, written by the tester.
+- TEST-23: `org.chronitondb.virtual.test.JvmViewsStandInBeansTest.testBeanThatThrowsFailsTheReadAndTheNextReadAnswers`, in-JVM distributed, two nodes, proves REQ-1 and REQ-2 for the edge case of a failure of the dependency, written by the tester.
+- TEST-24: `org.chronitondb.virtual.test.JvmViewsStandInBeansTest.testEachReadShowsTheValuesOfTheBeansAtThatRead`, in-JVM distributed, two nodes, proves REQ-1 and REQ-2 for the edge case of the values of each read, written by the tester.
+- TEST-25: `test/distributed/org/chronitondb/virtual/python/jvm_views_each_process_test.py::TestJvmViewsOfEachProcess::test_each_node_process_shows_the_beans_of_its_own_jvm`, Python distributed, two node processes with different garbage collectors, proves REQ-1 and REQ-2 for the edge case of the JVM of each node, written by the tester.
+- TEST-26: `test/distributed/org/chronitondb/virtual/python/jvm_views_each_process_test.py::TestJvmViewsOfEachProcess::test_a_node_restarted_with_another_collector_shows_the_new_one`, Python distributed, two node processes, proves REQ-2 and REQ-11 for the edge cases of a restart and the JVM of each node, written by the tester.
+
+The exceptions under rule 9 of [Test depth](../../process/testing.md#test-depth):
+
+- Fail before and pass after: the change adds tests of code already on the line, so each new test passes at the base of the branch as at its head. That the tests fail when the code they prove is missing is shown at `45f7afc7ce`, the line before either view: there every Python distributed test fails, and the in-JVM classes do not compile, since the classes they read do not exist.
+- Real components: TEST-19 to TEST-24 give node 1 views built on beans of the test's own, which the real JVM cannot be made to give, beside the tests on the real beans. Each is given inside the node by registering `system_views` again, as `JvmMemoryPoolsNodesTest` does, and restored after each test. The beans of the test's own are a pool with no usage, a maximum, a count and a time of -1, the largest count and time, no pools and no collectors, 2,000 pools and 2,000 collectors, two pools and two collectors of one name, a pool and a collector that throw once, and a pool and a collector whose values grow at each read.
+- Coverage: no production method changes, so no changed method has a line coverage, a branch coverage or a CRAP score. The coverage step runs and its report is attached.
 
 ## 5. Where problems could occur
 

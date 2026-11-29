@@ -52,6 +52,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 |---|---|---|---|
 | [#161 Let operators see a node's JVM memory pools from CQL](../design/161-let-operators-see-a-node-s-jvm-memory/short-record.md) | Draft | 1 | `observability` |
 | [#172 Let operators see a node's JVM garbage collectors from CQL](../design/172-let-operators-see-a-node-s-jvm-garbage/short-record.md) | Draft | 1 | `observability` |
+| [#176 Bring the tests of the JVM memory pools and garbage collectors views up to the test depth rules](../design/176-bring-the-tests-of-the-jvm-memory-pools/short-record.md) | Draft | 1 | `observability`, `build-and-test` |
 
 ## Delta entry
 

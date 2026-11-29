@@ -220,6 +220,21 @@
    "version": "1"
   },
   {
+   "@id": "../design/176-bring-the-tests-of-the-jvm-memory-pools/short-record.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#build-and-test",
+    "../process/areas.md#observability"
+   ],
+   "identifier": "docs/design/176-bring-the-tests-of-the-jvm-memory-pools/short-record.md",
+   "status": "Draft",
+   "title": "#176 Bring the tests of the JVM memory pools and garbage collectors views up to the test depth rules",
+   "type": "Short record",
+   "version": "1"
+  },
+  {
    "@id": "../design/CLD-commitlog-disk-check/",
    "@type": [
     "Feature"

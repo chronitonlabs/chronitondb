@@ -29,7 +29,6 @@ import org.junit.Test;
 import com.datastax.driver.core.Row;
 import com.datastax.driver.core.Session;
 import com.datastax.driver.core.exceptions.AuthenticationException;
-import com.datastax.driver.core.exceptions.NoHostAvailableException;
 import com.datastax.driver.core.exceptions.UnauthorizedException;
 import org.apache.cassandra.distributed.Cluster;
 import org.apache.cassandra.distributed.api.IInvokableInstance;
@@ -83,16 +82,16 @@ public class JvmViewsAuthTest extends TestBaseImpl
     public void testReadNeedsTheGrantsOfATableOfSystemViews()
     {
         asSuperuser(session -> {
-            session.execute("CREATE ROLE on_pools WITH LOGIN = true AND PASSWORD = '" + PASSWORD + '\'');
+            createLoginRole(session, "on_pools");
             session.execute("GRANT SELECT ON " + POOLS + " TO on_pools");
-            session.execute("CREATE ROLE on_collectors WITH LOGIN = true AND PASSWORD = '" + PASSWORD + '\'');
+            createLoginRole(session, "on_collectors");
             session.execute("GRANT SELECT ON " + COLLECTORS + " TO on_collectors");
-            session.execute("CREATE ROLE on_keyspace WITH LOGIN = true AND PASSWORD = '" + PASSWORD + '\'');
+            createLoginRole(session, "on_keyspace");
             session.execute("GRANT SELECT ON KEYSPACE system_views TO on_keyspace");
-            session.execute("CREATE ROLE on_all_keyspaces WITH LOGIN = true AND PASSWORD = '" + PASSWORD + '\'');
+            createLoginRole(session, "on_all_keyspaces");
             session.execute("GRANT SELECT ON ALL KEYSPACES TO on_all_keyspaces");
-            session.execute("CREATE ROLE no_grant WITH LOGIN = true AND PASSWORD = '" + PASSWORD + '\'');
-            session.execute("CREATE ROLE inherits WITH LOGIN = true AND PASSWORD = '" + PASSWORD + '\'');
+            createLoginRole(session, "no_grant");
+            createLoginRole(session, "inherits");
             session.execute("GRANT on_pools TO inherits");
         });
 
@@ -128,17 +127,19 @@ public class JvmViewsAuthTest extends TestBaseImpl
             });
         }
 
-        // A client with no credentials, or with a wrong password, reaches no view.
+        // A client with no credentials, or with a wrong password, fails its login and reaches no view.
         assertThatThrownBy(() -> withSession(cluster.get(1), session -> session.execute("SELECT * FROM " + POOLS)))
-            .isInstanceOfAny(AuthenticationException.class, NoHostAvailableException.class);
+            .isInstanceOf(AuthenticationException.class)
+            .hasMessageContaining("requires authentication");
         assertThatThrownBy(() -> withSession(cluster.get(2), "on_pools", "wrong", session -> session.execute("SELECT * FROM " + POOLS)))
-            .isInstanceOf(AuthenticationException.class);
+            .isInstanceOf(AuthenticationException.class)
+            .hasMessageContaining("Provided username on_pools and/or password are incorrect");
     }
 
     @Test
     public void testGrantAndRevokeOnEachViewByName()
     {
-        asSuperuser(session -> session.execute("CREATE ROLE granted WITH LOGIN = true AND PASSWORD = '" + PASSWORD + '\''));
+        asSuperuser(session -> createLoginRole(session, "granted"));
         for (String view : VIEWS)
         {
             String resource = "<table " + view + '>';
@@ -152,7 +153,7 @@ public class JvmViewsAuthTest extends TestBaseImpl
                 withSession(node, "granted", PASSWORD, session -> assertReads(session, view));
 
             // A role that holds AUTHORIZE on a view grants SELECT on it to another role.
-            asSuperuser(session -> session.execute("CREATE ROLE second WITH LOGIN = true AND PASSWORD = '" + PASSWORD + '\''));
+            asSuperuser(session -> createLoginRole(session, "second"));
             withSession(cluster.get(2), "granted", PASSWORD, session -> session.execute("GRANT SELECT ON " + view + " TO second"));
             withSession(cluster.get(1), "second", PASSWORD, session -> assertReads(session, view));
 
@@ -170,10 +171,10 @@ public class JvmViewsAuthTest extends TestBaseImpl
     public void testGrantOnAViewOutlivesARestartOfTheNode() throws Exception
     {
         asSuperuser(session -> {
-            session.execute("CREATE ROLE kept WITH LOGIN = true AND PASSWORD = '" + PASSWORD + '\'');
+            createLoginRole(session, "kept");
             session.execute("GRANT SELECT ON " + POOLS + " TO kept");
             session.execute("GRANT SELECT ON " + COLLECTORS + " TO kept");
-            session.execute("CREATE ROLE unkept WITH LOGIN = true AND PASSWORD = '" + PASSWORD + '\'');
+            createLoginRole(session, "unkept");
         });
 
         IInvokableInstance node = cluster.get(2);
@@ -189,6 +190,11 @@ public class JvmViewsAuthTest extends TestBaseImpl
             assertRefused(session, "unkept", POOLS);
             assertRefused(session, "unkept", COLLECTORS);
         });
+    }
+
+    private static void createLoginRole(Session session, String role)
+    {
+        session.execute("CREATE ROLE " + role + " WITH LOGIN = true AND PASSWORD = '" + PASSWORD + '\'');
     }
 
     private static void asSuperuser(Consumer<Session> body)

@@ -35,6 +35,7 @@ import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
+import com.datastax.driver.core.PreparedStatement;
 import com.datastax.driver.core.Row;
 import com.datastax.driver.core.Session;
 import com.datastax.driver.core.SimpleStatement;
@@ -66,14 +67,21 @@ import static org.chronitondb.virtual.test.JvmViewsDriverTest.withSession;
 /**
  * Both views on a cluster of two nodes, read through the native protocol with the Java driver, where node 1 builds
  * them on beans of the test's own. The real JVM cannot give a pool with no usage, an undefined count, no pools at
- * all, thousands of pools, two pools of one name or a bean that throws, so each test gives them to the views of
- * node 1 and reads them as a client does. Node 2 keeps the real beans and shows that what node 1 meets stays on
+ * all, thousands of pools, two pools of one name, a bean that throws, exact values or the names a test chooses, so
+ * each test gives them to the views of node 1 and reads them as a client does. Node 2 keeps the real beans and shows that what node 1 meets stays on
  * node 1. These tests add to the tests on the real beans in the other classes of this package.
  */
 public class JvmViewsStandInBeansTest extends TestBaseImpl
 {
     /** The number of rows of each view in the test of a large view, many times any page size the test uses. */
     private static final int MANY = 2000;
+    /**
+     * Names that are hard to write in a CQL statement: single quotes as in the code cache pools of HotSpot, a double
+     * quote, a backslash, a tab, two spaces and letters outside ASCII.
+     */
+    private static final List<String> QUOTED_NAMES = ImmutableList.of("CodeHeap 'non-nmethods'", "It's", "Say \"hi\"",
+                                                                      "Back\\slash", "Tab\tin name", "Two  spaces",
+                                                                      "M\u00e9moire \u00e9t\u00e9");
     private static Cluster cluster;
 
     @BeforeClass
@@ -115,9 +123,15 @@ public class JvmViewsStandInBeansTest extends TestBaseImpl
 
             Row noMaximum = session.execute("SELECT * FROM " + POOLS + " WHERE name = 'No Maximum'").one();
             assertThat(noMaximum.getString("type")).isEqualTo("HEAP");
-            assertThat(noMaximum.getLong("used_bytes")).isEqualTo(0L);
-            assertThat(noMaximum.getLong("committed_bytes")).isEqualTo(0L);
+            assertThat(noMaximum.getLong("used_bytes")).isEqualTo(5L);
+            assertThat(noMaximum.getLong("committed_bytes")).isEqualTo(7L);
             assertThat(noMaximum.getLong("max_bytes")).as("a maximum the JVM leaves undefined").isEqualTo(-1L);
+
+            // Used, committed and maximum differ, so each column shows the value of its own field of the usage.
+            Row sizes = session.execute("SELECT * FROM " + POOLS + " WHERE name = 'Distinct Sizes'").one();
+            assertThat(sizes.getLong("used_bytes")).as("used_bytes of a pool").isEqualTo(2L);
+            assertThat(sizes.getLong("committed_bytes")).as("committed_bytes of a pool").isEqualTo(3L);
+            assertThat(sizes.getLong("max_bytes")).as("max_bytes of a pool").isEqualTo(4L);
 
             Row undefined = session.execute("SELECT * FROM " + COLLECTORS + " WHERE name = 'Undefined'").one();
             assertThat(undefined.getLong("collection_count")).as("a count the JVM leaves undefined").isEqualTo(-1L);
@@ -127,9 +141,15 @@ public class JvmViewsStandInBeansTest extends TestBaseImpl
             assertThat(largest.getLong("collection_count")).isEqualTo(Long.MAX_VALUE);
             assertThat(largest.getLong("collection_time_millis")).isEqualTo(Long.MAX_VALUE);
 
+            // Count and time differ, so each column shows the value of its own method of the bean.
+            Row distinct = session.execute("SELECT * FROM " + COLLECTORS + " WHERE name = 'Distinct Values'").one();
+            assertThat(distinct.getLong("collection_count")).as("collection_count of a collector").isEqualTo(11L);
+            assertThat(distinct.getLong("collection_time_millis")).as("collection_time_millis of a collector").isEqualTo(13L);
+
             // A filter on a column that is null for one pool leaves that pool out.
             assertThat(names(session, "SELECT name FROM " + POOLS + " WHERE max_bytes = -1")).containsExactly("No Maximum");
             assertThat(names(session, "SELECT name FROM " + POOLS + " WHERE type = 'NON_HEAP'")).containsExactly("No Usage");
+            assertThat(names(session, "SELECT name FROM " + POOLS + " WHERE committed_bytes = 3")).containsExactly("Distinct Sizes");
         });
         assertTheRealViewsOnNodeTwo();
     }
@@ -198,6 +218,15 @@ public class JvmViewsStandInBeansTest extends TestBaseImpl
                 String last = nameOf(MANY - 1);
                 assertThat(names(session, "SELECT name FROM " + view + " WHERE name = '" + last + '\'')).containsExactly(last);
             }
+
+            // The last row of each view shows the values of its own bean.
+            Row pool = session.execute("SELECT * FROM " + POOLS + " WHERE name = '" + nameOf(MANY - 1) + '\'').one();
+            assertThat(pool.getLong("used_bytes")).isEqualTo(MANY - 1L);
+            assertThat(pool.getLong("committed_bytes")).isEqualTo((long) MANY);
+            assertThat(pool.getLong("max_bytes")).isEqualTo(MANY + 1L);
+            Row collector = session.execute("SELECT * FROM " + COLLECTORS + " WHERE name = '" + nameOf(MANY - 1) + '\'').one();
+            assertThat(collector.getLong("collection_count")).isEqualTo(MANY - 1L);
+            assertThat(collector.getLong("collection_time_millis")).isEqualTo((long) MANY);
         });
         assertTheRealViewsOnNodeTwo();
     }
@@ -243,7 +272,9 @@ public class JvmViewsStandInBeansTest extends TestBaseImpl
             long previousCount = -1;
             for (int read = 0; read < 3; read++)
             {
-                long used = session.execute("SELECT used_bytes FROM " + POOLS + " WHERE name = 'Growing'").one().getLong(0);
+                Row pool = session.execute("SELECT used_bytes, committed_bytes FROM " + POOLS + " WHERE name = 'Growing'").one();
+                long used = pool.getLong("used_bytes");
+                assertThat(pool.getLong("committed_bytes")).as("committed_bytes at read %s", read).isEqualTo(2 * used);
                 long count = session.execute("SELECT collection_count FROM " + COLLECTORS + " WHERE name = 'Growing'").one().getLong(0);
                 assertThat(used).as("used_bytes at read %s", read).isGreaterThan(previousUsed);
                 assertThat(count).as("collection_count at read %s", read).isGreaterThan(previousCount);
@@ -251,6 +282,36 @@ public class JvmViewsStandInBeansTest extends TestBaseImpl
                 previousCount = count;
             }
         });
+    }
+
+    @Test
+    public void testNamesThatNeedQuotingAreReadBackByName()
+    {
+        cluster.get(1).runOnInstance(JvmViewsStandInBeansTest::useNamesThatNeedQuoting);
+
+        withSession(cluster.get(1), session -> {
+            for (String view : new String[]{ POOLS, COLLECTORS })
+            {
+                assertThat(names(session, "SELECT name FROM " + view)).as("the names of %s", view)
+                                                                     .containsExactlyInAnyOrderElementsOf(QUOTED_NAMES);
+                PreparedStatement byName = session.prepare("SELECT name FROM " + view + " WHERE name = ?");
+                for (String name : QUOTED_NAMES)
+                {
+                    String literal = '\'' + name.replace("'", "''") + '\'';
+                    assertThat(names(session, "SELECT name FROM " + view + " WHERE name = " + literal)).as("%s by a literal", name)
+                                                                                                    .containsExactly(name);
+                    assertThat(session.execute(byName.bind(name)).all()).as("%s by a bound value", name)
+                                                                        .extracting(row -> row.getString("name"))
+                                                                        .containsExactly(name);
+                }
+                // A name with its quotes left out, or with doubled quotes kept, is another name, so no row has it.
+                assertThat(session.execute(byName.bind("CodeHeap non-nmethods")).all()).isEmpty();
+                assertThat(session.execute(byName.bind("CodeHeap ''non-nmethods''")).all()).isEmpty();
+                assertThat(names(session, "SELECT name FROM " + view + " WHERE name IN ('It''s', 'Tab\tin name')"))
+                    .containsExactlyInAnyOrder("It's", "Tab\tin name");
+            }
+        });
+        assertTheRealViewsOnNodeTwo();
     }
 
     /** Node 2 keeps the views on the real beans of the JVM, whatever node 1 was given. */
@@ -323,9 +384,11 @@ public class JvmViewsStandInBeansTest extends TestBaseImpl
     private static void useMissingAndUndefinedValues()
     {
         List<MemoryPoolMXBean> pools = ImmutableList.of(pool("No Usage", MemoryType.NON_HEAP, (MemoryUsage) null),
-                                                        pool("No Maximum", MemoryType.HEAP, new MemoryUsage(-1, 0, 0, -1)));
+                                                        pool("No Maximum", MemoryType.HEAP, new MemoryUsage(-1, 5, 7, -1)),
+                                                        pool("Distinct Sizes", MemoryType.HEAP, new MemoryUsage(1, 2, 3, 4)));
         List<GarbageCollectorMXBean> collectors = ImmutableList.of(collector("Undefined", -1, -1),
-                                                                   collector("Largest", Long.MAX_VALUE, Long.MAX_VALUE));
+                                                                   collector("Largest", Long.MAX_VALUE, Long.MAX_VALUE),
+                                                                   collector("Distinct Values", 11, 13));
         useBeans(() -> pools, () -> collectors);
     }
 
@@ -333,7 +396,7 @@ public class JvmViewsStandInBeansTest extends TestBaseImpl
     {
         List<MemoryPoolMXBean> pools = new ArrayList<>();
         for (int i = 0; i < MANY; i++)
-            pools.add(pool(nameOf(i), i % 2 == 0 ? MemoryType.HEAP : MemoryType.NON_HEAP, new MemoryUsage(0, i, i, i)));
+            pools.add(pool(nameOf(i), i % 2 == 0 ? MemoryType.HEAP : MemoryType.NON_HEAP, new MemoryUsage(0, i, i + 1L, i + 2L)));
         return pools;
     }
 
@@ -341,7 +404,7 @@ public class JvmViewsStandInBeansTest extends TestBaseImpl
     {
         List<GarbageCollectorMXBean> collectors = new ArrayList<>();
         for (int i = 0; i < MANY; i++)
-            collectors.add(collector(nameOf(i), i, i));
+            collectors.add(collector(nameOf(i), i, i + 1L));
         return collectors;
     }
 
@@ -374,13 +437,25 @@ public class JvmViewsStandInBeansTest extends TestBaseImpl
         useBeans(() -> pools, () -> collectors);
     }
 
+    private static void useNamesThatNeedQuoting()
+    {
+        List<MemoryPoolMXBean> pools = new ArrayList<>();
+        List<GarbageCollectorMXBean> collectors = new ArrayList<>();
+        for (String name : QUOTED_NAMES)
+        {
+            pools.add(pool(name, MemoryType.NON_HEAP, new MemoryUsage(0, 1, 2, 3)));
+            collectors.add(collector(name, 1, 2));
+        }
+        useBeans(() -> pools, () -> collectors);
+    }
+
     private static void useGrowingBeans()
     {
         AtomicLong used = new AtomicLong();
         AtomicLong count = new AtomicLong();
         List<MemoryPoolMXBean> pools = ImmutableList.of(pool("Growing", MemoryType.HEAP, () -> {
             long now = used.incrementAndGet();
-            return new MemoryUsage(0, now, now, -1);
+            return new MemoryUsage(0, now, 2 * now, -1);
         }));
         List<GarbageCollectorMXBean> collectors = ImmutableList.of(collector("Growing", count::incrementAndGet, () -> 0));
         useBeans(() -> pools, () -> collectors);

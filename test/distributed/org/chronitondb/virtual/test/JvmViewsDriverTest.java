@@ -296,10 +296,7 @@ public class JvmViewsDriverTest extends TestBaseImpl
                 assertThat(listed).containsExactlyInAnyOrderElementsOf(expectedSystemViews());
 
                 for (String table : JvmMemoryPoolsTableTest.STOCK_SYSTEM_VIEWS)
-                {
-                    if (!JvmMemoryPoolsTableTest.NEEDS_CIDR_AUTHORIZER.contains(table))
-                        session.execute("SELECT * FROM system_views." + table + " LIMIT 1");
-                }
+                    session.execute("SELECT * FROM system_views." + table + " LIMIT 1");
             });
         }
     }
@@ -380,7 +377,7 @@ public class JvmViewsDriverTest extends TestBaseImpl
     }
 
     /** The names of the pools or the collectors that the JVM lists, as the node reads them. */
-    public static Set<String> namesOfTheJvm(IInvokableInstance node, String view)
+    private static Set<String> namesOfTheJvm(IInvokableInstance node, String view)
     {
         boolean pools = view.equals(POOLS);
         return node.callOnInstance(() -> {

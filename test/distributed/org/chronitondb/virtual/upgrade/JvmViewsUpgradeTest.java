@@ -47,14 +47,14 @@ import static org.chronitondb.virtual.test.JvmViewsDriverTest.withSession;
 
 /**
  * Both views through the line's upgrade path and back, read through the native protocol with the Java driver. A
- * cluster of the latest Apache Cassandra 5.0 release moves to the line one node at a time and then back. A node of
+ * cluster of Apache Cassandra 5.0.9 moves to the line one node at a time and then back. A node of
  * the line answers a read of each view from its start, a node of the release answers that the table does not exist,
  * and the cluster serves writes and reads through a node of each version and reads every row back after it returns
  * to the release. The release is read from {@code build/dtest-5.0.9.jar}, as for {@code ApacheReleaseUpgradeTest}.
  */
 public class JvmViewsUpgradeTest extends UpgradeTestBase
 {
-    /** The latest Apache Cassandra 5.0 release, where the line's upgrade path starts. */
+    /** The Apache Cassandra release this test starts from, the one {@code ApacheReleaseUpgradeTest} starts from. */
     private static final Semver APACHE_RELEASE = new Semver("5.0.9", SemverType.STRICT);
 
     @Test

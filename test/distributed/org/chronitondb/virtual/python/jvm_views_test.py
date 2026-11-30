@@ -65,8 +65,8 @@ def assert_collectors(output):
     assert rows, "the collectors of the node"
     names = [row[0] for row in rows]
     assert len(names) == len(set(names)), "each collector once in %r" % names
-    for name, count, time in rows:
-        assert int(count) >= -1 and int(time) >= -1, "the values of %s" % name
+    for name, count, millis in rows:
+        assert int(count) >= -1 and int(millis) >= -1, "the values of %s" % name
     return names
 
 

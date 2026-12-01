@@ -75,7 +75,7 @@ public class JvmMemoryPoolsTableTest extends CQLTester
      * Every table of system_views on a node of the line at the commit before the view was added.
      * Written here and never read from the running node, so a table the hook drops fails the test.
      */
-    private static final List<String> STOCK_SYSTEM_VIEWS = ImmutableList.of(
+    public static final List<String> STOCK_SYSTEM_VIEWS = ImmutableList.of(
         "batch_metrics", "caches", "cidr_filtering_metrics_counts", "cidr_filtering_metrics_latencies",
         "clients", "coordinator_read_latency", "coordinator_scan_latency", "coordinator_write_latency",
         "cql_metrics", "credentials_cache_keys", "disk_usage", "gossip_info", "internode_inbound",
@@ -90,8 +90,8 @@ public class JvmMemoryPoolsTableTest extends CQLTester
     /**
      * The two tables of system_views that a test node with no CIDR authorizer cannot read, on Apache Cassandra as here.
      */
-    private static final Set<String> NEEDS_CIDR_AUTHORIZER = ImmutableSet.of("cidr_filtering_metrics_counts",
-                                                                             "cidr_filtering_metrics_latencies");
+    public static final Set<String> NEEDS_CIDR_AUTHORIZER = ImmutableSet.of("cidr_filtering_metrics_counts",
+                                                                            "cidr_filtering_metrics_latencies");
 
     @BeforeClass
     public static void setUpClass()

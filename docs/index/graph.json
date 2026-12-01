@@ -104,6 +104,29 @@
    "version": "3"
   },
   {
+   "@id": "../design/178-build-the-debian-package-of-the-6-0-line/fix-record.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#build-and-test"
+   ],
+   "identifier": "docs/design/178-build-the-debian-package-of-the-6-0-line/fix-record.md",
+   "line": "chronitondb-6.0",
+   "status": "Draft",
+   "title": "#178 Build the Debian package of the 6.0 line in the project's build image",
+   "type": "Fix record",
+   "version": "1"
+  },
+  {
+   "@id": "../process/areas.md#build-and-test",
+   "@type": [
+    "skos:Concept"
+   ],
+   "inScheme": "../process/areas.md",
+   "prefLabel": "build-and-test"
+  },
+  {
    "@id": "../process/areas.md#project",
    "@type": [
     "skos:Concept"

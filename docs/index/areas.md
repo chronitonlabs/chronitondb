@@ -63,7 +63,9 @@ None.
 
 ## `build-and-test`
 
-None.
+| Document | Kind | Status | Version |
+|---|---|---|---|
+| [#178 Build the Debian package of the 6.0 line in the project's build image](../design/178-build-the-debian-package-of-the-6-0-line/fix-record.md) | Fix record | Draft | 1 |
 
 ## `dependencies`
 

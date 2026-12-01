@@ -118,6 +118,48 @@
    "type": "Decision record"
   },
   {
+   "@id": "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0002-the-test-compares-the-jdk-clause-with-the-decided-text.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#build-and-test"
+   ],
+   "date": "2026-12-01",
+   "identifier": "DEC-178-0002",
+   "status": "Accepted",
+   "title": "The test compares the JDK clause with the decided text",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0003-one-run-shows-the-package-build.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#build-and-test"
+   ],
+   "date": "2026-12-01",
+   "identifier": "DEC-178-0003",
+   "status": "Accepted",
+   "title": "One run shows the package build",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0004-the-5-0-copy-of-the-delta-entry-waits.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#build-and-test"
+   ],
+   "date": "2026-12-01",
+   "identifier": "DEC-178-0004",
+   "status": "Accepted",
+   "title": "The 5.0 copy of the delta entry waits for a documentation change",
+   "type": "Decision record"
+  },
+  {
    "@id": "../design/178-build-the-debian-package-of-the-6-0-line/fix-record.md",
    "@type": [
     "schema:DigitalDocument"
@@ -128,7 +170,10 @@
    "identifier": "docs/design/178-build-the-debian-package-of-the-6-0-line/fix-record.md",
    "line": "chronitondb-6.0",
    "references": [
-    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0001-debian-build-dependencies-follow-apache-cassandra.md"
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0001-debian-build-dependencies-follow-apache-cassandra.md",
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0002-the-test-compares-the-jdk-clause-with-the-decided-text.md",
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0003-one-run-shows-the-package-build.md",
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0004-the-5-0-copy-of-the-delta-entry-waits.md"
    ],
    "status": "Draft",
    "title": "#178 Build the Debian package of the 6.0 line in the project's build image",

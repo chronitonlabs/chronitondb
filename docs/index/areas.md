@@ -67,6 +67,9 @@ None.
 |---|---|---|---|
 | [#178 Build the Debian package of the 6.0 line in the project's build image](../design/178-build-the-debian-package-of-the-6-0-line/fix-record.md) | Fix record | Draft | 1 |
 | [DEC-178-0001. The Debian build dependencies of the 6.0 line follow Apache Cassandra](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0001-debian-build-dependencies-follow-apache-cassandra.md) | Decision record | Accepted |  |
+| [DEC-178-0002. The test compares the JDK clause with the decided text](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0002-the-test-compares-the-jdk-clause-with-the-decided-text.md) | Decision record | Accepted |  |
+| [DEC-178-0003. One run shows the package build](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0003-one-run-shows-the-package-build.md) | Decision record | Accepted |  |
+| [DEC-178-0004. The 5.0 copy of the delta entry waits for a documentation change](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0004-the-5-0-copy-of-the-delta-entry-waits.md) | Decision record | Accepted |  |
 
 ## `dependencies`
 

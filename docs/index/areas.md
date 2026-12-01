@@ -70,6 +70,7 @@ None.
 | [DEC-178-0002. The test compares the JDK clause with the decided text](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0002-the-test-compares-the-jdk-clause-with-the-decided-text.md) | Decision record | Accepted |  |
 | [DEC-178-0003. One run shows the package build](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0003-one-run-shows-the-package-build.md) | Decision record | Accepted |  |
 | [DEC-178-0004. The 5.0 copy of the delta entry waits for a documentation change](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0004-the-5-0-copy-of-the-delta-entry-waits.md) | Decision record | Accepted |  |
+| [DEC-178-0005. The developer commits the test with the fix](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0005-the-developer-commits-the-test-with-the-fix.md) | Decision record | Accepted |  |
 
 ## `dependencies`
 

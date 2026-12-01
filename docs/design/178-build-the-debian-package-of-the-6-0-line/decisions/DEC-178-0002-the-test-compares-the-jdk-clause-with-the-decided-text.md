@@ -58,7 +58,7 @@ Chosen option: "The test compares the JDK clause with the text that DEC-178-0001
 ### Consequences
 
 - Good: the test has no model of the image or of dpkg that can be wrong.
-- Good: every change of the clause fails the test, so the clause changes only together with the test.
+- Good: every change of the clause fails the test wherever the test runs. The fix record, section 6, says where that is.
 - Bad: the test does not show why the fault happened, which is that the image holds no Java 21 package.
 - Bad: the test does not notice a later change of the image file that leaves the clause unmet. That shows at the next package build.
 - Bad: an import in which Apache Cassandra changes the clause fails the test until the test follows.

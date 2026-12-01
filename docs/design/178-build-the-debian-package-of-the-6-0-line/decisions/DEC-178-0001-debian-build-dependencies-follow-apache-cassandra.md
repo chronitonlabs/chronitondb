@@ -61,7 +61,8 @@ Chosen option: "Put the Java part of `Build-Depends` back to the text Apache Cas
 
 - Good: the package build passes its dependency check in the build image.
 - Good: the line differs from Apache Cassandra in one line less, so a later import of that file has less to settle.
-- Bad: `Build-Depends` now names Java versions the line does not build on. A host with a Java 17 or Java 11 JDK package and no Java 21 package passes the dependency check, and the build then stops in ant with "Unsupported JDK version used". Before, the dependency check stopped it.
+- Bad: `Build-Depends` now names Java versions the line does not build on. A host with a Java 17 or Java 11 JDK package and no Java 21 package passes the dependency check of `dpkg-buildpackage`, and the build then stops in ant with "Unsupported JDK version used". Before, the dependency check stopped it. A person who uses the project's script `.build/docker/_build-debian.sh` sees no change, since that script runs ant first.
+- Bad: the `.buildinfo` file that `dpkg-buildpackage` writes beside the packages lists the installed packages that met the build dependencies. For a build in the build image it names the Java 17 and Java 11 packages and not the Java 21 that compiled.
 - Bad: a tool that installs the build dependencies installs a Java 17 package on a host whose package sources offer no Java 21 package. Before, it refused. The build then stops in ant as above.
 - Bad: the dependency check no longer stands in the way of a person who has set `java.supported` to another version on the build host. On a host with no Java 21 package, ant's check was the second of two checks. It is now the only one.
 

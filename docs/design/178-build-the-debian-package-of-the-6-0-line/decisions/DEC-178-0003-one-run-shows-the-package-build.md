@@ -39,7 +39,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## Context and problem statement
 
-The fault of issue #178 is that the Debian package of the `chronitondb-6.0` line does not build in the build image. The JUnit class of the fix reads `debian/control` and runs no package build, as [DEC-178-0002](DEC-178-0002-the-test-compares-the-jdk-clause-with-the-decided-text.md) decides. No check or test of the line builds the package.
+The fault of issue #178 is that the Debian package of the `chronitondb-6.0` line does not build in the build image. The JUnit class of the fix reads `debian/control` and runs no package build, as [DEC-178-0002](DEC-178-0002-the-test-compares-the-jdk-clause-with-the-decided-text.md) decides. No required check and no workflow of the line builds the package. The tree carries Apache Cassandra's Jenkins pipeline, whose `debian` step runs `build-debian.sh`, `.jenkins/Jenkinsfile:200`, ChronitonDB chronitondb-6.0 at `07170ccfdb`. The process pages name no run of that pipeline for a pull request.
 
 The question was how the fix shows that the package builds.
 
@@ -52,14 +52,14 @@ The question was how the fix shows that the package builds.
 
 Chosen option: "The developer runs `.build/docker/build-debian.sh` once on the code branch", because it shows the package build inside this item, which changes one line of one file. A workflow that builds the package is work of its own and is not part of this fix.
 
-1. The code pull request of the fix MUST NOT be marked ready for review before one run of `.build/docker/build-debian.sh` on its branch has left the `.deb` files of the `cassandra` and `cassandra-tools` packages in the build output directory.
+1. The code pull request of the fix MUST NOT be marked ready for review before a run of `.build/docker/build-debian.sh` on the commit offered for review has built the `.deb` files of the `cassandra` and `cassandra-tools` packages.
 2. The description of the code pull request MUST give the result of that run.
 3. The fix MUST NOT add or change a workflow.
 
 ### Consequences
 
 - Good: the fix stays one line of one file, with its test and its delta entry.
-- Bad: the package build is shown once. After the fix nothing builds the package again for this item, so a later break shows only at the next package build.
+- Bad: the package build is shown for the commit that is reviewed and not again by this item. A later break shows at the next package build, for example in a run of the Jenkins pipeline where the maintainers run it.
 - Bad: no test reproduces the fault itself, so the fix record carries an exception to [PRINCIPLE-064](../../../process/principles.md#principle-064).
 
 ## More information

@@ -160,6 +160,20 @@
    "type": "Decision record"
   },
   {
+   "@id": "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0005-the-developer-commits-the-test-with-the-fix.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#build-and-test"
+   ],
+   "date": "2026-12-01",
+   "identifier": "DEC-178-0005",
+   "status": "Accepted",
+   "title": "The developer commits the test with the fix",
+   "type": "Decision record"
+  },
+  {
    "@id": "../design/178-build-the-debian-package-of-the-6-0-line/fix-record.md",
    "@type": [
     "schema:DigitalDocument"
@@ -173,7 +187,8 @@
     "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0001-debian-build-dependencies-follow-apache-cassandra.md",
     "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0002-the-test-compares-the-jdk-clause-with-the-decided-text.md",
     "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0003-one-run-shows-the-package-build.md",
-    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0004-the-5-0-copy-of-the-delta-entry-waits.md"
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0004-the-5-0-copy-of-the-delta-entry-waits.md",
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0005-the-developer-commits-the-test-with-the-fix.md"
    ],
    "status": "Draft",
    "title": "#178 Build the Debian package of the 6.0 line in the project's build image",

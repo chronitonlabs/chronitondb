@@ -38,3 +38,11 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [One Java version per line](../delta/java-version-per-line.md) | Current | 3 |  |
 | [run-ci routes 6.0 versions on the 5.0 line](../delta/run-ci-6.0-version-routing.md) | Current | 3 |  |
 | [run-ci accepts this repository](../delta/run-ci-accepts-chronitondb.md) | Current | 3 |  |
+
+## Exceptions to principles
+
+Every record whose `Exceptions` row names a principle of [principles.md](../process/principles.md), under each principle it departs from. The record gives the reason.
+
+| Principle | Record | Kind | Status | Version |
+|---|---|---|---|---|
+| [PRINCIPLE-064](../process/principles.md#principle-064) | [#178 Build the Debian package of the 6.0 line in the project's build image](../design/178-build-the-debian-package-of-the-6-0-line/fix-record.md) | Fix record | Draft | 1 |

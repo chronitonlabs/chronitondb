@@ -66,6 +66,7 @@ None.
 | Document | Kind | Status | Version |
 |---|---|---|---|
 | [#178 Build the Debian package of the 6.0 line in the project's build image](../design/178-build-the-debian-package-of-the-6-0-line/fix-record.md) | Fix record | Draft | 1 |
+| [DEC-178-0001. The Debian build dependencies of the 6.0 line follow Apache Cassandra](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0001-debian-build-dependencies-follow-apache-cassandra.md) | Decision record | Accepted |  |
 
 ## `dependencies`
 

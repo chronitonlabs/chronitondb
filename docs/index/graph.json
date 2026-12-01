@@ -104,6 +104,20 @@
    "version": "3"
   },
   {
+   "@id": "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0001-debian-build-dependencies-follow-apache-cassandra.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#build-and-test"
+   ],
+   "date": "2026-12-01",
+   "identifier": "DEC-178-0001",
+   "status": "Accepted",
+   "title": "The Debian build dependencies of the 6.0 line follow Apache Cassandra",
+   "type": "Decision record"
+  },
+  {
    "@id": "../design/178-build-the-debian-package-of-the-6-0-line/fix-record.md",
    "@type": [
     "schema:DigitalDocument"
@@ -113,6 +127,9 @@
    ],
    "identifier": "docs/design/178-build-the-debian-package-of-the-6-0-line/fix-record.md",
    "line": "chronitondb-6.0",
+   "references": [
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0001-debian-build-dependencies-follow-apache-cassandra.md"
+   ],
    "status": "Draft",
    "title": "#178 Build the Debian package of the 6.0 line in the project's build image",
    "type": "Fix record",

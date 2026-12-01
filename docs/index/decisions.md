@@ -24,4 +24,5 @@ Every decision record of the project and of its features, by key and number. The
 | Id | Decision | Feature | Status | Date | Areas | Supersedes |
 |---|---|---|---|---|---|---|
 | [0001](../decisions/0001-initial-maintainers.md) | The first maintainers |  | Accepted | 2026-11-01 |  |  |
+| [DEC-178-0001](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0001-debian-build-dependencies-follow-apache-cassandra.md) | The Debian build dependencies of the 6.0 line follow Apache Cassandra | `178-build-the-debian-package-of-the-6-0-line` | Accepted | 2026-12-01 | `build-and-test` | None |
 | [DEC-GOV-0001](../decisions/DEC-GOV-0001-what-stays-as-apache-cassandra-has-it.md) | What stays as Apache Cassandra has it, and what may differ |  | Accepted | 2026-11-18 | `project` | None |

@@ -231,6 +231,13 @@ class ShortRecord(unittest.TestCase):
         for path, area in later.items():
             self.assertIn("floor %s (%s)" % (path, area), out)
 
+    def test_a_change_to_the_commit_of_a_submodule_on_the_floor_is_full(self):
+        commit = "0123456789abcdef0123456789abcdef01234567"
+        self.git("update-index", "--add", "--cacheinfo", "160000,%s,modules/accord" % commit)
+        rc, out, _ = self.tier("--source", "index")
+        self.assertEqual((rc, out.split("\n")[0]), (0, "Full: 1 file the change touches is on the paths of the Critical floor"))
+        self.assertIn("floor modules/accord (Consensus and transaction correctness)", out)
+
     def test_the_tier_without_a_base_is_a_usage_error(self):
         rc, _, _ = run("tier", "--repo", self.repo)
         self.assertEqual(rc, 2)

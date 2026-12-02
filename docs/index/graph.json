@@ -362,6 +362,16 @@
    ],
    "inScheme": "../process/areas.md",
    "prefLabel": "project"
+  },
+  {
+   "@id": "../reviews/178-build-the-debian-package-of-the-6-0-line-design.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/reviews/178-build-the-debian-package-of-the-6-0-line-design.md",
+   "status": "Open",
+   "title": "fix record of #178 Build the Debian package of the 6.0 line in the project's build image",
+   "type": "Review record"
   }
  ],
  "@id": "graph.json",

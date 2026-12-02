@@ -39,6 +39,12 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [run-ci routes 6.0 versions on the 5.0 line](../delta/run-ci-6.0-version-routing.md) | Current | 3 |  |
 | [run-ci accepts this repository](../delta/run-ci-accepts-chronitondb.md) | Current | 3 |  |
 
+## Review record
+
+| Document | Status | Version | Areas |
+|---|---|---|---|
+| [fix record of #178 Build the Debian package of the 6.0 line in the project's build image](../reviews/178-build-the-debian-package-of-the-6-0-line-design.md) | Open |  |  |
+
 ## Exceptions to principles
 
 Every record whose `Exceptions` row names a principle of [principles.md](../process/principles.md), under each principle it departs from. The record gives the reason.

@@ -23,8 +23,8 @@
 #
 # An upgrade test is a class under a directory named upgrade in
 # test/distributed. It runs on the JDK of the line, from the jar of the
-# latest Apache Cassandra 5.0 release that chronitondb-apache-dtest-jar.yml
-# builds as dtest-apache-<version>.jar. The stock runner of the upgrade
+# Apache Cassandra release that tools/chronitondb/upgrade-source.txt pins,
+# which chronitondb-apache-dtest-jar.yml builds as dtest-apache-<version>.jar. The stock runner of the upgrade
 # tests, Versions.find of the in-JVM dtest API, reads only jars named
 # dtest-<version>.jar in build, so the jar is placed there under that name.
 # A jar of that name already in build stops the run, since it would be the
@@ -294,6 +294,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+          # On 6.0 the build depends on the modules/accord submodule.
+          submodules: true
 
       - name: The JDK of the line
         if: matrix.run == 'yes'
@@ -444,6 +446,8 @@ jobs:
         with:
           persist-credentials: false
           path: cassandra
+          # On 6.0 the build depends on the modules/accord submodule.
+          submodules: true
 
       - name: Checkout cassandra-dtest
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

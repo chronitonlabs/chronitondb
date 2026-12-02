@@ -194,6 +194,8 @@ class ChangedTests(Steps):
     it changes none."""
 
     STEP = "The test classes the pull request adds or changes"
+    # The JDK of the line, the java.default its build.xml names.
+    JAVA = re.search(r'<property name="java\.default" value="([0-9]+)"', read("build.xml")).group(1)
 
     def setUp(self):
         super().setUp()
@@ -225,7 +227,7 @@ class ChangedTests(Steps):
         self.assertEqual((rc, err), (0, ""))
         self.assertEqual(found["unit"], "org.apache.cassandra.db.KeptTest org.apache.cassandra.db.WidgetTest")
         self.assertEqual(found["distributed"], "org.apache.cassandra.distributed.test.WidgetTest")
-        self.assertEqual((found["java"], found["run"]), ("17", "yes"))
+        self.assertEqual((found["java"], found["run"]), (self.JAVA, "yes"))
         self.assertIn("Left out test/distributed/org/apache/cassandra/distributed/upgrade/WidgetUpgradeTest.java", out)
 
     def test_upgrade_tests_and_python_dtests_get_lists_of_their_own(self):
@@ -256,7 +258,7 @@ class ChangedTests(Steps):
                                more={"GITHUB_OUTPUT": self.output, "JDK_17": "17.0.1+1", "JDK_21": "21.0.1+1"})
         self.assertEqual((rc, err), (0, ""))
         with open(self.output, encoding="utf-8") as handle:
-            self.assertEqual(handle.read(), "jdk=17.0.1+1\n")
+            self.assertEqual(handle.read(), "jdk=%s.0.1+1\n" % self.JAVA)
 
     def test_with_no_test_class_changed_there_is_nothing_to_run(self):
         self.put("workspace/src/java/org/apache/cassandra/db/Widget.java", "class Widget {}\n")
@@ -266,6 +268,52 @@ class ChangedTests(Steps):
         rc, out, err, found = self.classes()
         self.assertEqual((rc, err, found), (0, "", {"run": "no"}))
         self.assertIn("adds or changes no test class", out)
+
+
+class UpgradeSource(Steps):
+    """The release the upgrade tests start from is read from the line's pin
+    file, each value exact and set once, so the dtest jar workflow is the
+    same on every line."""
+
+    STEP = "The release the upgrade tests start from"
+    PIN = "workspace/line/tools/chronitondb/upgrade-source.txt"
+
+    def setUp(self):
+        super().setUp()
+        self.env = os.path.join(self.temp, "env")
+        self.put("env", "")
+
+    def pin(self):
+        rc, out, _ = self.step("chronitondb-apache-dtest-jar.yml", self.STEP, more={"GITHUB_ENV": self.env, "PIN": "tools/chronitondb/upgrade-source.txt"})
+        with open(self.env, encoding="utf-8") as handle:
+            return rc, out, handle.read()
+
+    def test_the_pin_file_of_the_line_is_read(self):
+        self.put(self.PIN, read("tools/chronitondb/upgrade-source.txt"))
+        rc, out, env = self.pin()
+        self.assertEqual(rc, 0, out)
+        found = dict(line.split("=", 1) for line in env.splitlines())
+        self.assertEqual(sorted(found), ["APACHE_COMMIT", "APACHE_TAG", "APACHE_TAG_OBJECT", "APACHE_VERSION", "JDK_VERSION"])
+        self.assertEqual(found["APACHE_TAG"], "cassandra-" + found["APACHE_VERSION"])
+
+    def test_a_value_that_is_not_exact_is_refused(self):
+        text = read("tools/chronitondb/upgrade-source.txt")
+        version = re.search(r"^version=(.*)$", text, re.M).group(1)
+        for bad in (text.replace("version=" + version, "version=5.0"),
+                    text.replace("version=" + version, "version=latest"),
+                    text + "jdk=17\n",
+                    text.replace("tag=cassandra-" + version, "tag=cassandra-5.0.1"),
+                    "\n".join(line for line in text.splitlines() if not line.startswith("commit=")) + "\n"):
+            self.put(self.PIN, bad)
+            self.put("env", "")
+            rc, out, env = self.pin()
+            self.assertEqual((rc, env), (1, ""), bad)
+            self.assertIn("::error", out)
+
+    def test_with_no_pin_file_the_step_fails(self):
+        rc, out, env = self.pin()
+        self.assertEqual((rc, env), (1, ""))
+        self.assertIn("is not on this commit", out)
 
 
 class Workflows(unittest.TestCase):

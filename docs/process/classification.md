@@ -88,7 +88,7 @@ The maintainers MAY say that a given change is not Critical: in answer to the cl
 
 ### The paths of the floor
 
-The tier of a change is read from this table: a change that touches a file on these paths takes the full path. See [branching-and-review.md](branching-and-review.md#two-tiers). A path that ends in `/` is a directory and covers every file under it. A path with `*` is a pattern, and `*` matches any characters, `/` among them. Any other path is one file. The table does not narrow the floor, which is about what code does. Code of the project that takes part in an area of the floor outside these paths is on the floor all the same. The program cannot see that, so the reviewer reports it and a maintainer raises the change to the full path. A change to this table is a change to this page, which the maintainers decide.
+The tier of a change is read from this table: a change that touches a file on these paths takes the full path. See [branching-and-review.md](branching-and-review.md#two-tiers). The table is the same on every line. A path that is not on a line, such as a directory that only a later major version of Apache Cassandra has, matches no file there. A path that ends in `/` is a directory and covers every file under it. A path with `*` is a pattern, and `*` matches any characters, `/` among them. Any other path is one file. The table does not narrow the floor, which is about what code does. Code of the project that takes part in an area of the floor outside these paths is on the floor all the same. The program cannot see that, so the reviewer reports it and a maintainer raises the change to the full path. A change to this table is a change to this page, which the maintainers decide.
 
 | Path | Area of the floor |
 |---|---|
@@ -140,6 +140,12 @@ The tier of a change is read from this table: a change that touches a file on th
 | `src/java/org/apache/cassandra/service/paxos/cleanup/` | Repair |
 | `src/java/org/apache/cassandra/dht/RangeStreamer.java` | Streaming |
 | `src/java/org/apache/cassandra/dht/BootStrapper.java` | Streaming |
+| `src/java/org/apache/cassandra/tcm/` | Decoding of bytes from the network |
+| `src/java/org/apache/cassandra/service/accord/` | Decoding of bytes from the network |
+| `src/java/org/apache/cassandra/journal/` | Data on disk |
+| `src/java/org/apache/cassandra/index/accord/` | Data on disk |
+| `src/java/org/apache/cassandra/db/compression/` | Data on disk |
+| `src/java/org/apache/cassandra/service/consensus/migration/` | Repair |
 
 ### Where problems could occur
 

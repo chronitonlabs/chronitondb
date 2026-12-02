@@ -238,6 +238,18 @@ class ShortRecord(unittest.TestCase):
         self.assertEqual((rc, out.split("\n")[0]), (0, "Full: 1 file the change touches is on the paths of the Critical floor"))
         self.assertIn("floor modules/accord (Consensus and transaction correctness)", out)
 
+    def test_the_paxos_code_is_on_the_floor_of_consensus(self):
+        paxos = ("src/java/org/apache/cassandra/service/paxos/PaxosState.java",
+                 "src/java/org/apache/cassandra/service/paxos/v1/PrepareCallback.java",
+                 "src/java/org/apache/cassandra/service/CASRequest.java",
+                 "src/java/org/apache/cassandra/cql3/statements/CQL3CasRequest.java")
+        for path in paxos:
+            self.put(path, "class Widget {}\n")
+        rc, out, _ = self.tier()
+        self.assertEqual((rc, out.split("\n")[0]), (0, "Full: 4 files the change touches are on the paths of the Critical floor"))
+        for path in paxos:
+            self.assertIn("floor %s (Consensus and transaction correctness)" % path, out)
+
     def test_the_tier_without_a_base_is_a_usage_error(self):
         rc, _, _ = run("tier", "--repo", self.repo)
         self.assertEqual(rc, 2)

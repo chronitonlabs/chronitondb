@@ -176,7 +176,7 @@ public class DebianControlRelationsTest
      * and a line that starts with a space or a tab folds into the field above it. Names are in
      * lower case, since the names of control fields do not depend on case.
      */
-    static List<List<String[]>> paragraphs(String text)
+    private static List<List<String[]>> paragraphs(String text)
     {
         List<List<String[]>> paragraphs = new ArrayList<>();
         List<String[]> current = new ArrayList<>();
@@ -188,17 +188,13 @@ public class DebianControlRelationsTest
                     paragraphs.add(current);
                 current = new ArrayList<>();
             }
-            else if (line.startsWith("#"))
-            {
-                continue;
-            }
             else if (line.startsWith(" ") || line.startsWith("\t"))
             {
                 assertThat(current).as("a folded line with no field above it: %s", line).isNotEmpty();
                 String[] last = current.get(current.size() - 1);
                 last[1] = (last[1] + ' ' + line.trim()).trim();
             }
-            else
+            else if (!line.startsWith("#"))
             {
                 int colon = line.indexOf(':');
                 assertThat(colon).as("a field line with no colon: %s", line).isPositive();
@@ -210,7 +206,7 @@ public class DebianControlRelationsTest
         return paragraphs;
     }
 
-    static Map<String, List<String>> fields(List<String[]> paragraph)
+    private static Map<String, List<String>> fields(List<String[]> paragraph)
     {
         Map<String, List<String>> fields = new LinkedHashMap<>();
         for (String[] field : paragraph)
@@ -218,7 +214,7 @@ public class DebianControlRelationsTest
         return fields;
     }
 
-    static String only(Map<String, List<String>> fields, String name)
+    private static String only(Map<String, List<String>> fields, String name)
     {
         List<String> values = fields.get(name);
         if (values == null || values.size() != 1)
@@ -230,7 +226,7 @@ public class DebianControlRelationsTest
      * The clauses of the named relation fields that name a JDK package in any alternative,
      * each as written with its white space made single.
      */
-    static List<String> jdkClauses(Map<String, List<String>> fields, String... names)
+    private static List<String> jdkClauses(Map<String, List<String>> fields, String... names)
     {
         List<String> clauses = new ArrayList<>();
         for (String name : names)
@@ -257,7 +253,7 @@ public class DebianControlRelationsTest
      * The package names of the alternatives of one clause, without version, architecture,
      * profile or multiarch marks.
      */
-    static List<String> alternatives(String clause)
+    private static List<String> alternatives(String clause)
     {
         List<String> names = new ArrayList<>();
         for (String alternative : clause.split("\\|"))
@@ -269,7 +265,7 @@ public class DebianControlRelationsTest
         return names;
     }
 
-    static String javaVersion(String jdkPackage)
+    private static String javaVersion(String jdkPackage)
     {
         Matcher version = JAVA_VERSION.matcher(jdkPackage);
         assertThat(version.matches()).as("a Java version in the package name %s", jdkPackage).isTrue();

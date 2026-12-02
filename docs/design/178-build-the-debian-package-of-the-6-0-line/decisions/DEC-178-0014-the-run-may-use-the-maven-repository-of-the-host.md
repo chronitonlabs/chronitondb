@@ -47,7 +47,7 @@ The question was whether the run may use that repository, and how far rule 4 rea
 
 ## Considered options
 
-1. Yes. The run uses the maven repository the script takes by default. Rule 4 covers the scripts' own variables and not `HOME`.
+1. Yes. The run uses the maven repository the script takes by default. Rule 4 covers the variables that the build scripts read from the shell of their caller, and not `HOME`.
 2. No. The run points the script at an empty maven repository, and rule 4 excepts that one variable.
 
 ## Decision outcome
@@ -55,7 +55,7 @@ The question was whether the run may use that repository, and how far rule 4 rea
 Chosen option: "Yes", because the fix changes the dependency check of dpkg only, and a run that downloads every dependency again can fail for a cause outside the fix. It is the least to keep right, as [PRINCIPLE-054](../../../process/principles.md#principle-054) asks. The fix is the same under both options.
 
 1. The run MAY use the maven repository that `_docker_run.sh` takes where `m2_dir` is not set.
-2. Rule 4 of [DEC-178-0012](DEC-178-0012-the-run-of-the-package-build-is-pinned-by-its-aim.md) covers the variables that the build scripts themselves read for a tree, a directory or an option. `m2_dir` is one of them and stays unset. `HOME` is not one of them.
+2. Rule 4 of [DEC-178-0012](DEC-178-0012-the-run-of-the-package-build-is-pinned-by-its-aim.md) covers the variables that the build scripts read from the shell of their caller, apart from `HOME`. `m2_dir` is one of them and stays unset.
 3. Rule 2 of [DEC-178-0012](DEC-178-0012-the-run-of-the-package-build-is-pinned-by-its-aim.md) is about the files of the checkout. The maven repository of rule 1 is outside it.
 
 ### Consequences

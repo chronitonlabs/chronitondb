@@ -61,4 +61,4 @@ Chosen option: "The test reads `build.xml` only", because it is the least to kee
 
 ## More information
 
-- The [fix record](../fix-record.md), section 2, item 5 for the ways the property gets a value, section 5 for REQ-4, and item 5 of the test plan.
+- The [fix record](../fix-record.md), section 2, item 5 for the rule by which the property gets its value, section 5 for REQ-4, and item 5 of the test plan.

@@ -41,7 +41,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 [DEC-178-0012](DEC-178-0012-the-run-of-the-package-build-is-pinned-by-its-aim.md) decides, in its rule 3, that the build image of the developer's run of the package build is built from the image file of the commit offered for review. Those words leave one thing open. An image build can take layers that an earlier build left on the host, and a base image the host already holds. The Java 17 and Java 11 packages of such an image are then the ones Debian offered on an earlier day, and the run does not show that the packages Debian offers on the day of the run meet the JDK clause.
 
-`_docker_run.sh` uses a local image of the expected name where one exists, then tries to pull one, and builds one only where both fail, `.build/docker/_docker_run.sh:106` to `:111`, ChronitonDB chronitondb-6.0 at `07170ccfdb`.
+`_docker_run.sh` uses a local image of the expected name where one exists, then tries to pull one, and builds one only where both fail, `.build/docker/_docker_run.sh:106` to `:114`, ChronitonDB chronitondb-6.0 at `07170ccfdb`.
 
 The question was what the build image of the run must be.
 

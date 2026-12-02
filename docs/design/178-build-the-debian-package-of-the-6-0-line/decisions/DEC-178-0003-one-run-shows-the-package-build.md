@@ -47,10 +47,11 @@ The question was how the fix shows that the package builds.
 
 1. The developer runs `.build/docker/build-debian.sh` once on the code branch, with the fix, and writes the result in the description of the code pull request.
 2. A new workflow builds the package on every pull request that changes a file under `debian/` or `.build/docker/`.
+3. A run of the `debian` step of the Jenkins pipeline on the code branch shows the build.
 
 ## Decision outcome
 
-Chosen option: "The developer runs `.build/docker/build-debian.sh` once on the code branch", because it shows the package build inside this item, which changes one line of one file. A workflow that builds the package is work of its own and is not part of this fix.
+Chosen option: "The developer runs `.build/docker/build-debian.sh` once on the code branch", because it shows the package build inside this item, which changes one line of one file. A workflow that builds the package is work of its own and is not part of this fix. A run of the Jenkins pipeline needs a Jenkins that runs it for the line, which the tree does not show.
 
 1. The code pull request of the fix MUST NOT be marked ready for review before a run of `.build/docker/build-debian.sh` on the commit offered for review has built the `.deb` files of the `cassandra` and `cassandra-tools` packages.
 2. The description of the code pull request MUST give the result of that run.

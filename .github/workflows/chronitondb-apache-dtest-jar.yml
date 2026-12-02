@@ -13,17 +13,22 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-# The in-JVM dtest jar of the latest Apache Cassandra 5.0 release, where the
-# line's upgrade path starts. It is built from the release tag of
+# The in-JVM dtest jar of the Apache Cassandra release the line's upgrade
+# tests start from. The release is the one tools/chronitondb/upgrade-source.txt
+# pins on the commit under test: the latest release of the line's major
+# version, or of the previous major version while the line's major version
+# has no release yet. This workflow is the same on every line, and only that
+# file holds the release of a line. It is built from the release tag of
 # apache/cassandra, pinned by the tag, the tag object and the commit, with
-# JDK 17, and kept as dtest-apache-<version>.jar in a cache keyed by the
-# version and the commit. A run that finds the cache builds nothing. The
-# tag carries no signature of its own, so the pins of the tag object and
-# the commit are what hold it. Another workflow calls this one and restores
-# the jar with the outputs cache-key and path. A push to a line that changes
-# this file builds the jar on the line, so pull requests to that line read
-# the cache of the line and the jar is built once per version. Every action
-# is pinned to a commit and every tool to an exact version.
+# the JDK the file pins, and kept as dtest-apache-<version>.jar in a cache
+# keyed by the version, the commit and the JDK. A run that finds the cache
+# builds nothing. The tag carries no signature of its own, so the pins of
+# the tag object and the commit are what hold it. Another workflow calls
+# this one and restores the jar with the outputs cache-key and path. A push
+# to a line that changes this file or the pin file builds the jar on the
+# line, so pull requests to that line read the cache of the line and the jar
+# is built once per version. Every action is pinned to a commit and every
+# tool to an exact version.
 name: ChronitonDB Apache dtest jar
 
 on:
@@ -43,17 +48,12 @@ on:
       - 'chronitondb-*'
     paths:
       - '.github/workflows/chronitondb-apache-dtest-jar.yml'
+      - 'tools/chronitondb/upgrade-source.txt'
 
 permissions:
   contents: read
 
 env:
-  # The latest Apache Cassandra 5.0 release on 2026-11-28.
-  APACHE_VERSION: '5.0.9'
-  APACHE_TAG: 'cassandra-5.0.9'
-  APACHE_TAG_OBJECT: 'ffab9e742d7e5d49ce1790a70850deb21a574686'
-  APACHE_COMMIT: 'b5f2a54210d541339c2e7c17a794195cac0e67c2'
-  JDK_VERSION: '17.0.21+9'
   ANT_VERSION: '1.10.15'
   ANT_SHA512: 'd78427aff207592c024ff1552dc04f7b57065a195c42d398fcffe7a0145e8d00cd46786f5aa52e77ab0fdf81334f065eb8011eecd2b48f7228e97ff4cb20d16c'
 
@@ -66,6 +66,53 @@ jobs:
       cache-key: ${{ steps.names.outputs.cache-key }}
       path: ${{ steps.names.outputs.path }}
     steps:
+      - name: Checkout the pin of the release
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: line
+          sparse-checkout: tools/chronitondb/upgrade-source.txt
+          sparse-checkout-cone-mode: false
+
+      - name: The release the upgrade tests start from
+        env:
+          PIN: tools/chronitondb/upgrade-source.txt
+        run: |
+          file="line/$PIN"
+          if [ ! -f "$file" ]
+          then
+            echo "::error::$PIN is not on this commit, so the release the upgrade tests start from is not known."
+            exit 1
+          fi
+          pin() {
+            local values
+            values="$(grep -E "^$1=" "$file" | cut -d= -f2- || true)"
+            if [ "$(printf '%s\n' "$values" | grep -c . || true)" != 1 ] || ! printf '%s\n' "$values" | grep -qxE "$2"
+            then
+              echo "::error file=$PIN::$1 is set once, to an exact value of the form $2."
+              exit 1
+            fi
+            printf -v "$1" '%s' "$values"
+          }
+          pin version '[0-9]+\.[0-9]+\.[0-9]+'
+          pin tag 'cassandra-[0-9]+\.[0-9]+\.[0-9]+'
+          pin tag_object '[0-9a-f]{40}'
+          pin commit '[0-9a-f]{40}'
+          pin jdk '[0-9]+\.[0-9]+\.[0-9]+\+[0-9]+'
+          if [ "$tag" != "cassandra-$version" ]
+          then
+            echo "::error file=$PIN::The tag $tag is not the tag of the version $version."
+            exit 1
+          fi
+          echo "Apache Cassandra $version, tag $tag, tag object $tag_object, commit $commit, JDK $jdk"
+          {
+            echo "APACHE_VERSION=$version"
+            echo "APACHE_TAG=$tag"
+            echo "APACHE_TAG_OBJECT=$tag_object"
+            echo "APACHE_COMMIT=$commit"
+            echo "JDK_VERSION=$jdk"
+          } >> "$GITHUB_ENV"
+
       - name: The names of the jar and its cache
         id: names
         run: |
@@ -104,7 +151,7 @@ jobs:
           ref: ${{ env.APACHE_COMMIT }}
           path: apache-cassandra
 
-      - name: JDK 17
+      - name: The JDK the release is built with
         if: steps.cache.outputs.cache-hit != 'true'
         uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
         with:

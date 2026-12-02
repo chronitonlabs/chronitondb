@@ -217,6 +217,20 @@ class ShortRecord(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertIn("floor src/java/org/chronitondb/widget/auth/Login.java (Authentication and authorisation)", out)
 
+    def test_the_paths_of_a_later_major_version_are_on_the_floor_of_every_line(self):
+        later = {"src/java/org/apache/cassandra/tcm/log/Entry.java": "Decoding of bytes from the network",
+                 "src/java/org/apache/cassandra/service/accord/AccordService.java": "Decoding of bytes from the network",
+                 "src/java/org/apache/cassandra/journal/Segment.java": "Data on disk",
+                 "src/java/org/apache/cassandra/index/accord/RouteIndexFormat.java": "Data on disk",
+                 "src/java/org/apache/cassandra/db/compression/CompressionDictionary.java": "Data on disk",
+                 "src/java/org/apache/cassandra/service/consensus/migration/ConsensusTableMigration.java": "Repair"}
+        for path in later:
+            self.put(path, "class Widget {}\n")
+        rc, out, _ = self.tier()
+        self.assertEqual((rc, out.split("\n")[0]), (0, "Full: 6 files the change touches are on the paths of the Critical floor"))
+        for path, area in later.items():
+            self.assertIn("floor %s (%s)" % (path, area), out)
+
     def test_the_tier_without_a_base_is_a_usage_error(self):
         rc, _, _ = run("tier", "--repo", self.repo)
         self.assertEqual(rc, 2)

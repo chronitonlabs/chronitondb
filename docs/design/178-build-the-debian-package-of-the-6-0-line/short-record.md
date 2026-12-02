@@ -83,7 +83,7 @@ Code is cited on ChronitonDB `chronitondb-6.0` at `b040ffa943`, which this branc
 
 **Surface matrix** (rule 3 of Test depth).
 
-- Row 7, tools, real node processes and packaging: touched, in the build of the Debian package only. The `Build-Depends` field is read by the dependency check that `dpkg-buildpackage` runs, in `.build/docker/_build-debian.sh` line 124. The installed packages are not touched: their relation fields are held by TEST-2, TEST-3, TEST-10 and TEST-12. What row 7 asks for is under the exceptions.
+- Row 7, tools, real node processes and packaging: touched, in the build of the Debian package only. The `Build-Depends` field is read by the dependency check that `dpkg-buildpackage` runs, in `.build/docker/_build-debian.sh` line 124. The installed packages are not touched: their relation fields are held by TEST-2, TEST-3, TEST-9 and TEST-11. What row 7 asks for is under the exceptions.
 - Row 1, CQL or the native protocol: does not apply. No node reads `debian/control`. The jar that `ant jar` builds holds only the compiled classes, `build.xml` lines 975 to 977, and `debian/rules` line 44 builds it with the same command as before.
 - Row 2, schema, system keyspaces or the lists of virtual tables: does not apply, for the same reason. No schema or listing reads the file.
 - Row 3, data on disk, sstable or commit log formats: does not apply. Nothing that writes or reads data reads the file.
@@ -106,18 +106,18 @@ Code is cited on ChronitonDB `chronitondb-6.0` at `b040ffa943`, which this branc
 
 **Edge cases** (rule 5).
 
-- REQ-1, a version, architecture or profile mark on a JDK alternative, which the dependency check honours: TEST-7, which holds the clause as written.
-- REQ-1, the JDK clause empty or missing: TEST-1 and TEST-7.
-- REQ-1, a second clause that names a JDK, such as a Java 21 package repeated on its own: TEST-7 and TEST-8.
-- REQ-1 and REQ-5, a JDK named in `Build-Depends-Indep` or `Build-Depends-Arch`, which the dependency check also reads: TEST-8.
-- REQ-1 and REQ-5, a JDK named in a build conflict field, which would refuse the Java 11 or 17 package that meets the clause: TEST-9.
-- REQ-1, the field folded over several lines, a comment line, a line of white space between paragraphs: TEST-5 and TEST-13.
-- REQ-1 to REQ-3, a field repeated in its paragraph, where a reader takes the first value and dpkg refuses the file: TEST-10.
-- REQ-2, a runtime relation field other than `Depends` that names a JDK other than Java 21: TEST-12.
-- REQ-1, REQ-2 and REQ-5, a JDK named with no version, such as `java-sdk` or `java-runtime-headless`, in any relation field: TEST-14, with TEST-8, TEST-9 and TEST-12.
-- REQ-2 and REQ-3, a binary package missing: TEST-5 and TEST-11.
+- REQ-1, a version, architecture or profile mark on a JDK alternative, which the dependency check honours: TEST-6, which holds the clause as written.
+- REQ-1, the JDK clause empty or missing: TEST-1 and TEST-6.
+- REQ-1, a second clause that names a JDK, such as a Java 21 package repeated on its own: TEST-6 and TEST-7.
+- REQ-1 and REQ-5, a JDK named in `Build-Depends-Indep` or `Build-Depends-Arch`, which the dependency check also reads: TEST-7.
+- REQ-1 and REQ-5, a JDK named in a build conflict field, which would refuse the Java 11 or 17 package that meets the clause: TEST-8.
+- REQ-1, the field folded over several lines, a comment line, a line of white space between paragraphs: TEST-5 and TEST-12.
+- REQ-1 to REQ-3, a field repeated in its paragraph, where a reader takes the first value and dpkg refuses the file: TEST-9.
+- REQ-2, a runtime relation field other than `Depends` that names a JDK other than Java 21: TEST-11.
+- REQ-1, REQ-2 and REQ-5, a JDK named with no version, such as `java-sdk` or `java-runtime-headless`, in any relation field: TEST-13, with TEST-7, TEST-8 and TEST-11.
+- REQ-2 and REQ-3, a binary package missing: TEST-5 and TEST-10.
 - REQ-4, `java.supported` missing or naming more than one version: TEST-4.
-- REQ-5, no binary package, one, or more than the two packages: TEST-11.
+- REQ-5, no binary package, one, or more than the two packages: TEST-10.
 - REQ-5, another build dependency that the image does not meet, a failure of a dependency: the package build under the exceptions, not run. The dependency check run there takes every build dependency other than the JDK as met.
 - Concurrent use, a node down, a restart and a large input: cannot occur. The file is a short text read once by the dependency check at package build time, and no node reads it.
 
@@ -128,15 +128,14 @@ Code is cited on ChronitonDB `chronitondb-6.0` at `b040ffa943`, which this branc
 - TEST-3: `org.chronitondb.packaging.DebianControlTest.testCassandraToolsDependsStayAsTheyAre`, unit, proves REQ-3, written by the author.
 - TEST-4: `org.chronitondb.packaging.DebianControlTest.testBuildRunsOnTheLineJdkOnly`, unit, proves REQ-4, written by the author.
 - TEST-5: `org.chronitondb.packaging.DebianControlTest.testFieldReadsAFoldedValueAndRefusesAMissingOne` and `testBinaryParagraphFindsTheNamedPackageOnly`, unit, prove that the readers behind REQ-1, REQ-2 and REQ-3 read a folded field and refuse a missing field, clause or package, written by the author.
-
-- TEST-7: `org.chronitondb.packaging.DebianControlRelationsTest.testBuildDependsHasOneJdkClauseWithNoMark`, unit, proves the first three edge cases of REQ-1: one clause names a JDK, and none of its alternatives carries a mark, written by the tester. It passes on the line before the fix too, since the clause there has no mark either. TEST-1 holds the text of the clause and fails before the fix.
-- TEST-8: `org.chronitondb.packaging.DebianControlRelationsTest.testOnlyBuildDependsNamesAJdkAmongTheBuildRelations`, unit, proves REQ-1 and REQ-5 for the edge case of the other build relation fields, written by the tester.
-- TEST-9: `org.chronitondb.packaging.DebianControlRelationsTest.testNoBuildConflictNamesAJdk`, unit, proves REQ-1 and REQ-5 for the edge case of the build conflict fields, written by the tester.
-- TEST-10: `org.chronitondb.packaging.DebianControlRelationsTest.testEveryFieldAppearsOnceInItsParagraph`, unit, proves REQ-1, REQ-2 and REQ-3 for the edge case of a repeated field, written by the tester.
-- TEST-11: `org.chronitondb.packaging.DebianControlRelationsTest.testSourceMakesTheTwoBinaryPackages`, unit, proves the part of REQ-5 that the control file decides, the two packages, written by the tester.
-- TEST-12: `org.chronitondb.packaging.DebianControlRelationsTest.testNoRuntimeRelationNamesAnotherJdk`, unit, proves REQ-2 for the edge case of the other runtime relation fields, written by the tester.
-- TEST-13: `org.chronitondb.packaging.DebianControlRelationsTest.testParserReadsFoldsCommentsAndMarks`, unit, proves for REQ-1, REQ-2, REQ-3 and REQ-5 that the reader behind TEST-7 to TEST-12 reads folds, comments, marks and repeated fields, written by the tester.
-- TEST-14: `org.chronitondb.packaging.DebianControlRelationsTest.testParserFindsJdkNamesWithNoVersion`, unit, proves for REQ-1, REQ-2 and REQ-5 that the reader behind TEST-7 to TEST-12 finds a JDK name with no version, such as `java-sdk` or `java-runtime-headless`, written by the tester.
+- TEST-6: `org.chronitondb.packaging.DebianControlRelationsTest.testBuildDependsHasOneJdkClauseWithNoMark`, unit, proves the first three edge cases of REQ-1: one clause names a JDK, and none of its alternatives carries a mark, written by the tester. It passes on the line before the fix too, since the clause there has no mark either. TEST-1 holds the text of the clause and fails before the fix.
+- TEST-7: `org.chronitondb.packaging.DebianControlRelationsTest.testOnlyBuildDependsNamesAJdkAmongTheBuildRelations`, unit, proves REQ-1 and REQ-5 for the edge case of the other build relation fields, written by the tester.
+- TEST-8: `org.chronitondb.packaging.DebianControlRelationsTest.testNoBuildConflictNamesAJdk`, unit, proves REQ-1 and REQ-5 for the edge case of the build conflict fields, written by the tester.
+- TEST-9: `org.chronitondb.packaging.DebianControlRelationsTest.testEveryFieldAppearsOnceInItsParagraph`, unit, proves REQ-1, REQ-2 and REQ-3 for the edge case of a repeated field, written by the tester.
+- TEST-10: `org.chronitondb.packaging.DebianControlRelationsTest.testSourceMakesTheTwoBinaryPackages`, unit, proves the part of REQ-5 that the control file decides, the two packages, written by the tester.
+- TEST-11: `org.chronitondb.packaging.DebianControlRelationsTest.testNoRuntimeRelationNamesAnotherJdk`, unit, proves REQ-2 for the edge case of the other runtime relation fields, written by the tester.
+- TEST-12: `org.chronitondb.packaging.DebianControlRelationsTest.testParserReadsFoldsCommentsAndMarks`, unit, proves for REQ-1, REQ-2, REQ-3 and REQ-5 that the reader behind TEST-6 to TEST-11 reads folds, comments, marks and repeated fields, written by the tester.
+- TEST-13: `org.chronitondb.packaging.DebianControlRelationsTest.testParserFindsJdkNamesWithNoVersion`, unit, proves for REQ-1, REQ-2 and REQ-5 that the reader behind TEST-6 to TEST-11 finds a JDK name with no version, such as `java-sdk` or `java-runtime-headless`, written by the tester.
 
 The two test classes read `debian/control` each with a reader of its own. `DebianControlTest` holds the text of the fields that REQ-1 to REQ-3 decide. `DebianControlRelationsTest` reads every paragraph and every relation field, and holds none of that text, so a change of the decided text changes one test class.
 
@@ -148,7 +147,7 @@ Repeats (rule 7): `org.chronitondb.packaging.DebianControlTest` and `org.chronit
 - Rule 3, row 7, a Python distributed test: cassandra-dtest and ccm run nodes from a build tree and never build or install the Debian package. What the installed package carries does not change, so such a test has nothing of this change to reach.
 - Rule 6, upgrade and rollback: the in-JVM upgrade test runs the jar and classes `ant jar` builds, which do not read `debian/`. Its run on this change would run the same code as on the line, so it has nothing of this change to prove.
 - Rule 8, coverage: no method under `src/java` changes, so the list of changed methods is empty.
-- REQ-5, the package build: no run of `.build/docker/build-debian.sh` in the build image has passed. The image cannot be built today: its first package install fails for reasons outside this change. The reviewer and the maintainers decide whether this is accepted for the merge. TEST-8, TEST-9 and TEST-11 hold the parts of REQ-5 that the control file decides.
+- REQ-5, the package build: no run of `.build/docker/build-debian.sh` in the build image has passed. The image cannot be built today: its first package install fails for reasons outside this change. The reviewer and the maintainers decide whether this is accepted for the merge. TEST-7, TEST-8 and TEST-10 hold the parts of REQ-5 that the control file decides.
 - REQ-5, the dependency check of the build, which is the step that stopped the build before the fix, `dpkg-buildpackage` in `.build/docker/_build-debian.sh` line 124: it was run on its own, as `dpkg-checkbuilddeps --admindir=<database> <control file>` with dpkg 1.23.7. The database lists as installed the four JDK packages that `.build/docker/debian-build.docker` line 44 installs, `openjdk-11-jdk`, `openjdk-11-jdk-headless`, `openjdk-17-jdk` and `openjdk-17-jdk-headless`, with `build-essential` and every other build dependency of the source paragraph at Debian 11's versions, and no Java 21 package. On the line's `debian/control` at `b040ffa943` the check refuses with "unmet build dependencies: openjdk-21-jdk-headless | java21-sdk". On this branch's `debian/control` it passes. Two other databases show that the result comes from the JDK packages: with no JDK package the check refuses both files, and with `openjdk-21-jdk-headless` alone it passes both. This is no test level, so it is listed here.
 
 ## 5. Where problems could occur

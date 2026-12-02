@@ -34,7 +34,7 @@ A spike issue carries documentation labels while it is researched. On do it, a d
 
 ## Pick the path for a change
 
-Every change has one maintenance category from ISO/IEC/IEEE 14764:2022. The category and the size of the change pick the path.
+Every change has one maintenance category from ISO/IEC/IEEE 14764:2022. The category and the size of the change pick the path. Some changes take the short path in place of the path the table gives: see [branching-and-review.md](branching-and-review.md#two-tiers).
 
 | Category | What it is | Path | Page |
 |---|---|---|---|
@@ -56,16 +56,17 @@ Each change also has a class, its risk and its size, carried by one `risk:`, one
 
 ## Roles
 
-The maintainers decide stakeholder needs, scope, priority, releases and security disclosure, and approve every step by merging its pull request. Eight roles do the work:
+The maintainers decide stakeholder needs, scope, priority, releases and security disclosure, and approve every step by merging its pull request. Nine roles do the work:
 
 1. The requirements analyst asks the maintainers what new work is for and writes the requirements brief they confirm, and the decision brief of an idea.
 2. The architect writes the feature spec, the plan, the delivery plan and the milestone reports of a large feature, and the research report of a spike.
 3. The designer writes the design record or fix record of one item.
 4. The developer writes the code, its tests and its documentation.
-5. The reviewer reviews every pull request the project's own automation wrote or a maintainer accepted for review, and posts its verdict on it, one short review for each round. A maintainer reviews any other pull request directly.
-6. The integrator keeps the lines current with Apache Cassandra and prepares the import pull requests.
-7. The security engineer watches every shipped library for vulnerabilities and triages private reports.
-8. The release engineer proposes each release and runs the release pipeline once a maintainer approves it.
+5. The tester takes every pull request that changes code or tests, on every path, after its author, makes its tests sufficient, adds the tests that are missing and runs them all before the review.
+6. The reviewer reviews every pull request the project's own automation wrote or a maintainer accepted for review, and posts its verdict on it, one short review for each round. A maintainer reviews any other pull request directly.
+7. The integrator keeps the lines current with Apache Cassandra and prepares the import pull requests.
+8. The security engineer watches every shipped library for vulnerabilities and triages private reports.
+9. The release engineer proposes each release and runs the release pipeline once a maintainer approves it.
 
 A role MAY be carried out by a person or by an automated agent. Approvals are always made by a maintainer, or by a committer for a pull request within their area or line. [roles.md](roles.md) has the detail, and [governance.md](governance.md) says how someone becomes a committer or a maintainer.
 
@@ -104,7 +105,7 @@ The top level `CONTRIBUTING.md` in this repository is Apache Cassandra's guide. 
 
 1. **Line**: a long lived branch that ships releases, one per Apache Cassandra major version. Today `chronitondb-5.0` and `chronitondb-6.0`.
 2. **Stock**: code or behaviour exactly as Apache Cassandra has it. A claim about code says Apache Cassandra instead, with its branch and commit. See [conventions.md](conventions.md#claims-about-code).
-3. **Item**: one unit of work with one public GitHub issue, one design record or fix record, and one pull request per line it targets. A security fix has no public issue until disclosure. It is tracked in its private advisory.
+3. **Item**: one unit of work with one public GitHub issue, one design record, fix record or short record, and one pull request per line it targets. A security fix has no public issue until disclosure. It is tracked in its private advisory.
 4. **Feature spec**: the top level description of a large feature, with feature requirements `FREQ-<KEY>-nnn`.
 5. **Plan**: the list of items that deliver a feature spec.
 6. **Delivery plan**: the order of the items in milestones, with exit criteria.

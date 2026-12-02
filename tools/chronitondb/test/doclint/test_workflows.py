@@ -270,6 +270,52 @@ class ChangedTests(Steps):
         self.assertIn("adds or changes no test class", out)
 
 
+class UpgradeSource(Steps):
+    """The release the upgrade tests start from is read from the line's pin
+    file, each value exact and set once, so the dtest jar workflow is the
+    same on every line."""
+
+    STEP = "The release the upgrade tests start from"
+    PIN = "workspace/line/tools/chronitondb/upgrade-source.txt"
+
+    def setUp(self):
+        super().setUp()
+        self.env = os.path.join(self.temp, "env")
+        self.put("env", "")
+
+    def pin(self):
+        rc, out, _ = self.step("chronitondb-apache-dtest-jar.yml", self.STEP, more={"GITHUB_ENV": self.env, "PIN": "tools/chronitondb/upgrade-source.txt"})
+        with open(self.env, encoding="utf-8") as handle:
+            return rc, out, handle.read()
+
+    def test_the_pin_file_of_the_line_is_read(self):
+        self.put(self.PIN, read("tools/chronitondb/upgrade-source.txt"))
+        rc, out, env = self.pin()
+        self.assertEqual(rc, 0, out)
+        found = dict(line.split("=", 1) for line in env.splitlines())
+        self.assertEqual(sorted(found), ["APACHE_COMMIT", "APACHE_TAG", "APACHE_TAG_OBJECT", "APACHE_VERSION", "JDK_VERSION"])
+        self.assertEqual(found["APACHE_TAG"], "cassandra-" + found["APACHE_VERSION"])
+
+    def test_a_value_that_is_not_exact_is_refused(self):
+        text = read("tools/chronitondb/upgrade-source.txt")
+        version = re.search(r"^version=(.*)$", text, re.M).group(1)
+        for bad in (text.replace("version=" + version, "version=5.0"),
+                    text.replace("version=" + version, "version=latest"),
+                    text + "jdk=17\n",
+                    text.replace("tag=cassandra-" + version, "tag=cassandra-5.0.1"),
+                    "\n".join(line for line in text.splitlines() if not line.startswith("commit=")) + "\n"):
+            self.put(self.PIN, bad)
+            self.put("env", "")
+            rc, out, env = self.pin()
+            self.assertEqual((rc, env), (1, ""), bad)
+            self.assertIn("::error", out)
+
+    def test_with_no_pin_file_the_step_fails(self):
+        rc, out, env = self.pin()
+        self.assertEqual((rc, env), (1, ""))
+        self.assertIn("is not on this commit", out)
+
+
 class Workflows(unittest.TestCase):
     """What every workflow of the project keeps to, so that code a pull
     request brings never runs with more than a read only token."""

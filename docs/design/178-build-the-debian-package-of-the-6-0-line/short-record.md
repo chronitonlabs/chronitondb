@@ -114,6 +114,7 @@ Code is cited on ChronitonDB `chronitondb-6.0` at `b040ffa943`, which this branc
 - REQ-1, the field folded over several lines, a comment line, a line of white space between paragraphs: TEST-5 and TEST-13.
 - REQ-1 to REQ-3, a field repeated in its paragraph, where a reader takes the first value and dpkg refuses the file: TEST-10.
 - REQ-2, a runtime relation field other than `Depends` that names a JDK other than Java 21: TEST-12.
+- REQ-1, REQ-2 and REQ-5, a JDK named with no version, such as `java-sdk` or `java-runtime-headless`, in any relation field: TEST-14, with TEST-8, TEST-9 and TEST-12.
 - REQ-2 and REQ-3, a binary package missing: TEST-5 and TEST-11.
 - REQ-4, `java.supported` missing or naming more than one version: TEST-4.
 - REQ-5, no binary package, one, or more than the two packages: TEST-11.
@@ -135,6 +136,7 @@ Code is cited on ChronitonDB `chronitondb-6.0` at `b040ffa943`, which this branc
 - TEST-11: `org.chronitondb.packaging.DebianControlRelationsTest.testSourceMakesTheTwoBinaryPackages`, unit, proves the part of REQ-5 that the control file decides, the two packages, written by the tester.
 - TEST-12: `org.chronitondb.packaging.DebianControlRelationsTest.testNoRuntimeRelationNamesAnotherJdk`, unit, proves REQ-2 for the edge case of the other runtime relation fields, written by the tester.
 - TEST-13: `org.chronitondb.packaging.DebianControlRelationsTest.testParserReadsFoldsCommentsAndMarks`, unit, proves for REQ-1, REQ-2, REQ-3 and REQ-5 that the reader behind TEST-7 to TEST-12 reads folds, comments, marks and repeated fields, written by the tester.
+- TEST-14: `org.chronitondb.packaging.DebianControlRelationsTest.testParserFindsJdkNamesWithNoVersion`, unit, proves for REQ-1, REQ-2 and REQ-5 that the reader behind TEST-7 to TEST-12 finds a JDK name with no version, such as `java-sdk` or `java-runtime-headless`, written by the tester.
 
 Repeats (rule 7): `org.chronitondb.packaging.DebianControlTest` and `org.chronitondb.packaging.DebianControlRelationsTest`, 50 runs each. Coverage (rule 8): the gate's coverage of the changed methods, which are none, since no file under `src/java` changes.
 

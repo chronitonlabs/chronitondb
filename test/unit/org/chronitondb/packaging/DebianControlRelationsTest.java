@@ -55,7 +55,7 @@ public class DebianControlRelationsTest
     private static final String[] BUILD_CONFLICTS = { "build-conflicts", "build-conflicts-indep", "build-conflicts-arch" };
     private static final String[] RUNTIME_RELATIONS = { "pre-depends", "depends", "recommends", "suggests" };
 
-    private static final Pattern JDK_PACKAGE = Pattern.compile("(openjdk-\\d+-(jdk|jre)|java\\d+-(sdk|runtime)|default-(jdk|jre))(-headless)?");
+    private static final Pattern JDK_PACKAGE = Pattern.compile("(openjdk-\\d+-(jdk|jre)|java\\d*-(sdk|runtime)|default-(jdk|jre))(-headless)?");
     private static final Pattern JAVA_VERSION = Pattern.compile("\\D*(\\d+)\\D.*");
 
     @Test
@@ -139,6 +139,21 @@ public class DebianControlRelationsTest
         assertThat(JDK_PACKAGE.matcher("default-jdk-headless").matches()).isTrue();
         assertThat(JDK_PACKAGE.matcher("ant-optional").matches()).isFalse();
         assertThat(javaVersion("java11-runtime")).isEqualTo("11");
+    }
+
+    @Test
+    public void testParserFindsJdkNamesWithNoVersion()
+    {
+        assertThat(JDK_PACKAGE.matcher("java-sdk").matches()).isTrue();
+        assertThat(JDK_PACKAGE.matcher("java-sdk-headless").matches()).isTrue();
+        assertThat(JDK_PACKAGE.matcher("java-runtime").matches()).isTrue();
+        assertThat(JDK_PACKAGE.matcher("java-runtime-headless").matches()).isTrue();
+        assertThat(JDK_PACKAGE.matcher("java-common").matches()).isFalse();
+        String text = "Source: cassandra\nBuild-Depends: debhelper, java-sdk-headless\nBuild-Depends-Indep: ant\nBuild-Conflicts: ant, java-runtime-headless | default-jre\n";
+        Map<String, List<String>> source = fields(paragraphs(text).get(0));
+        assertThat(jdkClauses(source, BUILD_DEPENDS)).containsExactly("java-sdk-headless");
+        assertThat(jdkClauses(source, BUILD_CONFLICTS)).containsExactly("java-runtime-headless | default-jre");
+        assertThatThrownBy(() -> javaVersion("java-runtime")).isInstanceOf(AssertionError.class).hasMessageContaining("java-runtime");
     }
 
     private static String read(Path path) throws IOException

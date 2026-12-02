@@ -79,7 +79,7 @@
    "status": "Current",
    "title": "One Java version per line",
    "type": "Delta entry",
-   "version": "3"
+   "version": "4"
   },
   {
    "@id": "../delta/run-ci-6.0-version-routing.md",
@@ -102,6 +102,28 @@
    "title": "run-ci accepts this repository",
    "type": "Delta entry",
    "version": "3"
+  },
+  {
+   "@id": "../design/178-build-the-debian-package-of-the-6-0-line/short-record.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#build-and-test"
+   ],
+   "identifier": "docs/design/178-build-the-debian-package-of-the-6-0-line/short-record.md",
+   "status": "Draft",
+   "title": "#178 Build the Debian package of the 6.0 line in the project's build image",
+   "type": "Short record",
+   "version": "1"
+  },
+  {
+   "@id": "../process/areas.md#build-and-test",
+   "@type": [
+    "skos:Concept"
+   ],
+   "inScheme": "../process/areas.md",
+   "prefLabel": "build-and-test"
   },
   {
    "@id": "../process/areas.md#project",

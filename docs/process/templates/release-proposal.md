@@ -49,7 +49,7 @@ Location: `docs/releases/<version>.md`. Process: [release.md](../release.md).
 
 ## 1. Version
 
-{The version, in the form of [release.md](../release.md#version-numbers), for example `5.0-chronitondb3`, and the line it ships on. For a line's first release also its support, `Support: LTS` or `Support: standard` as the maintainers designated it, with the end date for an LTS line. See [release.md](../release.md#support-lifetime).}
+{The version, in the form of [release.md](../release.md#version-numbers), for example `edl-cassandra-5.0-3`, and the line it ships on. For a line's first release also its support, `Support: LTS` or `Support: standard` as the maintainers designated it, with the end date for an LTS line. See [release.md](../release.md#support-lifetime).}
 
 ## 2. Commit
 

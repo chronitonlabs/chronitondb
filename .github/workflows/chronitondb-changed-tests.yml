@@ -294,6 +294,8 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+          # On 6.0 the build depends on the modules/accord submodule.
+          submodules: true
 
       - name: The JDK of the line
         if: matrix.run == 'yes'
@@ -444,6 +446,8 @@ jobs:
         with:
           persist-credentials: false
           path: cassandra
+          # On 6.0 the build depends on the modules/accord submodule.
+          submodules: true
 
       - name: Checkout cassandra-dtest
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

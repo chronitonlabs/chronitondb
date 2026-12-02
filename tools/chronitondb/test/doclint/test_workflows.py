@@ -194,6 +194,8 @@ class ChangedTests(Steps):
     it changes none."""
 
     STEP = "The test classes the pull request adds or changes"
+    # The JDK of the line, the java.default its build.xml names.
+    JAVA = re.search(r'<property name="java\.default" value="([0-9]+)"', read("build.xml")).group(1)
 
     def setUp(self):
         super().setUp()
@@ -225,7 +227,7 @@ class ChangedTests(Steps):
         self.assertEqual((rc, err), (0, ""))
         self.assertEqual(found["unit"], "org.apache.cassandra.db.KeptTest org.apache.cassandra.db.WidgetTest")
         self.assertEqual(found["distributed"], "org.apache.cassandra.distributed.test.WidgetTest")
-        self.assertEqual((found["java"], found["run"]), ("17", "yes"))
+        self.assertEqual((found["java"], found["run"]), (self.JAVA, "yes"))
         self.assertIn("Left out test/distributed/org/apache/cassandra/distributed/upgrade/WidgetUpgradeTest.java", out)
 
     def test_upgrade_tests_and_python_dtests_get_lists_of_their_own(self):
@@ -256,7 +258,7 @@ class ChangedTests(Steps):
                                more={"GITHUB_OUTPUT": self.output, "JDK_17": "17.0.1+1", "JDK_21": "21.0.1+1"})
         self.assertEqual((rc, err), (0, ""))
         with open(self.output, encoding="utf-8") as handle:
-            self.assertEqual(handle.read(), "jdk=17.0.1+1\n")
+            self.assertEqual(handle.read(), "jdk=%s.0.1+1\n" % self.JAVA)
 
     def test_with_no_test_class_changed_there_is_nothing_to_run(self):
         self.put("workspace/src/java/org/apache/cassandra/db/Widget.java", "class Widget {}\n")

@@ -63,7 +63,9 @@ None.
 
 ## `build-and-test`
 
-None.
+| Document | Kind | Status | Version |
+|---|---|---|---|
+| [#178 Build the Debian package of the 6.0 line in the project's build image](../design/178-build-the-debian-package-of-the-6-0-line/short-record.md) | Short record | Draft | 1 |
 
 ## `dependencies`
 
@@ -89,7 +91,7 @@ Documents of a kind that has no `Areas` row, and documents merged before the row
 | [Apache workflow actions pinned to commits](../delta/github-actions-pinned.md) | Delta entry | Current | 3 |
 | [Apache GitHub checks run on pull requests to the lines](../delta/github-checks-on-pull-requests.md) | Delta entry | Current | 4 |
 | [Apache's pull request template removed](../delta/github-pull-request-template-removed.md) | Delta entry | Current | 1 |
-| [One Java version per line](../delta/java-version-per-line.md) | Delta entry | Current | 3 |
+| [One Java version per line](../delta/java-version-per-line.md) | Delta entry | Current | 4 |
 | [run-ci routes 6.0 versions on the 5.0 line](../delta/run-ci-6.0-version-routing.md) | Delta entry | Current | 3 |
 | [run-ci accepts this repository](../delta/run-ci-accepts-chronitondb.md) | Delta entry | Current | 3 |
 | [0001. The first maintainers](../decisions/0001-initial-maintainers.md) | Decision record | Accepted |  |

@@ -47,7 +47,7 @@ The rules on what is on or off by default are [PRINCIPLE-017](principles.md#prin
 1. Any release MAY ship changes of every maintenance category but additive: fixes, security fixes, imports from Apache Cassandra, and preventive, adaptive and perfective changes.
 2. A release MAY ship a finished feature. Where the feature has a feature switch, the operator sets it as the feature's design says.
 3. Within a line, a feature's default MUST NOT change. An upgrade within a line changes what a running cluster does only through a fix, a security fix or an import from Apache Cassandra, each named in the release notes. The rule is [PRINCIPLE-018](principles.md#principle-018).
-4. A purely additive feature is on by default: its switch, where it has one, ships on, and an operator turns off what they do not want. The default of a switch is its default in the code and the shipped file states the same value, so an additive feature is on for a cluster the moment it switches from Apache Cassandra, and the release notes say so: [PRINCIPLE-017](principles.md#principle-017). A behaviour-changing feature's default MUST be off on every line. `nodetool version` showing the release version and the git SHA is a difference in what operators see, not a change to what an application sees: it is on by default and is recorded in the delta register and the release notes, see [What nodetool version shows](#what-nodetool-version-shows). That feature ships before each line's first release, `5.0-chronitondb1` and `6.0-chronitondb1`: it blocks a line's first release until it is in. So it is in every release of a line from the first, and no release within a line changes the form of what `nodetool version` shows.
+4. A purely additive feature is on by default: its switch, where it has one, ships on, and an operator turns off what they do not want. The default of a switch is its default in the code and the shipped file states the same value, so an additive feature is on for a cluster the moment it switches from Apache Cassandra, and the release notes say so: [PRINCIPLE-017](principles.md#principle-017). A behaviour-changing feature's default MUST be off on every line. `nodetool version` showing the release version and the git SHA is a difference in what operators see, not a change to what an application sees: it is on by default and is recorded in the delta register and the release notes, see [What nodetool version shows](#what-nodetool-version-shows). That feature ships before each line's first release, `edl-cassandra-5.0-1` and `edl-cassandra-6.0-1`: it blocks a line's first release until it is in. So it is in every release of a line from the first, and no release within a line changes the form of what `nodetool version` shows.
 5. A purely additive feature is on by default on every line, also when it is finished after a line's first release. One edge: a feature finished after its line's first release ships off by default on that line when it does work without being asked, such as a background task, a cache it fills or a pool it starts, or when it adds anything nodes share, such as a schema object, a message between nodes or a file that is streamed. Its design says which it is. It is on by default from the next new line.
 
 A feature becomes switchable at its final milestone gate. Before that, its switch refuses to turn on, whatever its default. See [additive.md](additive.md#milestone-gates) and [branching-and-review.md](branching-and-review.md#feature-switches-and-defaults).
@@ -86,36 +86,38 @@ Each line has a plan file, `docs/releases/<line>-plan.md`, from [the line plan t
 
 ## Version numbers
 
-A ChronitonDB release version is the line followed by ChronitonDB's own release number on that line: `<line>-chronitondb<n>`. Here `<line>` is the line's Apache Cassandra major version, `5.0` for `chronitondb-5.0` and `6.0` for `chronitondb-6.0`. `n` starts at 1 on each line and goes up by one with each release on it.
+A ChronitonDB release version is the product's release name, the series and the release number on that series: `edl-cassandra-<series>-<n>`. The series is the major and minor version of the `base.version` that the line's `build.xml` sets, read the same way on every line: `5.0` on `chronitondb-5.0` and `6.0` on `chronitondb-6.0`. `n` starts at 1 on each series, goes up by one with each release on it and is never used twice.
 
-A release version never carries an Apache patch number. A line leads Apache: it can carry Apache fixes taken early and Apache branch commits that no Apache release holds yet. A version such as `5.0.10-chronitondb1` would claim Apache Cassandra 5.0.10 where the release carries more or less than that. The form `<line>-chronitondb<n>` cannot be mistaken for an Apache version.
+A release version never carries an Apache patch number. A line leads Apache: it can carry Apache fixes taken early and Apache branch commits that no Apache release holds yet. A version such as `edl-cassandra-5.0.10-1` would claim Apache Cassandra 5.0.10 where the release carries more or less than that. The form `edl-cassandra-<series>-<n>` cannot be mistaken for an Apache version.
 
 | Form | Example | Meaning |
 |---|---|---|
-| `<line>-chronitondb<n>` | `5.0-chronitondb1` | The first ChronitonDB release on the 5.0 line |
-| The same, `n` raised by one | `5.0-chronitondb2` | The next release on the 5.0 line |
-| Another line, `n` from 1 | `6.0-chronitondb1` | The first ChronitonDB release on the 6.0 line |
-| `<version>~rc<k>` | `5.0-chronitondb3~rc1` | The package version of the first release candidate of `5.0-chronitondb3` |
-| `<version>-rc<k>` | `5.0-chronitondb3-rc1` | The git tag of that release candidate |
+| `edl-cassandra-<series>-<n>` | `edl-cassandra-5.0-1` | The first ChronitonDB release on the 5.0 series |
+| The same, `n` raised by one | `edl-cassandra-5.0-2` | The next release on the 5.0 series |
+| Another series, `n` from 1 | `edl-cassandra-6.0-1` | The first ChronitonDB release on the 6.0 series |
+| `<series>-<n>` | `5.0-3` | The package version of `edl-cassandra-5.0-3` |
+| `<series>-<n>~rc<k>` | `5.0-3~rc1` | The package version of the first release candidate of `edl-cassandra-5.0-3` |
+| `<version>-rc<k>` | `edl-cassandra-5.0-3-rc1` | The git tag of that release candidate |
 
 1. `n` goes up by one for every release, whatever it carries: an Apache release import, fixes taken early, security fixes or our own changes.
-2. A release candidate cut again after a problem in the soak keeps its version and raises `k`, for example `5.0-chronitondb3~rc2`.
-3. A line taken from Apache's branch before Apache's first release of that major version is numbered the same way. The 6.0 line's first release is `6.0-chronitondb1`, even while Apache's own build file says a development version such as `6.0-alpha3`. Apache's development version never appears in a ChronitonDB release version.
-4. The git tag of a release is the version itself, for example `5.0-chronitondb3`. It cannot clash with Apache's own tags, which start with `cassandra-`. The git tag of a release candidate uses `-rc<k>` in place of `~rc<k>`, since git does not allow `~` in a tag name.
+2. A release candidate cut again after a problem in the soak keeps its version and raises `k`, for example the package version `5.0-3~rc2`.
+3. A line taken from Apache's branch before Apache's first release of that major version is numbered the same way. The 6.0 line's first release is `edl-cassandra-6.0-1`, even while Apache's own build file says a development version such as `6.0-alpha3`. The series is the major and minor version of that string. Apache's development version never appears in a ChronitonDB release version.
+4. The git tag of a release is the version itself, for example `edl-cassandra-5.0-3`. It cannot clash with Apache's own tags, which start with `cassandra-`. The git tag of a release candidate uses `-rc<k>` in place of `~rc<k>`, since git does not allow `~` in a tag name.
 5. Release and release candidate tags are signed with the dedicated ChronitonDB release key, not with a person's key. Its public key is published so users can verify the tags.
 6. These versions are not Semantic Versioning, which needs three numbers and reads a hyphen as a pre-release. Package tools and git do not need it.
+7. The package version is the release version without its leading `edl-cassandra-`: `<series>-<n>`, and `<series>-<n>~rc<k>` for a release candidate. Debian refuses a package version that does not start with a digit, and a Red Hat Version allows no hyphen.
 
 ### How package tools order the versions
 
 Debian and Red Hat package tools order every release and release candidate of a line correctly:
 
-1. Both split the version at its hyphen. Debian reads `5.0` as the upstream version and `chronitondb3` as the Debian revision. Red Hat reads `5.0` as the Version and `chronitondb3` as the Release, since a Red Hat Version allows no hyphen.
-2. Both compare runs of digits as numbers, so `5.0-chronitondb9` comes before `5.0-chronitondb10`.
-3. Both sort `~` before anything, even the end of the version. So `5.0-chronitondb3~rc1` comes before `5.0-chronitondb3~rc2`, and both come before `5.0-chronitondb3`.
-4. The release candidate of the next release comes after the current release: `5.0-chronitondb2` comes before `5.0-chronitondb3~rc1`.
-5. A line's versions come before the next line's: `5.0-chronitondb99` comes before `6.0-chronitondb1`.
+1. Both split the package version at its hyphen. Debian reads `5.0` as the upstream version and `3` as the Debian revision. Red Hat reads `5.0` as the Version and `3` as the Release, since a Red Hat Version allows no hyphen.
+2. Both compare runs of digits as numbers, so `5.0-9` comes before `5.0-10`.
+3. Both sort `~` before anything, even the end of the version. So `5.0-3~rc1` comes before `5.0-3~rc2`, and both come before `5.0-3`.
+4. The release candidate of the next release comes after the current release: `5.0-2` comes before `5.0-3~rc1`.
+5. A series' versions come before the next series': `5.0-99` comes before `6.0-1`.
 
-Each of these orders was checked with `dpkg --compare-versions` on Debian 13 and with rpm's version comparison in rpm 4.14 and rpm 6.1. Red Hat tools sort `~` this way from rpm 4.10.
+Each of these orders was checked with `dpkg --compare-versions` of dpkg 1.22 on Debian 13 and with rpm's version comparison in rpm 6.0. Red Hat tools sort `~` this way from rpm 4.10. `dpkg-deb` refuses `edl-cassandra-5.0-3` itself as a package version, since it does not start with a digit.
 
 ### What a release contains
 
@@ -135,7 +137,7 @@ The release notes and the release proposal also state which Apache Cassandra rel
 A running node reports a different string from its release version to other nodes and to drivers, in gossip, `system.local`, `system.peers_v2` and the drivers. This is the node version: `<Apache version>+chronitondb.<feature level>`, for example `5.0.10+chronitondb.1`.
 
 1. Its Apache part is the version in the line's build file, the string stock Apache Cassandra reports for a release build of the same code: `5.0.10` on the 5.0 line today, `6.0-alpha3` on the 6.0 line. The version checks in Apache's code are written against that version. It can differ from the Apache release the release notes name.
-2. It exists so that Apache Cassandra and its drivers compare a ChronitonDB node correctly. They read the part after `+` as build information, so `5.0.10+chronitondb.1` compares just after Apache Cassandra 5.0.10 and before 5.0.11. They read a hyphen as a pre-release, so the release version `5.0-chronitondb3` would compare as a pre-release of 5.0.0, older than every Apache Cassandra 5.0 release.
+2. It exists so that Apache Cassandra and its drivers compare a ChronitonDB node correctly. They read the part after `+` as build information, so `5.0.10+chronitondb.1` compares just after Apache Cassandra 5.0.10 and before 5.0.11. They cannot read the release version `edl-cassandra-5.0-3` as a version at all, since it does not start with a number.
 3. It is never shown as the release version. Packages, tags, release notes and our documentation name a release by its release version only.
 4. The feature level is a number in the code, raised only when a release changes how nodes work together. A feature that is held back by an automatic gate turns on once every node reports its level, so it needs the ChronitonDB form on every node. The ordinary way to hold a feature back is the operator's switch: [PRINCIPLE-016](principles.md#principle-016).
 5. The ChronitonDB form is a behaviour-changing feature with its own switch, off by default. With it off, a node reports the build file's version as stock does, for example `5.0.10`, and the features that need a feature level stay off. Its feature spec sets the switch's name and the driver tests that prove each setting.
@@ -144,12 +146,12 @@ A running node reports a different string from its release version to other node
 
 ### What nodetool version shows
 
-`nodetool version` shows what is installed: the release version, for example `5.0-chronitondb3`, and the git SHA of the build. It shows no Apache release line.
+`nodetool version` shows what is installed: the release version, for example `edl-cassandra-5.0-3`, and the git SHA of the build. It shows no Apache release line.
 
 1. It is a difference in what operators see, where staying as stock is not reasonable: a ChronitonDB node is a different database and binary, and an operator needs to know which release is installed. The difference is recorded in the delta register and the release notes, as [quality-requirements.md](quality-requirements.md#compatibility-with-apache-cassandra) says. See also [What a release may contain](#what-a-release-may-contain).
 2. It has a switch, and it is on by default.
 3. It is required for a line's first release and blocks that release until it is in. The version and the git SHA it shows are read from the build, never written into the code, and its tests prove both on a built package.
-4. The feature is not built yet. Until it is, `nodetool version` prints Apache's output, and the release version of an installed node is the version of its `chronitondb` package.
+4. The feature is not built yet. Until it is, `nodetool version` prints Apache's output, and the release version of an installed node is `edl-cassandra-` followed by the version of its `chronitondb` package, for example `edl-cassandra-5.0-3` for the package version `5.0-3`.
 5. `bin/cassandra -v`, the startup log line `Cassandra version:` and the cqlsh banner stay as they are today. Any change to them is decided in their own feature spec.
 
 ## Packaging
@@ -159,7 +161,7 @@ ChronitonDB is a fork, so it has its own packaging and its own names, separate f
 This section says what the package and the node MUST do once built. None of it is built yet on either line: the packaging under `packaging/`, the configuration file `conf/cassandra_chronitondb.yaml`, the project's logging configuration and the start check of the minimum setup. Until they exist, a node runs with Apache Cassandra's own files.
 
 1. The Debian and Red Hat packaging lives in `packaging/debian/` and `packaging/redhat/`, with the tarball script in `packaging/`. The release pipeline builds from them. `packaging/` is a sensitive path: a change to it requests a review from the code owners. The pull request that creates it adds it to `.github/CODEOWNERS`.
-2. The package and its service are named `chronitondb`. Its versions follow [Version numbers](#version-numbers), for example `5.0-chronitondb1`.
+2. The package and its service are named `chronitondb`. Its versions follow [Version numbers](#version-numbers), for example `5.0-1`, the package version of `edl-cassandra-5.0-1`.
 3. A new install uses the configuration directory `/etc/chronitondb`, the data directory `/var/lib/chronitondb` and the system user `chronitondb`.
 4. The package is declared as replacing Apache's `cassandra` package.
 5. Apache's `debian/` and `redhat/` folders stay untouched, as the upstream reference.

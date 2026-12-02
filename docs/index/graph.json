@@ -188,6 +188,48 @@
    "type": "Decision record"
   },
   {
+   "@id": "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0007-the-jdk-clause-keeps-apache-cassandras-order.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#build-and-test"
+   ],
+   "date": "2026-12-02",
+   "identifier": "DEC-178-0007",
+   "status": "Accepted",
+   "title": "The JDK clause keeps Apache Cassandra's order",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0008-the-maintainers-complete-the-pull-requests-field.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#build-and-test"
+   ],
+   "date": "2026-12-02",
+   "identifier": "DEC-178-0008",
+   "status": "Accepted",
+   "title": "The maintainers complete the Pull requests field of the delta entry",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0009-the-test-reads-build-xml-only.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#build-and-test"
+   ],
+   "date": "2026-12-02",
+   "identifier": "DEC-178-0009",
+   "status": "Accepted",
+   "title": "The test of the build's Java version reads build.xml only",
+   "type": "Decision record"
+  },
+  {
    "@id": "../design/178-build-the-debian-package-of-the-6-0-line/fix-record.md",
    "@type": [
     "schema:DigitalDocument"
@@ -203,7 +245,10 @@
     "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0003-one-run-shows-the-package-build.md",
     "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0004-the-5-0-copy-of-the-delta-entry-waits.md",
     "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0005-the-developer-commits-the-test-with-the-fix.md",
-    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0006-the-runtime-dependencies-are-the-depends-fields.md"
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0006-the-runtime-dependencies-are-the-depends-fields.md",
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0007-the-jdk-clause-keeps-apache-cassandras-order.md",
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0008-the-maintainers-complete-the-pull-requests-field.md",
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0009-the-test-reads-build-xml-only.md"
    ],
    "status": "Draft",
    "title": "#178 Build the Debian package of the 6.0 line in the project's build image",

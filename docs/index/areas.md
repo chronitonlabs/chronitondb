@@ -72,6 +72,9 @@ None.
 | [DEC-178-0004. The 5.0 copy of the delta entry waits for a documentation change](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0004-the-5-0-copy-of-the-delta-entry-waits.md) | Decision record | Accepted |  |
 | [DEC-178-0005. The developer commits the test with the fix](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0005-the-developer-commits-the-test-with-the-fix.md) | Decision record | Accepted |  |
 | [DEC-178-0006. The runtime dependencies are the Depends fields](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0006-the-runtime-dependencies-are-the-depends-fields.md) | Decision record | Accepted |  |
+| [DEC-178-0007. The JDK clause keeps Apache Cassandra's order](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0007-the-jdk-clause-keeps-apache-cassandras-order.md) | Decision record | Accepted |  |
+| [DEC-178-0008. The maintainers complete the Pull requests field of the delta entry](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0008-the-maintainers-complete-the-pull-requests-field.md) | Decision record | Accepted |  |
+| [DEC-178-0009. The test of the build's Java version reads build.xml only](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0009-the-test-reads-build-xml-only.md) | Decision record | Accepted |  |
 
 ## `dependencies`
 

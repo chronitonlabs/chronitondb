@@ -79,7 +79,48 @@ No setting, metric, log line, CQL surface, wire format or file on disk changes. 
 
 ## 4. Test plan
 
-The surface matrix, the impact analysis and the edge cases are written by the tester.
+Code is cited on ChronitonDB `chronitondb-6.0` at `b040ffa943`, which this branch does not change outside `debian/control`.
+
+**Surface matrix** (rule 3 of Test depth).
+
+- Row 7, tools, real node processes and packaging: touched, in the build of the Debian package only. The `Build-Depends` field is read by the dependency check that `dpkg-buildpackage` runs, in `.build/docker/_build-debian.sh` line 124. The installed packages are not touched: their relation fields are held by TEST-2, TEST-3, TEST-10 and TEST-12. What row 7 asks for is under the exceptions.
+- Row 1, CQL or the native protocol: does not apply. No node reads `debian/control`. The jar that `ant jar` builds holds only the compiled classes, `build.xml` lines 975 to 977, and `debian/rules` line 44 builds it with the same command as before.
+- Row 2, schema, system keyspaces or the lists of virtual tables: does not apply, for the same reason. No schema or listing reads the file.
+- Row 3, data on disk, sstable or commit log formats: does not apply. Nothing that writes or reads data reads the file.
+- Row 4, between nodes: does not apply. No message, gossip or cluster metadata reads the file, and the jar every node runs is built without it.
+- Row 5, security: does not apply. No authentication or authorisation code reads the file.
+- Row 6, settings, startup and nodetool: does not apply. No yaml key, startup check or nodetool command reads the file.
+- Row 8, concurrency or shared state: does not apply. The file is read once by the dependency check at package build time, by one process.
+
+**Impact analysis** (rule 4). No stock method changes, and the change adds to no stock listing or registry. Each reader and path below was found by a search of the tree for `debian/control`, `Build-Depends`, `dpkg-checkbuilddeps`, `dpkg-buildpackage`, `mk-build-deps` and `build-dep`.
+
+| Area or surface reached | How the change reaches it | Proving tests | Existing or new |
+|---|---|---|---|
+| build-and-test: the dependency check of the package build | `dpkg-buildpackage` in `.build/docker/_build-debian.sh` line 124 runs with no `-d`, so it checks the build relation fields of the source paragraph against the installed packages. The build image installs Java 11 and 17 as packages, `.build/docker/debian-build.docker` line 44, and Java 21 from a tarball, lines 52 to 63, which dpkg does not list | `org.chronitondb.packaging.DebianControlTest`, `org.chronitondb.packaging.DebianControlRelationsTest`. The build itself is TEST-6, manual, not run | New |
+| build-and-test: the JDK that compiles the package | `debian/rules` line 44 runs ant, and `build.xml` lines 228 to 229 refuse any JDK that `java.supported`, line 48, does not name. `.build/docker/_set_java.sh` lines 59 to 60 point java and javac at the Java 21 tarball before the build. No package that meets the clause is used to compile | `org.chronitondb.packaging.DebianControlTest` | New |
+| build-and-test: the metadata of the binary packages | `dh_gencontrol`, `debian/rules` line 89, writes the fields of the binary paragraphs into each package. `Build-Depends` is a field of the source paragraph, and the binary paragraphs do not change | `org.chronitondb.packaging.DebianControlTest`, `org.chronitondb.packaging.DebianControlRelationsTest` | New |
+| build-and-test: the `.dsc` and `.buildinfo` files beside the packages, and the source tarball of `ant artifacts` | `dpkg-source` copies the field into the `.dsc`. The `.buildinfo` lists the installed packages that met it. The source tarball, `build.xml` lines 1182 to 1209, holds the file as text. Section 5 states the `.buildinfo` effect | `org.chronitondb.packaging.DebianControlTest`, `org.chronitondb.packaging.DebianControlRelationsTest`, which hold the text these files copy | New |
+| build-and-test: the `debian` step of the Jenkins pipeline | `.jenkins/Jenkinsfile` line 200 runs `build-debian.sh` in the `packaging`, `pre-commit` and `post-commit` profiles, lines 166 to 170, and so reaches the dependency check above | None runs on a worker. TEST-6 is the same build, not run | Existing, not run |
+| project: the delta register and the review of stock files | `debian/` is a stock path, so the change needs its delta entry, which it carries. The check reads the path only, never the content. `.build/build-rat.xml` line 99 leaves the file out of the licence check | `OwnPaths.test_apache_files_are_stock` in `tools/chronitondb/test/doclint/test_delta.py`, run once by hand | Existing |
+| Not reached: running nodes, cqlsh, nodetool, the in-JVM test framework, ccm and the installed package | No file under `src/`, `bin/`, `conf/`, `pylib/` or `test/distributed/` reads `debian/control` or the package. `redhat/cassandra.spec` reads only `debian/patches`. The installed package's relation fields do not change | None, nothing reaches them | Not reached |
+
+**Edge cases** (rule 5).
+
+- REQ-1, a version, architecture or profile mark on a JDK alternative, which the dependency check honours: TEST-7, which holds the clause as written.
+- REQ-1, the JDK clause empty or missing: TEST-1 and TEST-7.
+- REQ-1, a second clause that names a JDK, such as a Java 21 package repeated on its own: TEST-7 and TEST-8.
+- REQ-1 and REQ-5, a JDK named in `Build-Depends-Indep` or `Build-Depends-Arch`, which the dependency check also reads: TEST-8.
+- REQ-1 and REQ-5, a JDK named in a build conflict field, which would refuse the Java 11 or 17 package that meets the clause: TEST-9.
+- REQ-1, the field folded over several lines, a comment line, a line of white space between paragraphs: TEST-5 and TEST-13.
+- REQ-1 to REQ-3, a field repeated in its paragraph, where a reader takes the first value and dpkg refuses the file: TEST-10.
+- REQ-2, a runtime relation field other than `Depends` that names a JDK other than Java 21: TEST-12.
+- REQ-2 and REQ-3, a binary package missing: TEST-5 and TEST-11.
+- REQ-4, `java.supported` missing or naming more than one version: TEST-4.
+- REQ-5, no binary package, one, or more than the two packages: TEST-11.
+- REQ-5, another build dependency that the image does not meet, a failure of a dependency: TEST-6, not run.
+- Concurrent use, a node down, a restart and a large input: cannot occur. The file is a short text read once by the dependency check at package build time, and no node reads it.
+
+**Tests** (the author's first, then the tester's).
 
 - TEST-1: `org.chronitondb.packaging.DebianControlTest.testBuildDependsJdkClauseIsApacheCassandras`, unit, proves REQ-1, written by the author. Fails on the line before the fix and passes with it.
 - TEST-2: `org.chronitondb.packaging.DebianControlTest.testCassandraDependsStayOnTheLineJdkOnly`, unit, proves REQ-2, written by the author.
@@ -88,7 +129,23 @@ The surface matrix, the impact analysis and the edge cases are written by the te
 - TEST-5: `org.chronitondb.packaging.DebianControlTest.testFieldReadsAFoldedValueAndRefusesAMissingOne` and `testBinaryParagraphFindsTheNamedPackageOnly`, unit, prove that the readers behind REQ-1, REQ-2 and REQ-3 read a folded field and refuse a missing field, clause or package, written by the author.
 - TEST-6: one run of `.build/docker/build-debian.sh` in a new checkout of the commit offered for review, with the build image built new from that commit's `.build/docker/debian-build.docker`, manual, proves REQ-5, written by the author. The pull request description gives its result.
 
-The exceptions under rule 9 of Test depth are written by the tester.
+- TEST-7: `org.chronitondb.packaging.DebianControlRelationsTest.testBuildDependsJdkClauseIsTheDecidedTextAsWritten`, unit, proves REQ-1 and the first three edge cases, written by the tester. Fails on the line before the fix and passes with it.
+- TEST-8: `org.chronitondb.packaging.DebianControlRelationsTest.testOnlyBuildDependsNamesAJdkAmongTheBuildRelations`, unit, proves REQ-1 and REQ-5 for the edge case of the other build relation fields, written by the tester.
+- TEST-9: `org.chronitondb.packaging.DebianControlRelationsTest.testNoBuildConflictNamesAJdk`, unit, proves REQ-1 and REQ-5 for the edge case of the build conflict fields, written by the tester.
+- TEST-10: `org.chronitondb.packaging.DebianControlRelationsTest.testEveryFieldAppearsOnceInItsParagraph`, unit, proves REQ-1, REQ-2 and REQ-3 for the edge case of a repeated field, written by the tester.
+- TEST-11: `org.chronitondb.packaging.DebianControlRelationsTest.testSourceMakesTheTwoBinaryPackages`, unit, proves the part of REQ-5 that the control file decides, the two packages, written by the tester.
+- TEST-12: `org.chronitondb.packaging.DebianControlRelationsTest.testNoRuntimeRelationNamesAnotherJdk`, unit, proves REQ-2 for the edge case of the other runtime relation fields, written by the tester.
+- TEST-13: `org.chronitondb.packaging.DebianControlRelationsTest.testParserReadsFoldsCommentsAndMarks`, unit, proves for REQ-1, REQ-2, REQ-3 and REQ-5 that the reader behind TEST-7 to TEST-12 reads folds, comments, marks and repeated fields, written by the tester.
+
+Repeats (rule 7): `org.chronitondb.packaging.DebianControlTest` and `org.chronitondb.packaging.DebianControlRelationsTest`, 50 runs each. Coverage (rule 8): the gate's coverage of the changed methods, which are none, since no file under `src/java` changes.
+
+**Exceptions** (rule 9).
+
+- Rule 1, integration through running nodes: no client, operator or node can observe the change. No running node reads `debian/control`, and the jar and the binary package metadata are built without its `Build-Depends` field, as the impact analysis shows. The change is proven at the level where it is read, the text of the control file.
+- Rule 3, row 7, a Python distributed test: cassandra-dtest and ccm run nodes from a build tree and never build or install the Debian package. What the installed package carries does not change, so such a test has nothing of this change to reach.
+- Rule 6, upgrade and rollback: the in-JVM upgrade test runs the jar and classes `ant jar` builds, which do not read `debian/`. Its run on this change would run the same code as on the line, so it has nothing of this change to prove.
+- Rule 8, coverage: no method under `src/java` changes, so the list of changed methods is empty.
+- REQ-5 has no run that passed. TEST-6 cannot run today because the build image itself cannot be built: its first package install fails for reasons outside this change. The reviewer and the maintainers decide whether this is accepted for the merge. TEST-8, TEST-9 and TEST-11 hold the parts of REQ-5 that the control file decides.
 
 ## 5. Where problems could occur
 

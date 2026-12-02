@@ -129,7 +129,7 @@ Code is cited on ChronitonDB `chronitondb-6.0` at `b040ffa943`, which this branc
 - TEST-4: `org.chronitondb.packaging.DebianControlTest.testBuildRunsOnTheLineJdkOnly`, unit, proves REQ-4, written by the author.
 - TEST-5: `org.chronitondb.packaging.DebianControlTest.testFieldReadsAFoldedValueAndRefusesAMissingOne` and `testBinaryParagraphFindsTheNamedPackageOnly`, unit, prove that the readers behind REQ-1, REQ-2 and REQ-3 read a folded field and refuse a missing field, clause or package, written by the author.
 
-- TEST-7: `org.chronitondb.packaging.DebianControlRelationsTest.testBuildDependsJdkClauseIsTheDecidedTextAsWritten`, unit, proves REQ-1 and the first three edge cases, written by the tester. Fails on the line before the fix and passes with it.
+- TEST-7: `org.chronitondb.packaging.DebianControlRelationsTest.testBuildDependsHasOneJdkClauseWithNoMark`, unit, proves the first three edge cases of REQ-1: one clause names a JDK, and none of its alternatives carries a mark, written by the tester. It passes on the line before the fix too, since the clause there has no mark either. TEST-1 holds the text of the clause and fails before the fix.
 - TEST-8: `org.chronitondb.packaging.DebianControlRelationsTest.testOnlyBuildDependsNamesAJdkAmongTheBuildRelations`, unit, proves REQ-1 and REQ-5 for the edge case of the other build relation fields, written by the tester.
 - TEST-9: `org.chronitondb.packaging.DebianControlRelationsTest.testNoBuildConflictNamesAJdk`, unit, proves REQ-1 and REQ-5 for the edge case of the build conflict fields, written by the tester.
 - TEST-10: `org.chronitondb.packaging.DebianControlRelationsTest.testEveryFieldAppearsOnceInItsParagraph`, unit, proves REQ-1, REQ-2 and REQ-3 for the edge case of a repeated field, written by the tester.
@@ -137,6 +137,8 @@ Code is cited on ChronitonDB `chronitondb-6.0` at `b040ffa943`, which this branc
 - TEST-12: `org.chronitondb.packaging.DebianControlRelationsTest.testNoRuntimeRelationNamesAnotherJdk`, unit, proves REQ-2 for the edge case of the other runtime relation fields, written by the tester.
 - TEST-13: `org.chronitondb.packaging.DebianControlRelationsTest.testParserReadsFoldsCommentsAndMarks`, unit, proves for REQ-1, REQ-2, REQ-3 and REQ-5 that the reader behind TEST-7 to TEST-12 reads folds, comments, marks and repeated fields, written by the tester.
 - TEST-14: `org.chronitondb.packaging.DebianControlRelationsTest.testParserFindsJdkNamesWithNoVersion`, unit, proves for REQ-1, REQ-2 and REQ-5 that the reader behind TEST-7 to TEST-12 finds a JDK name with no version, such as `java-sdk` or `java-runtime-headless`, written by the tester.
+
+The two test classes read `debian/control` each with a reader of its own. `DebianControlTest` holds the text of the fields that REQ-1 to REQ-3 decide. `DebianControlRelationsTest` reads every paragraph and every relation field, and holds none of that text, so a change of the decided text changes one test class.
 
 Repeats (rule 7): `org.chronitondb.packaging.DebianControlTest` and `org.chronitondb.packaging.DebianControlRelationsTest`, 50 runs each. Coverage (rule 8): the gate's coverage of the changed methods, which are none, since no file under `src/java` changes.
 

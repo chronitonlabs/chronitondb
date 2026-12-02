@@ -37,18 +37,17 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
  * The relation fields of the line's debian/control as the package build's dependency check
- * reads them. The JDK clause of Build-Depends is the decided text as written, with no version,
- * architecture or profile mark on any alternative. It is the one clause that names a JDK in the
- * build relation fields, and no build conflict names a JDK. Every field appears once in its
- * paragraph. The source makes two binary packages, and no runtime relation names a JDK other
- * than the line's. The control file is read with a parser of its own, so these cases do not
- * rest on the reader of the other test of this package.
+ * reads them. The JDK clause of Build-Depends is the one clause that names a JDK in the build
+ * relation fields, and it carries no version, architecture or profile mark on any alternative.
+ * No build conflict names a JDK. Every field appears once in its paragraph. The source makes two
+ * binary packages, and no runtime relation names a JDK other than the line's. The text of the
+ * JDK clause is held by DebianControlTest alone. These cases read the whole file, every
+ * paragraph and every relation field, with a parser of their own.
  */
 public class DebianControlRelationsTest
 {
     private static final Path CONTROL = Paths.get("debian", "control");
 
-    private static final String JDK_CLAUSE = "openjdk-21-jdk-headless | openjdk-17-jdk-headless | openjdk-11-jdk-headless | java21-sdk | java17-sdk | java11-sdk";
     private static final String LINE_JAVA = "21";
 
     private static final String[] BUILD_DEPENDS = { "build-depends", "build-depends-indep", "build-depends-arch" };
@@ -59,11 +58,11 @@ public class DebianControlRelationsTest
     private static final Pattern JAVA_VERSION = Pattern.compile("\\D*(\\d+)\\D.*");
 
     @Test
-    public void testBuildDependsJdkClauseIsTheDecidedTextAsWritten() throws IOException
+    public void testBuildDependsHasOneJdkClauseWithNoMark() throws IOException
     {
         List<String> clauses = jdkClauses(source(), BUILD_DEPENDS);
         assertThat(clauses).as("clauses of the build relation fields that name a JDK").hasSize(1);
-        assertThat(clauses.get(0)).as("JDK clause of Build-Depends, marks and versions included").isEqualTo(JDK_CLAUSE);
+        assertThat(clauses.get(0)).as("JDK clause of Build-Depends as written, against its names alone").isEqualTo(String.join(" | ", alternatives(clauses.get(0))));
     }
 
     @Test

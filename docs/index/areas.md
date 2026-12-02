@@ -78,6 +78,9 @@ None.
 | [DEC-178-0010. The two accepted costs hold as general rules](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0010-the-two-accepted-costs-hold-as-general-rules.md) | Decision record | Accepted |  |
 | [DEC-178-0011. A documentation change on each line follows the fix](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0011-a-documentation-change-on-each-line-follows-the-fix.md) | Decision record | Accepted |  |
 | [DEC-178-0012. The run of the package build is pinned by its aim](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0012-the-run-of-the-package-build-is-pinned-by-its-aim.md) | Decision record | Accepted |  |
+| [DEC-178-0013. The build image of the run is built new](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0013-the-build-image-of-the-run-is-built-new.md) | Decision record | Accepted |  |
+| [DEC-178-0014. The run may use the maven repository of the host](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0014-the-run-may-use-the-maven-repository-of-the-host.md) | Decision record | Accepted |  |
+| [DEC-178-0015. The fix record names no place that sets the Java version](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0015-the-fix-record-names-no-place-that-sets-the-java-version.md) | Decision record | Accepted |  |
 
 ## `dependencies`
 

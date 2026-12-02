@@ -211,7 +211,7 @@
    ],
    "date": "2026-12-02",
    "identifier": "DEC-178-0008",
-   "status": "Accepted",
+   "status": "Superseded by DEC-178-0011",
    "title": "The maintainers complete the Pull requests field of the delta entry",
    "type": "Decision record"
   },
@@ -227,6 +227,51 @@
    "identifier": "DEC-178-0009",
    "status": "Accepted",
    "title": "The test of the build's Java version reads build.xml only",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0010-the-two-accepted-costs-hold-as-general-rules.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#build-and-test"
+   ],
+   "date": "2026-12-02",
+   "identifier": "DEC-178-0010",
+   "status": "Accepted",
+   "title": "The two accepted costs hold as general rules",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0011-a-documentation-change-on-each-line-follows-the-fix.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#build-and-test"
+   ],
+   "date": "2026-12-02",
+   "identifier": "DEC-178-0011",
+   "replaces": [
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0008-the-maintainers-complete-the-pull-requests-field.md"
+   ],
+   "status": "Accepted",
+   "title": "A documentation change on each line follows the fix",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0012-the-run-of-the-package-build-is-pinned-by-its-aim.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#build-and-test"
+   ],
+   "date": "2026-12-02",
+   "identifier": "DEC-178-0012",
+   "status": "Accepted",
+   "title": "The run of the package build is pinned by its aim",
    "type": "Decision record"
   },
   {
@@ -247,8 +292,10 @@
     "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0005-the-developer-commits-the-test-with-the-fix.md",
     "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0006-the-runtime-dependencies-are-the-depends-fields.md",
     "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0007-the-jdk-clause-keeps-apache-cassandras-order.md",
-    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0008-the-maintainers-complete-the-pull-requests-field.md",
-    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0009-the-test-reads-build-xml-only.md"
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0009-the-test-reads-build-xml-only.md",
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0010-the-two-accepted-costs-hold-as-general-rules.md",
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0011-a-documentation-change-on-each-line-follows-the-fix.md",
+    "../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0012-the-run-of-the-package-build-is-pinned-by-its-aim.md"
    ],
    "status": "Draft",
    "title": "#178 Build the Debian package of the 6.0 line in the project's build image",

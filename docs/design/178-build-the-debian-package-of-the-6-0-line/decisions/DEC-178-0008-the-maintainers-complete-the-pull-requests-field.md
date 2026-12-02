@@ -20,7 +20,7 @@ limitations under the License.
 | Field | Value |
 |---|---|
 | Document type | Record (ISO/IEC/IEEE 15289), MADR |
-| Status | Accepted |
+| Status | Superseded by DEC-178-0011 |
 | Date | 2026-12-02 |
 | Deciders | The maintainers |
 | References | Issue #178, the [fix record](../fix-record.md), the delta entry [One Java version per line](../../../delta/java-version-per-line.md), [DEC-178-0004](DEC-178-0004-the-5-0-copy-of-the-delta-entry-waits.md), [PRINCIPLE-011](../../../process/principles.md#principle-011) |

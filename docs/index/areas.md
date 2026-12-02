@@ -73,8 +73,11 @@ None.
 | [DEC-178-0005. The developer commits the test with the fix](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0005-the-developer-commits-the-test-with-the-fix.md) | Decision record | Accepted |  |
 | [DEC-178-0006. The runtime dependencies are the Depends fields](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0006-the-runtime-dependencies-are-the-depends-fields.md) | Decision record | Accepted |  |
 | [DEC-178-0007. The JDK clause keeps Apache Cassandra's order](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0007-the-jdk-clause-keeps-apache-cassandras-order.md) | Decision record | Accepted |  |
-| [DEC-178-0008. The maintainers complete the Pull requests field of the delta entry](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0008-the-maintainers-complete-the-pull-requests-field.md) | Decision record | Accepted |  |
+| [DEC-178-0008. The maintainers complete the Pull requests field of the delta entry](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0008-the-maintainers-complete-the-pull-requests-field.md) | Decision record | Superseded by DEC-178-0011 |  |
 | [DEC-178-0009. The test of the build's Java version reads build.xml only](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0009-the-test-reads-build-xml-only.md) | Decision record | Accepted |  |
+| [DEC-178-0010. The two accepted costs hold as general rules](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0010-the-two-accepted-costs-hold-as-general-rules.md) | Decision record | Accepted |  |
+| [DEC-178-0011. A documentation change on each line follows the fix](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0011-a-documentation-change-on-each-line-follows-the-fix.md) | Decision record | Accepted |  |
+| [DEC-178-0012. The run of the package build is pinned by its aim](../design/178-build-the-debian-package-of-the-6-0-line/decisions/DEC-178-0012-the-run-of-the-package-build-is-pinned-by-its-aim.md) | Decision record | Accepted |  |
 
 ## `dependencies`
 

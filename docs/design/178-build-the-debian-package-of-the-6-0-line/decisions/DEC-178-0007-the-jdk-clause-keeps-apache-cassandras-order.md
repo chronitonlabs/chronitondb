@@ -63,4 +63,4 @@ Chosen option: "Apache Cassandra's order", because line 6 of `debian/control` is
 ## More information
 
 - The [fix record](../fix-record.md), section 4, for what a person who builds outside the build image sees.
-- [DEC-178-0001](DEC-178-0001-debian-build-dependencies-follow-apache-cassandra.md), whose Consequences list every cost of the decided text, these two among them.
+- [DEC-178-0001](DEC-178-0001-debian-build-dependencies-follow-apache-cassandra.md), whose Consequences name costs of the decided text, these two among them.

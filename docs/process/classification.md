@@ -79,16 +79,17 @@ Work that touches one of these areas is risk Critical, whatever else its class w
 4. Repair.
 5. Streaming, as [PRINCIPLE-071](principles.md#principle-071) says what it covers.
 6. Compaction.
+7. Consensus and transaction correctness, as [PRINCIPLE-071](principles.md#principle-071) says what it covers.
 
 The list is closed: a new area is a change to this page and to [PRINCIPLE-071](principles.md#principle-071), which the maintainers decide.
 
-The Critical floor is about what code does, not who wrote it or where it lives. A ChronitonDB class that reads or writes the node's data files, or takes part in flush, compaction, streaming or repair, or in any other area of this floor, is on the floor as a change to the Apache Cassandra code of that area is. The Touches row says so with the phrases on-disk files, flush, compaction, streaming and repair, and the reviewer checks the row against what the code does.
+The Critical floor is about what code does, not who wrote it or where it lives. A ChronitonDB class that reads or writes the node's data files, or takes part in flush, compaction, streaming, repair or consensus, or in any other area of this floor, is on the floor as a change to the Apache Cassandra code of that area is. The Touches row says so with the phrases on-disk files, flush, compaction, streaming, repair and consensus, and the reviewer checks the row against what the code does.
 
 The maintainers MAY say that a given change is not Critical: in answer to the class and scope question before drafting, or, when the floor first fires on a pull request, in answer to the floor question there. The floor fires when a pull request whose risk is below Critical is found to touch an area of this floor, and the floor question asks the maintainers whether to raise the risk or keep it. Where the Touches row names an area of this floor and the risk is lower, the reason in the Risk row names that answer of the maintainers. See [Stages and approvals](#stages-and-approvals). The rule of this floor, with its edge for an import from Apache Cassandra, is [PRINCIPLE-071](principles.md#principle-071).
 
 ### The paths of the floor
 
-The tier of a change is read from this table: a change that touches a file on these paths takes the full path. See [branching-and-review.md](branching-and-review.md#two-tiers). The table is the same on every line. A path that is not on a line, such as a directory that only a later major version of Apache Cassandra has, matches no file there. A path that ends in `/` is a directory and covers every file under it. A path with `*` is a pattern, and `*` matches any characters, `/` among them. Any other path is one file. The table does not narrow the floor, which is about what code does. Code of the project that takes part in an area of the floor outside these paths is on the floor all the same. The program cannot see that, so the reviewer reports it and a maintainer raises the change to the full path. A change to this table is a change to this page, which the maintainers decide.
+The tier of a change is read from this table: a change that touches a file on these paths takes the full path. See [branching-and-review.md](branching-and-review.md#two-tiers). The table is the same on every line. A path that is not on a line, such as a directory that only a later major version of Apache Cassandra has, matches no file there. A path that ends in `/` is a directory and covers every file under it. A path with `*` is a pattern, and `*` matches any characters, `/` among them. Any other path is one file. A submodule is one path, such as `modules/accord`, and a change to the commit it points to touches that path. The table does not narrow the floor, which is about what code does. Code of the project that takes part in an area of the floor outside these paths is on the floor all the same. The program cannot see that, so the reviewer reports it and a maintainer raises the change to the full path. A change to this table is a change to this page, which the maintainers decide.
 
 | Path | Area of the floor |
 |---|---|
@@ -146,6 +147,10 @@ The tier of a change is read from this table: a change that touches a file on th
 | `src/java/org/apache/cassandra/index/accord/` | Data on disk |
 | `src/java/org/apache/cassandra/db/compression/` | Data on disk |
 | `src/java/org/apache/cassandra/service/consensus/migration/` | Repair |
+| `modules/accord` | Consensus and transaction correctness |
+| `src/java/org/apache/cassandra/service/paxos/` | Consensus and transaction correctness |
+| `src/java/org/apache/cassandra/service/CASRequest.java` | Consensus and transaction correctness |
+| `src/java/org/apache/cassandra/cql3/statements/CQL3CasRequest.java` | Consensus and transaction correctness |
 
 ### Where problems could occur
 
@@ -192,7 +197,7 @@ One template serves every class, [templates/feature-spec.md](templates/feature-s
 
 Compatibility in full means its parts: the statement that the feature changes no format, schema or protocol may stand in for the on-disk format changes only, and the mixed-version cluster, upgrade, rollback and runbook parts are still written. Non-goals are part of Purpose and scope and never say Not applicable.
 
-The control table of the spec carries the class: rows Risk, Size and Reach, each with the level and its reason, and a row Touches naming what the change touches: a public interface with its area from the floor's list, stock behaviour, new input or privilege, a new dependency, shared state (threads, pools, caches or other state several requests share), a request path (any path whose cost grows with data or traffic), a new feature or switch, what the code does on [the Critical floor](#the-critical-floor) (on-disk files, flush, compaction, streaming, repair), or none. The plan and the milestone reports repeat the spec's class. A design record and a fix record carry the class of their item.
+The control table of the spec carries the class: rows Risk, Size and Reach, each with the level and its reason, and a row Touches naming what the change touches: a public interface with its area from the floor's list, stock behaviour, new input or privilege, a new dependency, shared state (threads, pools, caches or other state several requests share), a request path (any path whose cost grows with data or traffic), a new feature or switch, what the code does on [the Critical floor](#the-critical-floor) (on-disk files, flush, compaction, streaming, repair, consensus), or none. The plan and the milestone reports repeat the spec's class. A design record and a fix record carry the class of their item.
 
 ### Checks and review
 
@@ -211,7 +216,7 @@ Before a document goes to review, its author runs independent checks on it in ro
 | Challenging size | 8 |
 | Byzantine size or Critical risk | 10 |
 
-The author of the spec names what the change touches in the Touches row, and the reviewer checks it against the change. Work whose Touches row names on-disk files, flush, compaction, streaming or repair gets every review checklist, as Critical work does. Where the maintainers said it is not Critical, it gets the checklists of its risk and the security checklist.
+The author of the spec names what the change touches in the Touches row, and the reviewer checks it against the change. Work whose Touches row names on-disk files, flush, compaction, streaming, repair or consensus gets every review checklist, as Critical work does. Where the maintainers said it is not Critical, it gets the checklists of its risk and the security checklist.
 
 ### Stages and approvals
 

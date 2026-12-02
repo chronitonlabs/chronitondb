@@ -79,6 +79,7 @@ Work that touches one of these areas is risk Critical, whatever else its class w
 4. Repair.
 5. Streaming, as [PRINCIPLE-071](principles.md#principle-071) says what it covers.
 6. Compaction.
+7. Consensus and transaction correctness, as [PRINCIPLE-071](principles.md#principle-071) says what it covers.
 
 The list is closed: a new area is a change to this page and to [PRINCIPLE-071](principles.md#principle-071), which the maintainers decide.
 
@@ -88,7 +89,7 @@ The maintainers MAY say that a given change is not Critical: in answer to the cl
 
 ### The paths of the floor
 
-The tier of a change is read from this table: a change that touches a file on these paths takes the full path. See [branching-and-review.md](branching-and-review.md#two-tiers). The table is the same on every line. A path that is not on a line, such as a directory that only a later major version of Apache Cassandra has, matches no file there. A path that ends in `/` is a directory and covers every file under it. A path with `*` is a pattern, and `*` matches any characters, `/` among them. Any other path is one file. The table does not narrow the floor, which is about what code does. Code of the project that takes part in an area of the floor outside these paths is on the floor all the same. The program cannot see that, so the reviewer reports it and a maintainer raises the change to the full path. A change to this table is a change to this page, which the maintainers decide.
+The tier of a change is read from this table: a change that touches a file on these paths takes the full path. See [branching-and-review.md](branching-and-review.md#two-tiers). The table is the same on every line. A path that is not on a line, such as a directory that only a later major version of Apache Cassandra has, matches no file there. A path that ends in `/` is a directory and covers every file under it. A path with `*` is a pattern, and `*` matches any characters, `/` among them. Any other path is one file. A submodule is one path, such as `modules/accord`, and a change to the commit it points to touches that path. The table does not narrow the floor, which is about what code does. Code of the project that takes part in an area of the floor outside these paths is on the floor all the same. The program cannot see that, so the reviewer reports it and a maintainer raises the change to the full path. A change to this table is a change to this page, which the maintainers decide.
 
 | Path | Area of the floor |
 |---|---|
@@ -146,6 +147,7 @@ The tier of a change is read from this table: a change that touches a file on th
 | `src/java/org/apache/cassandra/index/accord/` | Data on disk |
 | `src/java/org/apache/cassandra/db/compression/` | Data on disk |
 | `src/java/org/apache/cassandra/service/consensus/migration/` | Repair |
+| `modules/accord` | Consensus and transaction correctness |
 
 ### Where problems could occur
 

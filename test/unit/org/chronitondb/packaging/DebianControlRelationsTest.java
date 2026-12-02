@@ -111,15 +111,19 @@ public class DebianControlRelationsTest
     public void testNoRuntimeRelationNamesAnotherJdk() throws IOException
     {
         List<List<String[]>> paragraphs = paragraphs(read(CONTROL));
+        Map<String, String> jdks = new LinkedHashMap<>();
         for (List<String[]> paragraph : paragraphs.subList(1, paragraphs.size()))
         {
             Map<String, List<String>> fields = fields(paragraph);
             for (String clause : jdkClauses(fields, RUNTIME_RELATIONS))
             {
                 for (String alternative : alternatives(clause))
-                    assertThat(javaVersion(alternative)).as("Java version of %s in package %s", alternative, only(fields, "package")).isEqualTo(LINE_JAVA);
+                    jdks.put(alternative, only(fields, "package"));
             }
         }
+        assertThat(jdks).as("JDK names of the runtime relation fields of the binary packages").isNotEmpty();
+        for (Map.Entry<String, String> jdk : jdks.entrySet())
+            assertThat(javaVersion(jdk.getKey())).as("Java version of %s in package %s", jdk.getKey(), jdk.getValue()).isEqualTo(LINE_JAVA);
     }
 
     @Test

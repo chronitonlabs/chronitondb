@@ -201,20 +201,13 @@ The control table of the spec carries the class: rows Risk, Size and Reach, each
 
 ### Checks and review
 
-Before a document goes to review, its author runs independent checks on it in rounds: a comprehension check, an ambiguity check and a simplicity and reuse check. A round is clean when it finds nothing new that blocks, and the loop ends after two clean rounds in a row or at the round cap. The cap is set by the higher of size and risk.
+Before a document goes to review, its author runs independent checks on it: a comprehension check, an ambiguity check and a simplicity and reuse check. At Critical risk the checks run in rounds: a round is clean when it finds nothing new that blocks, and the loop ends after two clean rounds in a row or at the cap of 10 rounds. Below Critical the checks read the document once. The author settles each finding of that read that blocks, by a change to the document or by quoting what already answers it, and the document goes to review, where the reviewer reads it as at any risk.
 
-| Class | Independent checks each round | Review checklists | Threat model and compatibility |
+| Class | Independent checks | Review checklists | Threat model and compatibility |
 |---|---|---|---|
 | Critical risk | All three | Every review checklist, and every citation checked | In full |
 | Normal risk | All three | For a document: correctness and documentation always, compatibility when a public interface or stock behaviour is touched, security for new input or privilege, compliance for a new dependency. For code: correctness, tests, documentation, maintainability and the known bug patterns always, and by what the change touches compatibility, security and compliance as for a document, concurrency for shared state, performance for a request path, observability for a new feature or switch. Every citation checked | Compatibility in full when the floor applies, the threat model in full for new input or privilege, else Not applicable with the reason |
 | Low risk | Comprehension and ambiguity | Correctness and documentation | Not applicable |
-
-| Higher of size and risk | Round cap |
-|---|---|
-| Low Hanging Fruit size or Low risk | 3 |
-| Normal size or Normal risk | 5 |
-| Challenging size | 8 |
-| Byzantine size or Critical risk | 10 |
 
 The author of the spec names what the change touches in the Touches row, and the reviewer checks it against the change. Work whose Touches row names on-disk files, flush, compaction, streaming, repair or consensus gets every review checklist, as Critical work does. Where the maintainers said it is not Critical, it gets the checklists of its risk and the security checklist.
 

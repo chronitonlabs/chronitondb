@@ -57,17 +57,17 @@ The files under `org/chronitondb` follow Apache Cassandra's code style on each l
 
     tools/chronitondb/shape-check.sh FILE...            these files
     tools/chronitondb/shape-check.sh                    the staged files (what runs before a commit)
-    tools/chronitondb/shape-check.sh --base origin/chronitondb-5.0   the files changed since the merge base (what CI does)
+    tools/chronitondb/shape-check.sh --base origin/<line>   the files changed since the merge base (what CI does)
     tools/chronitondb/shape-check.sh --self-test        the fixtures under test/
     tools/chronitondb/shape-check.sh --tree DIR --base origin/chronitondb-5.0   the same check on the files of DIR, another checkout
 
 `--tree DIR` goes first. It checks the files of DIR with the script, the limits and the tools of the tree the script is in. CI checks out the base branch beside the pull request and runs the script of the base branch on the pull request's files this way, so a pull request cannot loosen the limits it is measured by. The checkstyle classpath is resolved in the tree of the base branch too, with the JDK its `build.xml` names as `java.default`: 17 on the 5.0 line, 21 on the 6.0 line. The Semgrep and SpotBugs scripts take `--tree` the same way.
 
-Paths that are not `org/chronitondb/**/*.java` are ignored. The changed files are listed by their names as they are on disk, so a file whose name git would print in quotes is not passed over. A Java file under `org/chronitondb` whose path holds anything but ASCII letters, digits and `_ $ . - + @ /` stops the check, exit 2, since the tools could not take it from their file lists. So does a changed file with a control character in its name, and a base ref that does not exist. Checkstyle comes from the build's own test classpath, `build/test/lib/jars`, so run `ant resolver-retrieve-build` (or any build) once. PMD is downloaded into `build/chronitondb-shape` on first use and refused unless its sha256 matches the pin. Nothing is added to `lib/` or `build.xml`, nothing is shipped, `build/` is not committed. `SHAPE_PMD_HOME` points at a copy already on disk, for offline use.
+Paths that are not `org/chronitondb/**/*.java` are ignored. The changed files are listed by their names as they are on disk, so a file whose name git would print in quotes is not passed over. A Java file under `org/chronitondb` whose path holds anything but ASCII letters, digits and `_ $ . - + @ /` stops the check, exit 2, since the tools could not take it from their file lists. So does a changed file with a control character in its name, and a base ref that does not exist. Checkstyle comes from the build's own test classpath, `build/test/lib/jars`, so run `ant resolver-retrieve-build` (or any build) once. On a line with the `modules/accord` submodule, 6.0, that target also builds it, so run `git submodule update --init` first. PMD is downloaded into `build/chronitondb-shape` on first use and refused unless its sha256 matches the pin. Nothing is added to `lib/` or `build.xml`, nothing is shipped, `build/` is not committed. `SHAPE_PMD_HOME` points at a copy already on disk, for offline use.
 
 Pins:
 
-- checkstyle 10.26.1, the version Apache's build declares in `.build/parent-pom-template.xml`.
+- checkstyle 10.26.1, the version Apache's build declares, in `.build/parent-pom-template.xml` on the 5.0 line and `.build/parent-maven-pom.xml` on the 6.0 line.
 - PMD 7.29.0, `pmd-dist-7.29.0-bin.zip` from the PMD GitHub release, sha256 recorded in `pmd-ruleset.xml` after the release signature verified against the PMD release signing key.
 
 ## Tests
@@ -94,10 +94,16 @@ Semgrep CE from its container image, pinned by digest in the script, run with do
 | `deserialization.yml` | `ObjectInputStream` | every Java file |
 | `bidi.yml` | Unicode bidirectional control characters | every file |
 
+The rules in `semgrep-localized/` are added for a line whose tree has Apache Cassandra's `LocalizeString` class, `src/java/org/apache/cassandra/utils/LocalizeString.java`, as the 6.0 line has, so the tooling is the same on every line and the rules follow the line's code:
+
+| File | Finds | Paths |
+| --- | --- | --- |
+| `banned-case-conversion.yml` | `toLowerCase` and `toUpperCase`, which Apache's checkstyle bans there in favour of `LocalizeString` | `src/java/org/chronitondb` |
+
     tools/chronitondb/semgrep-check.sh FILE...          these files
     tools/chronitondb/semgrep-check.sh                  the staged files
     tools/chronitondb/semgrep-check.sh --base origin/chronitondb-5.0   the files changed since the merge base, without the findings already there (what CI does)
-    tools/chronitondb/semgrep-check.sh --self-test      the fixtures under test/semgrep
+    tools/chronitondb/semgrep-check.sh --self-test      the fixtures under test/semgrep and test/semgrep-localized
     tools/chronitondb/semgrep-check.sh --tree DIR --imported --base origin/chronitondb-5.0   an import in DIR, another checkout
 
 `--imported` says the change is an import. A finding in a file outside `org/chronitondb` is then in imported code: it is printed as `REPORT`, not `ERROR`, and does not fail the check. It goes into the import's assessment, and the maintainers decide it before the import merges, as [upstream.md](../../docs/process/upstream.md#whole-apache-releases) says. A finding in an `org/chronitondb` file still fails. CI passes `--imported` only for a pull request whose head branch is an import from Apache Cassandra, a branch `import/cassandra-<...>` or `import/CASSANDRA-<n>` of this repository. A commit of another project is checked as the project's own change, since no check can read whether the maintainers approved its source. The author of a pull request from a fork chooses its branch name, so a fork's branch never counts: an import that starts on a fork is pushed to an `import/` branch of this repository by a maintainer.

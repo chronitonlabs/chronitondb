@@ -36,10 +36,12 @@
 #                before the import merges (docs/process/upstream.md). A
 #                finding in an org/chronitondb file still fails
 #
-# The rules of tools/chronitondb/semgrep-localized are added for a tree that
-# has Apache Cassandra's LocalizeString class, as the 6.0 line has: the case
-# conversion rule of Apache's checkstyle points to it. The tooling is the
-# same on every line, and the rules follow the line's code.
+# The rules of tools/chronitondb/semgrep-localized are added when the tree
+# this script is in has Apache Cassandra's LocalizeString class, as the 6.0
+# line has: the case conversion rule of Apache's checkstyle points to it.
+# The tree checked with --tree never decides it, so a pull request cannot
+# loosen the rules it is measured by. The tooling is the same on every line,
+# and the rules follow the line's code.
 #
 # Each rule file says which paths it covers: the banned APIs on
 # src/java/org/chronitondb, non-ASCII identifiers on any org/chronitondb
@@ -143,8 +145,13 @@ scan()
   do
     targets+=("$path")
   done < "$list"
-  local configs=()
-  mapfile -t configs < <(rule_configs "$tree")
+  # The rules are those of the tree this script is in, never the checked
+  # tree's.
+  local configs=() config
+  while IFS= read -r config
+  do
+    configs+=("$config")
+  done < <(rule_configs "$root")
   if [ -n "$baseline" ]
   then
     run_semgrep "$tree" /src scan --metrics=off --disable-nosem --error --quiet --json \
@@ -246,7 +253,7 @@ self_test()
   # The case conversion rule follows the tree: a tree without LocalizeString,
   # as the 5.0 line, takes no finding for toLowerCase, a tree with it, as the
   # 6.0 line, takes one.
-  local shape configs
+  local shape configs config
   for shape in 5.0 6.0
   do
     mkdir -p "$stage/line-$shape/src/java/org/chronitondb/selftest" || die "cannot create $(display "$stage")"
@@ -257,7 +264,11 @@ self_test()
   printf 'public final class LocalizeString {}\n' > "$stage/line-6.0/$localize_string"
   for shape in 5.0 6.0
   do
-    mapfile -t configs < <(rule_configs "$stage/line-$shape")
+    configs=()
+    while IFS= read -r config
+    do
+      configs+=("$config")
+    done < <(rule_configs "$stage/line-$shape")
     run_semgrep "$stage/line-$shape" /src scan --metrics=off --disable-nosem --quiet --json "${configs[@]}" \
       src/java/org/chronitondb/selftest/Lower.java > "$out"
     actual="$(jq -r '[.results[].check_id | select(endswith("chronitondb-banned-case-conversion"))] | length' "$out" 2>/dev/null)"
@@ -271,6 +282,21 @@ self_test()
       printf 'self-test: the case conversion rule on a %s tree as expected, %s finding(s)\n' "$shape" "$expected"
     fi
   done
+  # The rules come from the tree this script is in, never from the tree it
+  # checks: a checked tree without LocalizeString takes the case conversion
+  # rule when this tree has the class.
+  expected=0
+  [ ! -f "$root/$localize_string" ] || expected=1
+  "$0" --tree "$stage/line-5.0" src/java/org/chronitondb/selftest/Lower.java > "$out" 2>&1
+  actual="$(grep -c ' chronitondb-banned-case-conversion: ' "$out")"
+  if [ "$actual" != "$expected" ]
+  then
+    cat "$out"
+    printf 'self-test: FAIL a checked tree without LocalizeString, %s case conversion findings, expected %s from the rules of this tree\n' "$actual" "$expected"
+    failed=$((failed + 1))
+  else
+    printf 'self-test: a checked tree takes the rules of this tree as expected, %s finding(s)\n' "$expected"
+  fi
 
   cp "$fixtures/semgrep/banned-apis.java" "$stage/scope/src/java/org/chronitondb/selftest/BannedApis.java"
   cp "$fixtures/semgrep/banned-apis.java" "$stage/scope/test/unit/org/chronitondb/selftest/BannedApisTest.java"

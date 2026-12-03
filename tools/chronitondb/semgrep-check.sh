@@ -36,6 +36,11 @@
 #                before the import merges (docs/process/upstream.md). A
 #                finding in an org/chronitondb file still fails
 #
+# The rules of tools/chronitondb/semgrep-localized are added for a tree that
+# has Apache Cassandra's LocalizeString class, as the 6.0 line has: the case
+# conversion rule of Apache's checkstyle points to it. The tooling is the
+# same on every line, and the rules follow the line's code.
+#
 # Each rule file says which paths it covers: the banned APIs on
 # src/java/org/chronitondb, non-ASCII identifiers on any org/chronitondb
 # path, process starts and ObjectInputStream on every Java file, bidi
@@ -62,6 +67,9 @@ tool=semgrep-check
 # The tag is for the reader, docker pulls by the digest.
 semgrep_image="semgrep/semgrep:1.182.1@sha256:451b3d875c00dac7ed5db5293e584a07de11449a409c10b3c2d2652f429630b6"
 rules="$here/semgrep"
+localized_rules="$here/semgrep-localized"
+# The class the case conversion rule points to, in a line's tree.
+localize_string="src/java/org/apache/cassandra/utils/LocalizeString.java"
 semgrep_work="$work/semgrep"
 imported=no
 # A finding of an import that does not fail the check: one in a file
@@ -78,10 +86,17 @@ run_semgrep()
   docker run --rm --network none --user "$(id -u):$(id -g)" \
     -e HOME=/tmp -e SEMGREP_ENABLE_VERSION_CHECK=0 -e SEMGREP_SEND_METRICS=off \
     -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/src \
-    -v "$mount:/src" -v "$rules:/rules:ro" -w "$workdir" \
+    -v "$mount:/src" -v "$rules:/rules:ro" -v "$localized_rules:/rules-localized:ro" -w "$workdir" \
     "$semgrep_image" semgrep "$@"
 }
 
+# rule_configs DIR: the --config arguments for a tree DIR, one per line:
+# the house rules, and the localized rules when DIR has LocalizeString.
+rule_configs()
+{
+  printf '%s\n' --config /rules
+  [ ! -f "$1/$localize_string" ] || printf '%s\n' --config /rules-localized
+}
 # Reads repository relative paths from stdin. Keeps the files that exist,
 # drops the fixtures under tools/chronitondb/test, removes duplicates.
 select_targets()
@@ -128,13 +143,15 @@ scan()
   do
     targets+=("$path")
   done < "$list"
+  local configs=()
+  mapfile -t configs < <(rule_configs "$tree")
   if [ -n "$baseline" ]
   then
     run_semgrep "$tree" /src scan --metrics=off --disable-nosem --error --quiet --json \
-      --config /rules --baseline-commit "$baseline" "${targets[@]}" > "$out"
+      "${configs[@]}" --baseline-commit "$baseline" "${targets[@]}" > "$out"
   else
     run_semgrep "$tree" /src scan --metrics=off --disable-nosem --error --quiet --json \
-      --config /rules "${targets[@]}" > "$out"
+      "${configs[@]}" "${targets[@]}" > "$out"
   fi
   rc=$?
   if [ "$rc" -gt 1 ] || ! jq -e . "$out" >/dev/null 2>&1
@@ -212,6 +229,48 @@ self_test()
   else
     grep -E 'tests? passed' "$out"
   fi
+
+  # The localized rules on their own fixtures.
+  mkdir -p "$stage/fixtures-localized" || die "cannot create $(display "$stage")"
+  cp "$fixtures/semgrep-localized/"* "$stage/fixtures-localized/"
+  run_semgrep "$stage" /src --test --metrics=off --config /rules-localized /src/fixtures-localized > "$out" 2>&1
+  rc=$?
+  if [ "$rc" -ne 0 ] || ! grep -q 'All tests passed' "$out"
+  then
+    cat "$out"
+    printf 'self-test: FAIL semgrep --test of the localized rules exit %s\n' "$rc"
+    failed=$((failed + 1))
+  else
+    grep -E 'tests? passed' "$out"
+  fi
+  # The case conversion rule follows the tree: a tree without LocalizeString,
+  # as the 5.0 line, takes no finding for toLowerCase, a tree with it, as the
+  # 6.0 line, takes one.
+  local shape configs
+  for shape in 5.0 6.0
+  do
+    mkdir -p "$stage/line-$shape/src/java/org/chronitondb/selftest" || die "cannot create $(display "$stage")"
+    printf 'class Lower\n{\n  String m(String s)\n  {\n    return s.toLowerCase();\n  }\n}\n' \
+      > "$stage/line-$shape/src/java/org/chronitondb/selftest/Lower.java"
+  done
+  mkdir -p "$stage/line-6.0/$(dirname "$localize_string")" || die "cannot create $(display "$stage")"
+  printf 'public final class LocalizeString {}\n' > "$stage/line-6.0/$localize_string"
+  for shape in 5.0 6.0
+  do
+    mapfile -t configs < <(rule_configs "$stage/line-$shape")
+    run_semgrep "$stage/line-$shape" /src scan --metrics=off --disable-nosem --quiet --json "${configs[@]}" \
+      src/java/org/chronitondb/selftest/Lower.java > "$out"
+    actual="$(jq -r '[.results[].check_id | select(endswith("chronitondb-banned-case-conversion"))] | length' "$out" 2>/dev/null)"
+    expected=0
+    [ "$shape" = 5.0 ] || expected=1
+    if [ "$actual" != "$expected" ]
+    then
+      printf 'self-test: FAIL the case conversion rule on a %s tree, %s findings, expected %s\n' "$shape" "${actual:-no answer}" "$expected"
+      failed=$((failed + 1))
+    else
+      printf 'self-test: the case conversion rule on a %s tree as expected, %s finding(s)\n' "$shape" "$expected"
+    fi
+  done
 
   cp "$fixtures/semgrep/banned-apis.java" "$stage/scope/src/java/org/chronitondb/selftest/BannedApis.java"
   cp "$fixtures/semgrep/banned-apis.java" "$stage/scope/test/unit/org/chronitondb/selftest/BannedApisTest.java"

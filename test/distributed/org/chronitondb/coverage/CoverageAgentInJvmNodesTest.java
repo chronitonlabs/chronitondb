@@ -1,0 +1,90 @@
+/*
+ * Copyright 2026 AxonOps Limited
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package org.chronitondb.coverage;
+
+import java.io.IOException;
+import java.lang.management.ManagementFactory;
+import java.lang.reflect.Member;
+import java.util.stream.Stream;
+
+import org.junit.Test;
+
+import org.apache.cassandra.cql3.Cql_Parser;
+import org.apache.cassandra.distributed.Cluster;
+import org.apache.cassandra.distributed.api.IInvokableInstance;
+import org.apache.cassandra.distributed.test.TestBaseImpl;
+import org.apache.cassandra.service.StorageService;
+
+import static org.apache.cassandra.distributed.api.ConsistencyLevel.QUORUM;
+import static org.apache.cassandra.distributed.shared.AssertUtils.assertRows;
+import static org.apache.cassandra.distributed.shared.AssertUtils.row;
+import static org.assertj.core.api.Assertions.assertThat;
+
+/**
+ * Two in-JVM nodes start, load their classes at the same time and serve a write and a read.
+ * When ant jacoco-run puts the coverage agent on the test JVM, the agent instruments the
+ * classes each node loads in its own class loader, and each such class carries the agent's
+ * synthetic members, whose names start with $jacoco. With no agent no class carries them.
+ *
+ * One class is too large for the agent: the static initializer of the generated CQL parser,
+ * Cql_Parser, goes over the JVM limit on the size of a method once the agent adds its
+ * probes. The agent then loads it as it is, and the nodes still parse every statement.
+ */
+public class CoverageAgentInJvmNodesTest extends TestBaseImpl
+{
+    private static final String AGENT_JAR = "jacocoagent.jar";
+    private static final String AGENT_MEMBER = "$jacoco";
+
+    @Test
+    public void testNodesServeReadsAndWritesWithTheirClassesInstrumented() throws IOException
+    {
+        boolean agentOn = coverageAgentOnThisJvm();
+        try (Cluster cluster = init(Cluster.build(2).start()))
+        {
+            cluster.schemaChange(withKeyspace("CREATE TABLE %s.t (k int PRIMARY KEY, v int)"));
+            cluster.coordinator(1).execute(withKeyspace("INSERT INTO %s.t (k, v) VALUES (1, 10)"), QUORUM);
+            assertRows(cluster.coordinator(2).execute(withKeyspace("SELECT k, v FROM %s.t WHERE k = 1"), QUORUM),
+                       row(1, 10));
+
+            for (IInvokableInstance node : cluster)
+            {
+                assertThat(node.callOnInstance(() -> carriesAgentMembers(StorageService.class)))
+                    .as("node %d, StorageService instrumented, coverage agent on the JVM: %s", node.config().num(), agentOn)
+                    .isEqualTo(agentOn);
+                assertThat(node.callOnInstance(() -> carriesAgentMembers(Cql_Parser.class)))
+                    .as("node %d, Cql_Parser loaded as it is", node.config().num())
+                    .isFalse();
+            }
+        }
+    }
+
+    private static boolean coverageAgentOnThisJvm()
+    {
+        return ManagementFactory.getRuntimeMXBean()
+                                .getInputArguments()
+                                .stream()
+                                .anyMatch(argument -> argument.startsWith("-javaagent:") && argument.contains(AGENT_JAR));
+    }
+
+    private static boolean carriesAgentMembers(Class<?> type)
+    {
+        return Stream.concat(Stream.of(type.getDeclaredFields()), Stream.of(type.getDeclaredMethods()))
+                     .map(Member.class::cast)
+                     .anyMatch(member -> member.isSynthetic() && member.getName().startsWith(AGENT_MEMBER));
+    }
+}

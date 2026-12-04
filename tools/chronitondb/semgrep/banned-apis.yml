@@ -181,17 +181,3 @@ rules:
     pattern-either:
       - pattern: var $X = $E;
       - pattern: 'for (var $X : $E) $BODY'
-
-  # 6.0 line only, as in its .build/checkstyle.xml (blockToCases).
-  - id: chronitondb-banned-case-conversion
-    languages: [java]
-    severity: ERROR
-    paths:
-      include:
-        - /src/java/org/chronitondb/
-    message: >-
-      toLowerCase and toUpperCase are banned. Use
-      LocalizeString.toLowerCaseLocalized or toUpperCaseLocalized.
-    pattern-either:
-      - pattern: $S.toLowerCase(...)
-      - pattern: $S.toUpperCase(...)

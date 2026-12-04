@@ -61,9 +61,5 @@ class BannedApis
     var m = "text";
     // ok: chronitondb-banned-boxing-constructor
     Integer n = Integer.valueOf(1);
-    // ruleid: chronitondb-banned-case-conversion
-    String o = l.toLowerCase();
-    // ok: chronitondb-banned-case-conversion
-    String p = LocalizeString.toLowerCaseLocalized(l);
   }
 }

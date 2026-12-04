@@ -1,0 +1,33 @@
+# Copyright 2026 AxonOps Limited
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+# The case conversion rule of Apache Cassandra's .build/checkstyle.xml
+# (blockToCases), for a line whose tree has LocalizeString, the class it
+# points to (src/java/org/apache/cassandra/utils/LocalizeString.java).
+# semgrep-check.sh adds this directory to the rules only for such a tree, so
+# the tooling is the same on every line and the rule follows the line's code.
+rules:
+  - id: chronitondb-banned-case-conversion
+    languages: [java]
+    severity: ERROR
+    paths:
+      include:
+        - /src/java/org/chronitondb/
+    message: >-
+      toLowerCase and toUpperCase are banned. Use
+      LocalizeString.toLowerCaseLocalized or toUpperCaseLocalized.
+    pattern-either:
+      - pattern: $S.toLowerCase(...)
+      - pattern: $S.toUpperCase(...)

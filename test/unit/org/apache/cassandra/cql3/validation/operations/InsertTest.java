@@ -297,3 +297,4 @@ public class InsertTest extends CQLTester
                            "INSERT INTO %s (a, b) VALUES ('foo', ?)", new String(TOO_BIG.array()));
     }
 }
+// A check of repeated test runs, never merged.

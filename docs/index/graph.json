@@ -71,6 +71,17 @@
    "version": "1"
   },
   {
+   "@id": "../delta/jacoco-version-for-java-21.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/delta/jacoco-version-for-java-21.md",
+   "status": "Current",
+   "title": "JaCoCo version that reads Java 21 class files",
+   "type": "Delta entry",
+   "version": "1"
+  },
+  {
    "@id": "../delta/java-version-per-line.md",
    "@type": [
     "schema:DigitalDocument"
@@ -132,6 +143,16 @@
    ],
    "inScheme": "../process/areas.md",
    "prefLabel": "project"
+  },
+  {
+   "@id": "../reviews/209-make-the-coverage-report-of-the-6-0-line.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/reviews/209-make-the-coverage-report-of-the-6-0-line.md",
+   "status": "Open",
+   "title": "dependency update of #209 Make the coverage report of the 6.0 line work on JDK 21",
+   "type": "Review record"
   }
  ],
  "@id": "graph.json",

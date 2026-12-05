@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Dependency update: `agent/209-make-the-coverage-report-of-the-6-0-line/chronitondb-6.0` |
 | Pull request | #210 |
-| Version reviewed | `321fc4ed5e` |
+| Version reviewed | `3dff89a373` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Developer: chronitondb-agent |
@@ -51,6 +51,7 @@ Only the project's own automation keeps this record: it is the committed record 
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-05 | `842ed6eaa0` | Every changed file: the version pin, the two new test classes, the delta entry, the review record and the description | Changes requested | 0 | 2 | 8 | 3 |
 | 2 | 2026-12-05 | `321fc4ed5e` | Every changed file: the round 1 fixes, the two test classes and their helper, the delta entry, the review record and the description | Changes requested | 0 | 1 | 0 | 3 |
+| 3 | 2026-12-05 | `3dff89a373` | Every changed file: the round 2 answers, the two test classes and their helper, the delta entry, the review record and the description | Changes requested | 0 | 0 | 0 | 0 |
 
 ## 2. Anomaly list
 
@@ -72,8 +73,8 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-12 | `majorVersion`, `test/unit/org/chronitondb/coverage/CoverageAgentInstrumentsLineClassesTest.java:158` at `842ed6eaa0` | Byte offsets 6 and 7 carry no name or comment. | maintainability | Nit | Fixed in `8f21fa9318` |
 | R1-13 | Delta entry section `What`, `docs/delta/jacoco-version-for-java-21.md:63` at `842ed6eaa0` | The entry does not say Cql_Parser loads with no probes under the agent. | docs | Nit | Fixed in `a1d388582e` |
 | R2-1 | `CoverageAgentInstrumentsLineClassesTest.testProductionClassesCarryProbesOnlyUnderTheAgent`, `test/unit/org/chronitondb/coverage/CoverageAgentInstrumentsLineClassesTest.java:145` at `321fc4ed5e`, `CoverageAgentOnInJvmNodesTest`, `test/distributed/org/chronitondb/coverage/test/CoverageAgentOnInJvmNodesTest.java:49` at `321fc4ed5e`, and pull request #210 description, Exceptions and Evidence | R1-2 reopened. No sealed run of this head has the agent, so TEST-8 and TEST-9 compare false with false. The agent runs the description cites are unreadable (PRINCIPLE-067). Seal them, or cite this head's CI run and call 0.8.8 unproven. | tests, correctness | Major | Fixed in the pull request body |
-| R2-2 | `CoverageAgentInstrumentsLineClassesTest` class comment, `test/unit/org/chronitondb/coverage/CoverageAgentInstrumentsLineClassesTest.java:58` at `321fc4ed5e`, commit `8f21fa9318` message, and the description's edge case on older class files | The major version 49 package-info classes are Ant's stubs of 132 to 147 bytes, not javac output, and the agent never loads them. Say the report and TEST-7 read them. | correctness | Nit | Open: the description's edge case is fixed in the pull request body and the merge text corrects the `8f21fa9318` message. A commit by the test's author to the class comment, which still says javac writes them, settles it |
-| R2-3 | `CoverageAgent.JAR`, `test/unit/org/chronitondb/coverage/CoverageAgent.java:36` at `321fc4ed5e` | Public, yet only CoverageAgent itself reads it. Make it private like MEMBER_PREFIX. | maintainability | Nit | Open: a commit by the test's author that makes `CoverageAgent.JAR` private settles it |
+| R2-2 | `CoverageAgentInstrumentsLineClassesTest` class comment, `test/unit/org/chronitondb/coverage/CoverageAgentInstrumentsLineClassesTest.java:58` at `321fc4ed5e`, commit `8f21fa9318` message, and the description's edge case on older class files | The major version 49 package-info classes are Ant's stubs of 132 to 147 bytes, not javac output, and the agent never loads them. Say the report and TEST-7 read them. | correctness | Nit | Waived by the maintainers: the class comment changes no test or build behaviour, and the description and the merge text state that Ant writes these stubs, 2026-12-05 |
+| R2-3 | `CoverageAgent.JAR`, `test/unit/org/chronitondb/coverage/CoverageAgent.java:36` at `321fc4ed5e` | Public, yet only CoverageAgent itself reads it. Make it private like MEMBER_PREFIX. | maintainability | Nit | Waived by the maintainers: the access of a test helper constant changes no test or build behaviour, 2026-12-05 |
 | R2-4 | Pull request #210 description, section Why | "ASM 9.11.1 has no known vulnerability" says more than the delta entry, which says only that it is outside the two NVD entries' range. | docs | Nit | Fixed in the pull request body |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".

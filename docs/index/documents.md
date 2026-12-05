@@ -39,3 +39,9 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [One Java version per line](../delta/java-version-per-line.md) | Current | 4 |  |
 | [run-ci routes 6.0 versions on the 5.0 line](../delta/run-ci-6.0-version-routing.md) | Current | 3 |  |
 | [run-ci accepts this repository](../delta/run-ci-accepts-chronitondb.md) | Current | 3 |  |
+
+## Review record
+
+| Document | Status | Version | Areas |
+|---|---|---|---|
+| [dependency update of #209 Make the coverage report of the 6.0 line work on JDK 21](../reviews/209-make-the-coverage-report-of-the-6-0-line.md) | Open |  |  |

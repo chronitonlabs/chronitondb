@@ -35,6 +35,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [Apache workflow actions pinned to commits](../delta/github-actions-pinned.md) | Current | 3 |  |
 | [Apache GitHub checks run on pull requests to the lines](../delta/github-checks-on-pull-requests.md) | Current | 4 |  |
 | [Apache's pull request template removed](../delta/github-pull-request-template-removed.md) | Current | 1 |  |
+| [JaCoCo version that reads Java 21 class files](../delta/jacoco-version-for-java-21.md) | Current | 1 |  |
 | [One Java version per line](../delta/java-version-per-line.md) | Current | 4 |  |
 | [run-ci routes 6.0 versions on the 5.0 line](../delta/run-ci-6.0-version-routing.md) | Current | 3 |  |
 | [run-ci accepts this repository](../delta/run-ci-accepts-chronitondb.md) | Current | 3 |  |

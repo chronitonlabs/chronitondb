@@ -44,4 +44,4 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 
 | Document | Status | Version | Areas |
 |---|---|---|---|
-| [dependency update of #209 Make the coverage report of the 6.0 line work on JDK 21](../reviews/209-make-the-coverage-report-of-the-6-0-line.md) | Open |  |  |
+| [dependency update of #209 Make the coverage report of the 6.0 line work on JDK 21](../reviews/209-make-the-coverage-report-of-the-6-0-line.md) | Closed |  |  |

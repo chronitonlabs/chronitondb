@@ -95,5 +95,5 @@ Documents of a kind that has no `Areas` row, and documents merged before the row
 | [One Java version per line](../delta/java-version-per-line.md) | Delta entry | Current | 4 |
 | [run-ci routes 6.0 versions on the 5.0 line](../delta/run-ci-6.0-version-routing.md) | Delta entry | Current | 3 |
 | [run-ci accepts this repository](../delta/run-ci-accepts-chronitondb.md) | Delta entry | Current | 3 |
-| [dependency update of #209 Make the coverage report of the 6.0 line work on JDK 21](../reviews/209-make-the-coverage-report-of-the-6-0-line.md) | Review record | Open |  |
+| [dependency update of #209 Make the coverage report of the 6.0 line work on JDK 21](../reviews/209-make-the-coverage-report-of-the-6-0-line.md) | Review record | Closed |  |
 | [0001. The first maintainers](../decisions/0001-initial-maintainers.md) | Decision record | Accepted |  |

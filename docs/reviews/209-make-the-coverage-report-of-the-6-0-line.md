@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: dependency update of #209 Make the coverage report of the 6.0 line work on JDK 21 |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Dependency update: `agent/209-make-the-coverage-report-of-the-6-0-line/chronitondb-6.0` |
 | Pull request | #210 |
-| Version reviewed | `3dff89a373` |
+| Version reviewed | `3b3a38739f` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Developer: chronitondb-agent |
@@ -52,6 +52,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | 1 | 2026-12-05 | `842ed6eaa0` | Every changed file: the version pin, the two new test classes, the delta entry, the review record and the description | Changes requested | 0 | 2 | 8 | 3 |
 | 2 | 2026-12-05 | `321fc4ed5e` | Every changed file: the round 1 fixes, the two test classes and their helper, the delta entry, the review record and the description | Changes requested | 0 | 1 | 0 | 3 |
 | 3 | 2026-12-05 | `3dff89a373` | Every changed file: the round 2 answers, the two test classes and their helper, the delta entry, the review record and the description | Changes requested | 0 | 0 | 0 | 0 |
+| 4 | 2026-12-05 | `3b3a38739f` | The changes since `3dff89a373`: the review record's round 3 row and the two waived findings, and the description's list of waivers | Clean | 0 | 0 | 0 | 0 |
 
 ## 2. Anomaly list
 
@@ -92,4 +93,6 @@ None.
 
 ## 5. Exit decision
 
-Open.
+Accept: round 4 on `3b3a38739f` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
+
+Confirmation: the commits after `3b3a38739f` close this record.

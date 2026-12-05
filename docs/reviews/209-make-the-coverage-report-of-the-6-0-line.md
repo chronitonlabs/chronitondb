@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Dependency update: `agent/209-make-the-coverage-report-of-the-6-0-line/chronitondb-6.0` |
 | Pull request | #210 |
-| Version reviewed | Not reviewed yet |
+| Version reviewed | `842ed6eaa0` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Developer: chronitondb-agent |
@@ -49,6 +49,7 @@ Only the project's own automation keeps this record: it is the committed record 
 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-05 | `842ed6eaa0` | Every changed file: the version pin, the two new test classes, the delta entry, the review record and the description | Changes requested | 0 | 2 | 8 | 3 |
 
 ## 2. Anomaly list
 
@@ -56,6 +57,19 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 | Id | Location | Description | Source | Classification | Disposition |
 |---|---|---|---|---|---|
+| R1-1 | Pull request #210 description, sections Evidence checklist and What | The checklist says no test was added or changed and the diff holds only the version, entry and record. The What section omits the two new test classes. | correctness, docs | Major | Fixed in the pull request body |
+| R1-2 | `CoverageAgentInstrumentsLineClassesTest.testProductionClassesCarryProbesOnlyUnderTheAgent`, `test/unit/org/chronitondb/coverage/CoverageAgentInstrumentsLineClassesTest.java:125` at `842ed6eaa0`, and `CoverageAgentOnInJvmNodesTest`, :52 | Every sealed run is without the agent, where both assertions hold at base and head alike. Agent proof is one CI run on the head, none at the base (PRINCIPLE-067). | tests | Major | Accepted: no test can start the coverage agent, as the maintainers' automation refuses a test that starts a JVM or loads classes by name. Under the agent on the head, TEST-6, TEST-8 and TEST-9 fail at 0.8.8 and pass at 0.8.16 |
+| R1-3 | Target `dtest-jar`, `build.xml:2037` at `842ed6eaa0` | The exception says the target copies the agent by name. It unzips every jar of build/lib/jars, so 0.8.16 enters the dtest jar. Exception refused as written. | tests, correctness | Minor | Fixed in the pull request body |
+| R1-4 | `coverage`, `tools/chronitondb/testplan.py:249` at `842ed6eaa0` | The report reader row names the CI run, which returns before reading any method of a 0.8.16 report. Add a fixture from that report or restate the row. | tests | Minor | Fixed in the pull request body |
+| R1-5 | `coverageAgentOnThisJvm`, `test/distributed/org/chronitondb/coverage/CoverageAgentOnInJvmNodesTest.java:89` at `842ed6eaa0`, and the unit class :178 | The expected value comes from the same JVM probe, so a coverage run that lost its agent still passes. Needs verification of a fix that needs no stock change. | tests | Minor | Accepted: the build gives the test JVM no sign of a coverage run but its `-javaagent:` argument. A sign of its own needs a change to `build.xml` or the workflow, outside this library update |
+| R1-6 | `CoverageAgentOnInJvmNodesTest` class comment, `test/distributed/org/chronitondb/coverage/CoverageAgentOnInJvmNodesTest.java:40` at `842ed6eaa0` | The comment and the concurrent use edge case say the nodes load classes at the same time. Cluster startup starts them one after the other. | correctness | Minor | Fixed in `8f21fa9318` |
+| R1-7 | `testLineBuildsClassFilesOfItsJava`, `test/unit/org/chronitondb/coverage/CoverageAgentInstrumentsLineClassesTest.java:79` at `842ed6eaa0` | The plan says this proves every class file is Java 21. The test reads one class. State that build.xml java.supported carries the claim, or check more classes. | correctness | Minor | Fixed in `8f21fa9318` |
+| R1-8 | Delta entry section `Why`, `docs/delta/jacoco-version-for-java-21.md:67` at `842ed6eaa0`, and commit `4c9eef1934` message | The entry names no source for the ASM faults. The commit says 0.8.16 is the first release reading Java 21, which is false. Correct it in the merge text. | correctness, docs | Minor | Fixed in `7e3b590b8e` |
+| R1-9 | `CoverageAgentOnInJvmNodesTest`, `test/distributed/org/chronitondb/coverage/CoverageAgentOnInJvmNodesTest.java:18` at `842ed6eaa0` | The project's conventions page, item 8, puts distributed tests under the area's test package. This one sits in org.chronitondb.coverage. | maintainability | Minor | Fixed in `8f21fa9318` |
+| R1-10 | Pull request #210 description, sections Evidence checklist and Which tests prove which claim | Uses checklist numbers no project page defines and names internal roles. Use plain words or the project page's own names. | docs | Minor | Fixed in the pull request body |
+| R1-11 | `coverageAgentOnThisJvm` and `carriesAgentMembers`, both new test classes, `test/unit/org/chronitondb/coverage/CoverageAgentInstrumentsLineClassesTest.java:178` at `842ed6eaa0` | The same agent detection helpers and constants are written twice. | maintainability | Nit | Fixed in `8f21fa9318` |
+| R1-12 | `majorVersion`, `test/unit/org/chronitondb/coverage/CoverageAgentInstrumentsLineClassesTest.java:158` at `842ed6eaa0` | Byte offsets 6 and 7 carry no name or comment. | maintainability | Nit | Fixed in `8f21fa9318` |
+| R1-13 | Delta entry section `What`, `docs/delta/jacoco-version-for-java-21.md:63` at `842ed6eaa0` | The entry does not say Cql_Parser loads with no probes under the agent. | docs | Nit | Fixed in `a1d388582e` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.

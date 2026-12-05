@@ -15,14 +15,11 @@
  * limitations under the License.
  */
 
-package org.chronitondb.coverage;
+package org.chronitondb.coverage.test;
 
-import java.io.IOException;
-import java.lang.management.ManagementFactory;
-import java.lang.reflect.Member;
 import java.util.concurrent.ExecutionException;
-import java.util.stream.Stream;
 
+import org.chronitondb.coverage.CoverageAgent;
 import org.junit.Test;
 
 import org.apache.cassandra.cql3.statements.SelectStatement;
@@ -37,21 +34,21 @@ import static org.apache.cassandra.distributed.shared.AssertUtils.row;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Two in-JVM nodes start, load their classes at the same time, serve writes and reads, and
- * one node restarts. When ant jacoco-run puts the coverage agent on the test JVM, the agent
- * rewrites the classes each node loads in its own class loader, the restarted node's new class
- * loader included, and each such class carries the agent's synthetic members, whose names
- * start with $jacoco. With no agent no class carries them, and the nodes behave the same.
+ * Two in-JVM nodes start one after the other, each loading its classes in a class loader of
+ * its own, serve writes and reads at QUORUM, and one node restarts with a new class loader.
+ * When ant jacoco-run puts the coverage agent on the test JVM, the agent rewrites the classes
+ * of every such class loader, and each class it rewrote carries the agent's probes. With no
+ * agent no class carries them, and the nodes behave the same.
+ *
+ * The CQL statements run through the generated CQL parser, which the agent loads with no
+ * probes on this line, as its static initialiser grows past the JVM's limit on a method.
  */
 public class CoverageAgentOnInJvmNodesTest extends TestBaseImpl
 {
-    private static final String AGENT_JAR = "jacocoagent.jar";
-    private static final String AGENT_MEMBER = "$jacoco";
-
     @Test
-    public void testNodesServeReadsAndWritesWithTheirClassesInstrumented() throws IOException
+    public void testNodesServeReadsAndWritesWithTheirClassesInstrumented() throws Exception
     {
-        boolean agentOn = coverageAgentOnThisJvm();
+        boolean agentOn = CoverageAgent.onThisJvm();
         try (Cluster cluster = init(Cluster.build(2).start()))
         {
             cluster.schemaChange(withKeyspace("CREATE TABLE %s.t (k int PRIMARY KEY, v int)"));
@@ -78,26 +75,11 @@ public class CoverageAgentOnInJvmNodesTest extends TestBaseImpl
     private static void assertInstrumented(IInvokableInstance node, boolean agentOn)
     {
         int num = node.config().num();
-        assertThat(node.callOnInstance(() -> carriesAgentMembers(StorageService.class)))
+        assertThat(node.callOnInstance(() -> CoverageAgent.carriesProbes(StorageService.class)))
             .as("node %d, StorageService instrumented, coverage agent on the JVM: %s", num, agentOn)
             .isEqualTo(agentOn);
-        assertThat(node.callOnInstance(() -> carriesAgentMembers(SelectStatement.class)))
+        assertThat(node.callOnInstance(() -> CoverageAgent.carriesProbes(SelectStatement.class)))
             .as("node %d, SelectStatement instrumented, coverage agent on the JVM: %s", num, agentOn)
             .isEqualTo(agentOn);
-    }
-
-    private static boolean coverageAgentOnThisJvm()
-    {
-        return ManagementFactory.getRuntimeMXBean()
-                                .getInputArguments()
-                                .stream()
-                                .anyMatch(argument -> argument.startsWith("-javaagent:") && argument.contains(AGENT_JAR));
-    }
-
-    private static boolean carriesAgentMembers(Class<?> type)
-    {
-        return Stream.concat(Stream.of(type.getDeclaredFields()), Stream.of(type.getDeclaredMethods()))
-                     .map(Member.class::cast)
-                     .anyMatch(member -> member.isSynthetic() && member.getName().startsWith(AGENT_MEMBER));
     }
 }

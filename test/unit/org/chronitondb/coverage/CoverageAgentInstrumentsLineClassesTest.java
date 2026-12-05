@@ -19,8 +19,6 @@ package org.chronitondb.coverage;
 
 import java.io.IOException;
 import java.io.InputStream;
-import java.lang.management.ManagementFactory;
-import java.lang.reflect.Member;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -33,6 +31,7 @@ import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.junit.Test;
@@ -54,34 +53,55 @@ import static org.assertj.core.api.Assertions.assertThat;
  * and the agent then loads the class with no probes, so the class gets no coverage.
  *
  * The line compiles its classes with the JDK that runs the build, and java.supported in
- * build.xml allows only java.default. So the agent's ASM must name that Java version. The
- * first tests read the agent jar as data and load nothing from it. The last test checks the
- * classes of this JVM: when ant jacoco-run started it with the agent, the production classes
- * it loaded carry the agent's probes.
+ * build.xml allows only java.default. So the newest class file version the agent meets is
+ * that of java.default, and the agent's ASM must name that Java version. Older class files,
+ * such as the package-info classes javac writes at major version 49, it reads as well. The
+ * first tests read the class files and the agent jar as data and load nothing from the agent.
+ * The last test checks the classes of this JVM: when ant jacoco-run started it with the agent,
+ * the production classes it loaded carry the agent's probes.
  */
 public class CoverageAgentInstrumentsLineClassesTest
 {
-    private static final Path AGENT = Paths.get("build", "lib", "jars", "jacocoagent.jar");
     private static final Path BUILD_XML = Paths.get("build.xml");
+
+    /** Where the build compiles the classes of src/java and src/gen-java, build.classes.main. */
+    private static final Path MAIN_CLASSES = Paths.get("build", "classes", "main");
 
     /** The Opcodes interface of the ASM inside the agent, in a package the agent release names. */
     private static final Pattern AGENT_OPCODES = Pattern.compile("org/jacoco/agent/rt/internal_[0-9a-f]+/asm/Opcodes\\.class");
 
-    /** A class file of Java N has the major version N plus this. */
-    private static final int CLASS_FILE_OFFSET = 44;
-
-    private static final String AGENT_JAR = "jacocoagent.jar";
-
-    /** The agent adds synthetic members whose names start with this to a class it rewrites. */
-    private static final String AGENT_MEMBER = "$jacoco";
-
     @Test
     public void testLineBuildsClassFilesOfItsJava() throws IOException
     {
-        int javaDefault = Integer.parseInt(buildProperty("java.default"));
-        assertThat(majorVersion(StorageService.class))
-            .as("class file version of a production class, java.default %d", javaDefault)
-            .isEqualTo(javaDefault + CLASS_FILE_OFFSET);
+        int expected = Integer.parseInt(buildProperty("java.default")) + CoverageAgent.CLASS_FILE_VERSION_OFFSET;
+
+        String resource = '/' + StorageService.class.getName().replace('.', '/') + ".class";
+        try (InputStream in = StorageService.class.getResourceAsStream(resource))
+        {
+            assertThat(in).as("class file %s on the class path", resource).isNotNull();
+            assertThat(CoverageAgent.majorVersion(in)).as("class file version of %s", resource).isEqualTo(expected);
+        }
+
+        List<Path> classFiles;
+        try (Stream<Path> walk = Files.walk(MAIN_CLASSES))
+        {
+            classFiles = walk.filter(path -> path.toString().endsWith(".class")).collect(Collectors.toList());
+        }
+        assertThat(classFiles).as("class files under %s", MAIN_CLASSES).isNotEmpty();
+        int newest = 0;
+        List<String> newer = new ArrayList<>();
+        for (Path classFile : classFiles)
+        {
+            try (InputStream in = Files.newInputStream(classFile))
+            {
+                int major = CoverageAgent.majorVersion(in);
+                newest = Math.max(newest, major);
+                if (major > expected)
+                    newer.add(classFile + " has " + major);
+            }
+        }
+        assertThat(newer).as("class files under %s newer than major version %d", MAIN_CLASSES, expected).isEmpty();
+        assertThat(newest).as("newest class file version under %s", MAIN_CLASSES).isEqualTo(expected);
     }
 
     @Test
@@ -91,7 +111,7 @@ public class CoverageAgentInstrumentsLineClassesTest
         try (JarFile agent = agent())
         {
             assertThat(agent.getManifest().getMainAttributes().getValue("Implementation-Version"))
-                .as("version of %s", AGENT)
+                .as("version of %s", CoverageAgent.PATH)
                 .isEqualTo(pinned);
         }
     }
@@ -108,7 +128,7 @@ public class CoverageAgentInstrumentsLineClassesTest
                 if (AGENT_OPCODES.matcher(entry.getName()).matches())
                     found.add(entry);
             }
-            assertThat(found).as("the Opcodes interface of the ASM inside %s", AGENT).hasSize(1);
+            assertThat(found).as("the Opcodes interface of the ASM inside %s", CoverageAgent.PATH).hasSize(1);
 
             byte[] opcodes;
             try (InputStream in = agent.getInputStream(found.get(0)))
@@ -124,19 +144,19 @@ public class CoverageAgentInstrumentsLineClassesTest
     @Test
     public void testProductionClassesCarryProbesOnlyUnderTheAgent()
     {
-        boolean agentOn = coverageAgentOnThisJvm();
-        assertThat(carriesAgentMembers(StorageService.class))
+        boolean agentOn = CoverageAgent.onThisJvm();
+        assertThat(CoverageAgent.carriesProbes(StorageService.class))
             .as("StorageService instrumented, coverage agent on the JVM: %s", agentOn)
             .isEqualTo(agentOn);
-        assertThat(carriesAgentMembers(SelectStatement.class))
+        assertThat(CoverageAgent.carriesProbes(SelectStatement.class))
             .as("SelectStatement instrumented, coverage agent on the JVM: %s", agentOn)
             .isEqualTo(agentOn);
     }
 
     private static JarFile agent() throws IOException
     {
-        assertThat(AGENT).as("the coverage agent that the build unpacks").isRegularFile();
-        return new JarFile(AGENT.toFile());
+        assertThat(CoverageAgent.PATH).as("the coverage agent that the build unpacks").isRegularFile();
+        return new JarFile(CoverageAgent.PATH.toFile());
     }
 
     /** The value of a property that build.xml sets with a literal value. */
@@ -146,17 +166,6 @@ public class CoverageAgentInstrumentsLineClassesTest
         Matcher matcher = pattern.matcher(new String(Files.readAllBytes(BUILD_XML), StandardCharsets.UTF_8));
         assertThat(matcher.find()).as("%s in %s", name, BUILD_XML).isTrue();
         return matcher.group(1);
-    }
-
-    private static int majorVersion(Class<?> type) throws IOException
-    {
-        String resource = '/' + type.getName().replace('.', '/') + ".class";
-        try (InputStream in = type.getResourceAsStream(resource))
-        {
-            assertThat(in).as("class file %s", resource).isNotNull();
-            byte[] classFile = in.readAllBytes();
-            return ((classFile[6] & 0xff) << 8) | (classFile[7] & 0xff);
-        }
     }
 
     /** The names of the fields a class file declares, in their order, as ASM reads them. */
@@ -173,20 +182,5 @@ public class CoverageAgentInstrumentsLineClassesTest
             }
         }, ClassReader.SKIP_CODE | ClassReader.SKIP_DEBUG | ClassReader.SKIP_FRAMES);
         return names;
-    }
-
-    private static boolean coverageAgentOnThisJvm()
-    {
-        return ManagementFactory.getRuntimeMXBean()
-                                .getInputArguments()
-                                .stream()
-                                .anyMatch(argument -> argument.startsWith("-javaagent:") && argument.contains(AGENT_JAR));
-    }
-
-    private static boolean carriesAgentMembers(Class<?> type)
-    {
-        return Stream.concat(Stream.of(type.getDeclaredFields()), Stream.of(type.getDeclaredMethods()))
-                     .map(Member.class::cast)
-                     .anyMatch(member -> member.isSynthetic() && member.getName().startsWith(AGENT_MEMBER));
     }
 }

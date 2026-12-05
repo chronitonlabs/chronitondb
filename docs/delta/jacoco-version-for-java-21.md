@@ -62,6 +62,8 @@ The fields follow Debian's [DEP-3 patch header convention](https://dep-team.page
 
 The property `jacoco.version` in `build.xml` is 0.8.16, where Apache Cassandra has 0.8.8. The build resolves the JaCoCo agent and the JaCoCo Ant tasks at that version. JaCoCo is a test tool: no file the line ships changes.
 
+Under the agent at 0.8.16 one class loads with no coverage probes: the generated CQL parser `org.apache.cassandra.cql3.Cql_Parser`. Its static initialiser grows past the JVM's limit on method size once probes are added, so JaCoCo reports `MethodTooLargeException` and leaves the class as it is. The class still loads and parses CQL, and the coverage report shows it as not covered.
+
 ## Why
 
 The 6.0 line compiles to Java 21 class files, major version 65. JaCoCo 0.8.8 cannot read them, so `ant jacoco-report` stops with "Unsupported class file major version 65" and the coverage report of a pull request is never written. JaCoCo 0.8.16 reads them. The versions from 0.8.11 to 0.8.15 also read them, but carry an ASM release with known faults that 0.8.16 does not carry.

@@ -71,6 +71,17 @@
    "version": "1"
   },
   {
+   "@id": "../delta/jacoco-version-for-java-21.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/delta/jacoco-version-for-java-21.md",
+   "status": "Current",
+   "title": "JaCoCo version that reads Java 21 class files",
+   "type": "Delta entry",
+   "version": "1"
+  },
+  {
    "@id": "../delta/java-version-per-line.md",
    "@type": [
     "schema:DigitalDocument"

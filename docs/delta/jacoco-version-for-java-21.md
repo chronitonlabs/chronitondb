@@ -66,7 +66,9 @@ Under the agent at 0.8.16 one class loads with no coverage probes: the generated
 
 ## Why
 
-The 6.0 line compiles to Java 21 class files, major version 65. JaCoCo 0.8.8 cannot read them, so `ant jacoco-report` stops with "Unsupported class file major version 65" and the coverage report of a pull request is never written. JaCoCo 0.8.16 reads them. The versions from 0.8.11 to 0.8.15 also read them, but carry an ASM release with known faults that 0.8.16 does not carry.
+The 6.0 line compiles to Java 21 class files, major version 65. JaCoCo 0.8.8 cannot read them, so `ant jacoco-report` stops with "Unsupported class file major version 65" and the coverage report of a pull request is never written.
+
+JaCoCo reads Java 21 class files from 0.8.11 on, as [CASSANDRA-20041](https://issues.apache.org/jira/browse/CASSANDRA-20041) states for JDK 21. Each JaCoCo release carries its own copy of OW2 ASM, set by the property `asm.version` of its build pom `org.jacoco:org.jacoco.build` on Maven Central: 9.2 in 0.8.8, 9.6 to 9.10.1 in 0.8.11 to 0.8.15, and 9.11.1 in 0.8.16. The National Vulnerability Database lists two faults in the asm-commons classes `AdviceAdapter` and `JSRInlinerAdapter` of OW2 ASM before 9.11, [CVE-2026-110262](https://nvd.nist.gov/vuln/detail/CVE-2026-110262) and [CVE-2026-110270](https://nvd.nist.gov/vuln/detail/CVE-2026-110270), both published 2026-10-14. 0.8.16 is the first JaCoCo release that reads Java 21 and carries an ASM outside that range.
 
 ## Area
 

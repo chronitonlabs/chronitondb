@@ -45,8 +45,8 @@ The line has two tables of the same kind, `system_views.jvm_memory_pools` and `s
 
 What follows was read in ChronitonDB chronitondb-sandbox at `8f17d144ac06`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
 
-1. `SystemKeyspace.Local`, `src/java/org/apache/cassandra/db/SystemKeyspace.java:263`, defines `system.local`, a table with one row, with the partition key `key text` at line 267. `SystemKeyspace.readTruncationRecords` reads that row with `WHERE key = 'local'` at line 807.
-2. `StreamingVirtualTable.StreamingVirtualTable`, `src/java/org/apache/cassandra/db/virtual/StreamingVirtualTable.java:44`, names a time `last_updated_at` with the type `timestamp` and, at line 45, a duration `duration_millis` with the type `bigint`.
+1. `SystemKeyspace.Local`, `src/java/org/apache/cassandra/db/SystemKeyspace.java:263`, ChronitonDB chronitondb-sandbox at `8f17d144ac06`, defines `system.local`, a table with one row, with the partition key `key text` at line 267. `SystemKeyspace.readTruncationRecords` reads that row with `WHERE key = 'local'` at line 807.
+2. `StreamingVirtualTable.StreamingVirtualTable`, `src/java/org/apache/cassandra/db/virtual/StreamingVirtualTable.java:44`, ChronitonDB chronitondb-sandbox at `8f17d144ac06`, names a time `last_updated_at` with the type `timestamp` and, at line 45, a duration `duration_millis` with the type `bigint`.
 
 ## Considered options
 

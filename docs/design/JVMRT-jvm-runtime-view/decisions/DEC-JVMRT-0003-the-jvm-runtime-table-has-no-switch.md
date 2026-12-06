@@ -49,8 +49,8 @@ DEC-JVMEM-0001 took an exception for the memory pools table only, and says that 
 
 The facts were read in ChronitonDB chronitondb-sandbox at `8f17d144ac06`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
 
-1. A virtual keyspace is kept in the node's own registry: `VirtualKeyspaceRegistry.register`, `src/java/org/apache/cassandra/db/virtual/VirtualKeyspaceRegistry.java:41`. The definition of a virtual table is built in the memory of each node at startup. It is not written to the schema tables, to a data file or to the commit log, and no node sends it to another.
-2. A read of a virtual table is answered by the node that receives it, with no message to another node: `PartitionRangeReadCommand.VirtualTablePartitionRangeReadCommand.execute`, `src/java/org/apache/cassandra/db/PartitionRangeReadCommand.java:547`, and for a read by key `SinglePartitionReadCommand.VirtualTableSinglePartitionReadCommand.execute`, `src/java/org/apache/cassandra/db/SinglePartitionReadCommand.java:1407`.
+1. A virtual keyspace is kept in the node's own registry: `VirtualKeyspaceRegistry.register`, `src/java/org/apache/cassandra/db/virtual/VirtualKeyspaceRegistry.java:41`, ChronitonDB chronitondb-sandbox at `8f17d144ac06`. The definition of a virtual table is built in the memory of each node at startup. It is not written to the schema tables, to a data file or to the commit log, and no node sends it to another.
+2. A read of a virtual table is answered by the node that receives it, with no message to another node: `PartitionRangeReadCommand.VirtualTablePartitionRangeReadCommand.execute`, `src/java/org/apache/cassandra/db/PartitionRangeReadCommand.java:547`, ChronitonDB chronitondb-sandbox at `8f17d144ac06`, and for a read by key `SinglePartitionReadCommand.VirtualTableSinglePartitionReadCommand.execute`, `src/java/org/apache/cassandra/db/SinglePartitionReadCommand.java:1407`, ChronitonDB chronitondb-sandbox at `8f17d144ac06`.
 
 ## Considered options
 

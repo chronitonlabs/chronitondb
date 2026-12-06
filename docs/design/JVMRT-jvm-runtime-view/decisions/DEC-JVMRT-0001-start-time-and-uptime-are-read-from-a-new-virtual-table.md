@@ -43,10 +43,10 @@ Issue #211 asks that an operator can read from CQL, on any node, when that node 
 
 Apache Cassandra shows the uptime of a node's JVM over JMX and nowhere in CQL. What follows was read in ChronitonDB chronitondb-sandbox at `8f17d144ac06`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
 
-1. `Info.execute`, `src/java/org/apache/cassandra/tools/nodetool/Info.java:65`, prints `Uptime (seconds)` from `NodeProbe.getUptime`, `src/java/org/apache/cassandra/tools/NodeProbe.java:874`, which asks the JVM's `RuntimeMXBean` over JMX.
-2. The nearest value in CQL is the gossip generation. `SystemKeyspace.incrementAndGetGeneration`, `src/java/org/apache/cassandra/db/SystemKeyspace.java:1129`, gives the current second, or the stored value plus one when the current second is not larger, and writes it to `system.local`. `StorageService.prepareToJoin` calls it when the node starts gossip, at `src/java/org/apache/cassandra/service/StorageService.java:1219`.
+1. `Info.execute`, `src/java/org/apache/cassandra/tools/nodetool/Info.java:65`, ChronitonDB chronitondb-sandbox at `8f17d144ac06`, prints `Uptime (seconds)` from `NodeProbe.getUptime`, `src/java/org/apache/cassandra/tools/NodeProbe.java:874`, ChronitonDB chronitondb-sandbox at `8f17d144ac06`, which asks the JVM's `RuntimeMXBean` over JMX.
+2. The nearest value in CQL is the gossip generation. `SystemKeyspace.incrementAndGetGeneration`, `src/java/org/apache/cassandra/db/SystemKeyspace.java:1129`, ChronitonDB chronitondb-sandbox at `8f17d144ac06`, gives the current second, or the stored value plus one when that is not smaller than the current second, and writes it to `system.local`. `StorageService.prepareToJoin` calls it when the node starts gossip, at `src/java/org/apache/cassandra/service/StorageService.java:1219`, ChronitonDB chronitondb-sandbox at `8f17d144ac06`.
 3. `StorageService.startGossiping`, at line 602 of the same file, starts gossip again on an operator's request with the current second as the generation, at line 621. So the generation of a node changes while its JVM keeps running.
-4. `GossipInfoTable.data`, `src/java/org/apache/cassandra/db/virtual/GossipInfoTable.java:87`, shows the `generation` of every endpoint on one node, at line 100.
+4. `GossipInfoTable.data`, `src/java/org/apache/cassandra/db/virtual/GossipInfoTable.java:87`, ChronitonDB chronitondb-sandbox at `8f17d144ac06`, shows the `generation` of every endpoint on one node, at line 100.
 
 The [design record](../design-record.md), section 4, says what Apache Cassandra as it is now shows for the same code.
 

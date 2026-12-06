@@ -21,13 +21,11 @@ limitations under the License.
 
 # system_views.jvm_runtime
 
-Skeleton of the reference page `docs/reference/virtual-tables/jvm-runtime.md`. The developer fills each placeholder in angle brackets, takes this paragraph out and moves the file to that path in the code pull request. The page is a reference page: facts only, no steps but the one for moving back, no background. Its links are written from that path.
+Skeleton of the reference page `docs/reference/virtual-tables/jvm-runtime.md`. The developer fills each placeholder in angle brackets, takes this paragraph out and moves the file to that path in the code pull request. The page is a reference page: facts only, no steps but the one for moving back, no background. Its two links to the page of the memory pools view are written from this directory, and the developer writes them from that path.
 
 The virtual table `system_views.jvm_runtime` shows when the JVM of the node that answers the read started and how long it has run. It has one row. It is read only, and it is present on every node of a release that has it, whatever the node's configuration. It has no setting.
 
 The table holds the values of the moment of the read. They are the values that the JVM's own MBean `java.lang:type=Runtime` shows over JMX as `StartTime` and `Uptime`, and the uptime is the value that `nodetool info` prints as `Uptime (seconds)`, in milliseconds. A node reports its own JVM only, and sends no message to another node to answer.
-
-The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in all capitals, as shown here.
 
 ## Contents
 
@@ -52,7 +50,7 @@ Three things follow from where the values come from:
 
 1. **The start is the start of the JVM.** A node serves requests some time after its JVM starts, so `started_at` lies before the moment the node began to serve requests.
 2. **A restart of the node gives a later `started_at` and a smaller `uptime_millis`.** A restart of gossip on a running node changes neither.
-3. **The two values need not add up to the time of the read.** `started_at` is a time of the node's clock at the start of the JVM. The Java SE documentation does not say that the two values share a clock, so a reader SHOULD NOT take `started_at` plus `uptime_millis` for the time of the read, for example after the node's clock was set while the JVM ran.
+3. **The two values need not add up to the time of the read.** `started_at` is a time of the node's clock at the start of the JVM. The Java SE documentation does not say that the two values share a clock, so `started_at` plus `uptime_millis` is not promised to be the time of the read, for example after the node's clock was set while the JVM ran.
 
 A read with a key other than `local` returns no row.
 
@@ -86,7 +84,7 @@ The row holds two values of the node's JVM and no user data.
 
 The table catches nothing that a call to the JVM throws while a read builds the row. What was thrown goes to the node's own handling of a failed request, which this table does not change. No case is known in which a JVM makes one of the two calls throw.
 
-A failed read of this table reaches the client and the log as a failed read of `system_views.jvm_memory_pools` does, since both go to the same handling of a failed request. The [page of the memory pools view](jvm-memory-pools.md#when-a-read-fails) gives what the client gets and what the node logs for each kind of failure, and the code it was read in. A tool that polls the table while a read fails adds ERROR entries to the log while the fault lasts. The entries hold what was thrown and no user data.
+A failed read of this table reaches the client and the log as a failed read of `system_views.jvm_memory_pools` does, since both go to the same handling of a failed request. The [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#when-a-read-fails) gives what the client gets and what the node logs for each kind of failure, and the code it was read in. A tool that polls the table while a read fails adds ERROR entries to the log while the fault lasts. The entries hold what was thrown and no user data.
 
 ## Nodes without the table
 
@@ -98,7 +96,7 @@ A node without the table also refuses a `GRANT` or a `REVOKE` that names it, wit
 
 Moving back to an earlier release or to Apache Cassandra needs one step for this table, and only where a grant names it. The table leaves no file, no schema row and no setting behind.
 
-**The step.** Before the last node that has the table moves back, an operator lists the grants that name the table and revokes every permission of each. The operator MUST send both statements as a superuser, to a node that has the table:
+**The step.** Before the last node that has the table moves back, an operator lists the grants that name the table and revokes every permission of each. The operator sends both statements as a superuser, to a node that has the table:
 
 1. List the grants of every role on the table:
 
@@ -114,4 +112,4 @@ Moving back to an earlier release or to Apache Cassandra needs one step for this
 
 Once no node has the table, no node accepts a `REVOKE` that names it. A grant on the keyspace `system_views` or on all keyspaces names no table of this feature and needs no step.
 
-**A grant left behind.** A grant that the operator did not revoke stays as a row of the auth tables. What such a row does on a node without the table is what the [page of the memory pools view](jvm-memory-pools.md#moving-back) says of a grant left behind on that table, for the code that page names. It is removed by `DROP ROLE` of its role, or by a `REVOKE` on a node that has the table.
+**A grant left behind.** A grant that the operator did not revoke stays as a row of the auth tables. What such a row does on a node without the table is what the [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#moving-back) says of a grant left behind on that table, for the code that page names. It is removed by `DROP ROLE` of its role, or by a `REVOKE` on a node that has the table.

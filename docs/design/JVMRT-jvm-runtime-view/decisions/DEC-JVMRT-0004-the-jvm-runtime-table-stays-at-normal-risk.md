@@ -68,7 +68,7 @@ Chosen option: "Normal risk", because what either fault can do is bounded, both 
 - Good: the two JVM tables of the line that share these faults carry the same class, so a reader who knows one knows the other.
 - Bad: the checks that only Critical risk brings are not made: the independent checks of the record in rounds until two in a row are clean, every review checklist, and a review of each code pull request by the security engineer ([classification.md](../../../process/classification.md#what-each-class-changes)).
 - Bad: no requirement can exclude a fault in the constructor of the table class. Only the tests show that it is absent on the builds they run on.
-- Bad: the class of this work differs from what the class table says for an incorrect response and for a node that is unavailable, so the table cannot be read alone for this work. It is the second departure of this kind on the line.
+- Bad: the class of this work differs from what the class table says for an incorrect response and for a node that is unavailable, so the table cannot be read alone for this work. It is the second recorded departure of this kind on the line.
 
 ## More information
 

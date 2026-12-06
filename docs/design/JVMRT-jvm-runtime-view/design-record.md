@@ -37,7 +37,7 @@ Revision history, one row for each version:
 
 | Version | Date | Change | Decision record |
 |---|---|---|---|
-| 1 | 2026-12-06 | First version | DEC-JVMRT-0001, DEC-JVMRT-0002, DEC-JVMRT-0003 |
+| 1 | 2026-12-06 | First version | DEC-JVMRT-0001, DEC-JVMRT-0002, DEC-JVMRT-0003, DEC-JVMRT-0004 |
 
 Full history in git: [commits of this file](https://github.com/chronitonlabs/chronitondb/commits/chronitondb-sandbox/docs/design/JVMRT-jvm-runtime-view/design-record.md)
 

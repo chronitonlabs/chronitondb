@@ -634,7 +634,8 @@
    "references": [
     "../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0001-start-time-and-uptime-are-read-from-a-new-virtual-table.md",
     "../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0002-the-table-is-named-jvm-runtime.md",
-    "../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0003-the-jvm-runtime-table-has-no-switch.md"
+    "../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0003-the-jvm-runtime-table-has-no-switch.md",
+    "../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0004-the-jvm-runtime-table-stays-at-normal-risk.md"
    ],
    "status": "Draft",
    "title": "#211 Let operators see how long a node has been up from CQL",

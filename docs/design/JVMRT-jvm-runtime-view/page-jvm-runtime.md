@@ -69,7 +69,7 @@ cqlsh> SELECT * FROM system_views.jvm_runtime;
  local | <started_at as cqlsh prints it> | <uptime_millis>
 ```
 
-A tool that follows a rolling restart reads the table on each node before the restart and again after it. A node whose JVM has restarted shows a `started_at` that differs from the one it showed before, and an `uptime_millis` that is smaller than before. Neither check compares the clock of the node with the clock of the tool:
+A tool that follows a rolling restart reads the table on each node before the restart and again after it. A node whose JVM has restarted shows a `started_at` that differs from the one it showed before. That is the check, and it compares no clock of the node with the clock of the tool. `uptime_millis` is no such check: it starts again from zero at a restart, so it is smaller than before only where the old JVM had run longer at the earlier read than the new JVM has run at the later one:
 
 ```
 SELECT started_at, uptime_millis FROM system_views.jvm_runtime;

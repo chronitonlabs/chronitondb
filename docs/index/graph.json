@@ -724,7 +724,7 @@
     "schema:DigitalDocument"
    ],
    "identifier": "docs/reviews/211-let-operators-see-how-long-a-node-has-design.md",
-   "status": "Open",
+   "status": "Closed",
    "title": "design record of #211 Let operators see how long a node has been up from CQL",
    "type": "Review record"
   }

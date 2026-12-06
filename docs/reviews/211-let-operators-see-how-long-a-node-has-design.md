@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: design record of #211 Let operators see how long a node has been up from CQL |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Design record: `docs/design/JVMRT-jvm-runtime-view/design-record.md` |
 | Pull request | #212 |
-| Version reviewed | `1f38ba294d` |
+| Version reviewed | `9287c18dfe` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -52,6 +52,7 @@ Only the project's own automation keeps this record: it is the committed record 
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-06 | `49c20d9cd6` | The whole change | Changes requested | 0 | 2 | 8 | 2 |
 | 2 | 2026-12-06 | `1f38ba294d` | The document lint only | Changes requested | 1 | 0 | 0 | 0 |
+| 3 | 2026-12-06 | `9287c18dfe` | The whole change | Clean | 0 | 0 | 10 | 2 |
 
 ## 2. Anomaly list
 
@@ -72,6 +73,18 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-11 | `Moving back`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:113` at `49c20d9cd6` | The step has no check that it worked, such as the listing run again with no row for the role. | docs | Nit | Fixed in `2179300562` |
 | R1-12 | `4. Prior art reviewed`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:198` at `49c20d9cd6`, to problem 1 of `Where problems could occur`, line 459, with sections 7 and 9 | Line numbers in Apache Cassandra now and in the release 5.0.9 stand with no full citation, so they cannot be opened from the record. One that was sampled holds. | correctness | Nit | Fixed in `3d8efffe3d` |
 | R2-1 | REQ-JVMRT-021 of `Requirements`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:160` at `1f38ba294d`, and line 162 | The document lint fails on the head: REQ-JVMRT-021 is defined at both lines, and each id is defined once. The review read no prose after this. | correctness | Blocker | Fixed in `e012ca2239` |
+| R3-1 | The Risk row of `Design: #211 Let operators see how long a node has been up from CQL`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:30` at `9287c18dfe` | The row opens with a response crash as the worst Bug Category, while the row and DEC-JVMRT-0004 name a wrong value and a node that does not start (PRINCIPLE-069). | correctness | Minor | Fixed in `b694f01304` |
+| R3-2 | The revision history of `Design: #211 Let operators see how long a node has been up from CQL`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:40` at `9287c18dfe` | The row of version 1 names DEC-JVMRT-0001 to DEC-JVMRT-0003 and not DEC-JVMRT-0004, so the generated graph of the documents does not link the record to that decision record. | correctness, docs | Minor | Fixed in `f146a44493` |
+| R3-3 | Item 2 of `Expected cost`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:285` at `9287c18dfe` | The item says that `AbstractQueryPager.fetchPage` runs the read of a page at line 75. The call that runs it, `readQuery.execute`, is one line further down. | correctness | Minor | Fixed in `7467191348` |
+| R3-4 | The Elevation of privilege row of `10. Threat model and security`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:358` at `9287c18dfe` | The row says that the change adds no resource, while the Touches row and section 9 treat the table as a data resource that a grant names. | correctness | Minor | Fixed in `7e6e483b00` |
+| R3-5 | Item 3 of `10. Threat model and security`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:362` at `9287c18dfe`, and `Who may read the table`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:88` at `9287c18dfe` | Both leave out a node whose authorizer requires no authorization, which is the default. There every client reads the table, since `ClientState.ensurePermission` returns before any check. | security | Minor | Fixed in `cb404d094f` |
+| R3-6 | Item 6 of `9. Compatibility`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:339` at `9287c18dfe`, and `Moving back`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:123` at `9287c18dfe` | Moving back says nothing of a prepared statement on the table. A node without the table logs one WARN for each at its start and removes it, in `QueryProcessor.preloadPreparedStatements`. Neither document says so, nor the planned NEWS entry. | compatibility | Minor | Fixed in `2273fb820d` |
+| R3-7 | `Example`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:72` at `9287c18dfe` | The example promises that `uptime_millis` is smaller after a restart, which fails where the earlier read came early in the life of the old JVM. A changed `started_at` is the check. | docs | Minor | Fixed in `d9f412ac9a` |
+| R3-8 | `Nodes without the table`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:119` at `9287c18dfe` | The page says that both refusals are tested on Apache Cassandra 5.0.9, and no planned test sends a `GRANT` to a node of that release. | correctness | Minor | Fixed in `c5f37fde55` |
+| R3-9 | `One statement and its reads`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:84` at `9287c18dfe` | That a read with a page size of 1 is two reads does not hold for a statement with `LIMIT 1`: `SelectStatement.execute` runs such a statement with no pager. | correctness | Minor | Fixed in `5b90edc618` |
+| R3-10 | The rows of REQ-JVMRT-001 and REQ-JVMRT-011 of `Coverage`, `docs/design/JVMRT-jvm-runtime-view/ac-coverage.md:40` at `9287c18dfe`, and line 50 | The rows leave out two tests that section 14 of the record names: `JvmRuntimeRowsTest.testBuildingTheTableMakesNoCallToTheBean` and `JvmGarbageCollectorsTableTest.testSystemViewsListsEveryEarlierTableAndTheView`. | correctness | Minor | Fixed in `cb2663d72b` |
+| R3-11 | `Consequences`, `docs/design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0004-the-jvm-runtime-table-stays-at-normal-risk.md:71` at `9287c18dfe` | The decision record calls its departure from the class table the second of this kind. The garbage collectors table of #172 has the same faults at Normal risk with no recorded departure. | correctness | Nit | Fixed in `551e3f73b6` |
+| R3-12 | `Coverage`, `docs/design/JVMRT-jvm-runtime-view/ac-coverage.md:34` at `9287c18dfe` | The words "by those of REQ-JVMRT-014" name one requirement, so the finding asks for "that of". | docs | Nit | Accepted: "those" stands for the tests of the requirement. The row of REQ-JVMRT-014 names two tests, and the sentence writes "that of" only where a requirement has one test. |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -94,4 +107,6 @@ Round 2 stopped at the failed document lint. No checklist read a file of the cha
 
 ## 5. Exit decision
 
-Open.
+Accept: round 3 on `9287c18dfe` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
+
+Confirmation: the commits after `9287c18dfe` fix R3-1, R3-2, R3-3, R3-4, R3-5, R3-6, R3-7, R3-8, R3-9, R3-10 and R3-11 and close this record.

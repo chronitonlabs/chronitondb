@@ -21,7 +21,7 @@ limitations under the License.
 
 # system_views.jvm_runtime
 
-Skeleton of the reference page `docs/reference/virtual-tables/jvm-runtime.md`. The developer fills each placeholder in angle brackets, takes this paragraph out and moves the file to that path in the code pull request. The page is a reference page: facts only, no steps but the one for moving back, no background. Its two links to the page of the memory pools view are written from this directory, and the developer writes them from that path.
+Skeleton of the reference page `docs/reference/virtual-tables/jvm-runtime.md`. The developer fills each placeholder in angle brackets, takes this paragraph out and moves the file to that path in the code pull request. The page is a reference page: facts only, no steps but the one for moving back, no background. Its links to the page of the memory pools view are written from this directory, and the developer writes them from that path.
 
 The virtual table `system_views.jvm_runtime` shows when the JVM of the node that answers the read started and how long it has run. It has one row. It is read only, and it is present on every node of a release that has it, whatever the node's configuration. It has no setting.
 
@@ -31,6 +31,7 @@ The table holds the values of the moment of the read. They are the values that t
 
 - [Columns](#columns)
 - [Example](#example)
+- [One statement and its reads](#one-statement-and-its-reads)
 - [Who may read the table](#who-may-read-the-table)
 - [When a read fails](#when-a-read-fails)
 - [Nodes without the table](#nodes-without-the-table)
@@ -73,6 +74,12 @@ SELECT started_at, uptime_millis FROM system_views.jvm_runtime;
 ```
 
 Each node shows its own JVM only, and the row does not name the node. A tool sends the read to the node it asks about. A client whose driver picks the node by itself does not know whose row it got. No statement on one node lists the start time of every node.
+
+## One statement and its reads
+
+A read is one run of the code that builds the row. A read of all rows or of the key `local` asks the JVM for both values afresh, and the table keeps nothing from one read to the next. A read of another key asks the JVM nothing.
+
+One statement can be answered from more than one read, for example a statement whose rows a client fetches over more than one page. A page that comes back full does not end a statement, so a read of the table with a page size of 1 is two reads: the page that returns the row, and the page after it, which returns nothing. The table has one row, so such a statement still returns the row once, with the values of the read that returned it. The [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#one-statement-and-its-reads) lists the cases in which one statement is more than one read, which hold for this table too, since both tables answer a read through the same code of Apache Cassandra.
 
 ## Who may read the table
 

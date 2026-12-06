@@ -77,6 +77,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [design record of #112 Warn at startup when the commit log shares a disk with the data directories](../reviews/112-warn-at-startup-when-the-commit-log-design.md) | Closed |  |  |
 | [plan and delivery plan of #161 Let operators see a node's JVM memory pools from CQL](../reviews/161-let-operators-see-a-node-s-jvm-memory-plan.md) | Closed |  |  |
 | [feature spec of #161 Let operators see a node's JVM memory pools from CQL](../reviews/161-let-operators-see-a-node-s-jvm-memory-spec.md) | Closed |  |  |
+| [design record of #211 Let operators see how long a node has been up from CQL](../reviews/211-let-operators-see-how-long-a-node-has-design.md) | Open |  |  |
 
 ## Exceptions to principles
 

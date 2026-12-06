@@ -116,7 +116,7 @@ A node of a release without the table, such as a node of an earlier release of t
 
 A node without the table also refuses a `GRANT` or a `REVOKE` that names it, with `Resource <table system_views.jvm_runtime> doesn't exist`.
 
-What a node without the table answers was read in the code of three commits and one release: ChronitonDB `chronitondb-sandbox` at `8f17d144ac`, its base, Apache Cassandra `cassandra-5.0` at `76550e9314`, Apache Cassandra `cassandra-5.0` at `40eeff3127`, and the release Apache Cassandra 5.0.9. Both refusals are tested on nodes of Apache Cassandra 5.0.9. This page says what such a node answers for that code, and for no other code. An earlier release of the line is cut from another commit, so it is other code, and so is another release of Apache Cassandra.
+What a node without the table answers was read in the code of three commits and one release: ChronitonDB `chronitondb-sandbox` at `8f17d144ac`, its base, Apache Cassandra `cassandra-5.0` at `76550e9314`, Apache Cassandra `cassandra-5.0` at `40eeff3127`, and the release Apache Cassandra 5.0.9. The refusal of a read and the refusal of a `REVOKE` are tested on nodes of Apache Cassandra 5.0.9. The refusal of a `GRANT` is not tested there. This page says what such a node answers for that code, and for no other code. An earlier release of the line is cut from another commit, so it is other code, and so is another release of Apache Cassandra.
 
 ## Moving back
 

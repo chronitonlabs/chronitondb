@@ -136,6 +136,8 @@ Moving back to an earlier release or to Apache Cassandra needs one step for this
    REVOKE ALL PERMISSIONS ON system_views.jvm_runtime FROM <role>;
    ```
 
+3. Run the listing of step 1 again. It shows no row for a role whose permissions were revoked, and no row at all once every grant on the table is revoked.
+
 Once no node has the table, no node accepts a `REVOKE` that names it. A grant on the keyspace `system_views` or on all keyspaces names no table of this feature and needs no step.
 
 **A grant left behind.** A grant that the operator did not revoke stays as a row of the auth tables. On nodes of Apache Cassandra 5.0.9, the release this is tested on, a node without the table still starts, its roles still log in, and a listing of the role's permissions shows the row. This page says that for that release, and for no other code. What such a row does in the code is what the [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#moving-back) says of a grant left behind on that table, for the code that page names. The row is removed by `DROP ROLE` of its role, or by a `REVOKE` on a node that has the table.

@@ -30,7 +30,7 @@ limitations under the License.
 | Risk | Normal: by the label the worst Bug Category is Availability, a response crash, which is a read of the table that fails. The floor of [classification.md](../../process/classification.md#the-floor), which keeps a change to a public interface at Normal risk at least, applies, because the feature adds a virtual table. The class table of that page rates two faults of this feature Critical: a wrong value in the table, and a node that does not start because of the table. Problems 1 and 2 of [Where problems could occur](#where-problems-could-occur) name them with their tests. The issue carries `risk:normal`, and the maintainers confirm the class by merging this record. |
 | Size | Normal: one table class, one hook in a file of Apache Cassandra, names that are kept for the line once shipped, and tests at four levels with three merged tests of the project whose expected list gains one line. |
 | Reach | One area: virtual tables. Fork code in the package `org.chronitondb.virtual`, with one hook in `org.apache.cassandra.db.virtual`. |
-| Touches | public interface (virtual tables), new feature or switch |
+| Touches | public interface (virtual tables), new input or privilege (the key a client supplies in a read of the table, and a table that a grant can name), new feature or switch |
 | Exceptions | PRINCIPLE-003, PRINCIPLE-089 |
 
 Revision history, one row for each version:

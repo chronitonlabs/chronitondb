@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Design record: `docs/design/JVMRT-jvm-runtime-view/design-record.md` |
 | Pull request | #212 |
-| Version reviewed | Not reviewed yet |
+| Version reviewed | `49c20d9cd6` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -49,6 +49,7 @@ Only the project's own automation keeps this record: it is the committed record 
 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-06 | `49c20d9cd6` | The whole change | Changes requested | 0 | 2 | 8 | 2 |
 
 ## 2. Anomaly list
 
@@ -56,6 +57,18 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 | Id | Location | Description | Source | Classification | Disposition |
 |---|---|---|---|---|---|
+| R1-1 | The Risk row of `Design: #211 Let operators see how long a node has been up from CQL`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:30` at `49c20d9cd6` | The row gives a response crash as the worst category and also names a wrong value and a node that does not start, both Critical by PRINCIPLE-069. DEC-JVMEM-0013 kept Normal risk for the memory pools view only. | correctness | Major | Open: the maintainers decide whether this table keeps Normal risk with both faults named, or is raised to Critical risk. |
+| R1-2 | The Touches row of `Design: #211 Let operators see how long a node has been up from CQL`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:33` at `49c20d9cd6` | Section 10 names a new entry point under PRINCIPLE-041 and bounds a key of a client under PRINCIPLE-043, and a grant can name the table. The row leaves out new input or privilege. | security | Major | Fixed in `899be389e8` |
+| R1-3 | REQ-JVMRT-011 of `Requirements`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:140` at `49c20d9cd6` | The requirement says that every earlier table answers a read. The two CIDR tables need the CIDR authorizer, and the named unit tests skip them. Two behaviours stand in one requirement (PRINCIPLE-063). | correctness | Minor | Fixed in `0414e1e86c` |
+| R1-4 | `Expected cost`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:270` at `49c20d9cd6`, the Denial of service row of `10. Threat model and security`, line 336, and `Columns`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:55` at `49c20d9cd6` | A paged read builds the rows again for each page, so that the row is built at most once holds for one page and not for one statement. The page does not say so. | correctness, docs | Minor | Fixed in `361bbeac72` |
+| R1-5 | `8. Observability`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:305` at `49c20d9cd6` | The assessment under PRINCIPLE-036 counts one ERROR entry for each failing request. A statement sent as text is logged twice, in `QueryMessage.execute` and in `ErrorMessage.fromException`. | observability | Minor | Fixed in `3c26d063ff` |
+| R1-6 | Item 1 of `10. Threat model and security`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:339` at `49c20d9cd6` | The cited lines of `Guardrail.enabled` do not show that the guardrail is off by default. The two threshold fields of `Config.java`, both -1, show it. | correctness | Minor | Fixed in `b74bb015c4` |
+| R1-7 | The introduction of `system_views.jvm_runtime`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:28` at `49c20d9cd6` | The skeleton has no BCP 14 paragraph, which the page of the memory pools table carries (PRINCIPLE-059). | docs | Minor | Fixed in `1d156d624c` |
+| R1-8 | `When a read fails`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:87` at `49c20d9cd6` | The failures stand as prose, not as a table of the failure, the client's answer and the log, as the page of the memory pools table has. The statement on the log is simpler than on that page. | docs | Minor | Fixed in `4cabaf77ae` |
+| R1-9 | `Nodes without the table` and the grant left behind of `Moving back`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:115` at `49c20d9cd6` | What a node without the table does is stated with no word on the commits it was read in and the release it is tested on, which the record has and the page of the memory pools table keeps. | docs | Minor | Fixed in `8abd8ee4d6` |
+| R1-10 | `Example`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:66` at `49c20d9cd6` | No planned test runs the two `SELECT` examples of the page on a node, and the page does not say that the sample shows a shape (PRINCIPLE-077). | docs | Minor | Fixed in `94fdf8a1e7` |
+| R1-11 | `Moving back`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:113` at `49c20d9cd6` | The step has no check that it worked, such as the listing run again with no row for the role. | docs | Nit | Fixed in `2179300562` |
+| R1-12 | `4. Prior art reviewed`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:198` at `49c20d9cd6`, to problem 1 of `Where problems could occur`, line 459, with sections 7 and 9 | Line numbers in Apache Cassandra now and in the release 5.0.9 stand with no full citation, so they cannot be opened from the record. One that was sampled holds. | correctness | Nit | Fixed in `3d8efffe3d` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.

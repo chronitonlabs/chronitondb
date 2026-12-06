@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Design record: `docs/design/JVMRT-jvm-runtime-view/design-record.md` |
 | Pull request | #212 |
-| Version reviewed | `49c20d9cd6` |
+| Version reviewed | `1f38ba294d` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -51,6 +51,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-06 | `49c20d9cd6` | The whole change | Changes requested | 0 | 2 | 8 | 2 |
+| 2 | 2026-12-06 | `1f38ba294d` | The document lint only | Changes requested | 1 | 0 | 0 | 0 |
 
 ## 2. Anomaly list
 
@@ -70,6 +71,7 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-10 | `Example`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:66` at `49c20d9cd6` | No planned test runs the two `SELECT` examples of the page on a node, and the page does not say that the sample shows a shape (PRINCIPLE-077). | docs | Minor | Fixed in `94fdf8a1e7` |
 | R1-11 | `Moving back`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:113` at `49c20d9cd6` | The step has no check that it worked, such as the listing run again with no row for the role. | docs | Nit | Fixed in `2179300562` |
 | R1-12 | `4. Prior art reviewed`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:198` at `49c20d9cd6`, to problem 1 of `Where problems could occur`, line 459, with sections 7 and 9 | Line numbers in Apache Cassandra now and in the release 5.0.9 stand with no full citation, so they cannot be opened from the record. One that was sampled holds. | correctness | Nit | Fixed in `3d8efffe3d` |
+| R2-1 | REQ-JVMRT-021 of `Requirements`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:160` at `1f38ba294d`, and line 162 | The document lint fails on the head: REQ-JVMRT-021 is defined at both lines, and each id is defined once. The review read no prose after this. | correctness | Blocker | Fixed in `e012ca2239` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -88,7 +90,7 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 ## 4. Limits
 
-None.
+Round 2 stopped at the failed document lint. No checklist read a file of the change in that round, and the round did not check the dispositions of round 1 or decision D1.
 
 ## 5. Exit decision
 

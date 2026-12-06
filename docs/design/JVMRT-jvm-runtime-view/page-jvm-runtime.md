@@ -93,7 +93,20 @@ The row holds two values of the node's JVM and no user data.
 
 The table catches nothing that a call to the JVM throws while a read builds the row. What was thrown goes to the node's own handling of a failed request, which this table does not change. No case is known in which a JVM makes one of the two calls throw.
 
-The client then gets a server error that names the class and the message of what was thrown, and the node logs it at ERROR. A failed read of this table goes to the same handling of a failed request as a failed read of `system_views.jvm_memory_pools`, and the [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#when-a-read-fails) gives the cases of that handling. A tool that polls the table while a read fails adds ERROR entries to the log while the fault lasts. The entries hold what was thrown and no user data.
+Each failure of a read, for a statement that a client sends, where no cause of what was thrown is an out of memory error:
+
+| Failure | What the client gets | What the node logs |
+|---|---|---|
+| A call to the JVM throws an exception | A server error whose message is the class name and the message of the exception, in the form that Java's `toString` gives | The exception at ERROR, each time with its stack trace: in two log entries for a statement that the client sends as text, as `cqlsh` does, and in one for a prepared statement |
+| A call to the JVM throws an error of the JVM that is no out of memory error | A server error of the same form as for an exception | The error once with its stack trace, at ERROR, or at DEBUG where the address of the client lies in a subnet that the setting `client_error_reporting_exclusions` lists |
+
+Each entry is logged for a request of a client that fails, so a tool that polls the table adds ERROR entries to the log while the fault lasts. The entries hold what was thrown and no user data.
+
+An out of memory error during a read of the table goes to the node's own handling of an out of memory error, as on any request.
+
+A statement that the node refuses is no failed read. [Who may read the table](#who-may-read-the-table) gives the refusals of a statement with no grant and of a write, and [Nodes without the table](#nodes-without-the-table) the refusals of a node that does not have the table.
+
+A failed read of this table goes to the same handling of a failed request as a failed read of `system_views.jvm_memory_pools`, which the [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#when-a-read-fails) gives for that table.
 
 ## Nodes without the table
 

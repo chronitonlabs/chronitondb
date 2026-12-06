@@ -29,7 +29,7 @@ limitations under the License.
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
 | Decision maker | The maintainer who merges the pull request |
-| References | Issue #211. The design record `docs/design/JVMRT-jvm-runtime-view/design-record.md`, its coverage file `docs/design/JVMRT-jvm-runtime-view/ac-coverage.md`, the page skeleton `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md` and the decision records DEC-JVMRT-0001 to DEC-JVMRT-0003 under `docs/design/JVMRT-jvm-runtime-view/decisions/`. |
+| References | Issue #211. The design record `docs/design/JVMRT-jvm-runtime-view/design-record.md`, its coverage file `docs/design/JVMRT-jvm-runtime-view/ac-coverage.md`, the page skeleton `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md` and the decision records DEC-JVMRT-0001 to DEC-JVMRT-0004 under `docs/design/JVMRT-jvm-runtime-view/decisions/`. |
 
 A review record has no version. Its history is the commits of this file.
 
@@ -42,6 +42,7 @@ Only the project's own automation keeps this record: it is the committed record 
 - [1. Rounds](#1-rounds)
 - [2. Anomaly list](#2-anomaly-list)
 - [3. Decisions](#3-decisions)
+  - [D1. Which risk does the JVM runtime table carry](#d1-which-risk-does-the-jvm-runtime-table-carry)
 - [4. Limits](#4-limits)
 - [5. Exit decision](#5-exit-decision)
 
@@ -57,7 +58,7 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 | Id | Location | Description | Source | Classification | Disposition |
 |---|---|---|---|---|---|
-| R1-1 | The Risk row of `Design: #211 Let operators see how long a node has been up from CQL`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:30` at `49c20d9cd6` | The row gives a response crash as the worst category and also names a wrong value and a node that does not start, both Critical by PRINCIPLE-069. DEC-JVMEM-0013 kept Normal risk for the memory pools view only. | correctness | Major | Open: the maintainers decide whether this table keeps Normal risk with both faults named, or is raised to Critical risk. |
+| R1-1 | The Risk row of `Design: #211 Let operators see how long a node has been up from CQL`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:30` at `49c20d9cd6` | The row gives a response crash as the worst category and also names a wrong value and a node that does not start, both Critical by PRINCIPLE-069. DEC-JVMEM-0013 kept Normal risk for the memory pools view only. | correctness | Major | Fixed in `6068eb894b` |
 | R1-2 | The Touches row of `Design: #211 Let operators see how long a node has been up from CQL`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:33` at `49c20d9cd6` | Section 10 names a new entry point under PRINCIPLE-041 and bounds a key of a client under PRINCIPLE-043, and a grant can name the table. The row leaves out new input or privilege. | security | Major | Fixed in `899be389e8` |
 | R1-3 | REQ-JVMRT-011 of `Requirements`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:140` at `49c20d9cd6` | The requirement says that every earlier table answers a read. The two CIDR tables need the CIDR authorizer, and the named unit tests skip them. Two behaviours stand in one requirement (PRINCIPLE-063). | correctness | Minor | Fixed in `0414e1e86c` |
 | R1-4 | `Expected cost`, `docs/design/JVMRT-jvm-runtime-view/design-record.md:270` at `49c20d9cd6`, the Denial of service row of `10. Threat model and security`, line 336, and `Columns`, `docs/design/JVMRT-jvm-runtime-view/page-jvm-runtime.md:55` at `49c20d9cd6` | A paged read builds the rows again for each page, so that the row is built at most once holds for one page and not for one statement. The page does not say so. | correctness, docs | Minor | Fixed in `361bbeac72` |
@@ -77,7 +78,13 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 ## 3. Decisions
 
-No decisions.
+### D1. Which risk does the JVM runtime table carry
+
+- **Raised by:** R1-1.
+- **Options:** A. Keep Normal risk. The Risk row names both faults, each with its test, as a departure from the class table for this table only. B. Raise to Critical risk, as the class table reads for a wrong value and for a node that does not start.
+- **Chosen:** A. Keep Normal risk. The Risk row names both faults, each with its test, as a departure from the class table for this table only.
+- **Reason:** The table stores nothing and sends nothing between nodes, so neither fault can damage data, and both faults are named with the tests that catch them. The class then matches the one decided for the memory pools table, which has the same two faults.
+- **Decided by:** the maintainers, 2026-12-06, `DEC-JVMRT-0004` in `docs/design/JVMRT-jvm-runtime-view/decisions/`.
 
 ## 4. Limits
 

@@ -1,0 +1,117 @@
+---
+title: JVM runtime view
+description: The virtual table system_views.jvm_runtime, its columns, who may read it, what a failed read answers, and the step before moving back.
+---
+<!--
+Copyright 2026 AxonOps Limited
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+# system_views.jvm_runtime
+
+Skeleton of the reference page `docs/reference/virtual-tables/jvm-runtime.md`. The developer fills each placeholder in angle brackets, takes this paragraph out and moves the file to that path in the code pull request. The page is a reference page: facts only, no steps but the one for moving back, no background. Its links are written from that path.
+
+The virtual table `system_views.jvm_runtime` shows when the JVM of the node that answers the read started and how long it has run. It has one row. It is read only, and it is present on every node of a release that has it, whatever the node's configuration. It has no setting.
+
+The table holds the values of the moment of the read. They are the values that the JVM's own MBean `java.lang:type=Runtime` shows over JMX as `StartTime` and `Uptime`, and the uptime is the value that `nodetool info` prints as `Uptime (seconds)`, in milliseconds. A node reports its own JVM only, and sends no message to another node to answer.
+
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in all capitals, as shown here.
+
+## Contents
+
+- [Columns](#columns)
+- [Example](#example)
+- [Who may read the table](#who-may-read-the-table)
+- [When a read fails](#when-a-read-fails)
+- [Nodes without the table](#nodes-without-the-table)
+- [Moving back](#moving-back)
+
+## Columns
+
+| Column | Type | Kind | Meaning |
+|---|---|---|---|
+| `key` | `text` | partition key | The key of the one row, which is `local`. |
+| `started_at` | `timestamp` | regular | The approximate time when the JVM of the node started. |
+| `uptime_millis` | `bigint` | regular | How long the JVM of the node has run, in milliseconds. |
+
+The meanings of the two values are those that the Java SE documentation of `java.lang.management.RuntimeMXBean` gives for `getStartTime` and `getUptime`.
+
+Three things follow from where the values come from:
+
+1. **The start is the start of the JVM.** A node serves requests some time after its JVM starts, so `started_at` lies before the moment the node began to serve requests.
+2. **A restart of the node gives a later `started_at` and a smaller `uptime_millis`.** A restart of gossip on a running node changes neither.
+3. **The two values need not add up to the time of the read.** `started_at` is a time of the node's clock at the start of the JVM. The Java SE documentation does not say that the two values share a clock, so a reader SHOULD NOT take `started_at` plus `uptime_millis` for the time of the read, for example after the node's clock was set while the JVM ran.
+
+A read with a key other than `local` returns no row.
+
+## Example
+
+A sample of a read. The values differ from node to node and from read to read:
+
+```
+cqlsh> SELECT * FROM system_views.jvm_runtime;
+
+ key   | started_at                      | uptime_millis
+-------+---------------------------------+---------------
+ local | <started_at as cqlsh prints it> | <uptime_millis>
+```
+
+A tool that follows a rolling restart reads the table on each node and compares `started_at` with the time at which the restart began:
+
+```
+SELECT started_at, uptime_millis FROM system_views.jvm_runtime;
+```
+
+Each node shows its own JVM only. No statement on one node lists the start time of every node.
+
+## Who may read the table
+
+The table follows the permission check that every table of `system_views` has. A superuser may read it. Another role needs `SELECT` on the table or on the keyspace `system_views`. A grant of `SELECT` on all keyspaces does not let a role read it, since such a grant reaches no table of a system keyspace, and nor does a grant on another table of `system_views`. A statement that writes to the table is refused with `Modification is not supported by table system_views.jvm_runtime`, and `TRUNCATE` with `Truncation is not supported by table system_views.jvm_runtime`.
+
+The row holds two values of the node's JVM and no user data.
+
+## When a read fails
+
+The table catches nothing that a call to the JVM throws while a read builds the row. What was thrown goes to the node's own handling of a failed request, which this table does not change. No case is known in which a JVM makes one of the two calls throw.
+
+A failed read of this table reaches the client and the log as a failed read of `system_views.jvm_memory_pools` does, since both go to the same handling of a failed request. The [page of the memory pools view](jvm-memory-pools.md#when-a-read-fails) gives what the client gets and what the node logs for each kind of failure, and the code it was read in. A tool that polls the table while a read fails adds ERROR entries to the log while the fault lasts. The entries hold what was thrown and no user data.
+
+## Nodes without the table
+
+A node of a release without the table, such as a node of an earlier release or of Apache Cassandra®, refuses a read of it with `table jvm_runtime does not exist`, as it refuses a read of any table it does not have. During a rolling upgrade a client sees the row or the refusal by the node its driver sends the statement to. Until every node has the table, a client that needs it sends the read to a node that has it.
+
+A node without the table also refuses a `GRANT` or a `REVOKE` that names it, with `Resource <table system_views.jvm_runtime> doesn't exist`.
+
+## Moving back
+
+Moving back to an earlier release or to Apache Cassandra needs one step for this table, and only where a grant names it. The table leaves no file, no schema row and no setting behind.
+
+**The step.** Before the last node that has the table moves back, an operator lists the grants that name the table and revokes every permission of each. The operator MUST send both statements as a superuser, to a node that has the table:
+
+1. List the grants of every role on the table:
+
+   ```
+   LIST ALL PERMISSIONS ON system_views.jvm_runtime NORECURSIVE;
+   ```
+
+2. For each role the listing shows, revoke every permission:
+
+   ```
+   REVOKE ALL PERMISSIONS ON system_views.jvm_runtime FROM <role>;
+   ```
+
+Once no node has the table, no node accepts a `REVOKE` that names it. A grant on the keyspace `system_views` or on all keyspaces names no table of this feature and needs no step.
+
+**A grant left behind.** A grant that the operator did not revoke stays as a row of the auth tables. What such a row does on a node without the table is what the [page of the memory pools view](jvm-memory-pools.md#moving-back) says of a grant left behind on that table, for the code that page names. It is removed by `DROP ROLE` of its role, or by a `REVOKE` on a node that has the table.

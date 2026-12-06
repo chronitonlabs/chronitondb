@@ -59,7 +59,7 @@ A read with a key other than `local` returns no row.
 
 ## Example
 
-A sample of a read. The values differ from node to node and from read to read:
+A sample of a read. It shows the shape of the answer: the columns in the order `cqlsh` prints them, and the form of each value. The values differ from node to node and from read to read:
 
 ```
 cqlsh> SELECT * FROM system_views.jvm_runtime;

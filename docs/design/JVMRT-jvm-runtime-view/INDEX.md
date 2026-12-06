@@ -32,3 +32,4 @@ The documents of the feature `JVMRT`: those of this directory, and the design re
 | [DEC-JVMRT-0001](decisions/DEC-JVMRT-0001-start-time-and-uptime-are-read-from-a-new-virtual-table.md) | The start time and the uptime of a node are read from a new virtual table | Accepted | 2026-12-06 | `observability` | None |
 | [DEC-JVMRT-0002](decisions/DEC-JVMRT-0002-the-table-is-named-jvm-runtime.md) | The table is named jvm_runtime, with the columns key, started_at and uptime_millis | Accepted | 2026-12-06 | `observability` | None |
 | [DEC-JVMRT-0003](decisions/DEC-JVMRT-0003-the-jvm-runtime-table-has-no-switch.md) | The jvm_runtime table has no switch and is not held back | Accepted | 2026-12-06 | `observability` | None |
+| [DEC-JVMRT-0004](decisions/DEC-JVMRT-0004-the-jvm-runtime-table-stays-at-normal-risk.md) | The jvm_runtime table stays at Normal risk | Accepted | 2026-12-06 | `observability` | None |

@@ -25,9 +25,9 @@ limitations under the License.
 | Version | 1 |
 | Author | Designer: chronitondb-agent |
 | Approver | The maintainer who merges the pull request |
-| References | Issue #211. Line `chronitondb-sandbox`. Apache base commit `76550e931481e965ae3283d8cf4a59c320d74c55` (Apache Cassandra `cassandra-5.0`). No feature spec and no plan: the one-item path. Decision records [DEC-JVMRT-0001](decisions/DEC-JVMRT-0001-start-time-and-uptime-are-read-from-a-new-virtual-table.md), [DEC-JVMRT-0002](decisions/DEC-JVMRT-0002-the-table-is-named-jvm-runtime.md) and [DEC-JVMRT-0003](decisions/DEC-JVMRT-0003-the-jvm-runtime-table-has-no-switch.md). The coverage file [ac-coverage.md](ac-coverage.md) and the page skeleton [page-jvm-runtime.md](page-jvm-runtime.md). |
+| References | Issue #211. Line `chronitondb-sandbox`. Apache base commit `76550e931481e965ae3283d8cf4a59c320d74c55` (Apache Cassandra `cassandra-5.0`). No feature spec and no plan: the one-item path. Decision records [DEC-JVMRT-0001](decisions/DEC-JVMRT-0001-start-time-and-uptime-are-read-from-a-new-virtual-table.md), [DEC-JVMRT-0002](decisions/DEC-JVMRT-0002-the-table-is-named-jvm-runtime.md), [DEC-JVMRT-0003](decisions/DEC-JVMRT-0003-the-jvm-runtime-table-has-no-switch.md) and [DEC-JVMRT-0004](decisions/DEC-JVMRT-0004-the-jvm-runtime-table-stays-at-normal-risk.md). The coverage file [ac-coverage.md](ac-coverage.md) and the page skeleton [page-jvm-runtime.md](page-jvm-runtime.md). |
 | Areas | observability |
-| Risk | Normal: by the label the worst Bug Category is Availability, a response crash, which is a read of the table that fails. The floor of [classification.md](../../process/classification.md#the-floor), which keeps a change to a public interface at Normal risk at least, applies, because the feature adds a virtual table. The class table of that page rates two faults of this feature Critical: a wrong value in the table, and a node that does not start because of the table. Problems 1 and 2 of [Where problems could occur](#where-problems-could-occur) name them with their tests. The issue carries `risk:normal`, and the maintainers confirm the class by merging this record. |
+| Risk | Normal: by the label the worst Bug Category is Availability, a response crash, which is a read of the table that fails. The floor of [classification.md](../../process/classification.md#the-floor), which keeps a change to a public interface at Normal risk at least, applies, because the feature adds a virtual table. The class table of that page rates two faults of this feature Critical: a wrong value in the table, and a node that does not start because of the table. Problems 1 and 2 of [Where problems could occur](#where-problems-could-occur) name them with their tests. Decision record [DEC-JVMRT-0004](decisions/DEC-JVMRT-0004-the-jvm-runtime-table-stays-at-normal-risk.md) keeps the table at Normal risk with both faults named, as a departure from the class table for this table only. The issue carries `risk:normal`. |
 | Size | Normal: one table class, one hook in a file of Apache Cassandra, names that are kept for the line once shipped, and tests at four levels with three merged tests of the project whose expected list gains one line. |
 | Reach | One area: virtual tables. Fork code in the package `org.chronitondb.virtual`, with one hook in `org.apache.cassandra.db.virtual`. |
 | Touches | public interface (virtual tables), new input or privilege (the key a client supplies in a read of the table, and a table that a grant can name), new feature or switch |
@@ -163,11 +163,12 @@ REQ-JVMRT-021 names a node that went through the startup of the server because t
 
 ## 2. Decisions implemented
 
-The maintainers answered the three visible choices of the change on 2026-12-06. Each answer is a decision record of this feature.
+The maintainers answered the three visible choices of the change and the question of its risk on 2026-12-06. Each answer is a decision record of this feature.
 
 1. [DEC-JVMRT-0001](decisions/DEC-JVMRT-0001-start-time-and-uptime-are-read-from-a-new-virtual-table.md), 2026-12-06: the start time and the uptime are read from a new read only virtual table, both taken from the JVM at each read. A documentation page on the gossip generation was the other option.
 2. [DEC-JVMRT-0002](decisions/DEC-JVMRT-0002-the-table-is-named-jvm-runtime.md), 2026-12-06: the table is `system_views.jvm_runtime`, with the columns `key`, `started_at` and `uptime_millis`.
 3. [DEC-JVMRT-0003](decisions/DEC-JVMRT-0003-the-jvm-runtime-table-has-no-switch.md), 2026-12-06: the table has no switch and is not held back until every node has it.
+4. [DEC-JVMRT-0004](decisions/DEC-JVMRT-0004-the-jvm-runtime-table-stays-at-normal-risk.md), 2026-12-06: the work on the table stays at Normal risk, with the two faults that the class table rates Critical named in the Risk row and in problems 1 and 2, each with its test. Critical risk was the other option.
 
 One record of the whole project binds the change: [DEC-GOV-0001](../../decisions/DEC-GOV-0001-what-stays-as-apache-cassandra-has-it.md), on what stays as Apache Cassandra has it.
 

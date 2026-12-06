@@ -76,6 +76,7 @@ None.
 | [DEC-JVMRT-0001. The start time and the uptime of a node are read from a new virtual table](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0001-start-time-and-uptime-are-read-from-a-new-virtual-table.md) | Decision record | Accepted |  |
 | [DEC-JVMRT-0002. The table is named jvm_runtime, with the columns key, started_at and uptime_millis](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0002-the-table-is-named-jvm-runtime.md) | Decision record | Accepted |  |
 | [DEC-JVMRT-0003. The jvm_runtime table has no switch and is not held back](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0003-the-jvm-runtime-table-has-no-switch.md) | Decision record | Accepted |  |
+| [DEC-JVMRT-0004. The jvm_runtime table stays at Normal risk](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0004-the-jvm-runtime-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
 
 ## `configuration`
 

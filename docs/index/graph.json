@@ -602,6 +602,23 @@
    "type": "Decision record"
   },
   {
+   "@id": "../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0004-the-jvm-runtime-table-stays-at-normal-risk.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability"
+   ],
+   "date": "2026-12-06",
+   "identifier": "DEC-JVMRT-0004",
+   "isPartOf": [
+    "../design/JVMRT-jvm-runtime-view/"
+   ],
+   "status": "Accepted",
+   "title": "The jvm_runtime table stays at Normal risk",
+   "type": "Decision record"
+  },
+  {
    "@id": "../design/JVMRT-jvm-runtime-view/design-record.md",
    "@type": [
     "schema:DigitalDocument"

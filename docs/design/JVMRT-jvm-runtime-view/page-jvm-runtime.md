@@ -108,11 +108,15 @@ A statement that the node refuses is no failed read. [Who may read the table](#w
 
 A failed read of this table goes to the same handling of a failed request as a failed read of `system_views.jvm_memory_pools`, which the [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#when-a-read-fails) gives for that table.
 
+What the node answers and logs was read in the code of two commits: ChronitonDB™ `chronitondb-sandbox` at `8f17d144ac` and its base, Apache Cassandra `cassandra-5.0` at `76550e9314`. Neither commit is a release. This page says what the node answers and logs for the code of those two commits, and for no other code. A release is cut from another commit, so it is other code, and so is another release of Apache Cassandra.
+
 ## Nodes without the table
 
 A node of a release without the table, such as a node of an earlier release of the line or of Apache Cassandra 5.0, refuses a read of it with `table jvm_runtime does not exist`, as it refuses a read of any table it does not have. During a rolling upgrade a client sees the row or the refusal by the node its driver sends the statement to. Until every node has the table, a client that needs it sends the read to a node that has it. The tables that list what a node holds, such as `system_virtual_schema.tables`, differ in the same way: each node lists what it holds.
 
 A node without the table also refuses a `GRANT` or a `REVOKE` that names it, with `Resource <table system_views.jvm_runtime> doesn't exist`.
+
+What a node without the table answers was read in the code of three commits and one release: ChronitonDB `chronitondb-sandbox` at `8f17d144ac`, its base, Apache Cassandra `cassandra-5.0` at `76550e9314`, Apache Cassandra `cassandra-5.0` at `40eeff3127`, and the release Apache Cassandra 5.0.9. Both refusals are tested on nodes of Apache Cassandra 5.0.9. This page says what such a node answers for that code, and for no other code. An earlier release of the line is cut from another commit, so it is other code, and so is another release of Apache Cassandra.
 
 ## Moving back
 
@@ -134,4 +138,4 @@ Moving back to an earlier release or to Apache Cassandra needs one step for this
 
 Once no node has the table, no node accepts a `REVOKE` that names it. A grant on the keyspace `system_views` or on all keyspaces names no table of this feature and needs no step.
 
-**A grant left behind.** A grant that the operator did not revoke stays as a row of the auth tables. A node without the table still starts, its roles still log in, and a listing of the role's permissions shows the row. It is removed by `DROP ROLE` of its role, or by a `REVOKE` on a node that has the table. The [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#moving-back) says more about such a row.
+**A grant left behind.** A grant that the operator did not revoke stays as a row of the auth tables. On nodes of Apache Cassandra 5.0.9, the release this is tested on, a node without the table still starts, its roles still log in, and a listing of the role's permissions shows the row. This page says that for that release, and for no other code. What such a row does in the code is what the [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#moving-back) says of a grant left behind on that table, for the code that page names. The row is removed by `DROP ROLE` of its role, or by a `REVOKE` on a node that has the table.

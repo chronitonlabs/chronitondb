@@ -60,9 +60,8 @@ The [design record](../design-record.md), section 4, says what Apache Cassandra 
 Chosen option: "A new read only virtual table", because it gives both values the issue asks for, as the JVM itself counts them, and it is the least that does so ([PRINCIPLE-054](../../../process/principles.md#principle-054)). The gossip generation is the second at which a node started gossip, not the start of its JVM. It changes when an operator starts gossip again on a running node, so such a node would look restarted. It gives no uptime, so a reader would have to subtract it from a clock of its own.
 
 1. A node MUST show the start time and the uptime of its own JVM in a read only virtual table of the keyspace `system_views`.
-2. The node MUST take both values from its JVM at each read. The table runs no thread, keeps no value between two reads and sends no message to another node.
+2. The node MUST take both values from its JVM at each read that returns the row. The table runs no thread, keeps no value between two reads and sends no message to another node.
 3. Each node answers for itself. The feature adds no way to read the values of another node.
-4. The feature MUST NOT change `nodetool info`, a JMX MBean or a table that Apache Cassandra has.
 
 ### Consequences
 
@@ -71,6 +70,7 @@ Chosen option: "A new read only virtual table", because it gives both values the
 - Bad: the project has one more table to build, test and document, and its name and its column names are kept for the whole line once a release ships them ([PRINCIPLE-082](../../../process/principles.md#principle-082)).
 - Bad: one statement does not list every node. A tool that follows a rolling restart reads the table on each node.
 - Neutral: the gossip generation stays as it is, and an operator can still read it for every node from one node.
+- Neutral: `nodetool info`, JMX and the tables that Apache Cassandra has stay as they are. The tables of Apache Cassandra that list what a node holds show the new table.
 
 ## More information
 

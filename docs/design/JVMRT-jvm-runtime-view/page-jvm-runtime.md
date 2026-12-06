@@ -25,7 +25,7 @@ Skeleton of the reference page `docs/reference/virtual-tables/jvm-runtime.md`. T
 
 The virtual table `system_views.jvm_runtime` shows when the JVM of the node that answers the read started and how long it has run. It has one row. It is read only, and it is present on every node of a release that has it, whatever the node's configuration. It has no setting.
 
-The table holds the values of the moment of the read. They are the values that the JVM's own MBean `java.lang:type=Runtime` shows over JMX as `StartTime` and `Uptime`, and the uptime is the value that `nodetool info` prints as `Uptime (seconds)`, in milliseconds. A node reports its own JVM only, and sends no message to another node to answer.
+The table holds the values of the moment of the read. They are the values that the JVM's own MBean `java.lang:type=Runtime` shows over JMX as `StartTime` and `Uptime`, and the column `uptime_millis` holds in milliseconds the value that `nodetool info` prints in seconds as `Uptime (seconds)`. A node reports its own JVM only, and sends no message to another node to answer.
 
 ## Contents
 
@@ -49,7 +49,7 @@ The meanings of the two values are those that the Java SE documentation of `java
 Three things follow from where the values come from:
 
 1. **The start is the start of the JVM.** A node serves requests some time after its JVM starts, so `started_at` lies before the moment the node began to serve requests.
-2. **A restart of the node gives a later `started_at` and a smaller `uptime_millis`.** A restart of gossip on a running node changes neither.
+2. **A restart of the node gives a new `started_at`, and `uptime_millis` starts again from zero.** The new `started_at` is the start of the new JVM by the node's clock, so it is later than the one before only where that clock was not set back between the two starts. A restart of gossip on a running node changes neither value.
 3. **The two values need not add up to the time of the read.** `started_at` is a time of the node's clock at the start of the JVM. The Java SE documentation does not say that the two values share a clock, so `started_at` plus `uptime_millis` is not promised to be the time of the read, for example after the node's clock was set while the JVM ran.
 
 A read with a key other than `local` returns no row.
@@ -66,17 +66,17 @@ cqlsh> SELECT * FROM system_views.jvm_runtime;
  local | <started_at as cqlsh prints it> | <uptime_millis>
 ```
 
-A tool that follows a rolling restart reads the table on each node and compares `started_at` with the time at which the restart began:
+A tool that follows a rolling restart reads the table on each node before the restart and again after it. A node whose JVM has restarted shows a `started_at` that differs from the one it showed before, and an `uptime_millis` that is smaller than before. Neither check compares the clock of the node with the clock of the tool:
 
 ```
 SELECT started_at, uptime_millis FROM system_views.jvm_runtime;
 ```
 
-Each node shows its own JVM only. No statement on one node lists the start time of every node.
+Each node shows its own JVM only, and the row does not name the node. A tool sends the read to the node it asks about. A client whose driver picks the node by itself does not know whose row it got. No statement on one node lists the start time of every node.
 
 ## Who may read the table
 
-The table follows the permission check that every table of `system_views` has. A superuser may read it. Another role needs `SELECT` on the table or on the keyspace `system_views`. A grant of `SELECT` on all keyspaces does not let a role read it, since such a grant reaches no table of a system keyspace, and nor does a grant on another table of `system_views`. A statement that writes to the table is refused with `Modification is not supported by table system_views.jvm_runtime`, and `TRUNCATE` with `Truncation is not supported by table system_views.jvm_runtime`.
+The table follows the permission check that every table of `system_views` has. A superuser may read it. Another role needs `SELECT` on the table or on the keyspace `system_views`. A grant of `SELECT` on all keyspaces does not let a role read it, since such a grant reaches no table of a system keyspace, and nor does a grant on another table of `system_views`. An `INSERT`, an `UPDATE` or a `DELETE` on the table, sent by a role that may modify it, is refused with `Modification is not supported by table system_views.jvm_runtime`, and `TRUNCATE` with `Truncation is not supported by table system_views.jvm_runtime`. Apache Cassandra® refuses the other forms of a write to a virtual table, such as a conditional write, with texts of its own.
 
 The row holds two values of the node's JVM and no user data.
 
@@ -84,11 +84,11 @@ The row holds two values of the node's JVM and no user data.
 
 The table catches nothing that a call to the JVM throws while a read builds the row. What was thrown goes to the node's own handling of a failed request, which this table does not change. No case is known in which a JVM makes one of the two calls throw.
 
-A failed read of this table reaches the client and the log as a failed read of `system_views.jvm_memory_pools` does, since both go to the same handling of a failed request. The [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#when-a-read-fails) gives what the client gets and what the node logs for each kind of failure, and the code it was read in. A tool that polls the table while a read fails adds ERROR entries to the log while the fault lasts. The entries hold what was thrown and no user data.
+The client then gets a server error that names the class and the message of what was thrown, and the node logs it at ERROR. A failed read of this table goes to the same handling of a failed request as a failed read of `system_views.jvm_memory_pools`, and the [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#when-a-read-fails) gives the cases of that handling. A tool that polls the table while a read fails adds ERROR entries to the log while the fault lasts. The entries hold what was thrown and no user data.
 
 ## Nodes without the table
 
-A node of a release without the table, such as a node of an earlier release or of Apache Cassandra®, refuses a read of it with `table jvm_runtime does not exist`, as it refuses a read of any table it does not have. During a rolling upgrade a client sees the row or the refusal by the node its driver sends the statement to. Until every node has the table, a client that needs it sends the read to a node that has it.
+A node of a release without the table, such as a node of an earlier release of the line or of Apache Cassandra 5.0, refuses a read of it with `table jvm_runtime does not exist`, as it refuses a read of any table it does not have. During a rolling upgrade a client sees the row or the refusal by the node its driver sends the statement to. Until every node has the table, a client that needs it sends the read to a node that has it. The tables that list what a node holds, such as `system_virtual_schema.tables`, differ in the same way: each node lists what it holds.
 
 A node without the table also refuses a `GRANT` or a `REVOKE` that names it, with `Resource <table system_views.jvm_runtime> doesn't exist`.
 
@@ -112,4 +112,4 @@ Moving back to an earlier release or to Apache Cassandra needs one step for this
 
 Once no node has the table, no node accepts a `REVOKE` that names it. A grant on the keyspace `system_views` or on all keyspaces names no table of this feature and needs no step.
 
-**A grant left behind.** A grant that the operator did not revoke stays as a row of the auth tables. What such a row does on a node without the table is what the [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#moving-back) says of a grant left behind on that table, for the code that page names. It is removed by `DROP ROLE` of its role, or by a `REVOKE` on a node that has the table.
+**A grant left behind.** A grant that the operator did not revoke stays as a row of the auth tables. A node without the table still starts, its roles still log in, and a listing of the role's permissions shows the row. It is removed by `DROP ROLE` of its role, or by a `REVOKE` on a node that has the table. The [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#moving-back) says more about such a row.

@@ -27,6 +27,8 @@ The virtual table `system_views.jvm_runtime` shows when the JVM of the node that
 
 The table holds the values of the moment of the read. They are the values that the JVM's own MBean `java.lang:type=Runtime` shows over JMX as `StartTime` and `Uptime`, and the column `uptime_millis` holds in milliseconds the value that `nodetool info` prints in seconds as `Uptime (seconds)`. A node reports its own JVM only, and sends no message to another node to answer.
 
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in all capitals, as shown here.
+
 ## Contents
 
 - [Columns](#columns)
@@ -79,11 +81,11 @@ Each node shows its own JVM only, and the row does not name the node. A tool sen
 
 A read is one run of the code that builds the row. A read of all rows or of the key `local` asks the JVM for both values afresh, and the table keeps nothing from one read to the next. A read of another key asks the JVM nothing.
 
-One statement can be answered from more than one read, for example a statement whose rows a client fetches over more than one page. A page that comes back full does not end a statement, so a read of the table with a page size of 1 is two reads: the page that returns the row, and the page after it, which returns nothing. The table has one row, so such a statement still returns the row once, with the values of the read that returned it. The [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#one-statement-and-its-reads) lists the cases in which one statement is more than one read, which hold for this table too, since both tables answer a read through the same code of Apache Cassandra.
+One statement can be answered from more than one read, for example a statement whose rows a client fetches over more than one page. A page that comes back full does not end a statement, so a read of the table with a page size of 1 is two reads: the page that returns the row, and the page after it, which returns nothing. The table has one row, so such a statement still returns the row once, with the values of the read that returned it. The [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#one-statement-and-its-reads) lists the cases in which one statement is more than one read, which hold for this table too, since both tables answer a read through the same code of Apache Cassandra®.
 
 ## Who may read the table
 
-The table follows the permission check that every table of `system_views` has. A superuser may read it. Another role needs `SELECT` on the table or on the keyspace `system_views`. A grant of `SELECT` on all keyspaces does not let a role read it, since such a grant reaches no table of a system keyspace, and nor does a grant on another table of `system_views`. An `INSERT`, an `UPDATE` or a `DELETE` on the table, sent by a role that may modify it, is refused with `Modification is not supported by table system_views.jvm_runtime`, and `TRUNCATE` with `Truncation is not supported by table system_views.jvm_runtime`. Apache Cassandra® refuses the other forms of a write to a virtual table, such as a conditional write, with texts of its own.
+The table follows the permission check that every table of `system_views` has. A superuser may read it. Another role needs `SELECT` on the table or on the keyspace `system_views`. A grant of `SELECT` on all keyspaces does not let a role read it, since such a grant reaches no table of a system keyspace, and nor does a grant on another table of `system_views`. An `INSERT`, an `UPDATE` or a `DELETE` on the table, sent by a role that may modify it, is refused with `Modification is not supported by table system_views.jvm_runtime`, and `TRUNCATE` with `Truncation is not supported by table system_views.jvm_runtime`. Apache Cassandra refuses the other forms of a write to a virtual table, such as a conditional write, with texts of its own.
 
 The row holds two values of the node's JVM and no user data.
 
@@ -103,7 +105,7 @@ A node without the table also refuses a `GRANT` or a `REVOKE` that names it, wit
 
 Moving back to an earlier release or to Apache Cassandra needs one step for this table, and only where a grant names it. The table leaves no file, no schema row and no setting behind.
 
-**The step.** Before the last node that has the table moves back, an operator lists the grants that name the table and revokes every permission of each. The operator sends both statements as a superuser, to a node that has the table:
+**The step.** Before the last node that has the table moves back, an operator lists the grants that name the table and revokes every permission of each. The operator MUST send both statements as a superuser, to a node that has the table:
 
 1. List the grants of every role on the table:
 

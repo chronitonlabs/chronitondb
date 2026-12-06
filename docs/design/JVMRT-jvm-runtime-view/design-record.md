@@ -235,6 +235,7 @@ Details of form that this item settled because Apache Cassandra's convention or 
 4. The example on the reference page shows the columns in the order `cqlsh` prints them, the partition key first and then the other columns by name.
 5. The reference page points to the page of the memory pools table for what holds for both tables alike: what the node answers and logs for a failed read, and what a grant left behind does.
 6. The title of the delta entry, `JVM runtime view in system_views`, after the entries of the two JVM tables.
+7. The reference page carries the paragraph on the key words of BCP 14 and writes the step for moving back with MUST, as the pages of the two JVM tables do.
 
 ## 6. Quality requirements
 

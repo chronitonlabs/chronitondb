@@ -78,12 +78,18 @@ None.
 | [DEC-JVMRT-0002. The table is named jvm_runtime, with the columns key, started_at and uptime_millis](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0002-the-table-is-named-jvm-runtime.md) | Decision record | Accepted |  |
 | [DEC-JVMRT-0003. The jvm_runtime table has no switch and is not held back](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0003-the-jvm-runtime-table-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-JVMRT-0004. The jvm_runtime table stays at Normal risk](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0004-the-jvm-runtime-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
+| [DEC-STCHK-0001. The startup checks table lists the checks an operator can switch, each with the state it acts on](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0001-the-startup-checks-table-lists-the-checks-an-operator-can-switch.md) | Decision record | Accepted |  |
+| [DEC-STCHK-0002. The startup checks table has no switch and is not held back](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0002-the-startup-checks-table-has-no-switch.md) | Decision record | Accepted |  |
+| [DEC-STCHK-0003. The startup checks table stays at Normal risk](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0003-the-startup-checks-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
 
 ## `configuration`
 
 | Document | Kind | Status | Version |
 |---|---|---|---|
 | [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Design record | Draft | 1 |
+| [DEC-STCHK-0001. The startup checks table lists the checks an operator can switch, each with the state it acts on](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0001-the-startup-checks-table-lists-the-checks-an-operator-can-switch.md) | Decision record | Accepted |  |
+| [DEC-STCHK-0002. The startup checks table has no switch and is not held back](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0002-the-startup-checks-table-has-no-switch.md) | Decision record | Accepted |  |
+| [DEC-STCHK-0003. The startup checks table stays at Normal risk](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0003-the-startup-checks-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
 
 ## `tools`
 

@@ -27,4 +27,8 @@ The documents of the feature `STCHK`: those of this directory, and the design re
 
 ## Decision records
 
-None.
+| Id | Decision | Status | Date | Areas | Supersedes |
+|---|---|---|---|---|---|
+| [DEC-STCHK-0001](decisions/DEC-STCHK-0001-the-startup-checks-table-lists-the-checks-an-operator-can-switch.md) | The startup checks table lists the checks an operator can switch, each with the state it acts on | Accepted | 2026-12-07 | `observability`, `configuration` | None |
+| [DEC-STCHK-0002](decisions/DEC-STCHK-0002-the-startup-checks-table-has-no-switch.md) | The startup checks table has no switch and is not held back | Accepted | 2026-12-07 | `observability`, `configuration` | None |
+| [DEC-STCHK-0003](decisions/DEC-STCHK-0003-the-startup-checks-table-stays-at-normal-risk.md) | The startup checks table stays at Normal risk | Accepted | 2026-12-07 | `observability`, `configuration` | None |

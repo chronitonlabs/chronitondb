@@ -650,6 +650,60 @@
    "identifier": "STCHK"
   },
   {
+   "@id": "../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0001-the-startup-checks-table-lists-the-checks-an-operator-can-switch.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#configuration",
+    "../process/areas.md#observability"
+   ],
+   "date": "2026-12-07",
+   "identifier": "DEC-STCHK-0001",
+   "isPartOf": [
+    "../design/STCHK-startup-checks-view/"
+   ],
+   "status": "Accepted",
+   "title": "The startup checks table lists the checks an operator can switch, each with the state it acts on",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0002-the-startup-checks-table-has-no-switch.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#configuration",
+    "../process/areas.md#observability"
+   ],
+   "date": "2026-12-07",
+   "identifier": "DEC-STCHK-0002",
+   "isPartOf": [
+    "../design/STCHK-startup-checks-view/"
+   ],
+   "status": "Accepted",
+   "title": "The startup checks table has no switch and is not held back",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0003-the-startup-checks-table-stays-at-normal-risk.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#configuration",
+    "../process/areas.md#observability"
+   ],
+   "date": "2026-12-07",
+   "identifier": "DEC-STCHK-0003",
+   "isPartOf": [
+    "../design/STCHK-startup-checks-view/"
+   ],
+   "status": "Accepted",
+   "title": "The startup checks table stays at Normal risk",
+   "type": "Decision record"
+  },
+  {
    "@id": "../design/STCHK-startup-checks-view/design-record.md",
    "@type": [
     "schema:DigitalDocument"
@@ -663,6 +717,11 @@
     "../design/STCHK-startup-checks-view/"
    ],
    "line": "chronitondb-sandbox",
+   "references": [
+    "../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0001-the-startup-checks-table-lists-the-checks-an-operator-can-switch.md",
+    "../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0002-the-startup-checks-table-has-no-switch.md",
+    "../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0003-the-startup-checks-table-stays-at-normal-risk.md"
+   ],
    "status": "Draft",
    "title": "#217 Let operators see which startup checks are enabled from CQL",
    "type": "Design record",

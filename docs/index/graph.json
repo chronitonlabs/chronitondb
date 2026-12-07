@@ -640,7 +640,7 @@
    "status": "Draft",
    "title": "#211 Let operators see how long a node has been up from CQL",
    "type": "Design record",
-   "version": "1"
+   "version": "2"
   },
   {
    "@id": "../design/VER-release-version/",

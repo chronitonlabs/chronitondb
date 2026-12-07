@@ -23,7 +23,7 @@ The documents of the feature `JVMRT`: those of this directory, and the design re
 
 | Document | Kind | Status | Version | Areas |
 |---|---|---|---|---|
-| [#211 Let operators see how long a node has been up from CQL](design-record.md) | Design record | Draft | 1 | `observability` |
+| [#211 Let operators see how long a node has been up from CQL](design-record.md) | Design record | Draft | 2 | `observability` |
 
 ## Decision records
 

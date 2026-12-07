@@ -21,7 +21,7 @@ limitations under the License.
 
 # system_views.jvm_runtime
 
-Skeleton of the reference page `docs/reference/virtual-tables/jvm-runtime.md`. The developer fills each placeholder in angle brackets, takes this paragraph out and moves the file to that path in the code pull request. The page is a reference page: facts only, no steps but the one for moving back, no background. Its links to the page of the memory pools view are written from this directory, and the developer writes them from that path.
+Skeleton of the reference page `docs/reference/virtual-tables/jvm-runtime.md`. The developer writes that page from this skeleton in the code pull request, as a new file at that path: the page fills each placeholder in angle brackets and leaves this paragraph out. The skeleton stays next to the design record and changes only with that record. The page is a reference page: facts only, no steps but the one for moving back, no background. Its links to the page of the memory pools view are written from this directory, and the developer writes them from that path.
 
 The virtual table `system_views.jvm_runtime` shows when the JVM of the node that answers the read started and how long it has run. It has one row. It is read only, and it is present on every node of a release that has it, whatever the node's configuration. It has no setting.
 
@@ -57,6 +57,8 @@ Three things follow from where the values come from:
 
 A read with a key other than `local` returns no row.
 
+A statement can carry a condition on any column of the table, with no `ALLOW FILTERING`. It returns the row only where the row meets every condition: `SELECT * FROM system_views.jvm_runtime WHERE uptime_millis < 0` returns no row.
+
 ## Example
 
 A sample of a read. It shows the shape of the answer: the columns in the order `cqlsh` prints them, and the form of each value. The values differ from node to node and from read to read:
@@ -79,7 +81,7 @@ Each node shows its own JVM only, and the row does not name the node. A tool sen
 
 ## One statement and its reads
 
-A read is one run of the code that builds the row. A read of all rows or of the key `local` asks the JVM for both values afresh, and the table keeps nothing from one read to the next. A read of another key asks the JVM nothing.
+A read is one run of the code that builds the row. A read of all rows or of the key `local` asks the JVM for both values afresh, and the table keeps nothing from one read to the next. It asks once for each value, also where a condition of the statement then leaves the row out. A read of another key asks the JVM nothing.
 
 One statement can be answered from more than one read, for example a statement whose rows a client fetches over more than one page. A page that comes back full does not end a statement, so `SELECT * FROM system_views.jvm_runtime`, a statement with no `LIMIT`, is two reads where a client fetches it with a page size of 1: the page that returns the row, and the page after it, which returns nothing. The table has one row, so such a statement still returns the row once, with the values of the read that returned it. The [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#one-statement-and-its-reads) lists the cases in which one statement is more than one read, which hold for this table too, since both tables answer a read through the same code of Apache Cassandra®.
 
@@ -141,5 +143,7 @@ Moving back to an earlier release or to Apache Cassandra needs one step for this
 Once no node has the table, no node accepts a `REVOKE` that names it. A grant on the keyspace `system_views` or on all keyspaces names no table of this feature and needs no step.
 
 **A grant left behind.** A grant that the operator did not revoke stays as a row of the auth tables. On nodes of Apache Cassandra 5.0.9, the release this is tested on, a node without the table still starts, its roles still log in, and a listing of the role's permissions shows the row. This page says that for that release, and for no other code. What such a row does in the code is what the [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#moving-back) says of a grant left behind on that table, for the code that page names. The row is removed by `DROP ROLE` of its role, or by a `REVOKE` on a node that has the table.
+
+**A node whose authorizer keeps no grants.** The step cannot be taken on a node whose authorizer is `AllowAllAuthorizer`, which is the default. Such a node refuses the listing of step 1, with `LIST PERMISSIONS operation is not supported by AllowAllAuthorizer` for a client that is logged in, and it makes no grant and revokes none. A grant on the table is in the auth tables of such a cluster only where it was made while the nodes ran an authorizer that keeps grants, such as `CassandraAuthorizer`, and their authorizer was changed afterwards. That grant has no effect while `AllowAllAuthorizer` is set, and `DROP ROLE` of its role does not remove it there. It is in effect again once the nodes run the earlier authorizer again. An operator who wants it gone takes the step while a node that has the table runs that authorizer. This was read in the code of two commits: ChronitonDB `chronitondb-sandbox` at `8f17d144ac` and its base, Apache Cassandra `cassandra-5.0` at `76550e9314`. It is not tested. This page says it for that code, and for no other code.
 
 **A prepared statement on the table.** It needs no step. A node keeps the statements that clients prepared on it and prepares each again when it starts. A node without the table cannot prepare a statement on the table again: at its start it logs one WARN for each such statement that it reaches, which starts with `Prepared statement recreation error, removing statement` and holds the text of the statement, and it keeps that statement no longer. It does not reach every statement in one case: it stops early, with one WARN that starts with `Detected prepared statement cache filling up during preload`, once the statements it has prepared again are together larger than 1.1 times the size of its prepared statement cache. A statement on the table that it has not reached by then gets no WARN at that start, and the node still keeps it. This was read in the code of three commits and one release: ChronitonDB `chronitondb-sandbox` at `8f17d144ac`, its base, Apache Cassandra `cassandra-5.0` at `76550e9314`, Apache Cassandra `cassandra-5.0` at `40eeff3127`, and the release Apache Cassandra 5.0.9. It is not tested. This page says it for that code, and for no other code.

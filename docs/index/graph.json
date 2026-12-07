@@ -820,6 +820,16 @@
    "status": "Closed",
    "title": "design record of #211 Let operators see how long a node has been up from CQL",
    "type": "Review record"
+  },
+  {
+   "@id": "../reviews/217-let-operators-see-which-startup-checks-design.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/reviews/217-let-operators-see-which-startup-checks-design.md",
+   "status": "Open",
+   "title": "design record of #217 Let operators see which startup checks are enabled from CQL",
+   "type": "Review record"
   }
  ],
  "@id": "graph.json",

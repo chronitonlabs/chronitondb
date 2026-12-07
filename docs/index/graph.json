@@ -719,6 +719,16 @@
    "type": "Review record"
   },
   {
+   "@id": "../reviews/211-let-operators-see-how-long-a-node-has-design-change-1.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/reviews/211-let-operators-see-how-long-a-node-has-design-change-1.md",
+   "status": "Open",
+   "title": "change 1 to the design record of #211 Let operators see how long a node has been up from CQL",
+   "type": "Review record"
+  },
+  {
    "@id": "../reviews/211-let-operators-see-how-long-a-node-has-design.md",
    "@type": [
     "schema:DigitalDocument"

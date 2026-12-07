@@ -46,13 +46,13 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 Three things follow from what `enabled` means:
 
-1. **It is the state the node acts on, not the value of the file.** A system property that replaces the value of the file is counted, and so is the default of a check that the file does not name. The row `startup_checks` of `system_views.settings` shows what the file names and nothing else, so the two can differ.
-2. **It says that the check makes its test, not what the test found.** A check that is enabled and finds a fault stops the start of the node, so a node that answers a read has passed every enabled check that can stop a start.
+1. **It is the state the node acts on, not the value of the file.** A system property that replaces the value of the file is counted, and so is the default of a check that the file does not name. The row `startup_checks` of `system_views.settings` shows an entry only for a check that the file names, and no system property changes it, so the two can differ.
+2. **It says that the check makes its test, not what the test found.** A check that is enabled and finds a fault stops the start of the node, so a node that answers a read has passed every enabled check that can stop a start. The data centre check and the rack check compare only where the node has stored a value, so a node that starts for the first time passes both.
 3. **It is worked out at each read.** The table keeps nothing between two reads. Nothing an operator can do on a running node changes what a check acted on, so a read shows the state of the last start of the node.
 
 ## Rows
 
-The table has one row for each check that an operator can switch. A read with a key that is the name of no row returns no row.
+The table has one row for each check that an operator can switch. A read with a key that is the name of no row returns no row. Apache Cassandra® refuses the empty text as a key with `Key may not be empty`, as it does for every table.
 
 | `name` | The check | How `enabled` comes about |
 |---|---|---|
@@ -72,7 +72,7 @@ A node makes these checks at every start, and no setting turns one off. They hav
 1. The check for the Linux kernel bug 1057843 on the paths that the node writes with direct I/O.
 2. The check that the jemalloc library is loaded.
 3. The check that the native library of lz4 loads.
-4. The check that the clock of the system shows a date after the first release of Apache Cassandra®.
+4. The check that the clock of the system shows a date after the first release of Apache Cassandra.
 5. The check of the JMX ports.
 6. The check for a deprecated JMX property.
 7. The check of the JVM and of its options.
@@ -145,9 +145,9 @@ A statement that the node refuses is no failed read. [Who may read the table](#w
 
 ## Nodes without the table
 
-A node of a release without the table, such as a node of an earlier release of the line or of Apache Cassandra 5.0, refuses a read of it with `table startup_checks does not exist`, as it refuses a read of any table it does not have. During a rolling upgrade a client sees the rows or the refusal by the node its driver sends the statement to. Until every node has the table, a client that needs it sends the read to a node that has it. The tables that list what a node holds, such as `system_virtual_schema.tables`, differ in the same way: each node lists what it holds.
+A node of a release without the table refuses a read of it, as it refuses a read of any table it does not have. A node of Apache Cassandra 5.0.9 refuses it with `table startup_checks does not exist`. During a rolling upgrade a client sees the rows or the refusal by the node its driver sends the statement to. Until every node has the table, a client that needs it sends the read to a node that has it. The tables that list what a node holds, such as `system_virtual_schema.tables`, differ in the same way: each node lists what it holds.
 
-A node without the table also refuses a `GRANT` or a `REVOKE` that names it, with `Resource <table system_views.startup_checks> doesn't exist`.
+A node without the table also refuses a `GRANT` or a `REVOKE` that names it. A node of Apache Cassandra 5.0.9 refuses a `REVOKE` with `Resource <table system_views.startup_checks> doesn't exist`.
 
 What a node without the table answers was read in the code of three commits and one release: ChronitonDB `chronitondb-sandbox` at `b2a7c9e5d5`, its base, Apache Cassandra `cassandra-5.0` at `76550e9314`, Apache Cassandra `cassandra-5.0` at `8b14f118b1`, and the release Apache Cassandra 5.0.9. The refusal of a read and the refusal of a `REVOKE` are tested on nodes of Apache Cassandra 5.0.9. The refusal of a `GRANT` is not tested there. This page says what such a node answers for that code, and for no other code. An earlier release of the line is cut from another commit, so it is other code, and so is another release of Apache Cassandra.
 
@@ -175,4 +175,4 @@ Once no node has the table, no node accepts a `REVOKE` that names it. A grant on
 
 **A grant left behind.** A grant that the operator did not revoke stays as a row of the auth tables. On nodes of Apache Cassandra 5.0.9, the release this is tested on, a node without the table still starts, its roles still log in, and a listing of the role's permissions shows the row. This page says that for that release, and for no other code. What such a row does in the code is what the [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#moving-back) says of a grant left behind on that table, for the code that page names. The row is removed by `DROP ROLE` of its role, or by a `REVOKE` on a node that has the table.
 
-**A prepared statement on the table.** It needs no step. A node keeps the statements that clients prepared on it and prepares each again when it starts. A node without the table cannot prepare a statement on the table again: at its start it logs one WARN for each such statement that it reaches, which starts with `Prepared statement recreation error, removing statement` and holds the text of the statement, and it keeps that statement no longer. It does not reach every statement in one case: it stops early, with one WARN that starts with `Detected prepared statement cache filling up during preload`, once the statements it has prepared again are together larger than a share of its prepared statement cache. A statement on the table that it has not reached by then gets no WARN at that start, and the node still keeps it. This was read in the code of ChronitonDB `chronitondb-sandbox` at `b2a7c9e5d5` and of its base, Apache Cassandra `cassandra-5.0` at `76550e9314`. It is not tested. This page says it for that code, and for no other code.
+**A prepared statement on the table.** It needs no step. A node keeps the statements that clients prepared on it and prepares each again when it starts. A node without the table cannot prepare a statement on the table again: at its start a node of Apache Cassandra 5.0.9 logs one WARN for each such statement that it reaches, which starts with `Prepared statement recreation error, removing statement` and holds the text of the statement, and it keeps that statement no longer. It does not reach every statement in one case: it stops early, with one WARN that starts with `Detected prepared statement cache filling up during preload`, once the statements it has prepared again are together larger than a share of its prepared statement cache. A statement on the table that it has not reached by then gets no WARN at that start, and the node still keeps it. The WARN and the removal are tested on nodes of Apache Cassandra 5.0.9. The early stop was read in the code of ChronitonDB `chronitondb-sandbox` at `b2a7c9e5d5` and of its base, Apache Cassandra `cassandra-5.0` at `76550e9314`, and is not tested. This page says it for that code, and for no other code.

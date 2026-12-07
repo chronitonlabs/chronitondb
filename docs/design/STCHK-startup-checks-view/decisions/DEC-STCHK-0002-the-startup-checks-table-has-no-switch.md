@@ -64,7 +64,7 @@ Chosen option: "No switch", as an exception to [PRINCIPLE-003](../../../process/
 Both principles apply to the table as they are written. This record does not read them as leaving a virtual table out. It departs from them for this table.
 
 1. The table is present on every node that runs a release with the feature, from startup.
-2. The feature adds no setting, no command and no other switch for the table.
+2. The feature adds no setting, no system property, no command, no JMX MBean and no other switch for the table.
 3. The exception is for this table only. It changes no principle, and another definition in a keyspace that Apache Cassandra defines in code is decided by its own record.
 4. The design record of the item that adds the table names PRINCIPLE-003 and PRINCIPLE-089 in the `Exceptions` row of its document control table and states the exception with its reason. The maintainers decide it by merging that record.
 

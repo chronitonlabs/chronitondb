@@ -827,7 +827,7 @@
     "schema:DigitalDocument"
    ],
    "identifier": "docs/reviews/217-let-operators-see-which-startup-checks-design.md",
-   "status": "Open",
+   "status": "Closed",
    "title": "design record of #217 Let operators see which startup checks are enabled from CQL",
    "type": "Review record"
   }

@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: design record of #217 Let operators see which startup checks are enabled from CQL |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Design record: `docs/design/STCHK-startup-checks-view/design-record.md` |
 | Pull request | #218 |
-| Version reviewed | `d588ec8d4f` |
+| Version reviewed | `ce86812e3f` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -51,6 +51,7 @@ Only the project's own automation keeps this record: it is the committed record 
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-07 | `700b2e25aa` | The whole change | Changes requested | 0 | 2 | 12 | 3 |
 | 2 | 2026-12-07 | `d588ec8d4f` | The changes since `700b2e25aa` | Changes requested | 0 | 1 | 5 | 1 |
+| 3 | 2026-12-07 | `ce86812e3f` | The changes since `d588ec8d4f` | Clean | 0 | 0 | 1 | 1 |
 
 ## 2. Anomaly list
 
@@ -82,6 +83,8 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R2-5 | Item 2 of `13. Documentation`, `docs/design/STCHK-startup-checks-view/design-record.md:448` at `d588ec8d4f` | The NEWS entry names the step but not that it is sent as a superuser to a node that has the table. REQ-STCHK-025 and REQ-STCHK-031 bind the page only. | docs | Minor | Fixed in `7c6ccad9fd` and `569600dde8` |
 | R2-6 | `A grant left behind` in the section `Moving back`, `docs/design/STCHK-startup-checks-view/page-startup-checks.md:182` at `d588ec8d4f` | That a grant left behind applies again once a node has the table has no requirement, page test or NEWS line, and item 6 of section 9 of the record does not say so. | security | Minor | Fixed in `a985f50403` |
 | R2-7 | Item 6 of `9. Compatibility`, `docs/design/STCHK-startup-checks-view/design-record.md:408` at `d588ec8d4f` | The claims on Apache Cassandra 5.0.9 for `SystemKeyspace.loadPreparedStatements`, `CassandraAuthorizer.java`, `ExecuteMessage.java` and `SelectStatement.java`, also in item 4, give no symbol, path and line at `b5f2a54210d5`. They hold. | correctness, compatibility | Nit | Fixed in `8eaa6b16ed` |
+| R3-1 | Item 4 of `9. Compatibility`, `docs/design/STCHK-startup-checks-view/design-record.md:414` at `ce86812e3f`, and item 6 of `9. Compatibility`, `docs/design/STCHK-startup-checks-view/design-record.md:416` at `ce86812e3f` | Says `QueryProcessor.java` was not read in Apache Cassandra now, yet item 6 cites `QueryProcessor.preloadPreparedStatements` at `8b14f118b152`. The unread methods, `prepare` and `processStatement`, are to be named, as the page does. | correctness | Minor | Fixed in `5af9581168` |
+| R3-2 | Item 6 of `9. Compatibility`, `docs/design/STCHK-startup-checks-view/design-record.md:416` at `ce86812e3f` | One sentence names the reference page twice: "The reference page says both, and the reference page and NEWS ... say". It is to be joined into one plain sentence. | docs | Nit | Fixed in `1129891b1c` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -98,4 +101,6 @@ None.
 
 ## 5. Exit decision
 
-Open.
+Accept: round 3 on `ce86812e3f` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
+
+Confirmation: the commits after `ce86812e3f` fix R3-1 and R3-2 and close this record.

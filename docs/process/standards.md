@@ -35,7 +35,7 @@ ChronitonDB uses published standards in place of house rules wherever one fits. 
 
 **EARS (Easy Approach to Requirements Syntax).** Every requirement uses one of five shapes: ubiquitous, event driven (When), state driven (While), optional feature (Where) and unwanted behaviour (If, then). A requirement that fits none of them is rewritten until it fits one.
 
-**BCP 14 (RFC 2119 and RFC 8174).** Normative text uses the BCP 14 key words in capitals. Each requirement carries exactly one key word. Explanations and examples use plain prose.
+**BCP 14 (RFC 2119 and RFC 8174).** Normative text uses the BCP 14 key words in capitals. Each requirement carries exactly one key word. Explanations and examples use plain prose. In a design record or a fix record, and in the other pages of its design directory, every key word that requires something, `MUST`, `SHALL`, `SHOULD`, `REQUIRED` or `RECOMMENDED`, with `NOT` or without, belongs to a requirement of the record that has its row in the coverage file `ac-coverage.md` and a test. The key word stands on that requirement's own line, or on a line that names the requirement by its id, as the prerequisite of a reference page does. The fixed text a record copies from its template, and a key word that is only named, in quotes or in code, state no requirement.
 
 **ISO/IEC/IEEE 42010 and arc42 (architecture description).** The architecture section of a feature spec follows arc42 headings in short form, which give a 42010 conforming description: context and scope, building blocks, runtime behaviour, deployment, cross cutting concepts and decisions. See [templates/feature-spec.md](templates/feature-spec.md).
 

@@ -45,6 +45,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 |---|---|---|---|
 | [#112 Warn at startup when the commit log shares a disk with the data directories](../design/CLD-commitlog-disk-check/design-record.md) | Draft | 1 |  |
 | [#211 Let operators see how long a node has been up from CQL](../design/JVMRT-jvm-runtime-view/design-record.md) | Draft | 1 | `observability` |
+| [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Draft | 1 | `observability`, `configuration` |
 | [#67 Let operators see a node's ChronitonDB version from nodetool](../design/VER-release-version/design-record.md) | Draft | 1 |  |
 
 ## Short record

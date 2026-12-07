@@ -57,6 +57,7 @@ None.
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/plan.md) | Plan | Draft | 1 |
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/delivery-plan.md) | Delivery plan | Draft | 1 |
 | [#211 Let operators see how long a node has been up from CQL](../design/JVMRT-jvm-runtime-view/design-record.md) | Design record | Draft | 1 |
+| [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Design record | Draft | 1 |
 | [#161 Let operators see a node's JVM memory pools from CQL](../design/161-let-operators-see-a-node-s-jvm-memory/short-record.md) | Short record | Draft | 1 |
 | [#172 Let operators see a node's JVM garbage collectors from CQL](../design/172-let-operators-see-a-node-s-jvm-garbage/short-record.md) | Short record | Draft | 1 |
 | [#176 Bring the tests of the JVM memory pools and garbage collectors views up to the test depth rules](../design/176-bring-the-tests-of-the-jvm-memory-pools/short-record.md) | Short record | Draft | 1 |
@@ -80,7 +81,9 @@ None.
 
 ## `configuration`
 
-None.
+| Document | Kind | Status | Version |
+|---|---|---|---|
+| [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Design record | Draft | 1 |
 
 ## `tools`
 

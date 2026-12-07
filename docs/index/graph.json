@@ -643,6 +643,32 @@
    "version": "1"
   },
   {
+   "@id": "../design/STCHK-startup-checks-view/",
+   "@type": [
+    "Feature"
+   ],
+   "identifier": "STCHK"
+  },
+  {
+   "@id": "../design/STCHK-startup-checks-view/design-record.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#configuration",
+    "../process/areas.md#observability"
+   ],
+   "identifier": "docs/design/STCHK-startup-checks-view/design-record.md",
+   "isPartOf": [
+    "../design/STCHK-startup-checks-view/"
+   ],
+   "line": "chronitondb-sandbox",
+   "status": "Draft",
+   "title": "#217 Let operators see which startup checks are enabled from CQL",
+   "type": "Design record",
+   "version": "1"
+  },
+  {
    "@id": "../design/VER-release-version/",
    "@type": [
     "Feature"
@@ -671,6 +697,14 @@
    ],
    "inScheme": "../process/areas.md",
    "prefLabel": "build-and-test"
+  },
+  {
+   "@id": "../process/areas.md#configuration",
+   "@type": [
+    "skos:Concept"
+   ],
+   "inScheme": "../process/areas.md",
+   "prefLabel": "configuration"
   },
   {
    "@id": "../process/areas.md#observability",

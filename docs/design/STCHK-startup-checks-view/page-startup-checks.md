@@ -1,3 +1,7 @@
+---
+title: Startup checks view
+description: The virtual table system_views.startup_checks, its rows and columns, who may read it, what a failed read answers and logs, and the step before moving back.
+---
 <!--
 Copyright 2026 AxonOps Limited
 SPDX-License-Identifier: Apache-2.0
@@ -17,7 +21,7 @@ limitations under the License.
 
 # system_views.startup_checks
 
-Skeleton of the reference page `docs/reference/virtual-tables/startup-checks.md`. The developer fills each placeholder in angle brackets, checks each line of the list of the checks that always run against the code, takes this paragraph out and moves the file to that path in the code pull request. The page is a reference page: facts only, no steps but the one for moving back, no background. Its links to the page of the memory pools view are written from this directory, and the developer writes them from that path.
+Skeleton of the reference page `docs/reference/virtual-tables/startup-checks.md`. The developer fills each placeholder in angle brackets, checks each line of the list of the checks that always run against the code, keeps the block with the title and the description at the head of the file, takes this paragraph out and moves the file to that path in the code pull request. The page is a reference page: facts only, no steps but the one for moving back, no background. Its links to the page of the memory pools view are written from this directory, and the developer writes them from that path.
 
 The virtual table `system_views.startup_checks` shows the startup checks that an operator can switch on the node that answers the read, and for each whether the node acts on it. It is read only, and it is present on every node of a release that has it, whatever the node's configuration. It has no setting.
 

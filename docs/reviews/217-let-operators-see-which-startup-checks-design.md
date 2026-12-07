@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Design record: `docs/design/STCHK-startup-checks-view/design-record.md` |
 | Pull request | #218 |
-| Version reviewed | `700b2e25aa` |
+| Version reviewed | `d588ec8d4f` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -50,6 +50,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-07 | `700b2e25aa` | The whole change | Changes requested | 0 | 2 | 12 | 3 |
+| 2 | 2026-12-07 | `d588ec8d4f` | The changes since `700b2e25aa` | Changes requested | 0 | 1 | 5 | 1 |
 
 ## 2. Anomaly list
 
@@ -74,6 +75,13 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-15 | Item 3 of `10. Threat model and security`, `docs/design/STCHK-startup-checks-view/design-record.md:428` at `700b2e25aa` | `ClientState.ensurePermission` tests at line 477 and returns at line 478. Cite 477 to 478. | correctness | Nit | Fixed in `b4429b3ad9` |
 | R1-16 | `The step` in the section `Moving back`, `docs/design/STCHK-startup-checks-view/page-startup-checks.md:158` at `700b2e25aa` | The operator page carries the id REQ-STCHK-025. No shipped page of the virtual tables cites a requirement id. | docs | Nit | Accepted: `docs/process/standards.md` asks that a key word in a page of a design directory names its requirement. The note of the skeleton now has the developer take the ids out when the page moves, in `7945db1ebb` |
 | R1-17 | The What list, the pull request body | Leaves out the generated index pages that the commits carry. Only item 40 of the checklist names them. | docs | Nit | Fixed in the pull request body |
+| R2-1 | Items 4 and 6 of `9. Compatibility`, `docs/design/STCHK-startup-checks-view/design-record.md:406` at `d588ec8d4f` | The correctness check refused without a must-fix finding, over claims on Apache Cassandra 5.0.9 that it could not read. The reviewer read them at `b5f2a54210d5`: they hold. R2-7 makes them checkable. | correctness | Major | Fixed in `8eaa6b16ed` |
+| R2-2 | The section `Checks that always run`, `docs/design/STCHK-startup-checks-view/page-startup-checks.md:92` at `d588ec8d4f` | Leaves out that `StartupChecks.checkMaxMapCount` returns where both disk access modes are standard. Term 7, point 2 of section 4 and item 1 of section 13 of the record likewise. | correctness | Minor | Fixed in `48024a58b3` |
+| R2-3 | `REQ-STCHK-030`, `docs/design/STCHK-startup-checks-view/design-record.md:213` at `d588ec8d4f` | Gained "sent by a superuser for a role that exists", but `testPageGivesTheRefusalOfARevokeOnANodeWithoutTheTable` reads only the text. A page without the condition passes. | correctness | Minor | Fixed in `88909c785d` |
+| R2-4 | Item 4 of `9. Compatibility`, `docs/design/STCHK-startup-checks-view/design-record.md:406` at `d588ec8d4f` | States as fact that a driver prepares the statement again on the older node, then says what a driver does was not read. It is to be written as a condition. | compatibility | Minor | Fixed in `6e723c1a0f` |
+| R2-5 | Item 2 of `13. Documentation`, `docs/design/STCHK-startup-checks-view/design-record.md:448` at `d588ec8d4f` | The NEWS entry names the step but not that it is sent as a superuser to a node that has the table. REQ-STCHK-025 and REQ-STCHK-031 bind the page only. | docs | Minor | Fixed in `7c6ccad9fd` |
+| R2-6 | `A grant left behind` in the section `Moving back`, `docs/design/STCHK-startup-checks-view/page-startup-checks.md:182` at `d588ec8d4f` | That a grant left behind applies again once a node has the table has no requirement, page test or NEWS line, and item 6 of section 9 of the record does not say so. | security | Minor | Fixed in `a985f50403` |
+| R2-7 | Item 6 of `9. Compatibility`, `docs/design/STCHK-startup-checks-view/design-record.md:408` at `d588ec8d4f` | The claims on Apache Cassandra 5.0.9 for `SystemKeyspace.loadPreparedStatements`, `CassandraAuthorizer.java`, `ExecuteMessage.java` and `SelectStatement.java`, also in item 4, give no symbol, path and line at `b5f2a54210d5`. They hold. | correctness, compatibility | Nit | Fixed in `8eaa6b16ed` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.

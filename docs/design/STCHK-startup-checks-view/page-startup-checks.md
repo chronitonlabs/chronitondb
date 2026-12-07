@@ -76,7 +76,7 @@ A node runs these checks at every start. They have no entry under `startup_check
 1. The check for the Linux kernel bug 1057843 on the paths that the node writes with direct I/O.
 2. The check that the jemalloc library is loaded.
 3. The check that the native library of lz4 loads.
-4. The check that the clock of the system shows a date after the first release of Apache Cassandra.
+4. The check that the clock of the system shows 12 July 2008 (UTC) or a later time, the day that the code takes for the first open source release of Cassandra.
 5. The check of the JMX ports.
 6. The check for a deprecated JMX property.
 7. The check of the JVM and of its options.

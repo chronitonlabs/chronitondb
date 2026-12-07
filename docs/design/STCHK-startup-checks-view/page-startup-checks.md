@@ -21,7 +21,7 @@ limitations under the License.
 
 # system_views.startup_checks
 
-Skeleton of the reference page `docs/reference/virtual-tables/startup-checks.md`. The page has no placeholder for the developer to fill, and each text in angle brackets stays as it stands: `<role>` in the `REVOKE` statement of the step, which an operator replaces with the name of a role, and `<table system_views.startup_checks>` in the text of a refusal, which is the text of Apache Cassandra. The developer checks each line of the list of the checks that always run against the code, keeps the block with the title and the description at the head of the file, takes this paragraph out and moves the file to that path in the code pull request. The page is a reference page: facts only, no steps but the one for moving back, no background. Its links to the page of the memory pools view are written from this directory, and the developer writes them from that path.
+Skeleton of the reference page `docs/reference/virtual-tables/startup-checks.md`. The page has no placeholder for the developer to fill, and each text in angle brackets stays as it stands: `<role>` in the `REVOKE` statement of the step, which an operator replaces with the name of a role, and `<table system_views.startup_checks>` in the text of a refusal, which is the text of Apache Cassandra. The developer checks each line of the list of the checks that always run against the code, keeps the block with the title and the description at the head of the file, takes the two requirement ids out of the line of the step for moving back, which a page at that path does not carry, takes this paragraph out and moves the file to that path in the code pull request. The page is a reference page: facts only, no steps but the one for moving back, no background. Its links to the page of the memory pools view are written from this directory, and the developer writes them from that path.
 
 The virtual table `system_views.startup_checks` shows the startup checks that an operator can switch on the node that answers the read, and for each whether the node acts on it. It is read only, and it is present on every node of a release that has it, whatever the node's configuration. It has no setting.
 
@@ -161,7 +161,7 @@ What a node without the table answers was read in the code of three commits and 
 
 Moving back to an earlier release or to Apache Cassandra needs one step for this table, and only where a grant names it. The table leaves no file, no schema row and no setting behind. The `startup_checks` of `cassandra.yaml` and the system properties are those of Apache Cassandra and stay as they are.
 
-**The step.** Before the last node that has the table moves back, an operator lists the grants that name the table and revokes every permission of each. The operator MUST send both statements as a superuser, to a node that has the table (REQ-STCHK-025):
+**The step.** Before the last node that has the table moves back, an operator lists the grants that name the table and revokes every permission of each. The operator MUST send both statements as a superuser, to a node that has the table (REQ-STCHK-025, REQ-STCHK-031):
 
 1. List the grants of every role on the table:
 

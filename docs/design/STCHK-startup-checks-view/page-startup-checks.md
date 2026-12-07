@@ -67,7 +67,7 @@ The table shows no other option of a check, such as the ownership token or the h
 
 ## Checks that always run
 
-A node makes these checks at every start, and no setting turns one off. They have no row in the table. A node of this release makes 15 of them:
+A node runs these checks at every start. They have no entry under `startup_checks`, so nothing in that section of `cassandra.yaml` turns one off, and they have no row in the table. A node of this release runs 15 of them:
 
 1. The check for the Linux kernel bug 1057843 on the paths that the node writes with direct I/O.
 2. The check that the jemalloc library is loaded.
@@ -84,6 +84,8 @@ A node makes these checks at every start, and no setting turns one off. They hav
 13. The check that the sstables on disk have a format that the node reads.
 14. The check of the state of the system keyspace.
 15. The check for auth tables of an old version.
+
+A check that always runs can still pass over its test by a condition of its own. Three of them make their test on Linux only: the check for the kernel bug, the check of `vm.max_map_count` and the check of the read ahead setting. The check for the kernel bug also makes no test on a node that was started with the system property `cassandra.ignore_kernel_bug_1057843_check` set to `true`.
 
 What each of them writes to the log or refuses is in the log of the node at its start.
 

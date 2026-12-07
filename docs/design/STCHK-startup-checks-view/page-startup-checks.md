@@ -89,7 +89,7 @@ A node runs these checks at every start. They have no entry under `startup_check
 14. The check of the state of the system keyspace.
 15. The check for auth tables of an old version.
 
-A check that always runs can still pass over its test by a condition of its own. Three of them make their test on Linux only: the check for the kernel bug, the check of `vm.max_map_count` and the check of the read ahead setting. The check for the kernel bug also makes no test on a node that was started with the system property `cassandra.ignore_kernel_bug_1057843_check` set to `true`.
+A check that always runs can still pass over its test by a condition of its own. Three of them make their test on Linux only: the check for the kernel bug, the check of `vm.max_map_count` and the check of the read ahead setting. The check for the kernel bug also makes no test on a node that was started with the system property `cassandra.ignore_kernel_bug_1057843_check` set to `true`. The check of `vm.max_map_count` also makes no test on a node on which the access mode of the data files and the access mode of the index files are both `standard`, as on a node whose setting `disk_access_mode` is `standard`.
 
 What each of them writes to the log or refuses is in the log of the node at its start.
 

@@ -57,6 +57,7 @@ None.
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/plan.md) | Plan | Draft | 1 |
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/delivery-plan.md) | Delivery plan | Draft | 1 |
 | [#211 Let operators see how long a node has been up from CQL](../design/JVMRT-jvm-runtime-view/design-record.md) | Design record | Draft | 1 |
+| [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Design record | Draft | 1 |
 | [#161 Let operators see a node's JVM memory pools from CQL](../design/161-let-operators-see-a-node-s-jvm-memory/short-record.md) | Short record | Draft | 1 |
 | [#172 Let operators see a node's JVM garbage collectors from CQL](../design/172-let-operators-see-a-node-s-jvm-garbage/short-record.md) | Short record | Draft | 1 |
 | [#176 Bring the tests of the JVM memory pools and garbage collectors views up to the test depth rules](../design/176-bring-the-tests-of-the-jvm-memory-pools/short-record.md) | Short record | Draft | 1 |
@@ -77,10 +78,18 @@ None.
 | [DEC-JVMRT-0002. The table is named jvm_runtime, with the columns key, started_at and uptime_millis](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0002-the-table-is-named-jvm-runtime.md) | Decision record | Accepted |  |
 | [DEC-JVMRT-0003. The jvm_runtime table has no switch and is not held back](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0003-the-jvm-runtime-table-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-JVMRT-0004. The jvm_runtime table stays at Normal risk](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0004-the-jvm-runtime-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
+| [DEC-STCHK-0001. The startup checks table lists the checks an operator can switch, each with the state it acts on](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0001-the-startup-checks-table-lists-the-checks-an-operator-can-switch.md) | Decision record | Accepted |  |
+| [DEC-STCHK-0002. The startup checks table has no switch and is not held back](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0002-the-startup-checks-table-has-no-switch.md) | Decision record | Accepted |  |
+| [DEC-STCHK-0003. The startup checks table stays at Normal risk](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0003-the-startup-checks-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
 
 ## `configuration`
 
-None.
+| Document | Kind | Status | Version |
+|---|---|---|---|
+| [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Design record | Draft | 1 |
+| [DEC-STCHK-0001. The startup checks table lists the checks an operator can switch, each with the state it acts on](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0001-the-startup-checks-table-lists-the-checks-an-operator-can-switch.md) | Decision record | Accepted |  |
+| [DEC-STCHK-0002. The startup checks table has no switch and is not held back](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0002-the-startup-checks-table-has-no-switch.md) | Decision record | Accepted |  |
+| [DEC-STCHK-0003. The startup checks table stays at Normal risk](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0003-the-startup-checks-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
 
 ## `tools`
 
@@ -129,6 +138,7 @@ Documents of a kind that has no `Areas` row, and documents merged before the row
 | [plan and delivery plan of #161 Let operators see a node's JVM memory pools from CQL](../reviews/161-let-operators-see-a-node-s-jvm-memory-plan.md) | Review record | Closed |  |
 | [feature spec of #161 Let operators see a node's JVM memory pools from CQL](../reviews/161-let-operators-see-a-node-s-jvm-memory-spec.md) | Review record | Closed |  |
 | [design record of #211 Let operators see how long a node has been up from CQL](../reviews/211-let-operators-see-how-long-a-node-has-design.md) | Review record | Closed |  |
+| [design record of #217 Let operators see which startup checks are enabled from CQL](../reviews/217-let-operators-see-which-startup-checks-design.md) | Review record | Closed |  |
 | [0001. The first maintainers](../decisions/0001-initial-maintainers.md) | Decision record | Accepted |  |
 | [0002. What nodetool version prints on a ChronitonDB node](../decisions/0002-nodetool-version-output-on-a-chronitondb-node.md) | Decision record | Accepted |  |
 | [0003. Where the tests prove the release version before a package exists](../decisions/0003-release-version-tests-before-a-package-exists.md) | Decision record | Accepted |  |

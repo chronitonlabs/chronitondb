@@ -101,7 +101,9 @@ One statement can be answered from more than one read, for example a statement t
 
 A node builds the rows of one read of the table at a time. A read that starts while an earlier read still builds its rows is refused at once, with the overloaded error of Apache Cassandra, whose message is `Cannot read system_views.data_directories: an earlier read of the table still runs on this node`, and the node asks no file system for it. So of two reads that a node gets at the same moment, one is refused, and a client that gets the refusal sends the read again. The reads of one statement never refuse each other, since they run one after the other.
 
-The overloaded error is the error with which Apache Cassandra answers a request that it sheds. Here it says that the table is busy with one read, and not that the node is under load. What a driver does with that error is the driver's own: a driver that sends the statement to another node returns the rows of that node.
+The overloaded error is the error with which Apache Cassandra answers a request that it sheds. Here it says that the table is busy with one read, and not that the node is under load.
+
+A driver can answer that error by sending the statement to another node, and the client then gets the rows of that other node, with nothing in them that says so. Version 3.29.0 of the Python driver does so by default, whatever the statement. A client that needs the rows of one node binds its statement to that node, so that its driver has no other node to send it to. `cqlsh` reads only the node it is connected to.
 
 The node writes no entry at WARN or at ERROR to its log for a refused read. The node keeps no count of the reads of the table that it refuses: no metric and no column of a table shows their number. The error that the refused client gets is the one signal of a refusal. Where the audit log is on, it records a refused read as it records every statement that fails.
 

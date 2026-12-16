@@ -76,7 +76,7 @@ Chosen option: "The overloaded error", because a refusal is an expected outcome 
 - Good: the error is one that Apache Cassandra already sends, so the change adds no error code and no error type.
 - Bad: the error code says overloaded for a node that may be under no load. The message says what happened.
 - Bad: the log of a node shows nothing of a refused read, so an operator learns of refusals from the clients that were refused.
-- Bad: what a driver does with the overloaded error, such as sending the statement to another node, is the driver's own and was not read.
+- Bad: a driver can answer the overloaded error by sending the statement to another node, and the client then gets the rows of that node, which no row names. The Python driver that the line ships does so by default. It does the same for a server error, so option 2 would not differ in this. Section 8 of the design record says what was read of two drivers, and the reference page says how a client keeps to one node.
 
 ## More information
 

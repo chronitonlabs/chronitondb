@@ -93,12 +93,15 @@ The node `10.0.0.4` has no row, because the snitch holds no score for it. Each c
 | The dynamic snitch holds at least one score | The header and one row for each score | 0 |
 | The dynamic snitch holds no score | `The dynamic snitch on this node does not hold any scores` | 0 |
 | The dynamic snitch is not enabled on the node | `The dynamic snitch is not enabled on this node` | 0 |
-| The node gives an address that the command cannot split into an address and a port | `nodetool: Cannot split '<key>' into an address and a port`, with what the node gave in place of `<key>`, and no row | 1 |
+| The dynamic snitch of the node is taken away while the command runs | `The dynamic snitch is not enabled on this node` | 0 |
+| The node gives an address that the command cannot split into an address and a port | `nodetool: Cannot split '<key>' into an address and a port`, with what the node gave in place of `<key>`, then the line `See 'nodetool help' or 'nodetool help <command>'.`, and no row | 1 |
+| The node is still starting and does not answer yet for its snitch | The trace of an error that holds `Server is not initialized yet, cannot run nodetool.`, as for every nodetool command on such a node | Not 0 |
 | The node cannot be reached, refuses the login or refuses the read | What nodetool prints for every command in that case | Not 0 |
+| The nodetool is of a release without the command | `nodetool: ` and what that nodetool says of a command it does not know, then the line `See 'nodetool help' or 'nodetool help <command>'.` | 1 |
 
 The command takes the dynamic snitch of a node as enabled exactly when `nodetool describecluster` prints `DynamicEndPointSnitch: enabled` for that node.
 
-The command prints every row or none.
+The command prints every row or none. The first four answers and the two lines of the fifth go to the standard output of nodetool.
 
 ## Who may run the command
 

@@ -31,7 +31,7 @@ limitations under the License.
 | Size | Normal: one table class, one hook in a file of Apache Cassandra, names that are kept for the line once shipped, and tests at four levels with three merged tests of the project whose expected list gains one line. |
 | Reach | One area: the space of a node's data directories as an operator sees it. Fork code in the package `org.chronitondb.virtual` and one hook in `org.apache.cassandra.db.virtual`. |
 | Touches | public interface (virtual tables), new input or privilege (the key a client supplies in a read of the table, and a table that a grant can name), new feature or switch |
-| Exceptions | PRINCIPLE-003, PRINCIPLE-033, PRINCIPLE-039, PRINCIPLE-051, PRINCIPLE-089 |
+| Exceptions | PRINCIPLE-003, PRINCIPLE-033, PRINCIPLE-036, PRINCIPLE-039, PRINCIPLE-051, PRINCIPLE-089 |
 
 Revision history, one row for each version:
 

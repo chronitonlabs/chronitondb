@@ -318,6 +318,42 @@
    "type": "Decision record"
   },
   {
+   "@id": "../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0004-one-read-of-the-data-directories-table-builds-its-rows-at-a-time.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-16",
+   "identifier": "DEC-DIRSP-0004",
+   "isPartOf": [
+    "../design/DIRSP-directory-space-view/"
+   ],
+   "status": "Accepted",
+   "title": "One read of the data directories table builds its rows at a time",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0005-the-path-column-shows-the-location-as-the-configuration-gives-it.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-16",
+   "identifier": "DEC-DIRSP-0005",
+   "isPartOf": [
+    "../design/DIRSP-directory-space-view/"
+   ],
+   "status": "Accepted",
+   "title": "The path column shows the location as the configuration gives it",
+   "type": "Decision record"
+  },
+  {
    "@id": "../design/DIRSP-directory-space-view/design-record.md",
    "@type": [
     "schema:DigitalDocument"
@@ -334,7 +370,9 @@
    "references": [
     "../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0001-the-data-directories-table-lists-the-data-directories-with-the-space-the-node-can-write.md",
     "../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0002-the-data-directories-table-has-no-switch.md",
-    "../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0003-the-data-directories-table-stays-at-normal-risk.md"
+    "../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0003-the-data-directories-table-stays-at-normal-risk.md",
+    "../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0004-one-read-of-the-data-directories-table-builds-its-rows-at-a-time.md",
+    "../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0005-the-path-column-shows-the-location-as-the-configuration-gives-it.md"
    ],
    "status": "Draft",
    "title": "#219 Let operators see each data directory's free space from CQL",

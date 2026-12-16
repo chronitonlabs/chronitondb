@@ -35,6 +35,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 - [Rows](#rows)
 - [Example](#example)
 - [One statement and its reads](#one-statement-and-its-reads)
+- [One read at a time](#one-read-at-a-time)
 - [Who may read the table](#who-may-read-the-table)
 - [When a read fails](#when-a-read-fails)
 - [Nodes without the table](#nodes-without-the-table)
@@ -45,7 +46,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 | Column | Type | Kind | Meaning |
 |---|---|---|---|
-| `path` | `text` | partition key | The absolute path of the data directory. |
+| `path` | `text` | partition key | The data directory, as the configuration of the node gives it. |
 | `total_bytes` | `bigint` | regular | The size, in bytes, of the file system that the directory is on. |
 | `free_bytes` | `bigint` | regular | The space, in bytes, of that file system that the node can write. |
 
@@ -61,7 +62,7 @@ Five things follow from what the columns mean:
 
 The table has one row for each data directory of the node: each directory of `data_file_directories` in `cassandra.yaml` and, where it is set, the directory of `local_system_data_file_directory`. The rows come in the order of their paths. The directories of the commit log, the hints, the saved caches and the change data capture log have no row.
 
-The `path` of a row is the absolute path of the directory as the node holds it. Where the configuration gives an absolute path, that is its text with one separator between two names and none at its end, so `/data1/` shows as `/data1`. Where the configuration gives a relative path, it is that path after the working directory of the node. No link in it is resolved. So it can differ from the path that `nodetool datapaths` and the JMX attribute `AllDataFileLocations` show for the same directory, which have their links resolved. A directory that the configuration names twice, by two texts that give one absolute path, has one row.
+The `path` of a row is the directory as the configuration of the node gives it: the entry of `data_file_directories` or of `local_system_data_file_directory`, with one separator between two names and none at its end, so `/data1/` shows as `/data1`. A relative entry stays relative, and it is relative to the working directory of the node. No link in it is resolved, and a part `.` or `..` stays as it is written. So it can differ from the path that `nodetool datapaths` and the JMX attribute `AllDataFileLocations` show for the same directory, which are absolute and have their links resolved. A directory that the configuration names twice, such as once by a relative and once by an absolute path, has a row for each entry, and both rows show the same values.
 
 The directories of a node do not change while it runs, so every read of a running node gives the same paths.
 
@@ -96,6 +97,12 @@ A read is one run of the code that builds the rows. Every read asks the file sys
 
 One statement can be answered from more than one read, for example a statement that names several directories or a statement whose rows a client fetches over more than one page. Each read gives the values of its own moment, so the rows of one statement can come from different moments. The [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#one-statement-and-its-reads) lists the cases in which one statement is more than one read, which hold for this table too, since both tables answer a read through the same code of Apache Cassandra.
 
+## One read at a time
+
+A node builds the rows of one read of the table at a time. A read that starts while an earlier read still builds its rows is refused at once, with an error whose message is `Cannot read system_views.data_directories: an earlier read of the table still runs on this node`, and the node asks no file system for it. So of two reads that a node gets at the same moment, one is refused, and a client that gets the refusal sends the read again. The reads of one statement never refuse each other, since they run one after the other.
+
+The limit is there for a file system that does not answer. A read asks the operating system, and waits for as long as the file system takes to answer. While a read of the table waits on a file system that does not answer, such as a network file system whose server is gone, the node refuses every read of the table, and the read that waits holds one request thread of the node and no more. The limit is one read and has no setting.
+
 ## Who may read the table
 
 The table follows the permission check that every table of `system_views` has. On a node whose authorizer requires no authorization, which is the default, every client may read the table, as it may read every table. On a node whose authorizer requires authorization, a superuser may read it. Another role needs `SELECT` on the table or on the keyspace `system_views`. A grant of `SELECT` on all keyspaces does not let a role read it, since such a grant reaches no table of a system keyspace, and nor does a grant on another table of `system_views`. The node refuses a read by a role that has neither grant with the unauthorized error of Apache Cassandra, which names the role, the permission `SELECT` and the table. An `INSERT`, an `UPDATE` or a `DELETE` on the table, sent by a role that may modify it, is refused with `Modification is not supported by table system_views.data_directories`, and `TRUNCATE` with `Truncation is not supported by table system_views.data_directories`. Apache Cassandra refuses the other forms of a write to a virtual table, such as a conditional write, with texts of its own.
@@ -122,7 +129,7 @@ An out of memory error during a read of the table goes to the node's own handlin
 
 What the node answers and logs was read in the code of two commits: ChronitonDB™ `chronitondb-sandbox` at `df179a4e1f` and its base, Apache Cassandra `cassandra-5.0` at `76550e9314`. Neither commit is a release. This page says what the node answers and logs for the code of those two commits, and for no other code.
 
-A statement that the node refuses is no failed read. [Who may read the table](#who-may-read-the-table) gives the refusals of a statement with no grant and of a write, and [Nodes without the table](#nodes-without-the-table) the refusals of a node that does not have the table.
+A statement that the node refuses is no failed read. [One read at a time](#one-read-at-a-time) gives the refusal of a read that starts while an earlier read still runs, [Who may read the table](#who-may-read-the-table) gives the refusals of a statement with no grant and of a write, and [Nodes without the table](#nodes-without-the-table) the refusals of a node that does not have the table.
 
 ## Nodes without the table
 
@@ -163,4 +170,5 @@ Once no node has the table, no node accepts a `REVOKE` that names it. A grant on
 1. The commit log, the hints, the saved caches and the change data capture log have no row.
 2. The table shows the space of the file system, and not how much of it the node's own files take.
 3. One directory whose file system cannot be read fails the read of every row.
-4. A read waits for as long as a file system takes to answer. On a node whose data directory lies on a file system that does not answer, such as a network file system whose server is gone, a read of the table does not return until it does, and each such read holds one request thread of the node.
+4. One read builds the rows at a time on a node, so of two reads that a node gets at the same moment, one is refused.
+5. A read waits for as long as a file system takes to answer. On a node whose data directory lies on a file system that does not answer, a read of the table does not return until it does, it holds one request thread of the node, and the node refuses every other read of the table for that time. Where the file system never answers, that lasts until the node starts again.

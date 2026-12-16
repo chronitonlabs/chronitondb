@@ -79,6 +79,9 @@ None.
 | [DEC-JVMRT-0002. The table is named jvm_runtime, with the columns key, started_at and uptime_millis](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0002-the-table-is-named-jvm-runtime.md) | Decision record | Accepted |  |
 | [DEC-JVMRT-0003. The jvm_runtime table has no switch and is not held back](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0003-the-jvm-runtime-table-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-JVMRT-0004. The jvm_runtime table stays at Normal risk](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0004-the-jvm-runtime-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
+| [DEC-SNTCH-0001. nodetool gains the command dynamicsnitchscores](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md) | Decision record | Accepted |  |
+| [DEC-SNTCH-0002. The command lists the nodes the snitch holds a score for, lowest score first](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0002-the-command-lists-the-nodes-the-snitch-holds-a-score-for.md) | Decision record | Accepted |  |
+| [DEC-SNTCH-0003. A node with the dynamic snitch off answers in one line, with exit status 0](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0003-a-node-with-the-dynamic-snitch-off-answers-in-one-line.md) | Decision record | Accepted |  |
 | [DEC-STCHK-0001. The startup checks table lists the checks an operator can switch, each with the state it acts on](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0001-the-startup-checks-table-lists-the-checks-an-operator-can-switch.md) | Decision record | Accepted |  |
 | [DEC-STCHK-0002. The startup checks table has no switch and is not held back](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0002-the-startup-checks-table-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-STCHK-0003. The startup checks table stays at Normal risk](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0003-the-startup-checks-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
@@ -97,6 +100,9 @@ None.
 | Document | Kind | Status | Version |
 |---|---|---|---|
 | [#221 Let operators see a node's dynamic snitch scores with nodetool](../design/SNTCH-dynamic-snitch-scores/design-record.md) | Design record | Draft | 1 |
+| [DEC-SNTCH-0001. nodetool gains the command dynamicsnitchscores](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md) | Decision record | Accepted |  |
+| [DEC-SNTCH-0002. The command lists the nodes the snitch holds a score for, lowest score first](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0002-the-command-lists-the-nodes-the-snitch-holds-a-score-for.md) | Decision record | Accepted |  |
+| [DEC-SNTCH-0003. A node with the dynamic snitch off answers in one line, with exit status 0](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0003-a-node-with-the-dynamic-snitch-off-answers-in-one-line.md) | Decision record | Accepted |  |
 
 ## `build-and-test`
 

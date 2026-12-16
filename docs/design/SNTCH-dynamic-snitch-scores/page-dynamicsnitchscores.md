@@ -1,0 +1,109 @@
+<!--
+Copyright 2026 AxonOps Limited
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+# nodetool dynamicsnitchscores
+
+Skeleton of the reference page `docs/reference/nodetool/dynamicsnitchscores.md`. The page has no placeholder for the developer to fill. The developer checks the example against the output of the built command, keeps the two one line answers letter for letter as the command prints them, and removes this paragraph.
+
+The command `nodetool dynamicsnitchscores` prints the score that the dynamic snitch of a node holds for each node it has read from. It shows the node that nodetool is connected to: the local node, or the one that the options `-h` and `-p` name. It is read only and changes nothing on the node. It has no setting and no option of its own.
+
+The dynamic snitch is the part of Apache Cassandra® that rates the nodes by how fast they answered the reads this node sent them. A node has one unless `dynamic_snitch` is `false` in its `cassandra.yaml`. The scores are also the JMX attribute `ScoresWithPort` of the MBean `org.apache.cassandra.db:type=DynamicEndpointSnitch`, which stays as it is.
+
+## Contents
+
+- [Usage](#usage)
+- [Columns](#columns)
+- [Which nodes have a row](#which-nodes-have-a-row)
+- [Example](#example)
+- [Answers and errors](#answers-and-errors)
+- [Who may run the command](#who-may-run-the-command)
+- [A nodetool without the command](#a-nodetool-without-the-command)
+- [Limits of what the output says](#limits-of-what-the-output-says)
+
+## Usage
+
+```
+nodetool [options of nodetool] dynamicsnitchscores
+```
+
+The command takes no argument. The options are those of every nodetool command, among them `-h` and `-p` for the node, `-u`, `-pw` and `-pwf` for the JMX login, and `-pp` or `--print-port`, which adds the storage port to each address.
+
+## Columns
+
+| Column | Meaning |
+|---|---|
+| `Endpoint` | The address of the node that the score is for. With `-pp` the address is followed by a colon and the storage port of that node, and an address of IPv6 stands in square brackets. |
+| `Score` | The score that the dynamic snitch of this node holds for that node, with eight decimal places. A lower score is a faster node. |
+
+The rows are in the order of their scores, the lowest first. Rows with the same score are in the order of their addresses.
+
+How a score comes about. The node keeps the latencies of the reads it sent each node, in whole milliseconds. Every `dynamic_snitch_update_interval` it takes the median of those latencies for each node and divides it by the largest median of all nodes, or by 1 where every median is below 1. It then adds the severity of that node, a value that an operator can set on a node over JMX and that is 0 otherwise. So a score lies between 0 and 1 unless a severity is set. Nodes that answer in less than a millisecond all have the score `0.00000000`.
+
+What the node does with the scores. When the node coordinates a read, it puts the replicas in the order of its configured snitch. It changes to the order of the scores only where a replica in that order has a score that is higher than the score at the same place of the order by scores, by more than the share that `dynamic_snitch_badness_threshold` sets, which is 1.0 in the file that ships. With a threshold of 0 it always takes the order of the scores.
+
+## Which nodes have a row
+
+A node has a row where the dynamic snitch of this node holds a score for it. That is a node this node has sent a read to since the scores were last reset. The node itself can have a row, because a read that it serves itself counts as well.
+
+A node with no row has no score. It is not a node with a good score and not a node that is down. The dynamic snitch forgets every latency each `dynamic_snitch_reset_interval`, 10 minutes in the file that ships, and a node that is restarted starts with none. So the output is short, or the one line of [Answers and errors](#answers-and-errors), on a node that has coordinated few reads since.
+
+## Example
+
+A node `10.0.0.1` of four nodes, which has read from `10.0.0.2` and `10.0.0.3` since the scores were last reset:
+
+```
+$ nodetool dynamicsnitchscores
+Endpoint Score
+10.0.0.2 0.25000000
+10.0.0.3 1.00000000
+$ nodetool -pp dynamicsnitchscores
+Endpoint      Score
+10.0.0.2:7000 0.25000000
+10.0.0.3:7000 1.00000000
+```
+
+The node `10.0.0.4` has no row, because the snitch holds no score for it.
+
+## Answers and errors
+
+| Case | What the command prints | Exit status |
+|---|---|---|
+| The dynamic snitch holds at least one score | The header and one row for each score | 0 |
+| The dynamic snitch holds no score | `The dynamic snitch on this node does not hold any scores` | 0 |
+| The dynamic snitch is not enabled on the node | `The dynamic snitch is not enabled on this node (dynamic_snitch in cassandra.yaml)` | 0 |
+| The node cannot be reached, refuses the login or refuses the read | What nodetool prints for every command in that case | Not 0 |
+
+The command takes the dynamic snitch of a node as enabled exactly when `nodetool describecluster` prints `DynamicEndPointSnitch: enabled` for that node.
+
+The command prints every row or none. Where it cannot read an address that the node gives it, it ends with an error of nodetool and an exit status that is not 0, and prints no row.
+
+## Who may run the command
+
+The command reads two attributes of the node over JMX, so whoever may read them may run it. On a node whose JMX access is authorised by roles, that is a role with `SELECT` on the MBean `org.apache.cassandra.db:type=EndpointSnitchInfo` and on the MBean `org.apache.cassandra.db:type=DynamicEndpointSnitch`, or on a resource that holds both. The node refuses the read of a role without it, with the error it gives any JMX client. The command has no permission of its own.
+
+The output holds addresses of nodes, their storage ports with `-pp`, and their scores. It holds no user data.
+
+## A nodetool without the command
+
+The command belongs to nodetool and not to the node. A nodetool of a release without it, such as an earlier release or Apache Cassandra, ends with exit status 1 for `dynamicsnitchscores`, as for every command it does not know. During a rolling upgrade, and after moving back, a script that runs the command on every host meets that status on the hosts whose nodetool does not have it. Moving back needs no step for this command: it leaves no file, no schema row, no grant and no setting behind.
+
+## Limits of what the output says
+
+1. **One node.** The output is that of the node nodetool is connected to. Each node rates the others by its own reads, so two nodes can show different scores for the same node.
+2. **One moment.** The scores are those of the moment of the run. The node works them out again every `dynamic_snitch_update_interval`.
+3. **The score, not the latencies.** The command does not show the latencies behind a score, the severity of a node, or the three settings of the dynamic snitch.
+4. **The dynamic snitch turned off during a run.** The dynamic snitch of a running node can be turned off over JMX. Where that happens in the middle of a run, the run ends with `Server is not initialized yet, cannot run nodetool.`, which is what nodetool prints for an MBean that is not there. A second run prints the line for a dynamic snitch that is not enabled.

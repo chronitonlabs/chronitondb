@@ -58,7 +58,7 @@ The command takes no argument. The options are those of every nodetool command, 
 | `Endpoint` | The address of the node that the score is for, as the node holds it. With `-pp` the address is followed by a colon and the storage port of that node, and an address of IPv6 stands in square brackets. |
 | `Score` | The score that the dynamic snitch of this node holds for that node, with eight decimal places. The decimal mark is a point on every host. A lower score is a faster node. |
 
-The rows are in the order of their scores, the lowest first. Rows with the same score are in the order of their addresses as text, so `127.0.0.10` stands before `127.0.0.2`.
+The rows are in the order of their scores, the lowest first. Rows with the same score are in the order of the texts that the JMX attribute `ScoresWithPort` holds for their nodes, such as `/10.0.0.2:7000`, compared character by character. That text holds the storage port after the address. So the row of `10.0.0.20` stands before the row of `10.0.0.2`, because the `0` that follows `10.0.0.2` in the first text sorts before the colon that follows it in the second, and both stand before the row of `10.0.0.3`.
 
 Two nodes that share an address and differ in their storage port show the same text in the column `Endpoint`. Run the command with `-pp` on such a cluster to tell them apart.
 

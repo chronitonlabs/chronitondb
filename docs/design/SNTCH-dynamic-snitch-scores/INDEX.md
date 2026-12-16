@@ -32,3 +32,4 @@ The documents of the feature `SNTCH`: those of this directory, and the design re
 | [DEC-SNTCH-0001](decisions/DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md) | nodetool gains the command dynamicsnitchscores | Accepted | 2026-12-16 | `tools`, `observability` | None |
 | [DEC-SNTCH-0002](decisions/DEC-SNTCH-0002-the-command-lists-the-nodes-the-snitch-holds-a-score-for.md) | The command lists the nodes the snitch holds a score for, lowest score first | Accepted | 2026-12-16 | `tools`, `observability` | None |
 | [DEC-SNTCH-0003](decisions/DEC-SNTCH-0003-a-node-with-the-dynamic-snitch-off-answers-in-one-line.md) | A node with the dynamic snitch off answers in one line, with exit status 0 | Accepted | 2026-12-16 | `tools`, `observability` | None |
+| [DEC-SNTCH-0004](decisions/DEC-SNTCH-0004-the-snitch-scores-command-stays-at-normal-risk.md) | The snitch scores command stays at Normal risk | Accepted | 2026-12-16 | `tools`, `observability` | None |

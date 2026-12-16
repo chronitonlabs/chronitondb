@@ -257,6 +257,32 @@
    "version": "1"
   },
   {
+   "@id": "../design/DIRSP-directory-space-view/",
+   "@type": [
+    "Feature"
+   ],
+   "identifier": "DIRSP"
+  },
+  {
+   "@id": "../design/DIRSP-directory-space-view/design-record.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "identifier": "docs/design/DIRSP-directory-space-view/design-record.md",
+   "isPartOf": [
+    "../design/DIRSP-directory-space-view/"
+   ],
+   "line": "chronitondb-sandbox",
+   "status": "Draft",
+   "title": "#219 Let operators see each data directory's free space from CQL",
+   "type": "Design record",
+   "version": "1"
+  },
+  {
    "@id": "../design/JVMEM-jvm-memory-pools-view/",
    "@type": [
     "Feature"
@@ -780,6 +806,14 @@
    ],
    "inScheme": "../process/areas.md",
    "prefLabel": "project"
+  },
+  {
+   "@id": "../process/areas.md#storage",
+   "@type": [
+    "skos:Concept"
+   ],
+   "inScheme": "../process/areas.md",
+   "prefLabel": "storage"
   },
   {
    "@id": "../reviews/112-warn-at-startup-when-the-commit-log-design.md",

@@ -1,3 +1,7 @@
+---
+title: nodetool dynamicsnitchscores
+description: The nodetool command dynamicsnitchscores, its columns, which nodes have a row, its answers and errors, who may run it, and what a nodetool without it does.
+---
 <!--
 Copyright 2026 AxonOps Limited
 SPDX-License-Identifier: Apache-2.0
@@ -17,11 +21,13 @@ limitations under the License.
 
 # nodetool dynamicsnitchscores
 
-Skeleton of the reference page `docs/reference/nodetool/dynamicsnitchscores.md`. The page has no placeholder for the developer to fill. The developer checks the example against the output of the built command, keeps the two one line answers letter for letter as the command prints them, and removes this paragraph.
+Skeleton of the reference page `docs/reference/nodetool/dynamicsnitchscores.md`. The page has no placeholder for the developer to fill. The developer checks the example against the output of the built command, keeps the two one line answers letter for letter as the command prints them, keeps the block with the title and the description at the head of the file, takes the requirement id out of the line on the four permissions, which a page at that path does not carry, takes this paragraph out and moves the file to that path in the code pull request. The page is a reference page: facts only, no steps and no background beyond what a score is.
 
 The command `nodetool dynamicsnitchscores` prints the score that the dynamic snitch of a node holds for each node it has read from. It shows the node that nodetool is connected to: the local node, or the one that the options `-h` and `-p` name. It is read only and changes nothing on the node. It has no setting and no option of its own.
 
 The dynamic snitch is the part of Apache Cassandra® that rates the nodes by how fast they answered the reads this node sent them. A node starts with one unless `dynamic_snitch` is `false` in its `cassandra.yaml`, and the JMX operation `updateSnitch` of the MBean `org.apache.cassandra.db:type=StorageService` can turn it off or on while the node runs. The scores are also the JMX attribute `ScoresWithPort` of the MBean `org.apache.cassandra.db:type=DynamicEndpointSnitch`, which stays as it is.
+
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in all capitals, as shown here.
 
 ## Contents
 
@@ -96,7 +102,7 @@ The command prints every row or none.
 
 ## Who may run the command
 
-The command connects to the node as every nodetool command does and reads two attributes over JMX. On a node whose JMX access is authorised by roles, a role that is no superuser needs these four permissions to run it:
+The command connects to the node as every nodetool command does and reads two attributes over JMX. On a node whose JMX access is authorised by roles, a role that is no superuser MUST hold these four permissions to run it (REQ-SNTCH-022):
 
 | Permission | MBean | What it is for |
 |---|---|---|

@@ -57,7 +57,7 @@ Three tables of the line that show the state of a node have the same fault, a wr
 Chosen option: "Normal risk", because what the fault can do is bounded, the fault is named with the tests that catch it ([PRINCIPLE-072](../../../process/principles.md#principle-072)), and the class then matches the one decided for the three tables that share the fault ([PRINCIPLE-059](../../../process/principles.md#principle-059)). The command reads two JMX attributes of one node, stores nothing and sends nothing between nodes. So a wrong row can damage no data and can change no answer to a client, and it misleads the operator who runs the command about the node it was run on. Option 2 would add no test, since the design record plans each of these tests under either class.
 
 1. The work on the command `nodetool dynamicsnitchscores` stays at Normal risk. The label on the issue is not changed.
-2. The design record names the fault in its Risk row and as problem 2 of its section on where problems could occur, with the tests that catch it.
+2. The design record names the fault in its Risk row and as problem 1 of its section on where problems could occur, with the tests that catch it.
 3. The design record plans tests that compare the rows of the command with the map of the snitch object and with expected values written out in the test, and a test on three real node processes that finds a row for each node on the node it reads through.
 4. This is a departure from the Correctness row of the class table in [classification.md](../../../process/classification.md#risk), made for this command only. It changes no rule of that page, and the class of other work is decided by its own facts.
 
@@ -71,6 +71,6 @@ Chosen option: "Normal risk", because what the fault can do is bounded, the faul
 
 ## More information
 
-- The [design record](../design-record.md): its Risk row, and problem 2 of its section on where problems could occur. Item 2 of the test plan under that section names the tests that catch the fault and the runs they are part of.
+- The [design record](../design-record.md): its Risk row, and problem 1 of its section on where problems could occur. Item 2 of the test plan under that section names the tests that catch the fault and the runs they are part of.
 - [testing.md](../../../process/testing.md#when-each-test-runs): when each test runs.
 - [PRINCIPLE-069](../../../process/principles.md#principle-069): a maintainer may change the class of a change at any time.

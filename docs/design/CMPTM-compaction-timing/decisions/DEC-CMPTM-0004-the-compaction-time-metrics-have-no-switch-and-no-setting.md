@@ -1,0 +1,72 @@
+<!--
+Copyright 2026 AxonOps Limited
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+# DEC-CMPTM-0004. The compaction time metrics have no switch and no setting
+
+| Field | Value |
+|---|---|
+| Document type | Record (ISO/IEC/IEEE 15289), MADR |
+| Status | Accepted |
+| Date | 2026-12-16 |
+| Deciders | The maintainers |
+| References | Issue #220, the [design record](../design-record.md), [DEC-CMPTM-0001](DEC-CMPTM-0001-compaction-time-is-measured-for-the-compactions-the-compaction-history-lists.md), [DEC-CMPTM-0002](DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md), [PRINCIPLE-005](../../../process/principles.md#principle-005), [PRINCIPLE-016](../../../process/principles.md#principle-016), [PRINCIPLE-017](../../../process/principles.md#principle-017), [PRINCIPLE-018](../../../process/principles.md#principle-018), [PRINCIPLE-079](../../../process/principles.md#principle-079) |
+| Areas | observability, storage |
+| Supersedes | None |
+
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in all capitals, as shown here.
+
+## Contents
+
+- [Context and problem statement](#context-and-problem-statement)
+- [Considered options](#considered-options)
+- [Decision outcome](#decision-outcome)
+  - [Consequences](#consequences)
+- [More information](#more-information)
+
+## Context and problem statement
+
+The feature adds metrics under names of the project's own, in the JMX domain `org.chronitondb.metrics`. It changes no metric of Apache Cassandra and nothing an application sees. [PRINCIPLE-016](../../../process/principles.md#principle-016) gives a purely additive feature a switch only when something needs it turned off, and asks its design to say why it needs none. The question is whether anything needs these metrics turned off, or tuned by a setting.
+
+What the feature does on a node, as the design record describes it:
+
+1. It keeps a timer and a counter for the node and for each table, in the memory of the node. It writes nothing to disk and sends nothing to another node.
+2. It records the duration of a compaction once, at the end of that compaction, with the duration the compaction task has already measured. It starts no thread, no task and no pool, and it fills no cache.
+3. The line `chronitondb-sandbox` has no release yet, so the feature is part of the first release of the line.
+
+## Considered options
+
+1. No switch and no setting. The metrics are present on every node that runs a release with the feature.
+2. A node setting that turns the recording off, with a runtime command for it.
+
+## Decision outcome
+
+Chosen option: "No switch and no setting", because nothing needs the metrics turned off. Nodes share nothing of them, so no node has to wait for another ([PRINCIPLE-016](../../../process/principles.md#principle-016)). The work is a few updates of numbers at the end of each compaction, which is neither a background task, a cache nor a pool, so the feature arrives on, as a purely additive feature does ([PRINCIPLE-017](../../../process/principles.md#principle-017), [PRINCIPLE-018](../../../process/principles.md#principle-018)).
+
+1. The metrics MUST be present on every node that runs a release with the feature.
+2. The feature MUST NOT add a setting, a system property, a command or any other switch.
+3. The feature MUST NOT add a metric to a metric type of Apache Cassandra and MUST NOT change one.
+
+### Consequences
+
+- Good: an operator has nothing to set and nothing to turn on, and the feature has no off state to build, test or document.
+- Good: the project's configuration file, which the first setting of the project would have to create, is not needed for this feature.
+- Bad: an operator cannot turn the recording off on a node. Each table costs the memory of one timer and one counter, which the design record gives in its section 7.
+- Bad: an operator cannot change the range of the histogram. A compaction that runs longer than 210 days is outside it.
+
+## More information
+
+- The [design record](../design-record.md): section 3 for the feature class, section 7 for the cost and section 9 for a cluster whose nodes run different releases.

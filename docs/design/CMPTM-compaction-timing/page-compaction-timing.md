@@ -99,7 +99,7 @@ A counter has the one attribute `Count`. It holds the sum of the durations of th
 
 ## The mean of a period
 
-The exact mean duration of the compactions of a period comes from two readings of the counter `CompactionTotalTime` and of the `Count` of the timer `CompactionTime`, one at the start of the period and one at its end. The rise of `CompactionTotalTime` over the period, divided by the rise of `Count` over the same period, is the mean duration in microseconds.
+The mean duration of the compactions of a period comes from two readings of the counter `CompactionTotalTime` and of the `Count` of the timer `CompactionTime`, one at the start of the period and one at its end. The rise of `CompactionTotalTime` over the period, divided by the rise of `Count` over the same period, is the mean duration in microseconds. Each duration is cut to whole microseconds and the two metrics are read one after the other, so the result is close to the mean of the period and is not exact.
 
 Where the two readings of `Count` are equal, no compaction ended in the period and there is no mean.
 

@@ -61,11 +61,11 @@ Five things follow from what the columns mean:
 
 The table has one row for each data directory of the node: each directory of `data_file_directories` in `cassandra.yaml` and, where it is set, the directory of `local_system_data_file_directory`. The rows come in the order of their paths. The directories of the commit log, the hints, the saved caches and the change data capture log have no row.
 
-The `path` of a row is the path of the configuration as it stands where that path is absolute, and that path after the working directory of the node where it is relative. No link in it is resolved. So it can differ from the path that `nodetool datapaths` and the JMX attribute `AllDataFileLocations` show for the same directory, which have their links resolved. A directory that the configuration names twice, by two texts that give one absolute path, has one row.
+The `path` of a row is the absolute path of the directory as the node holds it. Where the configuration gives an absolute path, that is its text with one separator between two names and none at its end, so `/data1/` shows as `/data1`. Where the configuration gives a relative path, it is that path after the working directory of the node. No link in it is resolved. So it can differ from the path that `nodetool datapaths` and the JMX attribute `AllDataFileLocations` show for the same directory, which have their links resolved. A directory that the configuration names twice, by two texts that give one absolute path, has one row.
 
 The directories of a node do not change while it runs, so every read of a running node gives the same paths.
 
-A data directory that does not exist shows the two values of the file system of its nearest ancestor that exists. That is the file system on which the node would create the directory again.
+The node asks the file system of each directory for the directory itself. A data directory that does not exist, or that the operating system cannot reach, fails the read, as [When a read fails](#when-a-read-fails) says. The table never shows the values of another file system in its place.
 
 A read with a key that is the path of no row returns no row, and the node asks no file system for such a key. Apache Cassandra® refuses the empty text as a key with `Key may not be empty`, as it does for every table.
 
@@ -104,21 +104,19 @@ The rows hold where the node keeps its data and how large and how full the file 
 
 ## When a read fails
 
-A read fails where the file system of a data directory cannot be read: where the node cannot look that file system up or cannot get a size from it. The read then returns no row, the rows of the other directories among them, and the table never shows 0 or another value in the place of a size it could not read. A `free_bytes` of 0 is a file system that has no space left for the node.
+A read fails where the file system of a data directory cannot be read: where the node cannot look that file system up for the directory itself, as for a directory that does not exist, or cannot get a size from it. The read then returns no row, the rows of the other directories among them, and the table never shows 0 or another value in the place of a size it could not read. A `free_bytes` of 0 is a file system that has no space left for the node.
 
 Each failure of a read, for a statement that a client sends, where no cause of what was thrown is an out of memory error:
 
 | Failure | What the client gets | What the node logs |
 |---|---|---|
-| The file system of a data directory cannot be read | A server error with the message `java.io.UncheckedIOException: Cannot read the space of data directory <path>`, with the path of that directory | The exception at ERROR, each time with its stack trace and with the error of the operating system as its cause: in two log entries for a statement that the client sends as text, as `cqlsh` does, and in one for a prepared statement |
+| The file system of a data directory cannot be read | A server error with the message `java.lang.RuntimeException: Cannot read the space of data directory <path>: <error>`, with the path of that directory and the error of the operating system as Java gives it | The exception at ERROR, each time with its stack trace: in two log entries for a statement that the client sends as text, as `cqlsh` does, and in one for a prepared statement |
 | Another call that builds the rows throws an exception | A server error whose message is the class name and the message of the exception, in the form that Java's `toString` gives | The exception at ERROR, in the same number of entries |
 | A call that builds the rows throws an error of the JVM that is no out of memory error | A server error of the same form as for an exception | The error once with its stack trace, at ERROR, or at DEBUG where the address of the client lies in a subnet that the setting `client_error_reporting_exclusions` lists |
 
 Each entry is logged for a request of a client that fails, so a tool that polls the table adds ERROR entries to the log while a fault lasts. The entries hold what was thrown, with the path of the directory, and no user data.
 
-The disk failure policy of the node does not act on a failed read of this table, whatever `disk_failure_policy` is set to. The table reads no data file, and the error of a failed read is none of the errors on which that policy acts.
-
-One state of the node is not the table's own: where the JVM has no file handle left, the error of the operating system can carry the text `Too many open files`, and the node then stops, as it does for any request that meets that state.
+The disk failure policy of the node does not act on a failed read of this table, whatever `disk_failure_policy` is set to. The table reads no data file, and the error of a failed read is none of the errors on which that policy acts. No other rule by which a node stops itself acts on it either: the error is a plain error of Java with no cause.
 
 An out of memory error during a read of the table goes to the node's own handling of an out of memory error, as on any request.
 
@@ -158,7 +156,7 @@ Once no node has the table, no node accepts a `REVOKE` that names it. A grant on
 
 **A grant left behind.** A grant that the operator did not revoke stays as a row of the auth tables, and so does one given after the operator ran the listing, on a node that still had the table. On a node that has the table nothing refuses a grant on it, and nothing removes a grant by itself. On nodes of Apache Cassandra 5.0.9, the release this is tested on, a node without the table still starts, its roles still log in, and a listing of the role's permissions shows the row. A row left behind gives its role its permissions on the table again once a node has the table again, with no new grant, since a grant is stored under the name of its table. That is tested on a node that runs this release again after Apache Cassandra 5.0.9. This page says all of that for that release, and for no other code. What such a row does in the code is what the [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#moving-back) says of a grant left behind on that table, for the code that page names. The row is removed by `DROP ROLE` of its role, or by a `REVOKE` on a node that has the table.
 
-**A prepared statement on the table.** It needs no step. A node keeps the statements that clients prepared on it and prepares each again when it starts. A node without the table cannot prepare a statement on the table again: at its start a node of Apache Cassandra 5.0.9 logs one WARN for each such statement that it reaches, which starts with `Prepared statement recreation error, removing statement` and holds the text of the statement, and it keeps that statement no longer. It does not reach every statement in one case: it stops early, with one WARN that starts with `Detected prepared statement cache filling up during preload`, once the statements it has prepared again are together larger than 1.1 times the size of its prepared statement cache. That size is the one the setting `prepared_statements_cache_size` gives, or the one the node works out where the setting has no value. A statement on the table that it has not reached by then gets no WARN at that start, and the node still keeps it. The WARN and the removal are tested on nodes of Apache Cassandra 5.0.9. The early stop was read in the code of ChronitonDB `chronitondb-sandbox` at `df179a4e1f`, of its base, Apache Cassandra `cassandra-5.0` at `76550e9314`, and of the release Apache Cassandra 5.0.9, and is not tested. This page says it for that code, and for no other code.
+**A prepared statement on the table.** It needs no step. A node keeps the statements that clients prepared on it and prepares each again when it starts. A node without the table cannot prepare a statement on the table again: at its start a node of Apache Cassandra 5.0.9 logs one WARN for each such statement that the preload of that start reaches, which starts with `Prepared statement recreation error, removing statement` and holds the text of the statement, and it keeps that statement no longer. The WARN and the removal are tested on nodes of Apache Cassandra 5.0.9. This page says it for that code, and for no other code.
 
 ## Known limitations
 

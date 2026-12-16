@@ -942,6 +942,16 @@
    "status": "Closed",
    "title": "design record of #217 Let operators see which startup checks are enabled from CQL",
    "type": "Review record"
+  },
+  {
+   "@id": "../reviews/221-let-operators-see-a-node-s-dynamic-design.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/reviews/221-let-operators-see-a-node-s-dynamic-design.md",
+   "status": "Open",
+   "title": "design record of #221 Let operators see a node's dynamic snitch scores with nodetool",
+   "type": "Review record"
   }
  ],
  "@id": "graph.json",

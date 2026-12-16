@@ -59,7 +59,7 @@ For a directory that the configuration names by an absolute path with no link in
 
 ## Decision outcome
 
-Chosen option: "The location as the configuration gives it", because it shows a reader of CQL nothing of the node's file tree that CQL does not show already: the table `system_views.settings` shows the same entries ([PRINCIPLE-059](../../../process/principles.md#principle-059)). It also needs no read of the file system to make the text ([PRINCIPLE-054](../../../process/principles.md#principle-054)). Option 2 shows the working directory of the node for a relative entry, which no table shows today. Option 3 shows the targets of links, which only JMX and nodetool show today, and its text comes from a read of the file system that can fail.
+Chosen option: "The location as the configuration gives it", because it shows nothing of the node's file tree that CQL does not show already: the table `system_views.settings` shows the same entries to a role that may read the keyspace `system_views` ([PRINCIPLE-059](../../../process/principles.md#principle-059)). It also needs no read of the file system to make the text ([PRINCIPLE-054](../../../process/principles.md#principle-054)). Option 2 shows the working directory of the node for a relative entry, which no table shows today. Option 3 shows the targets of links, which only JMX and nodetool show today, and its text comes from a read of the file system that can fail.
 
 1. The `path` of a row is the text of the location that the node holds for the data directory from its configuration.
 2. A relative entry stays relative.
@@ -69,7 +69,8 @@ Chosen option: "The location as the configuration gives it", because it shows a 
 
 ### Consequences
 
-- Good: a role that may read the table learns no path that it could not already read in `system_views.settings`.
+- Good: a role that may read the keyspace `system_views` learns no path that it could not already read in `system_views.settings`.
+- Bad: a role that is granted `SELECT` on this table alone cannot read `system_views.settings`, so it learns the paths of the data directories from this table first. The grant on the table gives it that.
 - Good: an operator finds each row in the configuration of the node by its text.
 - Good: the table makes the text with no read of the file system, so making it cannot fail a read.
 - Bad: a relative entry shows as a relative path, so a reader has to know the working directory of the node to find the directory.

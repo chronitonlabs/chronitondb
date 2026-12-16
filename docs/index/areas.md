@@ -42,10 +42,12 @@ None.
 | Document | Kind | Status | Version |
 |---|---|---|---|
 | [#220 Let operators monitor how long compactions take through metrics](../design/CMPTM-compaction-timing/design-record.md) | Design record | Draft | 1 |
-| [DEC-CMPTM-0001. Compaction time is measured for the compactions the compaction history lists](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-the-compactions-the-compaction-history-lists.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0001. Compaction time is measured for each run of a compaction task that completes](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md) | Decision record | Accepted |  |
 | [DEC-CMPTM-0002. Compaction time is a timer in microseconds with a counter of total time beside it](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md) | Decision record | Accepted |  |
 | [DEC-CMPTM-0003. An index table has compaction time metrics of its own](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0003-an-index-table-has-compaction-time-metrics-of-its-own.md) | Decision record | Accepted |  |
 | [DEC-CMPTM-0004. The compaction time metrics have no switch and no setting](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0004-the-compaction-time-metrics-have-no-switch-and-no-setting.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0005. A compaction time outside the range of the metrics is brought into range](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0006. Two stores of one table share their compaction time metrics](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0006-two-stores-of-one-table-share-their-compaction-time-metrics.md) | Decision record | Accepted |  |
 
 ## `search`
 
@@ -68,10 +70,12 @@ None.
 | [#161 Let operators see a node's JVM memory pools from CQL](../design/161-let-operators-see-a-node-s-jvm-memory/short-record.md) | Short record | Draft | 1 |
 | [#172 Let operators see a node's JVM garbage collectors from CQL](../design/172-let-operators-see-a-node-s-jvm-garbage/short-record.md) | Short record | Draft | 1 |
 | [#176 Bring the tests of the JVM memory pools and garbage collectors views up to the test depth rules](../design/176-bring-the-tests-of-the-jvm-memory-pools/short-record.md) | Short record | Draft | 1 |
-| [DEC-CMPTM-0001. Compaction time is measured for the compactions the compaction history lists](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-the-compactions-the-compaction-history-lists.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0001. Compaction time is measured for each run of a compaction task that completes](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md) | Decision record | Accepted |  |
 | [DEC-CMPTM-0002. Compaction time is a timer in microseconds with a counter of total time beside it](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md) | Decision record | Accepted |  |
 | [DEC-CMPTM-0003. An index table has compaction time metrics of its own](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0003-an-index-table-has-compaction-time-metrics-of-its-own.md) | Decision record | Accepted |  |
 | [DEC-CMPTM-0004. The compaction time metrics have no switch and no setting](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0004-the-compaction-time-metrics-have-no-switch-and-no-setting.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0005. A compaction time outside the range of the metrics is brought into range](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0006. Two stores of one table share their compaction time metrics](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0006-two-stores-of-one-table-share-their-compaction-time-metrics.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0001. The JVM memory pools view has no switch and is not held back](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0001-jvm-memory-pools-view-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0002. A memory pool with no maximum shows -1 as its maximum](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0002-a-pool-with-no-maximum-shows-minus-one.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0003. The JVM memory pools view stays at Normal risk with two faults named](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0003-jvm-memory-pools-view-stays-at-normal-risk.md) | Decision record | Superseded by DEC-JVMEM-0013 |  |

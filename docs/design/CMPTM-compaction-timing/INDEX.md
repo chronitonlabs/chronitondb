@@ -29,7 +29,9 @@ The documents of the feature `CMPTM`: those of this directory, and the design re
 
 | Id | Decision | Status | Date | Areas | Supersedes |
 |---|---|---|---|---|---|
-| [DEC-CMPTM-0001](decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-the-compactions-the-compaction-history-lists.md) | Compaction time is measured for the compactions the compaction history lists | Accepted | 2026-12-16 | `observability`, `storage` | None |
+| [DEC-CMPTM-0001](decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md) | Compaction time is measured for each run of a compaction task that completes | Accepted | 2026-12-16 | `observability`, `storage` | None |
 | [DEC-CMPTM-0002](decisions/DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md) | Compaction time is a timer in microseconds with a counter of total time beside it | Accepted | 2026-12-16 | `observability`, `storage` | None |
 | [DEC-CMPTM-0003](decisions/DEC-CMPTM-0003-an-index-table-has-compaction-time-metrics-of-its-own.md) | An index table has compaction time metrics of its own | Accepted | 2026-12-16 | `observability`, `storage` | None |
 | [DEC-CMPTM-0004](decisions/DEC-CMPTM-0004-the-compaction-time-metrics-have-no-switch-and-no-setting.md) | The compaction time metrics have no switch and no setting | Accepted | 2026-12-16 | `observability`, `storage` | None |
+| [DEC-CMPTM-0005](decisions/DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md) | A compaction time outside the range of the metrics is brought into range | Accepted | 2026-12-16 | `observability`, `storage` | None |
+| [DEC-CMPTM-0006](decisions/DEC-CMPTM-0006-two-stores-of-one-table-share-their-compaction-time-metrics.md) | Two stores of one table share their compaction time metrics | Accepted | 2026-12-16 | `observability`, `storage` | None |

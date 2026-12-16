@@ -264,7 +264,7 @@
    "identifier": "CMPTM"
   },
   {
-   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-the-compactions-the-compaction-history-lists.md",
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md",
    "@type": [
     "schema:DigitalDocument"
    ],
@@ -278,7 +278,7 @@
     "../design/CMPTM-compaction-timing/"
    ],
    "status": "Accepted",
-   "title": "Compaction time is measured for the compactions the compaction history lists",
+   "title": "Compaction time is measured for each run of a compaction task that completes",
    "type": "Decision record"
   },
   {
@@ -336,6 +336,42 @@
    "type": "Decision record"
   },
   {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-16",
+   "identifier": "DEC-CMPTM-0005",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "A compaction time outside the range of the metrics is brought into range",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0006-two-stores-of-one-table-share-their-compaction-time-metrics.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-16",
+   "identifier": "DEC-CMPTM-0006",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "Two stores of one table share their compaction time metrics",
+   "type": "Decision record"
+  },
+  {
    "@id": "../design/CMPTM-compaction-timing/design-record.md",
    "@type": [
     "schema:DigitalDocument"
@@ -350,10 +386,12 @@
    ],
    "line": "chronitondb-sandbox",
    "references": [
-    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-the-compactions-the-compaction-history-lists.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md",
     "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md",
     "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0003-an-index-table-has-compaction-time-metrics-of-its-own.md",
-    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0004-the-compaction-time-metrics-have-no-switch-and-no-setting.md"
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0004-the-compaction-time-metrics-have-no-switch-and-no-setting.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0006-two-stores-of-one-table-share-their-compaction-time-metrics.md"
    ],
    "status": "Draft",
    "title": "#220 Let operators monitor how long compactions take through metrics",

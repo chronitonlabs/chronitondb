@@ -23,7 +23,7 @@ limitations under the License.
 | Status | Accepted |
 | Date | 2026-12-16 |
 | Deciders | The maintainers |
-| References | Issue #220, the [design record](../design-record.md), [DEC-CMPTM-0001](DEC-CMPTM-0001-compaction-time-is-measured-for-the-compactions-the-compaction-history-lists.md), [PRINCIPLE-059](../../../process/principles.md#principle-059), [PRINCIPLE-079](../../../process/principles.md#principle-079) |
+| References | Issue #220, the [design record](../design-record.md), [DEC-CMPTM-0001](DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md), [PRINCIPLE-059](../../../process/principles.md#principle-059), [PRINCIPLE-079](../../../process/principles.md#principle-079) |
 | Areas | observability, storage |
 | Supersedes | None |
 
@@ -39,7 +39,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## Context and problem statement
 
-[DEC-CMPTM-0001](DEC-CMPTM-0001-compaction-time-is-measured-for-the-compactions-the-compaction-history-lists.md) says which compactions are timed. This record says in what form an operator reads the time, and under which names.
+[DEC-CMPTM-0001](DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md) says which compactions are timed. This record says in what form an operator reads the time, and under which names.
 
 The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
 
@@ -77,3 +77,4 @@ Chosen option: "A timer in microseconds with the histogram of 164 buckets, and a
 
 - The [design record](../design-record.md): section 1 for the requirements, section 5 for the match with Apache Cassandra and section 7 for the memory a timer holds.
 - [DEC-CMPTM-0003](DEC-CMPTM-0003-an-index-table-has-compaction-time-metrics-of-its-own.md) for the names of the metrics of an index table.
+- [DEC-CMPTM-0005](DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md) for a compaction time below zero or longer than the histogram.

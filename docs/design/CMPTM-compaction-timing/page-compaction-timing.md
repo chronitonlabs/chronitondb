@@ -56,7 +56,7 @@ An index table is the table in which a secondary index of the kind `legacy_local
 
 ## What is timed
 
-A timed compaction is one run of a compaction task that has finished its new sstables and has written its row to the table `system.compaction_history`. These kinds of work are timed:
+A timed compaction is one run of a compaction task that completes: it has finished its new sstables and logged its line `Compacted`, and it has not failed and was not stopped. These kinds of work are timed:
 
 1. A background compaction, under each compaction strategy.
 2. A major compaction, as `nodetool compact` starts it.
@@ -75,9 +75,11 @@ These kinds of work are not timed:
 5. Anticompaction.
 6. An index build.
 7. A view build.
-8. A compaction that fails or is stopped before its new sstables are finished.
+8. A compaction that fails or is stopped before it completes.
 9. A compaction task that finds no sstable to compact.
 10. The work of a tool that runs offline, such as `sstablesplit`.
+
+Each timed compaction writes one row to the table `system.compaction_history`, but for one case. The node times a compaction of the table `system.compaction_history` itself like that of every other table, and writes no row to that table for it. So the count of the node rises by more than the table `system.compaction_history` gains rows.
 
 The duration of a timed compaction runs from the moment the task starts to read its sstables to the moment its new sstables are finished. It is the time that the line `Compacted` of the node's log gives in milliseconds. The time a task waits before it runs is not part of it. A major compaction that the node splits into several tasks counts once for each task.
 
@@ -95,7 +97,7 @@ A timer has the attributes of every timer of Apache Cassandra®:
 
 The minimum, the maximum, the mean and the percentiles describe the compactions of the last minutes only. The weight of a duration in them halves every 60 seconds, as in every timer of Apache Cassandra. A table may compact once in many minutes, so between two compactions these values are often empty: the maximum reads 0 and the mean is not a number. They are not a mean since the start of the node.
 
-A counter has the one attribute `Count`. It holds the sum of the durations of the timed compactions, each cut to whole microseconds. It never falls.
+A counter has the one attribute `Count`. It holds the sum of the durations of the timed compactions, each cut to whole microseconds. No compaction makes it fall: [The range of a timer](#the-range-of-a-timer) says what a counter adds at the edges and how much it holds.
 
 ## The mean of a period
 
@@ -105,11 +107,15 @@ Where the two readings of `Count` are equal, no compaction ended in the period a
 
 ## The range of a timer
 
-A timer keeps its values in a histogram of 164 buckets. Its highest bucket ends at 18,165,375,903,306 microseconds, which is 210 days. A compaction longer than that lies outside the histogram of a timer:
+A timer keeps its values in a histogram of 164 buckets. Its highest bucket ends at 18,165,375,903,306 microseconds, which is 210 days. A timer shows a compaction longer than 18,165,375,903,306 microseconds as a compaction of that length:
 
-1. It counts in `Count` and in the counter `CompactionTotalTime`.
-2. It counts in the last number that `values` returns.
-3. Until its weight has faded, `Max` reads as 9.223372036854776E18, the largest number a timer shows, and a read of `Mean` fails.
+1. It counts once in `Count` and in the highest bucket of the histogram, which is the last number but one that `values` returns.
+2. The last number that `values` returns, the overflow bucket of the histogram, stays 0.
+3. `Max` reads 18,165,375,903,306 until the weight of the value has faded, and `Mean` stays readable.
+
+A counter adds the whole duration of a compaction longer than 18,165,375,903,306 microseconds. A mean worked out from the counter is then larger than the values of the timer show. A counter holds up to 9,223,372,036,854,775,807 microseconds, which is about 292,000 years of compaction time.
+
+A compaction whose measured time is below zero counts as a compaction of zero microseconds: it counts once in `Count` of the timer, and the counter adds nothing. A node measures the time with the JVM's time source for elapsed time. A node that was started with another clock class, through the system property `cassandra.clock`, can measure a time below zero.
 
 ## Names in the metrics registry
 
@@ -132,9 +138,11 @@ A metrics reporter exports each metric under its name in the metrics registry of
 | A compaction fails or is stopped | No metric changes |
 | A node restarts | Every metric starts at zero |
 | A table, an index, a materialized view or a keyspace is dropped | The metrics of its tables are gone from JMX and from the metrics registry. The metrics of the node keep what they counted |
-| A table is created again under the name of a dropped table | Its metrics start at zero |
+| A table is created again under the name of a dropped table | Its metrics start at zero, as its table metrics of Apache Cassandra do |
 | A node runs Apache Cassandra or a release without these metrics | The node has none of the MBeans |
-| A compaction runs longer than 210 days | It counts in `Count` and in the counter. `Max` reads as the largest number a timer shows and a read of `Mean` fails, until the weight of the value has faded |
+| A compaction runs longer than 210 days | It counts once in the timer, as a compaction of 210 days. The counter adds its whole time |
+| A compaction task measures a time below zero | It counts once in the timer, as a compaction of zero microseconds. The counter adds nothing |
+| The table `system.compaction_history` is compacted | The metrics of that table and those of the node rise. The table gains no row for that compaction |
 
 ## Nodes without the metrics
 
@@ -149,3 +157,5 @@ A node that runs Apache Cassandra, or a release without these metrics, holds non
 5. Cleanup, scrub, verify, validation, anticompaction and builds are not timed.
 6. A tool that runs offline records nothing.
 7. No metric gives the time for each keyspace.
+8. A timer shows a compaction longer than 210 days as one of 210 days.
+9. The table `system.compaction_history` holds no row for its own compactions, which the metrics count.

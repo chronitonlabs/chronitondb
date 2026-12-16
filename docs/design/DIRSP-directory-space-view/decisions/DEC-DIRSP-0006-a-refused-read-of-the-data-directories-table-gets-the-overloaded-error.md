@@ -71,7 +71,7 @@ Chosen option: "The overloaded error", because a refusal is an expected outcome 
 
 ### Consequences
 
-- Good: no client can add to the log of a node by reading the table.
+- Good: no client can add to the log of a node by making it refuse reads of the table. A read that fails because a file system cannot be read is still logged at ERROR, as point 4 says.
 - Good: a client can tell a refusal from a fault of the node by the error code.
 - Good: the error is one that Apache Cassandra already sends, so the change adds no error code and no error type.
 - Bad: the error code says overloaded for a node that may be under no load. The message says what happened.

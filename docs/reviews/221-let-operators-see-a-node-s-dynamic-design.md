@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: design record of #221 Let operators see a node's dynamic snitch scores with nodetool |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Design record: `docs/design/SNTCH-dynamic-snitch-scores/design-record.md` |
 | Pull request | #222 |
-| Version reviewed | `0fe9a7f77c` |
+| Version reviewed | `84c2b2b34b` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -50,6 +50,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-16 | `0fe9a7f77c` | The whole change | Changes requested | 0 | 2 | 16 | 3 |
+| 2 | 2026-12-16 | `84c2b2b34b` | The changes since `0fe9a7f77c` | Clean | 0 | 0 | 7 | 2 |
 
 ## 2. Anomaly list
 
@@ -78,6 +79,15 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-19 | Points 10 and 17 of `4. Prior art reviewed`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:254` at `0fe9a7f77c` | The titles use a word that the prose check warns on. | docs | Nit | Fixed in `da735b124e` |
 | R1-20 | The first use of Apache Cassandra, in the `References` row, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:28` at `0fe9a7f77c`, and the first use in the decision records | No registered mark on the first use of the name. | docs | Nit | Fixed in `3179ef585b` |
 | R1-21 | The rows `REQ-SNTCH-009`, `REQ-SNTCH-011` and `REQ-SNTCH-017`, `docs/design/SNTCH-dynamic-snitch-scores/ac-coverage.md:48` at `0fe9a7f77c` | "The empty line" reads as a blank line. The term has to name the text. | docs | Nit | Fixed in `c340241efc` |
+| R2-1 | Item 5 of `9. Compatibility`, the citation of `DynamicEndpointSnitchMBean.getScoresWithPort`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:408` at `84c2b2b34b` | The citation does not resolve: `cassandra-5.0.9` is a release tag and no branch. | correctness | Minor | Fixed in `6dca58a8b0` |
+| R2-2 | Item 5 of `9. Compatibility`, the citation of `EndpointSnitchInfoMBean.getSnitchName`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:408` at `84c2b2b34b` | The citation does not resolve, for the cause of R2-1. The cited line itself is right. | correctness | Minor | Fixed in `6dca58a8b0` |
+| R2-3 | Item 5 of `9. Compatibility`, the citation of `InetAddressAndPort.toString(InetAddress, int)`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:408` at `84c2b2b34b` | The citation does not resolve, for the cause of R2-1. The cited line itself is right. | correctness | Minor | Fixed in `6dca58a8b0` |
+| R2-4 | The section `A node of another release`, `docs/design/SNTCH-dynamic-snitch-scores/page-dynamicsnitchscores.md:130` at `84c2b2b34b` | States as a fact that the attribute exists since 4.0, which the record says was not read. Says nothing of a node without the attribute, though the record says the page covers it. | correctness, docs, compatibility | Minor | Fixed in `4c8cc915b4` |
+| R2-5 | The section `Which nodes have a row`, `docs/design/SNTCH-dynamic-snitch-scores/page-dynamicsnitchscores.md:73` at `84c2b2b34b` | Says that a replica with no row ranks as one with the score 0. `DynamicEndpointSnitch.defaultStore` returns its severity, as problem 7 of the record says. | correctness | Minor | Fixed in `506474ca73` |
+| R2-6 | Item 3 of `Decision outcome`, `docs/design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md:64` at `84c2b2b34b` | The MUST says no call beside the two reads. `REQ-SNTCH-013` limits that to the method `execute`, and `NodeProbe.connect` makes more calls. | correctness | Minor | Fixed in `dd8d8ba594` |
+| R2-7 | The switch cell of the help row in the table of `3. Apache Cassandra behaviour preservation`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:240` at `84c2b2b34b` | The cell gives no accepted reason for a departure without a switch. The text below the table names it a difference in what operators see, with PRINCIPLE-002. | compatibility | Minor | Fixed in `921b0d2172` |
+| R2-8 | The Summary of the pull request body, bullet 2 | Says that the two edits to files of Apache Cassandra change no behaviour. The record names one departure, the one more entry of `nodetool help`. | docs | Nit | Fixed in the pull request body |
+| R2-9 | The first use of Apache Cassandra, in the row `REQ-SNTCH-019`, `docs/design/SNTCH-dynamic-snitch-scores/ac-coverage.md:58` at `84c2b2b34b`, and the pull request body | No registered mark on the first use of the name, unlike the record and the decision records. | docs | Nit | Fixed in `29c9a156b3` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -94,4 +104,6 @@ None.
 
 ## 5. Exit decision
 
-Open.
+Accept: round 2 on `84c2b2b34b` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
+
+Confirmation: the commits after `84c2b2b34b` fix R2-1, R2-2, R2-3, R2-4, R2-5, R2-6, R2-7 and R2-9 and close this record.

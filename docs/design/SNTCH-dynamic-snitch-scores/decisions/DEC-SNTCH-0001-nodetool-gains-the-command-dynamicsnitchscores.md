@@ -59,9 +59,9 @@ The [design record](../design-record.md), section 4, says what Apache Cassandra 
 
 Chosen option: "A new read only command, `nodetool dynamicsnitchscores`", because the issue asks for the scores without the names of an MBean and its attribute, and the full name says what the command prints ([PRINCIPLE-079](../../../process/principles.md#principle-079)). Only the dynamic snitch has scores, so the shorter name of option 2 says less. Option 3 adds nothing to keep, but it leaves the command out of `nodetool help`, leaves the option `-pp` without effect, and gives no clear answer on a node whose dynamic snitch is off ([PRINCIPLE-054](../../../process/principles.md#principle-054), which keeps an addition that a requirement needs).
 
-1. nodetool gains the command `dynamicsnitchscores`.
+1. nodetool MUST have the command `dynamicsnitchscores` (REQ-SNTCH-001).
 2. The command prints the scores that the dynamic snitch of the node it is run against holds. [DEC-SNTCH-0002](DEC-SNTCH-0002-the-command-lists-the-nodes-the-snitch-holds-a-score-for.md) and [DEC-SNTCH-0003](DEC-SNTCH-0003-a-node-with-the-dynamic-snitch-off-answers-in-one-line.md) say what it prints.
-3. The command only reads. It changes nothing on the node.
+3. The command only reads. It MUST make no call to the node beside its two reads of a JMX attribute (REQ-SNTCH-013), so it changes nothing on the node.
 4. The name follows the names of nodetool's own commands, lowercase words joined with no mark between them, such as `failuredetector` ([PRINCIPLE-060](../../../process/principles.md#principle-060)).
 
 ### Consequences

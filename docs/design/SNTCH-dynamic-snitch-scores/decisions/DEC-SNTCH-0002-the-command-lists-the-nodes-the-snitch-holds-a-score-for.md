@@ -59,11 +59,11 @@ The [design record](../design-record.md), section 4, has each of these with the 
 
 Chosen option: "One row for each node the snitch holds a score for, lowest score first", because the output then shows exactly what the snitch holds, from one read of the node ([PRINCIPLE-030](../../../process/principles.md#principle-030)). Option 2 needs a second read, for the nodes of the ring, and the two answers can differ for a moment, so a row could show `?` for a node that has a score by then.
 
-1. The command prints one row for each node in the map of the scores that the node gives, and no row for any other node.
+1. The command MUST print exactly one row for each node in the map of the scores that the node gives (REQ-SNTCH-002). It prints no row for any other node.
 2. A row shows the address of the node and its score.
-3. The rows are in the order of their scores, the lowest first, which is the node the snitch rates as the fastest.
+3. The rows MUST be in the order of their scores, the lowest first (REQ-SNTCH-006). The first row is the node the snitch rates as the fastest.
 4. A node the snitch holds a score for gets its row whether it is a peer or the node itself.
-5. Where the snitch holds no score, the command prints one line that says so, and no row.
+5. Where the snitch holds no score, the command MUST print one line that says so and nothing else (REQ-SNTCH-009).
 
 ### Consequences
 

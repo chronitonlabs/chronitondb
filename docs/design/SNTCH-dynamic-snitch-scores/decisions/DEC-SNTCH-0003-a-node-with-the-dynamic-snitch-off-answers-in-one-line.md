@@ -59,8 +59,8 @@ The [design record](../design-record.md), section 4, says what Apache Cassandra 
 
 Chosen option: "One line on standard output, with exit status 0", because that is how a command of Apache Cassandra beside it answers for a feature that is off, and a node whose dynamic snitch is off is in a state its operator chose, not in a fault ([PRINCIPLE-059](../../../process/principles.md#principle-059)).
 
-1. On a node whose dynamic snitch is not enabled, the command prints one line that says so, and no row. The design record gives the wording of the line.
-2. It prints the line on standard output and ends with exit status 0.
+1. On a node whose dynamic snitch is not enabled, the command MUST print one line that says so and nothing else (REQ-SNTCH-010). The design record gives the wording of the line.
+2. The line goes to the standard output, and nodetool MUST then end with exit status 0 (REQ-SNTCH-011).
 3. The command tests whether the dynamic snitch is enabled before it reads the scores, so it never ends in `Server is not initialized yet, cannot run nodetool.` for this reason.
 
 ### Consequences

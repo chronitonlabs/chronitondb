@@ -41,7 +41,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 Issue #221 asks that an operator can see with nodetool, for one node, the score its dynamic snitch gives each peer. It had to be settled by which way an operator gets the scores with nodetool, and under which name.
 
-What follows was read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
+What follows was read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra® cassandra-5.0 at `76550e931481`.
 
 1. A node gives the scores as one JMX attribute. `DynamicEndpointSnitchMBean.getScoresWithPort`, `src/java/org/apache/cassandra/locator/DynamicEndpointSnitchMBean.java:27`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, returns the map of the scores, on the MBean `org.apache.cassandra.db:type=DynamicEndpointSnitch`.
 2. No nodetool command prints the map. `NodeProbe.getDynamicEndpointSnitchInfoProxy`, `src/java/org/apache/cassandra/tools/NodeProbe.java:1186`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, gives nodetool the MBean, and its one caller is `DescribeCluster.execute`, `src/java/org/apache/cassandra/tools/nodetool/DescribeCluster.java:43`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, which asks it for the name of the snitch underneath.

@@ -41,7 +41,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 [DEC-SNTCH-0001](DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md) adds the command `nodetool dynamicsnitchscores`. It had to be settled which nodes get a row in its output, and in which order.
 
-What follows was read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in a file that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
+What follows was read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in a file that the line does not change against its base, Apache Cassandra® cassandra-5.0 at `76550e931481`.
 
 1. The dynamic snitch holds a score only for a node it holds latency samples of. `DynamicEndpointSnitch.updateScores`, `src/java/org/apache/cassandra/locator/DynamicEndpointSnitch.java:282`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, builds the map of the scores from those nodes and from no other, at lines 297 to 322, and replaces the whole map at line 323.
 2. The samples are removed at each reset. `DynamicEndpointSnitch.reset`, at line 326 of the same file, removes every sample, and the snitch runs it every `dynamic_snitch_reset_interval`, 10 minutes by default. So after a reset the map is empty until the node reads again, and a node that was not read from since the last reset is not in the map.

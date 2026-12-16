@@ -41,7 +41,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 [DEC-SNTCH-0001](DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md) adds the command `nodetool dynamicsnitchscores`. It had to be settled what the command does on a node whose dynamic snitch is not enabled.
 
-What follows was read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
+What follows was read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra® cassandra-5.0 at `76550e931481`.
 
 1. A node with the setting `dynamic_snitch: false` has no dynamic snitch and so no MBean of one. `DatabaseDescriptor.createEndpointSnitch`, `src/java/org/apache/cassandra/config/DatabaseDescriptor.java:1685`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, wraps the configured snitch in a dynamic snitch only where the setting is true.
 2. A nodetool command that reads an MBean that does not exist ends in the text `Server is not initialized yet, cannot run nodetool.`: `NodeTool.err`, `src/java/org/apache/cassandra/tools/NodeTool.java:324`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, gives it at line 328. That text would be wrong for a node whose dynamic snitch is off.

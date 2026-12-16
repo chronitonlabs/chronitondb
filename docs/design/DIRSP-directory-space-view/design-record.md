@@ -289,6 +289,8 @@ Feature class: purely additive, because the feature is reachable only through a 
 
 Not applicable: the feature has no switch, because nothing needs it turned off. It does no work until the table is read, it keeps nothing from one read to the next, and nodes share nothing of it (DEC-DIRSP-0002, [PRINCIPLE-016](../../process/principles.md#principle-016)).
 
+PRINCIPLE-016 names load on a shared path as a risk that can need a switch. A read of the table runs on a request thread, which every client shares. That risk is met by a bound and not by a switch: one read builds the rows at a time, so the table holds one request thread at most (DEC-DIRSP-0004, the Isolation levers of [section 7](#7-performance)). A switch could only turn the whole table off, and the bound already keeps the other request threads free.
+
 No departures from stock.
 
 What an application sees from Apache Cassandra is unchanged. A statement on `system_views.data_directories` is one that Apache Cassandra refuses only because it does not have the table ([PRINCIPLE-005](../../process/principles.md#principle-005)). The surfaces of Apache Cassandra that list the tables a node holds show one more table of `system_views`: the tables `system_virtual_schema.tables` and `system_virtual_schema.columns`, `DESCRIBE`, and the schema metadata a driver reads from those tables. The edge of [PRINCIPLE-002](../../process/principles.md#principle-002) says that such a surface shows what the project adds and that this is no difference to record. The delta entry still names it, as the entries of the two tables of the line do.

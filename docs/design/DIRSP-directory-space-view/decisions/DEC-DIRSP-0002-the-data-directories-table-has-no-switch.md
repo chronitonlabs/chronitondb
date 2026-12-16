@@ -45,6 +45,8 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 [PRINCIPLE-016](../../../process/principles.md#principle-016) holds a feature back when it sends, gossips, streams or commits something a node without it cannot read. It gives any other purely additive feature a switch only when something needs the feature turned off. The table does none of the four, and nothing needs it turned off.
 
+The principle names load on a shared path as a risk that can need a switch, and the table has such a path: a read runs on a request thread of the node, which every client shares, and waits for as long as a file system takes to answer. That risk is met by a bound and needs no switch. [DEC-DIRSP-0004](DEC-DIRSP-0004-one-read-of-the-data-directories-table-builds-its-rows-at-a-time.md) lets one read of the table build its rows at a time, so the table holds one request thread at most, whatever number of clients read it. A switch could take that one thread back only by turning the whole table off, and the bound already keeps the other request threads free.
+
 The memory pools table, the garbage collectors table, the JVM runtime table and the startup checks table each took an exception for itself only ([DEC-JVMEM-0001](../../JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0001-jvm-memory-pools-view-has-no-switch.md), the [short record of the garbage collectors table](../../172-let-operators-see-a-node-s-jvm-garbage/short-record.md), [DEC-JVMRT-0003](../../JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0003-the-jvm-runtime-table-has-no-switch.md) and [DEC-STCHK-0002](../../STCHK-startup-checks-view/decisions/DEC-STCHK-0002-the-startup-checks-table-has-no-switch.md)). Each says that another definition in such a keyspace is decided by its own record. So the question had to be answered again for this table.
 
 The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
@@ -59,7 +61,7 @@ The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in fil
 
 ## Decision outcome
 
-Chosen option: "No switch", as an exception to [PRINCIPLE-003](../../../process/principles.md#principle-003) and to the edge of [PRINCIPLE-089](../../../process/principles.md#principle-089), because nodes share nothing of the table. A hold back protects a node from state it cannot read, and the table gives no node such state. The table also does no work until it is read and keeps no memory, so nothing needs it turned off. The choice matches what was decided for those four tables ([PRINCIPLE-059](../../../process/principles.md#principle-059)).
+Chosen option: "No switch", as an exception to [PRINCIPLE-003](../../../process/principles.md#principle-003) and to the edge of [PRINCIPLE-089](../../../process/principles.md#principle-089), because nodes share nothing of the table. A hold back protects a node from state it cannot read, and the table gives no node such state. The table also does no work until it is read and keeps no memory, and its reads hold one request thread at most, so nothing needs it turned off. The choice matches what was decided for those four tables ([PRINCIPLE-059](../../../process/principles.md#principle-059)).
 
 Both principles apply to the table as they are written. This record does not read them as leaving a virtual table out. It departs from them for this table.
 

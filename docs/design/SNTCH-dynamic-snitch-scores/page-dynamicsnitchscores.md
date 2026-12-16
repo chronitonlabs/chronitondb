@@ -93,7 +93,7 @@ The node `10.0.0.4` has no row, because the snitch holds no score for it. Each c
 | The dynamic snitch holds at least one score | The header and one row for each score | 0 |
 | The dynamic snitch holds no score | `The dynamic snitch on this node does not hold any scores` | 0 |
 | The dynamic snitch is not enabled on the node | `The dynamic snitch is not enabled on this node` | 0 |
-| The node gives an address that the command cannot split into an address and a port | `nodetool: ` and a message that names what the node gave, and no row | 1 |
+| The node gives an address that the command cannot split into an address and a port | `nodetool: Cannot split '<key>' into an address and a port`, with what the node gave in place of `<key>`, and no row | 1 |
 | The node cannot be reached, refuses the login or refuses the read | What nodetool prints for every command in that case | Not 0 |
 
 The command takes the dynamic snitch of a node as enabled exactly when `nodetool describecluster` prints `DynamicEndPointSnitch: enabled` for that node.

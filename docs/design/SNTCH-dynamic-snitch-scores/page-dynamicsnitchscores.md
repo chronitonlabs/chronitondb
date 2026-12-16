@@ -38,6 +38,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 - [Answers and errors](#answers-and-errors)
 - [Who may run the command](#who-may-run-the-command)
 - [A nodetool without the command](#a-nodetool-without-the-command)
+- [A node of another release](#a-node-of-another-release)
 - [Limits of what the output says](#limits-of-what-the-output-says)
 
 ## Usage
@@ -123,6 +124,10 @@ The output holds addresses of nodes, their storage ports with `-pp`, and their s
 ## A nodetool without the command
 
 The command belongs to nodetool and not to the node. A nodetool of a release without it, such as an earlier release or Apache Cassandra, ends with exit status 1 for `dynamicsnitchscores`, as for every command it does not know. During a rolling upgrade, and after moving back, a script that runs the command on every host meets that status on the hosts whose nodetool does not have it. Moving back needs no step for this command: it leaves no file, no schema row, no grant and no setting behind.
+
+## A node of another release
+
+A nodetool that has the command can be pointed at a node of another release with `-h` and `-p`, for example during a rolling upgrade, from a host that is already upgraded. A node of Apache Cassandra 5.0.9 answers as a node of this release does, because it gives the same two JMX attributes in the same form. Apache Cassandra has the JMX attribute of the scores since 4.0. Against a node that does not have that attribute the command ends with an error and prints no row.
 
 ## Limits of what the output says
 

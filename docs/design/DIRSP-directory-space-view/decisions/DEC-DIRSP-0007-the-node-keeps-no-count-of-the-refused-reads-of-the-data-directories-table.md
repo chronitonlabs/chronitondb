@@ -49,7 +49,7 @@ One read of the table `system_views.data_directories` builds its rows at a time 
 
 Point 2 of [DEC-DIRSP-0002](DEC-DIRSP-0002-the-data-directories-table-has-no-switch.md) says that the feature adds no JMX MBean. Whether the node counts the reads it refuses is a choice that an operator sees ([PRINCIPLE-057](../../../process/principles.md#principle-057)).
 
-The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. The two files of Apache Cassandra are the same in the base of the line, Apache Cassandra cassandra-5.0 at `76550e931481`. Apache Cassandra now was not read for them.
+The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. The two files of Apache Cassandra are the same in the base of the line, Apache Cassandra cassandra-5.0 at `76550e931481`. They were not read in Apache Cassandra now, which is cassandra-5.0 at `8580124b50ac`, cassandra-6.0 at `0ef2b5294a12` and trunk at `3445acb75703`.
 
 1. A metric of Apache Cassandra is a JMX MBean. The registry registers one for each counter it creates: `CassandraMetricsRegistry.counter`, `src/java/org/apache/cassandra/metrics/CassandraMetricsRegistry.java:55`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, at line 58.
 2. The code of the project registers no metric and no MBean. The directory `src/java/org/chronitondb`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, holds the two table classes `JvmMemoryPoolsTable` and `JvmGarbageCollectorsTable`, and neither names the metrics registry or registers a bean. The Apache base cannot hold that directory, since it is code of the project.

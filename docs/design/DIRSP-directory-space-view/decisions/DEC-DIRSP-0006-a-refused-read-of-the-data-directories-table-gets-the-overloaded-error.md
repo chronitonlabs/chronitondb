@@ -43,7 +43,7 @@ One read of the table `system_views.data_directories` builds its rows at a time 
 
 A refusal is no fault of the node. Two reads that a healthy node gets at the same moment cause one, and on a node whose authorizer requires no authorization, which is the default, every client may read the table.
 
-The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`. Apache Cassandra now was not read for them.
+The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`. They were not read in Apache Cassandra now, which is cassandra-5.0 at `8580124b50ac`, cassandra-6.0 at `0ef2b5294a12` and trunk at `3445acb75703`.
 
 1. The node logs an exception that escapes a statement and is no request error at ERROR, with its stack trace, and answers with a server error: `ErrorMessage.fromException`, `src/java/org/apache/cassandra/transport/messages/ErrorMessage.java:437`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, logs at line 473 and answers at line 475. For a statement that a client sends as text it logs that exception once more: `QueryMessage.execute`, `src/java/org/apache/cassandra/transport/messages/QueryMessage.java:102`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, at line 130.
 2. Neither of the two logs a request error. `QueryMessage.execute` tests at line 129 that the exception is neither a `RequestValidationException` nor a `RequestExecutionException` before it logs, and `ErrorMessage.fromException` returns the answer for a `TransportException` at lines 467 and 468, before the log of line 473.

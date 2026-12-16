@@ -23,7 +23,7 @@ limitations under the License.
 | Status | Accepted |
 | Date | 2026-12-16 |
 | Deciders | The maintainers |
-| References | Issue #220, the [design record](../design-record.md), [DEC-CMPTM-0001](DEC-CMPTM-0001-compaction-time-is-measured-for-the-compactions-the-compaction-history-lists.md), [DEC-CMPTM-0002](DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md), [PRINCIPLE-005](../../../process/principles.md#principle-005), [PRINCIPLE-016](../../../process/principles.md#principle-016), [PRINCIPLE-017](../../../process/principles.md#principle-017), [PRINCIPLE-018](../../../process/principles.md#principle-018), [PRINCIPLE-079](../../../process/principles.md#principle-079) |
+| References | Issue #220, the [design record](../design-record.md), [DEC-CMPTM-0001](DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md), [DEC-CMPTM-0002](DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md), [PRINCIPLE-005](../../../process/principles.md#principle-005), [PRINCIPLE-016](../../../process/principles.md#principle-016), [PRINCIPLE-017](../../../process/principles.md#principle-017), [PRINCIPLE-018](../../../process/principles.md#principle-018), [PRINCIPLE-079](../../../process/principles.md#principle-079) |
 | Areas | observability, storage |
 | Supersedes | None |
 
@@ -65,7 +65,7 @@ Chosen option: "No switch and no setting", because nothing needs the metrics tur
 - Good: an operator has nothing to set and nothing to turn on, and the feature has no off state to build, test or document.
 - Good: the project's configuration file, which the first setting of the project would have to create, is not needed for this feature.
 - Bad: an operator cannot turn the recording off on a node. Each table costs the memory of one timer and one counter, which the design record gives in its section 7.
-- Bad: an operator cannot change the range of the histogram. A compaction that runs longer than 210 days is outside it.
+- Bad: an operator cannot change the range of the histogram. A timer shows a compaction that runs longer than 210 days as one of 210 days ([DEC-CMPTM-0005](DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md)).
 
 ## More information
 

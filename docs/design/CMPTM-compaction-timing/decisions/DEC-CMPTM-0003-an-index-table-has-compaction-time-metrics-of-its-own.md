@@ -23,7 +23,7 @@ limitations under the License.
 | Status | Accepted |
 | Date | 2026-12-16 |
 | Deciders | The maintainers |
-| References | Issue #220, the [design record](../design-record.md), [DEC-CMPTM-0001](DEC-CMPTM-0001-compaction-time-is-measured-for-the-compactions-the-compaction-history-lists.md), [DEC-CMPTM-0002](DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md), [PRINCIPLE-059](../../../process/principles.md#principle-059), [PRINCIPLE-079](../../../process/principles.md#principle-079) |
+| References | Issue #220, the [design record](../design-record.md), [DEC-CMPTM-0001](DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md), [DEC-CMPTM-0002](DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md), [PRINCIPLE-059](../../../process/principles.md#principle-059), [PRINCIPLE-079](../../../process/principles.md#principle-079) |
 | Areas | observability, storage |
 | Supersedes | None |
 
@@ -39,7 +39,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## Context and problem statement
 
-A secondary index of the kind Apache Cassandra has had since before its storage attached index keeps its entries in a table of its own, the index table. The node compacts an index table as it compacts any table, and each such compaction writes its row to the compaction history, so [DEC-CMPTM-0001](DEC-CMPTM-0001-compaction-time-is-measured-for-the-compactions-the-compaction-history-lists.md) times it. The question is under which name an operator finds that time.
+A secondary index of the kind Apache Cassandra has had since before its storage attached index keeps its entries in a table of its own, the index table. The node compacts an index table as it compacts any table, by runs of a compaction task, so [DEC-CMPTM-0001](DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md) times them. The question is under which name an operator finds that time.
 
 The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
 

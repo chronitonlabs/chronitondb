@@ -70,7 +70,7 @@ What the node does with the scores. When the node coordinates a read, it puts th
 
 A node has a row where the dynamic snitch of this node holds a score for it. That is a node this node has sent a read to since the scores were last reset. The node itself can have a row, because a read that it serves itself counts as well.
 
-A node with no row has no score. That does not say that the node is down. When this node orders the replicas of a read, its dynamic snitch takes for a replica with no score the severity of that replica, which is 0 unless an operator set one. So it ranks a replica with no row as it ranks one with the score `0.00000000`, and no score that comes from latencies is below that. The dynamic snitch forgets every latency each `dynamic_snitch_reset_interval`, 10 minutes in the file that ships, and a node that is restarted starts with none. So the output is short, or the one line of [Answers and errors](#answers-and-errors), on a node that has coordinated few reads since.
+A node with no row has no score. That does not say that the node is down. When this node orders the replicas of a read, its dynamic snitch takes for a replica with no score the severity of that replica, which is 0 unless an operator set one. So it ranks a replica with no row as it ranks one whose score is that severity. With no severity set, that is the score `0.00000000`, and no score that comes from latencies is below that. The dynamic snitch forgets every latency each `dynamic_snitch_reset_interval`, 10 minutes in the file that ships, and a node that is restarted starts with none. So the output is short, or the one line of [Answers and errors](#answers-and-errors), on a node that has coordinated few reads since.
 
 ## Example
 

@@ -27,4 +27,8 @@ The documents of the feature `DIRSP`: those of this directory, and the design re
 
 ## Decision records
 
-None.
+| Id | Decision | Status | Date | Areas | Supersedes |
+|---|---|---|---|---|---|
+| [DEC-DIRSP-0001](decisions/DEC-DIRSP-0001-the-data-directories-table-lists-the-data-directories-with-the-space-the-node-can-write.md) | The data directories table lists the data directories with the space the node can write | Accepted | 2026-12-16 | `observability`, `storage` | None |
+| [DEC-DIRSP-0002](decisions/DEC-DIRSP-0002-the-data-directories-table-has-no-switch.md) | The data directories table has no switch and is not held back | Accepted | 2026-12-16 | `observability`, `storage` | None |
+| [DEC-DIRSP-0003](decisions/DEC-DIRSP-0003-the-data-directories-table-stays-at-normal-risk.md) | The data directories table stays at Normal risk | Accepted | 2026-12-16 | `observability`, `storage` | None |

@@ -42,6 +42,9 @@ None.
 | Document | Kind | Status | Version |
 |---|---|---|---|
 | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 1 |
+| [DEC-DIRSP-0001. The data directories table lists the data directories with the space the node can write](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0001-the-data-directories-table-lists-the-data-directories-with-the-space-the-node-can-write.md) | Decision record | Accepted |  |
+| [DEC-DIRSP-0002. The data directories table has no switch and is not held back](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0002-the-data-directories-table-has-no-switch.md) | Decision record | Accepted |  |
+| [DEC-DIRSP-0003. The data directories table stays at Normal risk](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0003-the-data-directories-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
 
 ## `search`
 
@@ -64,6 +67,9 @@ None.
 | [#161 Let operators see a node's JVM memory pools from CQL](../design/161-let-operators-see-a-node-s-jvm-memory/short-record.md) | Short record | Draft | 1 |
 | [#172 Let operators see a node's JVM garbage collectors from CQL](../design/172-let-operators-see-a-node-s-jvm-garbage/short-record.md) | Short record | Draft | 1 |
 | [#176 Bring the tests of the JVM memory pools and garbage collectors views up to the test depth rules](../design/176-bring-the-tests-of-the-jvm-memory-pools/short-record.md) | Short record | Draft | 1 |
+| [DEC-DIRSP-0001. The data directories table lists the data directories with the space the node can write](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0001-the-data-directories-table-lists-the-data-directories-with-the-space-the-node-can-write.md) | Decision record | Accepted |  |
+| [DEC-DIRSP-0002. The data directories table has no switch and is not held back](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0002-the-data-directories-table-has-no-switch.md) | Decision record | Accepted |  |
+| [DEC-DIRSP-0003. The data directories table stays at Normal risk](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0003-the-data-directories-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0001. The JVM memory pools view has no switch and is not held back](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0001-jvm-memory-pools-view-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0002. A memory pool with no maximum shows -1 as its maximum](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0002-a-pool-with-no-maximum-shows-minus-one.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0003. The JVM memory pools view stays at Normal risk with two faults named](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0003-jvm-memory-pools-view-stays-at-normal-risk.md) | Decision record | Superseded by DEC-JVMEM-0013 |  |

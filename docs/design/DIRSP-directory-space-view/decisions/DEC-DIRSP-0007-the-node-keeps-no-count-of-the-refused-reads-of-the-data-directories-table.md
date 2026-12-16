@@ -23,7 +23,7 @@ limitations under the License.
 | Status | Accepted |
 | Date | 2026-12-16 |
 | Deciders | The maintainers |
-| References | Issue #219, the [design record](../design-record.md), [DEC-DIRSP-0002](DEC-DIRSP-0002-the-data-directories-table-has-no-switch.md), [DEC-DIRSP-0004](DEC-DIRSP-0004-one-read-of-the-data-directories-table-builds-its-rows-at-a-time.md), [DEC-DIRSP-0006](DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md), [PRINCIPLE-033](../../../process/principles.md#principle-033), [PRINCIPLE-039](../../../process/principles.md#principle-039), [PRINCIPLE-051](../../../process/principles.md#principle-051), [PRINCIPLE-054](../../../process/principles.md#principle-054), [PRINCIPLE-057](../../../process/principles.md#principle-057), [PRINCIPLE-082](../../../process/principles.md#principle-082) |
+| References | Issue #219, the [design record](../design-record.md), [DEC-DIRSP-0002](DEC-DIRSP-0002-the-data-directories-table-has-no-switch.md), [DEC-DIRSP-0004](DEC-DIRSP-0004-one-read-of-the-data-directories-table-builds-its-rows-at-a-time.md), [DEC-DIRSP-0006](DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md), [PRINCIPLE-033](../../../process/principles.md#principle-033), [PRINCIPLE-036](../../../process/principles.md#principle-036), [PRINCIPLE-039](../../../process/principles.md#principle-039), [PRINCIPLE-051](../../../process/principles.md#principle-051), [PRINCIPLE-054](../../../process/principles.md#principle-054), [PRINCIPLE-057](../../../process/principles.md#principle-057), [PRINCIPLE-082](../../../process/principles.md#principle-082) |
 | Areas | observability, storage |
 | Supersedes | None |
 
@@ -39,11 +39,12 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## Context and problem statement
 
-One read of the table `system_views.data_directories` builds its rows at a time on a node, and a read that starts meanwhile is refused at once ([DEC-DIRSP-0004](DEC-DIRSP-0004-one-read-of-the-data-directories-table-builds-its-rows-at-a-time.md)). That is a limit that rejects work. Three rules of the project ask that such a limit is counted:
+One read of the table `system_views.data_directories` builds its rows at a time on a node, and a read that starts meanwhile is refused at once ([DEC-DIRSP-0004](DEC-DIRSP-0004-one-read-of-the-data-directories-table-builds-its-rows-at-a-time.md)). That is a limit that rejects work. Four rules of the project ask that such a limit is counted:
 
 1. [PRINCIPLE-033](../../../process/principles.md#principle-033): every limit reports its limit, the amount used and the number of times it tripped.
 2. [PRINCIPLE-039](../../../process/principles.md#principle-039): a limit that rejects work reaches the client and is counted.
 3. [PRINCIPLE-051](../../../process/principles.md#principle-051): each bound of a feature is visible in a metric.
+4. [PRINCIPLE-036](../../../process/principles.md#principle-036): an event that happens for each request is counted and not logged one by one. The principle names the refusals of a query limit as such an event.
 
 Point 2 of [DEC-DIRSP-0002](DEC-DIRSP-0002-the-data-directories-table-has-no-switch.md) says that the feature adds no JMX MBean. Whether the node counts the reads it refuses is a choice that an operator sees ([PRINCIPLE-057](../../../process/principles.md#principle-057)).
 
@@ -71,6 +72,7 @@ The three principles apply to the limit as they are written. This record does no
 4. The feature still adds no JMX MBean, as point 2 of [DEC-DIRSP-0002](DEC-DIRSP-0002-the-data-directories-table-has-no-switch.md) says.
 5. The exception is for this table only. It changes no principle.
 6. The design record of the item that adds the table names PRINCIPLE-033, PRINCIPLE-039 and PRINCIPLE-051 in the `Exceptions` row of its document control table and states the exception with its reason. The maintainers decide it by merging that record.
+7. No count departs from the point of PRINCIPLE-036 on a count too, since a refused read is an event of the kind that principle names. Its point on the log is met: the node logs no refused read ([DEC-DIRSP-0006](DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md)). The design record names PRINCIPLE-036 in the same row and states that exception with the others, for the maintainers to decide by merging that record.
 
 ### Consequences
 
@@ -79,7 +81,7 @@ The three principles apply to the limit as they are written. This record does no
 - Bad: nothing on a node shows how many reads of the table it refused, or that it refused any. An operator learns of refusals from the clients that were refused.
 - Bad: it differs from the native transport of Apache Cassandra, which counts the requests it sheds.
 - Bad: a node on which every read of the table is refused, because one read waits on a file system that does not answer, shows that in a thread dump and to the clients, and in no metric.
-- Bad: the three principles stay as written, so a later limit of the project needs a count or an exception of its own.
+- Bad: the principles stay as written, so a later limit of the project needs a count or an exception of its own.
 
 ## More information
 

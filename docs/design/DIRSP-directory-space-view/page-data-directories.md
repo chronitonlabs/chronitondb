@@ -68,7 +68,7 @@ The directories of a node do not change while it runs, so every read of a runnin
 
 The node asks the file system of each directory for the directory itself. A data directory that does not exist, or that the operating system cannot reach, fails the read, as [When a read fails](#when-a-read-fails) says. The table never shows the values of another file system in its place.
 
-A read with a key that is the path of no row returns no row, and the node asks no file system for such a key. Apache Cassandra® refuses the empty text as a key with `Key may not be empty`, as it does for every table.
+A read with a key that is the path of no row returns no row. The node never gives a key to a file system: it compares the key with the paths of its rows. Apache Cassandra® refuses the empty text as a key with `Key may not be empty`, as it does for every table.
 
 ## Example
 

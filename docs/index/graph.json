@@ -257,6 +257,110 @@
    "version": "1"
   },
   {
+   "@id": "../design/CMPTM-compaction-timing/",
+   "@type": [
+    "Feature"
+   ],
+   "identifier": "CMPTM"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-the-compactions-the-compaction-history-lists.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-16",
+   "identifier": "DEC-CMPTM-0001",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "Compaction time is measured for the compactions the compaction history lists",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-16",
+   "identifier": "DEC-CMPTM-0002",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "Compaction time is a timer in microseconds with a counter of total time beside it",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0003-an-index-table-has-compaction-time-metrics-of-its-own.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-16",
+   "identifier": "DEC-CMPTM-0003",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "An index table has compaction time metrics of its own",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0004-the-compaction-time-metrics-have-no-switch-and-no-setting.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-16",
+   "identifier": "DEC-CMPTM-0004",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "The compaction time metrics have no switch and no setting",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/design-record.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "identifier": "docs/design/CMPTM-compaction-timing/design-record.md",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "line": "chronitondb-sandbox",
+   "references": [
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-the-compactions-the-compaction-history-lists.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0003-an-index-table-has-compaction-time-metrics-of-its-own.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0004-the-compaction-time-metrics-have-no-switch-and-no-setting.md"
+   ],
+   "status": "Draft",
+   "title": "#220 Let operators monitor how long compactions take through metrics",
+   "type": "Design record",
+   "version": "1"
+  },
+  {
    "@id": "../design/JVMEM-jvm-memory-pools-view/",
    "@type": [
     "Feature"
@@ -780,6 +884,14 @@
    ],
    "inScheme": "../process/areas.md",
    "prefLabel": "project"
+  },
+  {
+   "@id": "../process/areas.md#storage",
+   "@type": [
+    "skos:Concept"
+   ],
+   "inScheme": "../process/areas.md",
+   "prefLabel": "storage"
   },
   {
    "@id": "../reviews/112-warn-at-startup-when-the-commit-log-design.md",

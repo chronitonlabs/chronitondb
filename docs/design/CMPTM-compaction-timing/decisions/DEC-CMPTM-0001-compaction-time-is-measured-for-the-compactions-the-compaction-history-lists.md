@@ -1,0 +1,75 @@
+<!--
+Copyright 2026 AxonOps Limited
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+# DEC-CMPTM-0001. Compaction time is measured for the compactions the compaction history lists
+
+| Field | Value |
+|---|---|
+| Document type | Record (ISO/IEC/IEEE 15289), MADR |
+| Status | Accepted |
+| Date | 2026-12-16 |
+| Deciders | The maintainers |
+| References | Issue #220, the [design record](../design-record.md), [PRINCIPLE-033](../../../process/principles.md#principle-033), [PRINCIPLE-057](../../../process/principles.md#principle-057) |
+| Areas | observability, storage |
+| Supersedes | None |
+
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in all capitals, as shown here.
+
+## Contents
+
+- [Context and problem statement](#context-and-problem-statement)
+- [Considered options](#considered-options)
+- [Decision outcome](#decision-outcome)
+  - [Consequences](#consequences)
+- [More information](#more-information)
+
+## Context and problem statement
+
+Issue #220 asks that an operator can read from the metrics of a node how long its compactions take, for the whole node and for each table. Apache Cassandra runs several kinds of work on its compaction threads, and the issue does not say which of them count as a compaction. The answer decides what one count of the new metrics is, so it is fixed before the design.
+
+The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
+
+1. A compaction task measures its own duration and writes one row to the table `system.compaction_history` when it has finished its new sstables: `CompactionTask.runMayThrow`, `src/java/org/apache/cassandra/db/compaction/CompactionTask.java:259` for the duration and line 272 for the row, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. The row holds no duration. The duration stands only in the line the task logs at INFO, at lines 275 to 290.
+2. The same method runs a background compaction, a major compaction, a user defined compaction and a tombstone compaction, and the work of `nodetool upgradesstables`, `nodetool garbagecollect` and `nodetool relocatesstables`: `CompactionManager.performSSTableRewrite`, `CompactionManager.performGarbageCollection` and `CompactionManager.relocateSSTables`, `src/java/org/apache/cassandra/db/compaction/CompactionManager.java:611`, `740` and `808`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`.
+3. Cleanup, scrub, verify, validation for repair, anticompaction, an index build and a view build run on the compaction threads too. They do not run that method and write no row to the compaction history.
+
+## Considered options
+
+1. The compactions the compaction history lists: every run of a compaction task that has written its row there.
+2. Every kind of work that runs on the compaction threads, cleanup, scrub, verify, validation, anticompaction and the builds among them.
+
+## Decision outcome
+
+Chosen option: "The compactions the compaction history lists", because an operator already reads that table as the list of the compactions of a node, and one count of the new metrics is then one row of it. The other kinds of work have no common end point and no record of their own to compare with, and Apache Cassandra already times anticompaction and validation in metrics of their own.
+
+1. The node MUST time each run of a compaction task that has written its row to `system.compaction_history`: a background, major, user defined or tombstone compaction, and the work of `nodetool upgradesstables`, `nodetool garbagecollect` and `nodetool relocatesstables`.
+2. The node MUST NOT time cleanup, scrub, verify, validation, anticompaction, an index build or a view build.
+3. The node MUST NOT time a compaction that fails or is stopped before it has written its row.
+4. The time MUST be kept for the whole node and for each table.
+
+### Consequences
+
+- Good: the count of each new metric can be compared with the rows of `system.compaction_history` and with the lines the tasks log.
+- Good: the duration is the one the task already measures, so the metric and the log line agree.
+- Bad: a compaction that fails or is stopped leaves no time, so the metrics do not show time spent on work that was lost.
+- Bad: time a task waits before it starts is not part of its duration.
+- Bad: a major compaction that Apache Cassandra splits into several tasks counts once for each task.
+
+## More information
+
+- The [design record](../design-record.md): section 1 for the terms and the requirements, section 13 for what the reference page says about the kinds of work that are not timed.
+- [DEC-CMPTM-0002](DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md) for the form of the metrics.

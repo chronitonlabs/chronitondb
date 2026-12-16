@@ -83,4 +83,5 @@ Chosen option: "One read at a time", because it keeps one file system that does 
 ## More information
 
 - The [design record](../design-record.md): section 1 for how the flag works and for REQ-DIRSP-039 to REQ-DIRSP-043, section 7 for the level of isolation, and problems 4 and 11 of its section on where problems could occur.
+- The two points that point 7 leaves open are decided by [DEC-DIRSP-0006](DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md), on the kind of the error, and [DEC-DIRSP-0007](DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md), on the count.
 - Whether Apache Kafka, the closest comparable system, limits how many requests for its log directories run at once was not read.

@@ -47,6 +47,8 @@ None.
 | [DEC-DIRSP-0003. The data directories table stays at Normal risk](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0003-the-data-directories-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0004. One read of the data directories table builds its rows at a time](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0004-one-read-of-the-data-directories-table-builds-its-rows-at-a-time.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0005. The path column shows the location as the configuration gives it](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0005-the-path-column-shows-the-location-as-the-configuration-gives-it.md) | Decision record | Accepted |  |
+| [DEC-DIRSP-0006. A refused read of the data directories table gets the overloaded error](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md) | Decision record | Accepted |  |
+| [DEC-DIRSP-0007. The node keeps no count of the refused reads of the data directories table](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md) | Decision record | Accepted |  |
 
 ## `search`
 
@@ -74,6 +76,8 @@ None.
 | [DEC-DIRSP-0003. The data directories table stays at Normal risk](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0003-the-data-directories-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0004. One read of the data directories table builds its rows at a time](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0004-one-read-of-the-data-directories-table-builds-its-rows-at-a-time.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0005. The path column shows the location as the configuration gives it](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0005-the-path-column-shows-the-location-as-the-configuration-gives-it.md) | Decision record | Accepted |  |
+| [DEC-DIRSP-0006. A refused read of the data directories table gets the overloaded error](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md) | Decision record | Accepted |  |
+| [DEC-DIRSP-0007. The node keeps no count of the refused reads of the data directories table](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0001. The JVM memory pools view has no switch and is not held back](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0001-jvm-memory-pools-view-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0002. A memory pool with no maximum shows -1 as its maximum](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0002-a-pool-with-no-maximum-shows-minus-one.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0003. The JVM memory pools view stays at Normal risk with two faults named](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0003-jvm-memory-pools-view-stays-at-normal-risk.md) | Decision record | Superseded by DEC-JVMEM-0013 |  |

@@ -99,7 +99,11 @@ One statement can be answered from more than one read, for example a statement t
 
 ## One read at a time
 
-A node builds the rows of one read of the table at a time. A read that starts while an earlier read still builds its rows is refused at once, with an error whose message is `Cannot read system_views.data_directories: an earlier read of the table still runs on this node`, and the node asks no file system for it. So of two reads that a node gets at the same moment, one is refused, and a client that gets the refusal sends the read again. The reads of one statement never refuse each other, since they run one after the other.
+A node builds the rows of one read of the table at a time. A read that starts while an earlier read still builds its rows is refused at once, with the overloaded error of Apache Cassandra, whose message is `Cannot read system_views.data_directories: an earlier read of the table still runs on this node`, and the node asks no file system for it. So of two reads that a node gets at the same moment, one is refused, and a client that gets the refusal sends the read again. The reads of one statement never refuse each other, since they run one after the other.
+
+The overloaded error is the error with which Apache Cassandra answers a request that it sheds. Here it says that the table is busy with one read, and not that the node is under load. What a driver does with that error is the driver's own: a driver that sends the statement to another node returns the rows of that node.
+
+The node writes no entry at WARN or at ERROR to its log for a refused read. The node keeps no count of the reads of the table that it refuses: no metric and no column of a table shows their number. The error that the refused client gets is the one signal of a refusal. Where the audit log is on, it records a refused read as it records every statement that fails.
 
 The limit is there for a file system that does not answer. A read asks the operating system, and waits for as long as the file system takes to answer. While a read of the table waits on a file system that does not answer, such as a network file system whose server is gone, the node refuses every read of the table, and the read that waits holds one request thread of the node and no more. The limit is one read and has no setting.
 
@@ -129,7 +133,7 @@ An out of memory error during a read of the table goes to the node's own handlin
 
 What the node answers and logs was read in the code of two commits: ChronitonDB™ `chronitondb-sandbox` at `df179a4e1f` and its base, Apache Cassandra `cassandra-5.0` at `76550e9314`. Neither commit is a release. This page says what the node answers and logs for the code of those two commits, and for no other code.
 
-A statement that the node refuses is no failed read. [One read at a time](#one-read-at-a-time) gives the refusal of a read that starts while an earlier read still runs, [Who may read the table](#who-may-read-the-table) gives the refusals of a statement with no grant and of a write, and [Nodes without the table](#nodes-without-the-table) the refusals of a node that does not have the table.
+A statement that the node refuses is no failed read. [One read at a time](#one-read-at-a-time) gives the refusal of a read that starts while an earlier read still runs, which the node does not log, [Who may read the table](#who-may-read-the-table) gives the refusals of a statement with no grant and of a write, and [Nodes without the table](#nodes-without-the-table) the refusals of a node that does not have the table.
 
 ## Nodes without the table
 
@@ -172,3 +176,4 @@ Once no node has the table, no node accepts a `REVOKE` that names it. A grant on
 3. One directory whose file system cannot be read fails the read of every row.
 4. One read builds the rows at a time on a node, so of two reads that a node gets at the same moment, one is refused.
 5. A read waits for as long as a file system takes to answer. On a node whose data directory lies on a file system that does not answer, a read of the table does not return until it does, it holds one request thread of the node, and the node refuses every other read of the table for that time. Where the file system never answers, that lasts until the node starts again.
+6. The node keeps no count of the refused reads, and its log shows nothing of them. An operator learns of refusals from the clients that were refused.

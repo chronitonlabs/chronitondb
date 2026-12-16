@@ -71,5 +71,5 @@ Chosen option: "One line on standard output, with exit status 0", because that i
 
 ## More information
 
-- The [design record](../design-record.md): section 1 for the requirements, and section 5 for how the command tests whether the dynamic snitch is enabled.
+- The [design record](../design-record.md): section 1 for the requirements and, in its step 1, for how the command tests whether the dynamic snitch is enabled, and section 3, under Apache Cassandra hook points, for the method that the command shares with `nodetool describecluster` for that test.
 - [PRINCIPLE-057](../../../process/principles.md#principle-057): what an operator sees is decided by the maintainers.

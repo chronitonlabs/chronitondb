@@ -75,4 +75,5 @@ Chosen option: "One row for each node the snitch holds a score for, lowest score
 ## More information
 
 - The [design record](../design-record.md): section 1 for the requirements, section 5 for the details of form, such as the header and the number of decimal places.
-- [PRINCIPLE-057](../../../process/principles.md#principle-057): what an operator sees is decided by the maintainers. [PRINCIPLE-059](../../../process/principles.md#principle-059): `nodetool listpendinghints` answers with one line where it has nothing to list.
+- [PRINCIPLE-057](../../../process/principles.md#principle-057): what an operator sees is decided by the maintainers. [PRINCIPLE-059](../../../process/principles.md#principle-059): a user visible choice says what it matches.
+- The one line for a snitch that holds no score matches a command of Apache Cassandra that has nothing to list: `ListPendingHints.execute`, `src/java/org/apache/cassandra/tools/nodetool/ListPendingHints.java:41`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, prints `This node does not have any pending hints` at line 46 and no table.

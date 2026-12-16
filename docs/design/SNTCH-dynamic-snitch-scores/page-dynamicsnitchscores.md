@@ -46,6 +46,8 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 nodetool [options of nodetool] dynamicsnitchscores
 ```
 
+`nodetool help` lists the command with the description `Print the score that the dynamic snitch of the node holds for each node it has read from`.
+
 The command takes no argument. The options are those of every nodetool command, among them `-h` and `-p` for the node, `-u`, `-pw` and `-pwf` for the JMX login, and `-pp` or `--print-port`, which adds the storage port to each address.
 
 ## Columns

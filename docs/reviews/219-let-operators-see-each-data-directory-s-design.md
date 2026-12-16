@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Design record: `docs/design/DIRSP-directory-space-view/design-record.md` |
 | Pull request | #223 |
-| Version reviewed | Not reviewed yet |
+| Version reviewed | `0f9a106d4e` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -49,6 +49,7 @@ Only the project's own automation keeps this record: it is the committed record 
 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-16 | `0f9a106d4e` | The whole change | Changes requested | 0 | 3 | 10 | 3 |
 
 ## 2. Anomaly list
 
@@ -56,6 +57,22 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 | Id | Location | Description | Source | Classification | Disposition |
 |---|---|---|---|---|---|
+| R1-1 | `8. Observability`, `docs/design/DIRSP-directory-space-view/design-record.md:460` at `0f9a106d4e`, and `Context and problem statement`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md:42` at `0f9a106d4e` | PRINCIPLE-036 names the refusals of a limit as events to count. No count departs from it, yet the record says it is met. The exception is to be named. | correctness | Major | Fixed in `3af7a4460a` |
+| R1-2 | The `Exceptions` row of the control table, `docs/design/DIRSP-directory-space-view/design-record.md:34` at `0f9a106d4e` | PRINCIPLE-046 asks every limit for warn and fail values, the message form of a guardrail, values set at runtime and a count. The fixed limit of one read departs from it and is not named. | security | Major | Fixed in `a09a1fe3d8` |
+| R1-3 | Item 1 of `10. Threat model and security`, `docs/design/DIRSP-directory-space-view/design-record.md:511` at `0f9a106d4e` | `data(DecoratedKey)` is not overridden, so N different keys make N times the file system calls of one read, with no bound of its own (PRINCIPLE-043). Needs verification: settled by an override or a measurement. | security | Major | Open: the maintainers decide what a read by key asks the file systems for |
+| R1-4 | `8. Observability`, `docs/design/DIRSP-directory-space-view/design-record.md:460` at `0f9a106d4e` | A driver may retry the overloaded error on another node and return the rows of that node unmarked. Needs verification: the default retry policies of the Java and the Python driver are to be read. | compatibility | Minor | Fixed in `b24f90248b` |
+| R1-5 | The row `REQ-DIRSP-037` of `Coverage`, `docs/design/DIRSP-directory-space-view/ac-coverage.md:76` at `0f9a106d4e` | The reason for no test does not hold: the class file scan that the record plans can prove that the table class names no metric, MBean or property. | correctness | Minor | Fixed in `82784f8499` |
+| R1-6 | `Waivers`, `docs/design/DIRSP-directory-space-view/design-record.md:707` at `0f9a106d4e` | The pull request body names two waivers and the record one. The waiver of REQ-DIRSP-037 is to be added to the record or taken out of the body. | docs | Minor | Fixed in the pull request body |
+| R1-7 | `Consequences`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md:74` at `0f9a106d4e` | "No client can add to the log" contradicts point 4: a read that fails on a file system is logged at ERROR. The claim is to be limited to refused reads. | correctness | Minor | Fixed in `31e3849df7` |
+| R1-8 | `Consequences`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0005-the-path-column-shows-the-location-as-the-configuration-gives-it.md:72` at `0f9a106d4e` | A role granted `SELECT` on this table alone cannot read the settings table, so it learns the paths here first. The claim is to be narrowed as the page does. | correctness | Minor | Fixed in `1327e4e0fb` |
+| R1-9 | Fact 4 of `Context and problem statement`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0004-one-read-of-the-data-directories-table-builds-its-rows-at-a-time.md:49` at `0f9a106d4e`, and point 9 of `4. Prior art reviewed`, `docs/design/DIRSP-directory-space-view/design-record.md:326` at `0f9a106d4e` | The disk usage monitor asks the file stores only while its guardrail is enabled, which is off by default. The condition is to be stated. | correctness | Minor | Fixed in `1018f2cf63` |
+| R1-10 | `Context and problem statement`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0002-the-data-directories-table-has-no-switch.md:46` at `0f9a106d4e` | PRINCIPLE-016 gives an additive feature a switch for a named risk. The record is to say why the bound of one thread makes one unneeded. | correctness | Minor | Fixed in `8b5393f924` |
+| R1-11 | The section `Rows`, `docs/design/DIRSP-directory-space-view/page-data-directories.md:71` at `0f9a106d4e` | "Asks no file system for such a key" reads as if no file system were asked. It is to say that the key is never given to one. | correctness | Minor | Fixed in `41b29f11cc` |
+| R1-12 | `description` at the head of the file, `docs/design/DIRSP-directory-space-view/page-data-directories.md:3` at `0f9a106d4e` | The description has 157 characters, over the limit of 155. | docs | Minor | Fixed in `0c99635952` |
+| R1-13 | Point 3 of `4. Prior art reviewed`, `docs/design/DIRSP-directory-space-view/design-record.md:316` at `0f9a106d4e`, and point 5 of `4. Prior art reviewed`, `docs/design/DIRSP-directory-space-view/design-record.md:322` at `0f9a106d4e` | The line numbers of Apache Cassandra now are prose with no full citation, so the citation check could not read them. Each is to be cited in full. | correctness | Minor | Fixed in `6fefa3b220` |
+| R1-14 | The message of commit `5bf1ec4091` | The commit has a subject and no body. | docs | Nit | Accepted: a commit of the branch is not rewritten, since the branch is never force pushed. The pull request is squash merged, so its title and body become the message on the line |
+| R1-15 | `1. Problem, acceptance criteria and requirements`, `docs/design/DIRSP-directory-space-view/design-record.md:111` at `0f9a106d4e`, and the decision records | The first use of Apache Cassandra and of ChronitonDB carries no mark, as the reference pages do. | docs | Nit | Accepted: no design record and no decision record merged on the line carries a mark, and the pages for readers under `docs/reference/` and their skeletons carry it. The record follows the merged records |
+| R1-16 | `Context and problem statement`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md:46` at `0f9a106d4e`, and `Context and problem statement`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md:50` at `0f9a106d4e` | "Apache Cassandra now was not read" leaves the tree unclear. The commit is to be named, as the other records do. | docs | Nit | Fixed in `e871f545ca` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -68,7 +85,7 @@ No decisions.
 
 ## 4. Limits
 
-None.
+Round 1 did not check the line numbers of Apache Cassandra now in points 3 and 5 of `4. Prior art reviewed` of the design record: they stood in prose with no full citation. Commit `6fefa3b220` cites each of them in full.
 
 ## 5. Exit decision
 

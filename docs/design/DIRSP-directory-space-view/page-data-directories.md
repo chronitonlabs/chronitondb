@@ -1,6 +1,6 @@
 ---
 title: Data directories view
-description: The virtual table system_views.data_directories, its rows and columns, who may read it, what a failed read answers and logs, and the step before moving back.
+description: The virtual table system_views.data_directories, its rows, who may read it, what a failed read answers and logs, and the step before moving back.
 ---
 <!--
 Copyright 2026 AxonOps Limited

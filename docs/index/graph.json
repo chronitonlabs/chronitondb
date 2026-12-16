@@ -999,6 +999,16 @@
    "status": "Closed",
    "title": "design record of #217 Let operators see which startup checks are enabled from CQL",
    "type": "Review record"
+  },
+  {
+   "@id": "../reviews/219-let-operators-see-each-data-directory-s-design.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/reviews/219-let-operators-see-each-data-directory-s-design.md",
+   "status": "Open",
+   "title": "design record of #219 Let operators see each data directory's free space from CQL",
+   "type": "Review record"
   }
  ],
  "@id": "graph.json",

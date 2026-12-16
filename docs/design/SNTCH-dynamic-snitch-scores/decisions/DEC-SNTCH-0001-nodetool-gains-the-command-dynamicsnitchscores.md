@@ -73,5 +73,5 @@ Chosen option: "A new read only command, `nodetool dynamicsnitchscores`", becaus
 
 ## More information
 
-- The [design record](../design-record.md): section 1 for the requirements, section 3 for the one edit to a file of Apache Cassandra, section 5 for the details of form.
+- The [design record](../design-record.md): section 1 for the requirements, section 3 for the two edits to files of Apache Cassandra, the hook in `NodeTool.java` and the refactor in `DescribeCluster.java`, section 5 for the details of form.
 - [PRINCIPLE-057](../../../process/principles.md#principle-057): what an operator sees is decided by the maintainers.

@@ -127,7 +127,7 @@ The command belongs to nodetool and not to the node. A nodetool of a release wit
 
 ## A node of another release
 
-A nodetool that has the command can be pointed at a node of another release with `-h` and `-p`, for example during a rolling upgrade, from a host that is already upgraded. A node of Apache Cassandra 5.0.9 answers as a node of this release does, because it gives the same two JMX attributes in the same form. Apache Cassandra has the JMX attribute of the scores since 4.0.
+A nodetool that has the command can be pointed at a node of another release with `-h` and `-p`, for example during a rolling upgrade, from a host that is already upgraded. A node of Apache Cassandra 5.0.9 answers as a node of this release does, because it gives the same two JMX attributes in the same form. No other release of Apache Cassandra was checked. A node that does not give the JMX attribute of the scores cannot answer the command with scores, and how a run against such a node ends was not checked.
 
 ## Limits of what the output says
 

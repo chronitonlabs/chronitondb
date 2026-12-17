@@ -22,10 +22,10 @@ limitations under the License.
 | Title | Let operators see a node's dynamic snitch scores with nodetool |
 | Document type | Specification and description at item level (ISO/IEC/IEEE 15289) |
 | Status | Draft |
-| Version | 1 |
+| Version | 2 |
 | Author | Designer: chronitondb-agent |
 | Approver | The maintainer who merges the pull request |
-| References | Issue #221. Line `chronitondb-sandbox`. Apache base commit `76550e931481e965ae3283d8cf4a59c320d74c55` (Apache Cassandra® `cassandra-5.0`). No feature spec and no plan: the one-item path. Decision records [DEC-SNTCH-0001](decisions/DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md), [DEC-SNTCH-0002](decisions/DEC-SNTCH-0002-the-command-lists-the-nodes-the-snitch-holds-a-score-for.md), [DEC-SNTCH-0003](decisions/DEC-SNTCH-0003-a-node-with-the-dynamic-snitch-off-answers-in-one-line.md) and [DEC-SNTCH-0004](decisions/DEC-SNTCH-0004-the-snitch-scores-command-stays-at-normal-risk.md). The coverage file [ac-coverage.md](ac-coverage.md) and the page skeleton [page-dynamicsnitchscores.md](page-dynamicsnitchscores.md). |
+| References | Issue #221. Line `chronitondb-sandbox`. Apache base commit `76550e931481e965ae3283d8cf4a59c320d74c55` (Apache Cassandra® `cassandra-5.0`). No feature spec and no plan: the one-item path. Decision records [DEC-SNTCH-0001](decisions/DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md), [DEC-SNTCH-0002](decisions/DEC-SNTCH-0002-the-command-lists-the-nodes-the-snitch-holds-a-score-for.md), [DEC-SNTCH-0003](decisions/DEC-SNTCH-0003-a-node-with-the-dynamic-snitch-off-answers-in-one-line.md) [DEC-SNTCH-0004](decisions/DEC-SNTCH-0004-the-snitch-scores-command-stays-at-normal-risk.md) and [DEC-SNTCH-0005](decisions/DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md). The coverage file [ac-coverage.md](ac-coverage.md) and the page skeleton [page-dynamicsnitchscores.md](page-dynamicsnitchscores.md). |
 | Areas | tools, observability |
 | Risk | Normal: the label of the issue. The worst Bug Category of the change is Correctness, a wrong row in the output of the command, which an operator then acts on. The class table of [classification.md](../../process/classification.md#risk) rates an incorrect response Critical. Problem 1 of [Where problems could occur](#where-problems-could-occur) names the fault with its tests. The next worst is a nodetool that refuses every command, problem 2, which this record reads as a response crash of a tool and not as a node that is unavailable, since the node serves its clients as before. The maintainers decided that the work keeps Normal risk with the first fault named, for this command only: [DEC-SNTCH-0004](decisions/DEC-SNTCH-0004-the-snitch-scores-command-stays-at-normal-risk.md). The floor of [classification.md](../../process/classification.md#the-floor), which keeps a change to a public interface at Normal risk at least, applies, because the feature adds a nodetool command. No file of the change lies on a path of the Critical floor of that page, and its code takes no part in an area of that floor. |
 | Size | Normal: one command class, a hook in one file of Apache Cassandra and a refactor of one condition in a second, a name that is kept for the line once shipped, and tests at four levels: unit, in-JVM distributed, upgrade and Python distributed. |
@@ -38,6 +38,7 @@ Revision history, one row for each version:
 | Version | Date | Change | Decision record |
 |---|---|---|---|
 | 1 | 2026-12-16 | First version | DEC-SNTCH-0001, DEC-SNTCH-0002, DEC-SNTCH-0003, DEC-SNTCH-0004 |
+| 2 | 2026-12-17 | Three more test files in the Planned file list, their classes in the tests for this change, and tests 8, 9 and 10 of section 14. No requirement changes | DEC-SNTCH-0005 |
 
 Full history in git: [commits of this file](https://github.com/chronitonlabs/chronitondb/commits/chronitondb-sandbox/docs/design/SNTCH-dynamic-snitch-scores/design-record.md)
 
@@ -58,7 +59,7 @@ The words of this record:
 5. "The off line" is the text `The dynamic snitch is not enabled on this node`, and "the no scores line" is the text `The dynamic snitch on this node does not hold any scores`.
 6. "Problem n" is item n of [Where problems could occur](#where-problems-could-occur), and "the reference page" is `docs/reference/nodetool/dynamicsnitchscores.md` of [section 13](#13-documentation).
 
-Every claim about the code of the line was read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`.
+Every claim about the code of the line was read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. The claims that version 2 adds, in tests 8 and 10 of [section 14](#14-testing), were read at `6100f08121c6`, and each is cited at that commit.
 
 ## Contents
 
@@ -214,12 +215,13 @@ A score that lies outside 0 to 1 is inside REQ-SNTCH-005 and REQ-SNTCH-006. A se
 
 ## 2. Decisions implemented
 
-The maintainers answered the three visible choices of the change and its risk class on 2026-12-16. Each answer is a decision record of this feature.
+The maintainers answered the three visible choices of the change and its risk class on 2026-12-16, and decided on 2026-12-17 that this record lists three more test files. Each answer is a decision record of this feature.
 
 1. [DEC-SNTCH-0001](decisions/DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md), 2026-12-16: nodetool gains the read only command `dynamicsnitchscores`. The shorter name `snitchscores`, and no new command with a reference page for `nodetool sjk mx`, were the other options.
 2. [DEC-SNTCH-0002](decisions/DEC-SNTCH-0002-the-command-lists-the-nodes-the-snitch-holds-a-score-for.md), 2026-12-16: the command prints one row for each node the snitch holds a score for, the lowest score first, and one line where it holds none. A row for every node of the ring, with `?` where there is no score, was the other option.
 3. [DEC-SNTCH-0003](decisions/DEC-SNTCH-0003-a-node-with-the-dynamic-snitch-off-answers-in-one-line.md), 2026-12-16: on a node whose dynamic snitch is not enabled the command prints one line that says so and ends with exit status 0. A failure with exit status 1 was the other option.
 4. [DEC-SNTCH-0004](decisions/DEC-SNTCH-0004-the-snitch-scores-command-stays-at-normal-risk.md), 2026-12-16: the work stays at Normal risk, although the class table of [classification.md](../../process/classification.md#risk) rates a wrong row in the output, an incorrect response, as Critical. The Risk row and problem 1 name the fault with the tests that catch it. Critical risk, with the label of the issue raised, was the other option.
+5. [DEC-SNTCH-0005](decisions/DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md), 2026-12-17: this record lists three more test files, for rows that come from reads between running nodes, for a map of one entry and of 1,000 entries, and for permissions granted in CQL. They are tests 8, 9 and 10 of [section 14](#14-testing), added in version 2. The tests of version 1 alone, with each of the three gaps stated for the review as an exception, was the other option.
 
 One record of the whole project binds the change: [DEC-GOV-0001](../../decisions/DEC-GOV-0001-what-stays-as-apache-cassandra-has-it.md), on what stays as Apache Cassandra has it.
 
@@ -462,7 +464,7 @@ Known limitations. The command shows one node, the one nodetool is connected to,
 
 The levels follow [testing.md](../../process/testing.md#test-depth). The change is one an operator can observe, so it is proven through running nodes and, beside that, by unit tests. Every unit test class runs on the options of `test-latest`, and every in-JVM distributed test on the latest configuration, on the Java version of the line.
 
-Nothing of the feature runs across nodes: the command prints what one node holds in memory and no replica takes part in its answer. So a run at replication factor 1 and 3 on the same data and a run across two data centres do not apply, because the command returns no replicated data ([PRINCIPLE-061](../../process/principles.md#principle-061)). The Python test below reads a table at replication factor 3 only to give the snitch of a node samples of its peers.
+Nothing of the feature runs across nodes: the command prints what one node holds in memory and no replica takes part in its answer. So a run at replication factor 1 and 3 on the same data and a run across two data centres do not apply, because the command returns no replicated data ([PRINCIPLE-061](../../process/principles.md#principle-061)). The Python test below and test 8 read a table at replication factor 3 only to give the snitch of a node samples of its peers.
 
 This item adds no scenario, under waiver 1 of [Waivers](#waivers). Every requirement has one row in `ac-coverage.md` that names its JUnit test.
 

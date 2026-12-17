@@ -68,7 +68,7 @@ Chosen option: "Every run of a compaction task that completes, on every table", 
 
 ### Consequences
 
-- Good: for every table but `system.compaction_history`, each count of the new metrics goes with one row written to the compaction history and one line in the log, so an operator can compare them.
+- Good: for every table but `system.compaction_history`, each count of the new metrics goes with one row written to the compaction history and one line in the log.
 - Good: the duration is the one the task already measures, so the metric and the log line agree.
 - Good: every table shows its compaction time by one rule, with no condition on the name of a table.
 - Bad: the count of the node runs ahead of the rows that the compaction history gains, by the compactions of the table `system.compaction_history`.

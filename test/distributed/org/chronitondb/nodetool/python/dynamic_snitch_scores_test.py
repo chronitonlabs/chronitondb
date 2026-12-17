@@ -57,7 +57,7 @@ class TestDynamicSnitchScores(Tester):
             for pk in range(20):
                 session.execute(SimpleStatement("SELECT v FROM ks.t WHERE pk = %d" % pk,
                                                 consistency_level=ConsistencyLevel.ALL))
-            stdout, _ = node1.nodetool("dynamicsnitchscores")
+            stdout = node1.nodetool("dynamicsnitchscores").stdout
             if not stdout.startswith("The dynamic snitch on this node does not hold any scores"):
                 rows = rows_of(stdout)
                 if sorted(address for address, _ in rows) == addresses:
@@ -73,7 +73,7 @@ class TestDynamicSnitchScores(Tester):
         self.cluster.populate(3).start()
         node1 = self.read_until_every_node_has_a_row(self.cluster)
         ports = {node.network_interfaces["storage"][0]: node.network_interfaces["storage"][1] for node in self.cluster.nodelist()}
-        stdout, _ = node1.nodetool("-pp dynamicsnitchscores")
+        stdout = node1.nodetool("-pp dynamicsnitchscores").stdout
         rows = rows_of(stdout)
         assert len(rows) == len(ports), "the rows of %r" % stdout
         for address, _ in rows:
@@ -83,5 +83,5 @@ class TestDynamicSnitchScores(Tester):
     def test_a_node_started_with_the_snitch_off_prints_the_off_line(self):
         self.cluster.set_configuration_options(values={"dynamic_snitch": False})
         self.cluster.populate(1).start()
-        stdout, _ = self.cluster.nodelist()[0].nodetool("dynamicsnitchscores")
+        stdout = self.cluster.nodelist()[0].nodetool("dynamicsnitchscores").stdout
         assert [line.rstrip() for line in stdout.splitlines() if line.strip()] == [OFF_LINE]

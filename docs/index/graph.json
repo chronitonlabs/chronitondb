@@ -1172,6 +1172,16 @@
    "type": "Review record"
   },
   {
+   "@id": "../reviews/219-let-operators-see-each-data-directory-s.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/reviews/219-let-operators-see-each-data-directory-s.md",
+   "status": "Open",
+   "title": "code change of #219 Let operators see each data directory's free space from CQL",
+   "type": "Review record"
+  },
+  {
    "@id": "../reviews/221-let-operators-see-a-node-s-dynamic-design-change-1.md",
    "@type": [
     "schema:DigitalDocument"

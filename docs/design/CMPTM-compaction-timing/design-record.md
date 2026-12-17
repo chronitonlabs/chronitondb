@@ -229,7 +229,7 @@ REQ-CMPTM-037 (unwanted behaviour): If the duration of a run of a compaction tas
 
 REQ-CMPTM-038 (ubiquitous): The reference page MUST say that a counter of the feature adds the whole duration of a compaction longer than 18,165,375,903,306 microseconds. Source: DEC-CMPTM-0005 and [PRINCIPLE-077](../../process/principles.md#principle-077).
 
-REQ-CMPTM-039 (ubiquitous): The reference page MUST say that a compaction whose measured time is below zero counts once in the lowest bucket of a timer and adds nothing to a counter. Source: DEC-CMPTM-0005 and [PRINCIPLE-077](../../process/principles.md#principle-077).
+REQ-CMPTM-039 (ubiquitous): The reference page MUST say that a timed compaction whose measured time is below zero counts once in the lowest bucket of a timer and adds nothing to a counter. Source: DEC-CMPTM-0005 and [PRINCIPLE-077](../../process/principles.md#principle-077).
 
 REQ-CMPTM-040 (ubiquitous): The reference page MUST say that the node times a compaction of the table `system.compaction_history`, for which that table gains no row. Source: DEC-CMPTM-0001 and [PRINCIPLE-077](../../process/principles.md#principle-077).
 

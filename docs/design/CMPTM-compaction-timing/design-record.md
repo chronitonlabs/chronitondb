@@ -649,7 +649,7 @@ The three stock files carry the edits of section 3 and nothing else. The coverag
 | #221 | NEWS-chronitondb.txt | soft |
 | #221 | docs/delta/README.md | soft |
 
-Two pull requests are open on the repository, as listed on 2026-12-17: #224, the code of issue #221, and #225, a change to the design record of the same issue. #224 adds an entry of its own to the new features of `NEWS-chronitondb.txt` and a row of its own to the index of `docs/delta/README.md`, and this item adds another entry and another row. Neither item changes a line of the other, and whichever of the two merges later keeps the lines of both. #225 changes its own design directory, its review record and the generated index pages, and no file of the list above. Item 4 of the candidate issues of section 15 names the merged design records whose code is not written yet and that plan edits to files of this list.
+One pull request is open on the repository, as listed on 2026-12-17: #224, the code of issue #221. It adds an entry of its own to the new features of `NEWS-chronitondb.txt` and a row of its own to the index of `docs/delta/README.md`, and this item adds another entry and another row. Neither item changes a line of the other, and whichever of the two merges later keeps the lines of both. Item 4 of the candidate issues of section 15 names the merged design records whose code is not written yet and that plan edits to files of this list.
 
 ### Waivers
 

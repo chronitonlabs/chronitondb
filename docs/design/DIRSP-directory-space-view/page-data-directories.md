@@ -183,3 +183,4 @@ Once no node has the table, no node accepts a `REVOKE` that names it. A grant on
 4. One read builds the rows at a time on a node, so of two reads that a node gets at the same moment, one is refused.
 5. A read waits for as long as a file system takes to answer. On a node whose data directory lies on a file system that does not answer, a read of the table does not return until it does, it holds one request thread of the node, and the node refuses every other read of the table for that time. Where the file system never answers, that lasts until the node starts again.
 6. The node keeps no count of the refused reads, and its log shows nothing of them. An operator learns of refusals from the clients that were refused.
+7. A driver can answer the error of a refused read by sending the statement to another node, so a client that does not bind its statement to one node can get the rows of another node in the place of a refusal ([One read at a time](#one-read-at-a-time)).

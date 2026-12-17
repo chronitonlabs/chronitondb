@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Design record: `docs/design/SNTCH-dynamic-snitch-scores/design-record.md` |
 | Pull request | #225 |
-| Version reviewed | Not reviewed yet |
+| Version reviewed | `78d2f810c0` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -49,6 +49,7 @@ Only the project's own automation keeps this record: it is the committed record 
 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-17 | `78d2f810c0` | The whole change | Changes requested | 0 | 1 | 2 | 2 |
 
 ## 2. Anomaly list
 
@@ -56,6 +57,11 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 | Id | Location | Description | Source | Classification | Disposition |
 |---|---|---|---|---|---|
+| R1-1 | The part `The node` of test 10 in `14. Testing`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:498` at `78d2f810c0` | `doAuthSetup(false)` after `requireAuthentication` sets up the CIDR authoriser a second time. Its new cache registers an MBean name that is taken and throws, so the setup never completes. | correctness | Major | Fixed in `ce3ac476e7` |
+| R1-2 | Test 10 of section 14, `testRoleThatLacksOneOfTheFourGrantsIsRefused`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:504` at `78d2f810c0` | Any `SecurityException` passes, so a failed login passes as a missing grant. The step and the error of the proxy are not stated for each role. | Security review | Minor | Fixed in `115ab5fb0c` |
+| R1-3 | The part `The roles` of test 10 in `14. Testing`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:502` at `78d2f810c0` | Needs verification: says that CQL makes the roles and not by which path. `CREATE ROLE` reads the user of its client, which a run inside the node does not have. | correctness | Minor | Fixed in `114ced5812` |
+| R1-4 | `Decision outcome` of DEC-SNTCH-0005, `docs/design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md:61` at `78d2f810c0`, and its `References` row at line 26 | PRINCIPLE-063 does not fit: every requirement already had a test. The gaps are gaps of depth, which PRINCIPLE-067 and the testing page cover. | docs | Nit | Fixed in `634a5b78cb` |
+| R1-5 | The edge cases of `14. Testing`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:506` at `78d2f810c0` | "a node that was restarted and runs at the same time" reads as one case. The restarted node and the runs at the same time are two. | docs | Nit | Fixed in `b5ee3c730e` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.

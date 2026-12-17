@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: design record of #219 Let operators see each data directory's free space from CQL |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Design record: `docs/design/DIRSP-directory-space-view/design-record.md` |
 | Pull request | #223 |
-| Version reviewed | `fb8d2f50e5` |
+| Version reviewed | `a35f30ce8e` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -52,6 +52,7 @@ Only the project's own automation keeps this record: it is the committed record 
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-16 | `0f9a106d4e` | The whole change | Changes requested | 0 | 3 | 10 | 3 |
 | 2 | 2026-12-17 | `fb8d2f50e5` | The whole change | Clean | 0 | 0 | 8 | 2 |
+| 3 | 2026-12-17 | `a35f30ce8e` | The changes since `a4e7d75d1c` | Clean | 0 | 0 | 1 | 0 |
 
 The confirmation pass of round 2, on `a4e7d75d1c`, found a fault in the fix of R2-4 and one in the fix of R2-8. A pass is no round and has no row. A maintainer then requested changes on the pull request, 2026-12-17: fact 5 of DEC-DIRSP-0008 names cassandra-5.0, and the part of REQ-DIRSP-037 on a command becomes a requirement of its own, Excluded with its reason. Commit `1ccdd708f8` makes the first change and commit `bd64610b4f` the second. The request opens round 3.
 
@@ -87,6 +88,7 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R2-8 | Fact 5 of `Context and problem statement`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0008-a-key-that-names-no-data-directory-asks-no-file-system.md:52` at `fb8d2f50e5` | The line 884 at `8580124b50ac` is prose with no full citation, the same kind as R1-13. It is to be cited in full. | correctness | Minor | Fixed in `dd0aee01a6` and `1ccdd708f8` |
 | R2-9 | Point 7 of `Decision outcome`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0008-a-key-that-names-no-data-directory-asks-no-file-system.md:71` at `fb8d2f50e5`, `Consequences`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0008-a-key-that-names-no-data-directory-asks-no-file-system.md:75` at `fb8d2f50e5`, `10. Threat model and security`, `docs/design/DIRSP-directory-space-view/design-record.md:550` at `fb8d2f50e5`, and `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:589` at `fb8d2f50e5` | "As before" and "no longer" tell the history of the change. The design is to be stated as it is. | docs | Nit | Fixed in `39de220daa` |
 | R2-10 | `Known limitations`, `docs/design/DIRSP-directory-space-view/page-data-directories.md:178` at `fb8d2f50e5` | The Known limitations of the record name the driver case, and the list of the page does not. The row is to be added to the page or taken out of the record. | docs | Nit | Fixed in `0b37f7c790` |
+| R3-1 | The paragraph on what the code review reads in `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:624` at `a35f30ce8e` | The paragraph still traces "the change adds no command" to REQ-DIRSP-037, which covers no command since the split. REQ-DIRSP-052 is to be named for it, as the paragraph on what has no test does (PRINCIPLE-063). | correctness, docs, compatibility | Minor | Fixed in `344be8214e` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -109,6 +111,10 @@ Round 1 did not check the line numbers of Apache Cassandra now in points 3 and 5
 
 Round 2 left nothing not reviewed. It checked those line numbers, and they match the cited copies.
 
+Round 3 left nothing not reviewed.
+
 ## 5. Exit decision
 
-Open.
+Accept: round 3 on `a35f30ce8e` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
+
+Confirmation: the commits after `a35f30ce8e` fix R3-1 and close this record.

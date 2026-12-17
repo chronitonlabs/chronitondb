@@ -68,11 +68,11 @@ Chosen option: "A key that is the path of no data directory returns no row and a
 4. A key that is the path of a data directory starts a read that builds every row, as a read of all rows does. So one data directory whose file system cannot be read still fails that read ([DEC-DIRSP-0001](DEC-DIRSP-0001-the-data-directories-table-lists-the-data-directories-with-the-space-the-node-can-write.md)), and that read is refused while an earlier read still builds its rows ([DEC-DIRSP-0004](DEC-DIRSP-0004-one-read-of-the-data-directories-table-builds-its-rows-at-a-time.md), [DEC-DIRSP-0006](DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md)).
 5. So the keys of one statement start at most one read for each data directory of the node, and the configuration of the node sets that number. No statement fails for the number of its keys, because the bound cannot be passed.
 6. The table uses the method that Apache Cassandra gives a table class for a read by key, `AbstractVirtualTable.data` with a key, as the settings table does.
-7. No key of a client is given to a file system, as before ([PRINCIPLE-042](../../../process/principles.md#principle-042)).
+7. No key of a client is given to a file system ([PRINCIPLE-042](../../../process/principles.md#principle-042)).
 
 ### Consequences
 
-- Good: a client's list of keys no longer sizes the work that the node asks of its file systems. A statement with 1,000 keys that are paths of no data directory asks no file system.
+- Good: a client's list of keys does not size the work that the node asks of its file systems. A statement with 1,000 keys that are paths of no data directory asks no file system.
 - Good: such a statement holds the limit of one read for no time, so it refuses no read of another client.
 - Good: every row is still built in one way, so the two sizes of a row mean the same in a read of all rows and in a read by key.
 - Good: it follows a table of Apache Cassandra, the settings table, in the method it uses ([PRINCIPLE-059](../../../process/principles.md#principle-059)).

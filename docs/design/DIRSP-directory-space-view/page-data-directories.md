@@ -68,7 +68,7 @@ The directories of a node do not change while it runs, so every read of a runnin
 
 The node asks the file system of each directory for the directory itself. A data directory that does not exist, or that the operating system cannot reach, fails the read, as [When a read fails](#when-a-read-fails) says. The table never shows the values of another file system in its place.
 
-A read with a key that is the path of no row returns no row. The node never gives a key to a file system: it compares the key with the paths of its rows. Apache Cassandra® refuses the empty text as a key with `Key may not be empty`, as it does for every table.
+A statement returns no row for a key that is the path of no data directory. The node never gives a key to a file system: it compares the key with the paths of its data directories, byte for byte, so `/data1/` is no key of the row `/data1`. The node asks no file system for a key that is the path of no data directory. Apache Cassandra® refuses the empty text as a key with `Key may not be empty`, as it does for every table.
 
 ## Example
 
@@ -97,9 +97,13 @@ A read is one run of the code that builds the rows. Every read asks the file sys
 
 One statement can be answered from more than one read, for example a statement that names several directories or a statement whose rows a client fetches over more than one page. Each read gives the values of its own moment, so the rows of one statement can come from different moments. The [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#one-statement-and-its-reads) lists the cases in which one statement is more than one read, which hold for this table too, since both tables answer a read through the same code of Apache Cassandra.
 
+This table differs from that page in one case. A statement that names directories by their paths makes one read for each key that is the path of a data directory, and none for another key: such a key starts no read. So the keys of one statement make at most as many reads as the node has data directories, however many keys the statement names.
+
 ## One read at a time
 
 A node builds the rows of one read of the table at a time. A read that starts while an earlier read still builds its rows is refused at once, with the overloaded error of Apache Cassandra, whose message is `Cannot read system_views.data_directories: an earlier read of the table still runs on this node`, and the node asks no file system for it. So of two reads that a node gets at the same moment, one is refused, and a client that gets the refusal sends the read again. The reads of one statement never refuse each other, since they run one after the other.
+
+A key that is the path of no data directory starts no read. So the node answers it with no row while another read of the table runs too, and such a key never makes the node refuse the read of another client.
 
 The overloaded error is the error with which Apache Cassandra answers a request that it sheds. Here it says that the table is busy with one read, and not that the node is under load.
 
@@ -117,7 +121,7 @@ The rows hold where the node keeps its data and how large and how full the file 
 
 ## When a read fails
 
-A read fails where the file system of a data directory cannot be read: where the node cannot look that file system up for the directory itself, as for a directory that does not exist, or cannot get a size from it. The read then returns no row, the rows of the other directories among them, and the table never shows 0 or another value in the place of a size it could not read. A `free_bytes` of 0 is a file system that has no space left for the node.
+A read fails where the file system of a data directory cannot be read: where the node cannot look that file system up for the directory itself, as for a directory that does not exist, or cannot get a size from it. The read then returns no row, the rows of the other directories among them, and the table never shows 0 or another value in the place of a size it could not read. A `free_bytes` of 0 is a file system that has no space left for the node. A statement that names another data directory by its path fails too, since its read asks every data directory. A key that is the path of no data directory still returns no row, since it starts no read.
 
 Each failure of a read, for a statement that a client sends, where no cause of what was thrown is an out of memory error:
 
@@ -175,7 +179,7 @@ Once no node has the table, no node accepts a `REVOKE` that names it. A grant on
 
 1. The commit log, the hints, the saved caches and the change data capture log have no row.
 2. The table shows the space of the file system, and not how much of it the node's own files take.
-3. One directory whose file system cannot be read fails the read of every row.
+3. One directory whose file system cannot be read fails the read of every row, a read that names another directory by its path too.
 4. One read builds the rows at a time on a node, so of two reads that a node gets at the same moment, one is refused.
 5. A read waits for as long as a file system takes to answer. On a node whose data directory lies on a file system that does not answer, a read of the table does not return until it does, it holds one request thread of the node, and the node refuses every other read of the table for that time. Where the file system never answers, that lasts until the node starts again.
 6. The node keeps no count of the refused reads, and its log shows nothing of them. An operator learns of refusals from the clients that were refused.

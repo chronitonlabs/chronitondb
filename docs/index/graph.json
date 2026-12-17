@@ -1025,7 +1025,7 @@
     "schema:DigitalDocument"
    ],
    "identifier": "docs/reviews/219-let-operators-see-each-data-directory-s-design.md",
-   "status": "Closed",
+   "status": "Open",
    "title": "design record of #219 Let operators see each data directory's free space from CQL",
    "type": "Review record"
   }

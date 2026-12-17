@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: design record of #219 Let operators see each data directory's free space from CQL |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Design record: `docs/design/DIRSP-directory-space-view/design-record.md` |
 | Pull request | #223 |
-| Version reviewed | `0f9a106d4e` |
+| Version reviewed | `fb8d2f50e5` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -51,6 +51,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-16 | `0f9a106d4e` | The whole change | Changes requested | 0 | 3 | 10 | 3 |
+| 2 | 2026-12-17 | `fb8d2f50e5` | The whole change | Clean | 0 | 0 | 8 | 2 |
 
 ## 2. Anomaly list
 
@@ -74,6 +75,16 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-14 | The message of commit `5bf1ec4091` | The commit has a subject and no body. | docs | Nit | Accepted: a commit of the branch is not rewritten, since the branch is never force pushed. The pull request is squash merged, so its title and body become the message on the line |
 | R1-15 | `1. Problem, acceptance criteria and requirements`, `docs/design/DIRSP-directory-space-view/design-record.md:111` at `0f9a106d4e`, and the decision records | The first use of Apache Cassandra and of ChronitonDB carries no mark, as the reference pages do. | docs | Nit | Accepted: no design record and no decision record merged on the line carries a mark, and the pages for readers under `docs/reference/` and their skeletons carry it. The record follows the merged records |
 | R1-16 | `Context and problem statement`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md:46` at `0f9a106d4e`, and `Context and problem statement`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md:50` at `0f9a106d4e` | "Apache Cassandra now was not read" leaves the tree unclear. The commit is to be named, as the other records do. | docs | Nit | Fixed in `e871f545ca` |
+| R2-1 | Item 4 of `Test plan`, `docs/design/DIRSP-directory-space-view/design-record.md:712` at `fb8d2f50e5` | Item 4 says that the refused second read makes no call of the supplier. Test 2 of `14. Testing` allows one call, for the comparison of the key. The two are to agree. | correctness | Minor | Fixed in `512ecd0f55` |
+| R2-2 | `Decision outcome`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md:66` at `fb8d2f50e5` | The chosen option, the sentence on "the three principles" and point 6 name PRINCIPLE-033, PRINCIPLE-039 and PRINCIPLE-051 only. Points 7 and 8 and the design record add PRINCIPLE-036 and PRINCIPLE-046. | correctness, docs | Minor | Fixed in `2dac153a43` |
+| R2-3 | Item 12 of `9. Compatibility`, `docs/design/DIRSP-directory-space-view/design-record.md:538` at `fb8d2f50e5` | The item says that `AbstractVirtualTable` was not read on cassandra-6.0 and trunk. Point 12 of `4. Prior art reviewed` cites it on both. The item is to say which parts were read. | correctness | Minor | Fixed in `9bf1739245` |
+| R2-4 | The row `REQ-DIRSP-037` of `Coverage`, `docs/design/DIRSP-directory-space-view/ac-coverage.md:76` at `fb8d2f50e5`, and the note of `Coverage`, `docs/design/DIRSP-directory-space-view/ac-coverage.md:36` at `fb8d2f50e5` | The row says Covered, but its test does not cover the part on a command. That part is to be split out, or the row is to give its reason (PRINCIPLE-063). | correctness | Minor | Fixed in `785d6682bf` |
+| R2-5 | `ResponseFuture._set_result` in `8. Observability`, `docs/design/DIRSP-directory-space-view/design-record.md:500` at `fb8d2f50e5` | The cited file lies inside the archive of the Python driver and no commit follows it, so the citation could not be read. The path in the archive, the archive and the commit are to be cited. | correctness | Minor | Fixed in `bdc06306e8` |
+| R2-6 | `RetryPolicy.on_request_error` in `8. Observability`, `docs/design/DIRSP-directory-space-view/design-record.md:500` at `fb8d2f50e5` | The same defect as R2-5 for the file of the retry policy, so the claim about its line 873 was not checked. | correctness | Minor | Fixed in `9d924bc3b4` |
+| R2-7 | `DefaultRetryPolicy.onRequestError` in `8. Observability`, `docs/design/DIRSP-directory-space-view/design-record.md:500` at `fb8d2f50e5` | The citation of the Java driver 3.12.1 gives no jar path, no commit, and no line for the second method. Needs verification: the jar and the commit are to be named, or the line numbers dropped. | correctness | Minor | Fixed in `a5e88b925e` |
+| R2-8 | Fact 5 of `Context and problem statement`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0008-a-key-that-names-no-data-directory-asks-no-file-system.md:52` at `fb8d2f50e5` | The line 884 at `8580124b50ac` is prose with no full citation, the same kind as R1-13. It is to be cited in full. | correctness | Minor | Fixed in `dd0aee01a6` |
+| R2-9 | Point 7 of `Decision outcome`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0008-a-key-that-names-no-data-directory-asks-no-file-system.md:71` at `fb8d2f50e5`, `Consequences`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0008-a-key-that-names-no-data-directory-asks-no-file-system.md:75` at `fb8d2f50e5`, `10. Threat model and security`, `docs/design/DIRSP-directory-space-view/design-record.md:550` at `fb8d2f50e5`, and `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:589` at `fb8d2f50e5` | "As before" and "no longer" tell the history of the change. The design is to be stated as it is. | docs | Nit | Fixed in `39de220daa` |
+| R2-10 | `Known limitations`, `docs/design/DIRSP-directory-space-view/page-data-directories.md:178` at `fb8d2f50e5` | The Known limitations of the record name the driver case, and the list of the page does not. The row is to be added to the page or taken out of the record. | docs | Nit | Fixed in `0b37f7c790` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -94,6 +105,10 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 Round 1 did not check the line numbers of Apache Cassandra now in points 3 and 5 of `4. Prior art reviewed` of the design record: they stood in prose with no full citation. Commit `6fefa3b220` cites each of them in full.
 
+Round 2 left nothing not reviewed. It checked those line numbers, and they match the cited copies.
+
 ## 5. Exit decision
 
-Open.
+Accept: round 2 on `fb8d2f50e5` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
+
+Confirmation: the commits after `fb8d2f50e5` fix R2-1, R2-2, R2-3, R2-4, R2-5, R2-6, R2-7, R2-8, R2-9 and R2-10 and close this record.

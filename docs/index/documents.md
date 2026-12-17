@@ -46,7 +46,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [#112 Warn at startup when the commit log shares a disk with the data directories](../design/CLD-commitlog-disk-check/design-record.md) | Draft | 1 |  |
 | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Draft | 1 | `observability`, `storage` |
 | [#211 Let operators see how long a node has been up from CQL](../design/JVMRT-jvm-runtime-view/design-record.md) | Draft | 1 | `observability` |
-| [#221 Let operators see a node's dynamic snitch scores with nodetool](../design/SNTCH-dynamic-snitch-scores/design-record.md) | Draft | 1 | `tools`, `observability` |
+| [#221 Let operators see a node's dynamic snitch scores with nodetool](../design/SNTCH-dynamic-snitch-scores/design-record.md) | Draft | 2 | `tools`, `observability` |
 | [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Draft | 1 | `observability`, `configuration` |
 | [#67 Let operators see a node's ChronitonDB version from nodetool](../design/VER-release-version/design-record.md) | Draft | 1 |  |
 
@@ -83,6 +83,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [design record of #211 Let operators see how long a node has been up from CQL](../reviews/211-let-operators-see-how-long-a-node-has-design.md) | Closed |  |  |
 | [design record of #217 Let operators see which startup checks are enabled from CQL](../reviews/217-let-operators-see-which-startup-checks-design.md) | Closed |  |  |
 | [design record of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s-design.md) | Closed |  |  |
+| [version 2 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design-change-1.md) | Open |  |  |
 | [design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design.md) | Closed |  |  |
 
 ## Exceptions to principles

@@ -68,7 +68,7 @@ None.
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/delivery-plan.md) | Delivery plan | Draft | 1 |
 | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 1 |
 | [#211 Let operators see how long a node has been up from CQL](../design/JVMRT-jvm-runtime-view/design-record.md) | Design record | Draft | 1 |
-| [#221 Let operators see a node's dynamic snitch scores with nodetool](../design/SNTCH-dynamic-snitch-scores/design-record.md) | Design record | Draft | 1 |
+| [#221 Let operators see a node's dynamic snitch scores with nodetool](../design/SNTCH-dynamic-snitch-scores/design-record.md) | Design record | Draft | 2 |
 | [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Design record | Draft | 1 |
 | [#161 Let operators see a node's JVM memory pools from CQL](../design/161-let-operators-see-a-node-s-jvm-memory/short-record.md) | Short record | Draft | 1 |
 | [#172 Let operators see a node's JVM garbage collectors from CQL](../design/172-let-operators-see-a-node-s-jvm-garbage/short-record.md) | Short record | Draft | 1 |
@@ -102,6 +102,7 @@ None.
 | [DEC-SNTCH-0002. The command lists the nodes the snitch holds a score for, lowest score first](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0002-the-command-lists-the-nodes-the-snitch-holds-a-score-for.md) | Decision record | Accepted |  |
 | [DEC-SNTCH-0003. A node with the dynamic snitch off answers in one line, with exit status 0](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0003-a-node-with-the-dynamic-snitch-off-answers-in-one-line.md) | Decision record | Accepted |  |
 | [DEC-SNTCH-0004. The snitch scores command stays at Normal risk](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0004-the-snitch-scores-command-stays-at-normal-risk.md) | Decision record | Accepted |  |
+| [DEC-SNTCH-0005. The design record lists three more test files](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md) | Decision record | Accepted |  |
 | [DEC-STCHK-0001. The startup checks table lists the checks an operator can switch, each with the state it acts on](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0001-the-startup-checks-table-lists-the-checks-an-operator-can-switch.md) | Decision record | Accepted |  |
 | [DEC-STCHK-0002. The startup checks table has no switch and is not held back](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0002-the-startup-checks-table-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-STCHK-0003. The startup checks table stays at Normal risk](../design/STCHK-startup-checks-view/decisions/DEC-STCHK-0003-the-startup-checks-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
@@ -119,11 +120,12 @@ None.
 
 | Document | Kind | Status | Version |
 |---|---|---|---|
-| [#221 Let operators see a node's dynamic snitch scores with nodetool](../design/SNTCH-dynamic-snitch-scores/design-record.md) | Design record | Draft | 1 |
+| [#221 Let operators see a node's dynamic snitch scores with nodetool](../design/SNTCH-dynamic-snitch-scores/design-record.md) | Design record | Draft | 2 |
 | [DEC-SNTCH-0001. nodetool gains the command dynamicsnitchscores](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md) | Decision record | Accepted |  |
 | [DEC-SNTCH-0002. The command lists the nodes the snitch holds a score for, lowest score first](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0002-the-command-lists-the-nodes-the-snitch-holds-a-score-for.md) | Decision record | Accepted |  |
 | [DEC-SNTCH-0003. A node with the dynamic snitch off answers in one line, with exit status 0](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0003-a-node-with-the-dynamic-snitch-off-answers-in-one-line.md) | Decision record | Accepted |  |
 | [DEC-SNTCH-0004. The snitch scores command stays at Normal risk](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0004-the-snitch-scores-command-stays-at-normal-risk.md) | Decision record | Accepted |  |
+| [DEC-SNTCH-0005. The design record lists three more test files](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md) | Decision record | Accepted |  |
 
 ## `build-and-test`
 
@@ -170,6 +172,7 @@ Documents of a kind that has no `Areas` row, and documents merged before the row
 | [design record of #211 Let operators see how long a node has been up from CQL](../reviews/211-let-operators-see-how-long-a-node-has-design.md) | Review record | Closed |  |
 | [design record of #217 Let operators see which startup checks are enabled from CQL](../reviews/217-let-operators-see-which-startup-checks-design.md) | Review record | Closed |  |
 | [design record of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s-design.md) | Review record | Closed |  |
+| [version 2 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design-change-1.md) | Review record | Closed |  |
 | [design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design.md) | Review record | Closed |  |
 | [0001. The first maintainers](../decisions/0001-initial-maintainers.md) | Decision record | Accepted |  |
 | [0002. What nodetool version prints on a ChronitonDB node](../decisions/0002-nodetool-version-output-on-a-chronitondb-node.md) | Decision record | Accepted |  |

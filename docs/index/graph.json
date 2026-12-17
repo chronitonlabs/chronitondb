@@ -902,6 +902,24 @@
    "type": "Decision record"
   },
   {
+   "@id": "../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#tools"
+   ],
+   "date": "2026-12-17",
+   "identifier": "DEC-SNTCH-0005",
+   "isPartOf": [
+    "../design/SNTCH-dynamic-snitch-scores/"
+   ],
+   "status": "Accepted",
+   "title": "The design record lists three more test files",
+   "type": "Decision record"
+  },
+  {
    "@id": "../design/SNTCH-dynamic-snitch-scores/design-record.md",
    "@type": [
     "schema:DigitalDocument"
@@ -919,12 +937,13 @@
     "../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md",
     "../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0002-the-command-lists-the-nodes-the-snitch-holds-a-score-for.md",
     "../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0003-a-node-with-the-dynamic-snitch-off-answers-in-one-line.md",
-    "../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0004-the-snitch-scores-command-stays-at-normal-risk.md"
+    "../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0004-the-snitch-scores-command-stays-at-normal-risk.md",
+    "../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md"
    ],
    "status": "Draft",
    "title": "#221 Let operators see a node's dynamic snitch scores with nodetool",
    "type": "Design record",
-   "version": "1"
+   "version": "2"
   },
   {
    "@id": "../design/STCHK-startup-checks-view/",
@@ -1139,6 +1158,16 @@
    "identifier": "docs/reviews/219-let-operators-see-each-data-directory-s-design.md",
    "status": "Closed",
    "title": "design record of #219 Let operators see each data directory's free space from CQL",
+   "type": "Review record"
+  },
+  {
+   "@id": "../reviews/221-let-operators-see-a-node-s-dynamic-design-change-1.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/reviews/221-let-operators-see-a-node-s-dynamic-design-change-1.md",
+   "status": "Closed",
+   "title": "version 2 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool",
    "type": "Review record"
   },
   {

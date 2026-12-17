@@ -54,9 +54,11 @@ A test that closes one of these gaps needs a new test class. A test class is add
 1. The design record lists three more test files, in a new version of the record.
 2. The design record keeps the tests of version 1, and each of the three gaps is stated for the review as an exception to the test depth rules.
 
+Option 1 names one test class for each gap. The class of the first gap runs on three running nodes, and it also shows the command while the dynamic snitch of a running node is turned off and on over JMX, after a restart of a node, with a peer of the node down, and in runs at the same time.
+
 ## Decision outcome
 
-Chosen option: "The design record lists three more test files", because a test through running nodes and a test through the authoriser of Apache Cassandra are what the test depth rules ask for by default, the kind of test that proves each claim ([PRINCIPLE-067](../../../process/principles.md#principle-067)), and each of the three gaps then has a test in place of an exception ([PRINCIPLE-063](../../../process/principles.md#principle-063)).
+Chosen option: "The design record lists three more test files", because a test through running nodes and a test of grants made on a node with password login and the authoriser that reads the grants of a role are what the test depth rules ask for by default, the kind of test that proves each claim ([PRINCIPLE-067](../../../process/principles.md#principle-067)), and each of the three gaps then has a test in place of an exception ([PRINCIPLE-063](../../../process/principles.md#principle-063)).
 
 1. The design record MUST list these three files in its Planned file list, each as `test`: `test/distributed/org/chronitondb/nodetool/test/DynamicSnitchScoresRowsNodesTest.java`, `test/unit/org/chronitondb/nodetool/DynamicSnitchScoresManyEntriesTest.java` and `test/unit/org/chronitondb/nodetool/DynamicSnitchScoresRoleGrantsTest.java`.
 2. The design record MUST name the class of each of the three files among its tests for this change, and say in its Testing section what each class reads and what a breach looks like there.

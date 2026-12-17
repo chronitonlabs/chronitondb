@@ -23,7 +23,7 @@ The documents of the feature `SNTCH`: those of this directory, and the design re
 
 | Document | Kind | Status | Version | Areas |
 |---|---|---|---|---|
-| [#221 Let operators see a node's dynamic snitch scores with nodetool](design-record.md) | Design record | Draft | 1 | `tools`, `observability` |
+| [#221 Let operators see a node's dynamic snitch scores with nodetool](design-record.md) | Design record | Draft | 2 | `tools`, `observability` |
 
 ## Decision records
 
@@ -33,3 +33,4 @@ The documents of the feature `SNTCH`: those of this directory, and the design re
 | [DEC-SNTCH-0002](decisions/DEC-SNTCH-0002-the-command-lists-the-nodes-the-snitch-holds-a-score-for.md) | The command lists the nodes the snitch holds a score for, lowest score first | Accepted | 2026-12-16 | `tools`, `observability` | None |
 | [DEC-SNTCH-0003](decisions/DEC-SNTCH-0003-a-node-with-the-dynamic-snitch-off-answers-in-one-line.md) | A node with the dynamic snitch off answers in one line, with exit status 0 | Accepted | 2026-12-16 | `tools`, `observability` | None |
 | [DEC-SNTCH-0004](decisions/DEC-SNTCH-0004-the-snitch-scores-command-stays-at-normal-risk.md) | The snitch scores command stays at Normal risk | Accepted | 2026-12-16 | `tools`, `observability` | None |
+| [DEC-SNTCH-0005](decisions/DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md) | The design record lists three more test files | Accepted | 2026-12-17 | `tools`, `observability` | None |

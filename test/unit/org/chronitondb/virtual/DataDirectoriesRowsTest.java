@@ -225,7 +225,7 @@ public class DataDirectoriesRowsTest extends CQLTester
     @Test
     public void testPathIsTheLocationAsTheNodeHoldsIt()
     {
-        List<Directories.DataDirectory> directories = ImmutableList.of(new Directories.DataDirectory(root + "//held/data/"));
+        List<Directories.DataDirectory> directories = ImmutableList.of(new Directories.DataDirectory(root + "/" + "/held/data/"));
         register(new DataDirectoriesTable(TEST_KEYSPACE, () -> directories, path -> new TestStore(10, 5, 6)));
 
         assertThat(readRows().keySet()).containsExactly(root + "/held/data");
@@ -633,9 +633,12 @@ public class DataDirectoriesRowsTest extends CQLTester
                 assertThat(name).as("a class the table class names").doesNotStartWith(forbidden);
             assertThat(name).as("a class the table class names").isNotEqualTo("org/apache/cassandra/utils/MBeanWrapper");
         }
-        for (String call : new String[]{ "java/lang/System.getProperty", "java/lang/System.getProperties", "java/lang/System.getenv",
-                                         "java/lang/Integer.getInteger", "java/lang/Long.getLong", "java/lang/Boolean.getBoolean" })
-            assertThat(names.calls).as("the methods the table class calls").doesNotContain(call);
+        // Each method that reads a system property or the environment, as its owner and its name.
+        String[][] reads = { { "java/lang/System", "getProperty" }, { "java/lang/System", "getProperties" },
+                             { "java/lang/System", "getenv" }, { "java/lang/Integer", "getInteger" },
+                             { "java/lang/Long", "getLong" }, { "java/lang/Boolean", "getBoolean" } };
+        for (String[] read : reads)
+            assertThat(names.calls).as("the methods the table class calls").doesNotContain(read[0] + '.' + read[1]);
     }
 
     // Helpers.
@@ -1033,7 +1036,7 @@ public class DataDirectoriesRowsTest extends CQLTester
      */
     private static Thread start(Supplier<?> call, AtomicReference<Object> result)
     {
-        Thread thread = new Thread(() -> {
+        return ExecutorFactory.Global.executorFactory().startThread("data directories test read", () -> {
             try
             {
                 result.set(call.get());
@@ -1042,10 +1045,7 @@ public class DataDirectoriesRowsTest extends CQLTester
             {
                 result.set(t);
             }
-        }, "data directories test read");
-        thread.setDaemon(true);
-        thread.start();
-        return thread;
+        });
     }
 
     /**

@@ -48,6 +48,7 @@ import ch.qos.logback.classic.spi.IThrowableProxy;
 import ch.qos.logback.core.AppenderBase;
 import com.datastax.driver.core.ResultSet;
 import com.datastax.driver.core.Row;
+import org.apache.cassandra.concurrent.ExecutorFactory;
 import org.apache.cassandra.config.DatabaseDescriptor;
 import org.apache.cassandra.cql3.CQLTester;
 import org.apache.cassandra.db.ConsistencyLevel;
@@ -250,7 +251,7 @@ public class DataDirectoriesTableTest extends CQLTester
         AtomicReference<Object> firstAnswer = new AtomicReference<>();
         try (SimpleClient firstClient = newSimpleClient(version); SimpleClient secondClient = newSimpleClient(version))
         {
-            Thread first = new Thread(() -> {
+            Thread first = ExecutorFactory.Global.executorFactory().startThread("data directories first read", () -> {
                 try
                 {
                     firstAnswer.set(firstClient.execute("SELECT * FROM " + TEST_TABLE, ConsistencyLevel.ONE));
@@ -259,9 +260,7 @@ public class DataDirectoriesTableTest extends CQLTester
                 {
                     firstAnswer.set(t);
                 }
-            }, "data directories first read");
-            first.setDaemon(true);
-            first.start();
+            });
             assertThat(called.await(10, TimeUnit.SECONDS)).as("the first read called the look up").isTrue();
 
             ResultMessage.Prepared prepared = secondClient.prepare("SELECT * FROM " + TEST_TABLE);

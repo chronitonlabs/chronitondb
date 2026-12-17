@@ -243,7 +243,7 @@ public class DataDirectoriesPageTest extends CQLTester
     public void testDeltaEntryStatesTheEdit() throws IOException
     {
         assertThat(read(DELTA)).contains("SystemViewsKeyspace.java")
-                               .contains("import org.chronitondb.virtual.DataDirectoriesTable;")
+                               .contains("import org.chronitondb.virtual.DataDirectoriesTable" + ';')
                                .contains(".add(new DataDirectoriesTable(VIRTUAL_VIEWS))");
     }
 

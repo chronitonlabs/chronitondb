@@ -29,7 +29,7 @@ limitations under the License.
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
 | Decision maker | The maintainer who merges the pull request |
-| References | Issue #219. The design record `docs/design/DIRSP-directory-space-view/design-record.md`, its coverage file `docs/design/DIRSP-directory-space-view/ac-coverage.md`, the page skeleton `docs/design/DIRSP-directory-space-view/page-data-directories.md` and the decision records DEC-DIRSP-0001 to DEC-DIRSP-0007 under `docs/design/DIRSP-directory-space-view/decisions/`. |
+| References | Issue #219. The design record `docs/design/DIRSP-directory-space-view/design-record.md`, its coverage file `docs/design/DIRSP-directory-space-view/ac-coverage.md`, the page skeleton `docs/design/DIRSP-directory-space-view/page-data-directories.md` and the decision records DEC-DIRSP-0001 to DEC-DIRSP-0008 under `docs/design/DIRSP-directory-space-view/decisions/`. |
 
 A review record has no version. Its history is the commits of this file.
 
@@ -42,6 +42,7 @@ Only the project's own automation keeps this record: it is the committed record 
 - [1. Rounds](#1-rounds)
 - [2. Anomaly list](#2-anomaly-list)
 - [3. Decisions](#3-decisions)
+  - [D1. What does a read by key ask the file systems for](#d1-what-does-a-read-by-key-ask-the-file-systems-for)
 - [4. Limits](#4-limits)
 - [5. Exit decision](#5-exit-decision)
 
@@ -59,7 +60,7 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 |---|---|---|---|---|---|
 | R1-1 | `8. Observability`, `docs/design/DIRSP-directory-space-view/design-record.md:460` at `0f9a106d4e`, and `Context and problem statement`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md:42` at `0f9a106d4e` | PRINCIPLE-036 names the refusals of a limit as events to count. No count departs from it, yet the record says it is met. The exception is to be named. | correctness | Major | Fixed in `3af7a4460a` |
 | R1-2 | The `Exceptions` row of the control table, `docs/design/DIRSP-directory-space-view/design-record.md:34` at `0f9a106d4e` | PRINCIPLE-046 asks every limit for warn and fail values, the message form of a guardrail, values set at runtime and a count. The fixed limit of one read departs from it and is not named. | security | Major | Fixed in `a09a1fe3d8` |
-| R1-3 | Item 1 of `10. Threat model and security`, `docs/design/DIRSP-directory-space-view/design-record.md:511` at `0f9a106d4e` | `data(DecoratedKey)` is not overridden, so N different keys make N times the file system calls of one read, with no bound of its own (PRINCIPLE-043). Needs verification: settled by an override or a measurement. | security | Major | Open: the maintainers decide what a read by key asks the file systems for |
+| R1-3 | Item 1 of `10. Threat model and security`, `docs/design/DIRSP-directory-space-view/design-record.md:511` at `0f9a106d4e` | `data(DecoratedKey)` is not overridden, so N different keys make N times the file system calls of one read, with no bound of its own (PRINCIPLE-043). Needs verification: settled by an override or a measurement. | security | Major | Fixed in `4f7c132025` |
 | R1-4 | `8. Observability`, `docs/design/DIRSP-directory-space-view/design-record.md:460` at `0f9a106d4e` | A driver may retry the overloaded error on another node and return the rows of that node unmarked. Needs verification: the default retry policies of the Java and the Python driver are to be read. | compatibility | Minor | Fixed in `b24f90248b` |
 | R1-5 | The row `REQ-DIRSP-037` of `Coverage`, `docs/design/DIRSP-directory-space-view/ac-coverage.md:76` at `0f9a106d4e` | The reason for no test does not hold: the class file scan that the record plans can prove that the table class names no metric, MBean or property. | correctness | Minor | Fixed in `82784f8499` |
 | R1-6 | `Waivers`, `docs/design/DIRSP-directory-space-view/design-record.md:707` at `0f9a106d4e` | The pull request body names two waivers and the record one. The waiver of REQ-DIRSP-037 is to be added to the record or taken out of the body. | docs | Minor | Fixed in the pull request body |
@@ -81,7 +82,13 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 ## 3. Decisions
 
-No decisions.
+### D1. What does a read by key ask the file systems for
+
+- **Raised by:** R1-3.
+- **Options:** A. A key that is the path of no data directory returns no row and asks no file system, and a key that is the path of one builds every row. B. A read by key asks only the directory that the key names. C. No change, with a named exception to PRINCIPLE-043.
+- **Chosen:** A. A key that is the path of no data directory returns no row and asks no file system, and a key that is the path of one builds every row.
+- **Reason:** It bounds what a list of keys can make the node ask its file systems, before any is asked, with one comparison in memory. The rows are still built in one way.
+- **Decided by:** the maintainers, 2026-12-16, `DEC-DIRSP-0008` in `docs/design/DIRSP-directory-space-view/decisions/`.
 
 ## 4. Limits
 

@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: version 2 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Design record: `docs/design/SNTCH-dynamic-snitch-scores/design-record.md` |
 | Pull request | #225 |
-| Version reviewed | `78d2f810c0` |
+| Version reviewed | `8d548fd5d4` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -50,6 +50,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-17 | `78d2f810c0` | The whole change | Changes requested | 0 | 1 | 2 | 2 |
+| 2 | 2026-12-17 | `8d548fd5d4` | The changes since `78d2f810c0` | Clean | 0 | 0 | 1 | 0 |
 
 ## 2. Anomaly list
 
@@ -62,6 +63,7 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-3 | The part `The roles` of test 10 in `14. Testing`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:502` at `78d2f810c0` | Needs verification: says that CQL makes the roles and not by which path. `CREATE ROLE` reads the user of its client, which a run inside the node does not have. | correctness | Minor | Fixed in `114ced5812` |
 | R1-4 | `Decision outcome` of DEC-SNTCH-0005, `docs/design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md:61` at `78d2f810c0`, and its `References` row at line 26 | PRINCIPLE-063 does not fit: every requirement already had a test. The gaps are gaps of depth, which PRINCIPLE-067 and the testing page cover. | docs | Nit | Fixed in `634a5b78cb` |
 | R1-5 | The edge cases of `14. Testing`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:506` at `78d2f810c0` | "a node that was restarted and runs at the same time" reads as one case. The restarted node and the runs at the same time are two. | docs | Nit | Fixed in `b5ee3c730e` |
+| R2-1 | The part `How the statements run` of test 10 in `14. Testing`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:506` at `8d548fd5d4` | The part `One setup` puts the setup before the class, and `useSuperUser` and `executeNet` are instance methods of `CQLTester`. The method that makes the roles and the grants once for both test methods is not named. | correctness | Minor | Fixed in `eca1815853` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -78,4 +80,6 @@ None.
 
 ## 5. Exit decision
 
-Open.
+Accept: round 2 on `8d548fd5d4` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
+
+Confirmation: the commits after `8d548fd5d4` fix R2-1 and close this record.

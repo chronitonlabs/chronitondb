@@ -44,7 +44,7 @@ A secondary index of the kind Apache Cassandra has had since before its storage 
 The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
 
 1. An index table has a store of its own, whose name is the name of the base table, a dot and the name of the index: `TableMetadata.indexTableName`, `src/java/org/apache/cassandra/schema/TableMetadata.java:616`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`.
-2. Apache Cassandra gives the metrics of such a store a type of their own, the type of a table with `Index` before it, and that name as their scope: `TableMetrics.TableMetricNameFactory`, `src/java/org/apache/cassandra/metrics/TableMetrics.java:1293` and `1302`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. The metrics of a table have the type `Table`, and those of an index table the type `IndexTable`.
+2. Apache Cassandra gives the metrics of such a store a type of their own, the type of a table with `Index` before it, and that name as their scope: `TableMetrics.TableMetricNameFactory`, `src/java/org/apache/cassandra/metrics/TableMetrics.java:1293` to `1302`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. The metrics of a table have the type `Table`, and those of an index table the type `IndexTable`.
 3. A storage attached index has no index table, so the question does not arise for it.
 
 ## Considered options

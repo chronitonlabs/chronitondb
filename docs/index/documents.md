@@ -63,6 +63,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | Document | Status | Version | Areas |
 |---|---|---|---|
 | [Import order check suppressed for ChronitonDB code](../delta/checkstyle-import-order-suppression.md) | Dropped | 5 |  |
+| [nodetool command dynamicsnitchscores](../delta/dynamic-snitch-scores-command.md) | Current | 1 |  |
 | [Apache workflow actions pinned to commits](../delta/github-actions-pinned.md) | Current | 3 |  |
 | [Apache GitHub checks run on pull requests to the lines](../delta/github-checks-on-pull-requests.md) | Current | 4 |  |
 | [Apache's pull request template removed](../delta/github-pull-request-template-removed.md) | Current | 1 |  |
@@ -85,6 +86,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [design record of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s-design.md) | Closed |  |  |
 | [version 2 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design-change-1.md) | Closed |  |  |
 | [design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design.md) | Closed |  |  |
+| [code change of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic.md) | Open |  |  |
 
 ## Exceptions to principles
 

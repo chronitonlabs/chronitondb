@@ -23,7 +23,7 @@ limitations under the License.
 | Status | Accepted |
 | Date | 2026-12-17 |
 | Deciders | The maintainers |
-| References | Issue #221, the [design record](../design-record.md), pull request #224, [DEC-SNTCH-0001](DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md), [roles.md](../../../process/roles.md#tester), [testing.md](../../../process/testing.md#test-depth), [PRINCIPLE-063](../../../process/principles.md#principle-063), [PRINCIPLE-067](../../../process/principles.md#principle-067) |
+| References | Issue #221, the [design record](../design-record.md), pull request #224, [DEC-SNTCH-0001](DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md), [roles.md](../../../process/roles.md#tester), [testing.md](../../../process/testing.md#test-depth), [PRINCIPLE-067](../../../process/principles.md#principle-067) |
 | Areas | tools, observability |
 | Supersedes | None |
 
@@ -58,7 +58,7 @@ Option 1 names one test class for each gap. The class of the first gap runs on t
 
 ## Decision outcome
 
-Chosen option: "The design record lists three more test files", because a test through running nodes and a test of grants made on a node with password login and the authoriser that reads the grants of a role are what the test depth rules ask for by default, the kind of test that proves each claim ([PRINCIPLE-067](../../../process/principles.md#principle-067)), and each of the three gaps then has a test in place of an exception ([PRINCIPLE-063](../../../process/principles.md#principle-063)).
+Chosen option: "The design record lists three more test files", because the three gaps are gaps of depth. Every requirement has a test in version 1. What version 1 lacks is the depth that the test depth rules of [testing.md](../../../process/testing.md#test-depth) ask for by default: a test through running nodes, the edge cases of one entry and of many, and a test of grants made on a node with password login and the authoriser that reads the grants of a role. Each is the kind of test that proves its claim ([PRINCIPLE-067](../../../process/principles.md#principle-067)), and each gap then has a test in place of an exception to those rules.
 
 1. The design record MUST list these three files in its Planned file list, each as `test`: `test/distributed/org/chronitondb/nodetool/test/DynamicSnitchScoresRowsNodesTest.java`, `test/unit/org/chronitondb/nodetool/DynamicSnitchScoresManyEntriesTest.java` and `test/unit/org/chronitondb/nodetool/DynamicSnitchScoresRoleGrantsTest.java`.
 2. The design record MUST name the class of each of the three files among its tests for this change, and say in its Testing section what each class reads and what a breach looks like there.

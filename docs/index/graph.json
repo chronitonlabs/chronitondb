@@ -390,6 +390,24 @@
    "type": "Decision record"
   },
   {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0008-the-refactor-of-the-timer-method-is-proved-by-the-suites-of-apache-cassandra-and-by-one-new-test.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-17",
+   "identifier": "DEC-CMPTM-0008",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "The refactor of the timer method is proved by the suites of Apache Cassandra and by one new test",
+   "type": "Decision record"
+  },
+  {
    "@id": "../design/CMPTM-compaction-timing/design-record.md",
    "@type": [
     "schema:DigitalDocument"
@@ -410,7 +428,8 @@
     "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0004-the-compaction-time-metrics-have-no-switch-and-no-setting.md",
     "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md",
     "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0006-two-stores-of-one-table-share-their-compaction-time-metrics.md",
-    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0007-table-metrics-registered-before-a-failed-build-of-a-table-store-stay.md"
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0007-table-metrics-registered-before-a-failed-build-of-a-table-store-stay.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0008-the-refactor-of-the-timer-method-is-proved-by-the-suites-of-apache-cassandra-and-by-one-new-test.md"
    ],
    "status": "Draft",
    "title": "#220 Let operators monitor how long compactions take through metrics",

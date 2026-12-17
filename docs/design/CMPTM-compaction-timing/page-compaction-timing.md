@@ -116,7 +116,7 @@ A timer keeps its values in a histogram of 164 buckets. Its highest bucket ends 
 
 A counter adds the whole duration of a compaction longer than 18,165,375,903,306 microseconds. A mean worked out from the counter is then larger than the values of the timer show. A counter holds up to 9,223,372,036,854,775,807 microseconds, which is about 292,000 years of compaction time.
 
-A compaction whose measured time is below zero counts once in the lowest bucket of a timer and adds nothing to a counter. It counts once in `Count` of the timer, and the lowest bucket is the first number that `values` returns. That bucket holds the durations of up to one microsecond, so a timer that holds such a compaction alone reads 0 as `Min` and 1 as `Max`, as `Mean` and as each percentile. A node measures the time with the JVM's time source for elapsed time. A node that was started with another clock class, through the system property `cassandra.clock`, can measure a time below zero.
+A compaction whose measured time is below zero counts once in the lowest bucket of a timer and adds nothing to a counter. It counts once in `Count` of the timer, and the lowest bucket is the first number that `values` returns. That bucket holds the durations of 0 and of 1 whole microsecond, so until that value fades a timer that holds such a compaction alone reads 0 as `Min` and 1 as `Max`, as `Mean` and as each percentile. A node measures the time with the JVM's time source for elapsed time. A node that was started with another clock class, through the system property `cassandra.clock`, can measure a time below zero.
 
 ## Names in the metrics registry
 

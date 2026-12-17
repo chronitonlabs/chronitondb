@@ -67,7 +67,7 @@ Chosen option: "A timer in microseconds with the histogram of 164 buckets, and a
 ### Consequences
 
 - Good: a compaction of up to 210 days has its place in the histogram, so the maximum and the mean stay readable.
-- Good: the total time divided by the count is the mean since the node started, and the difference of two readings gives the mean of the period between them.
+- Good: the total time divided by the count is close to the mean since the node started, or for a table since its table store was built, and the growth of the two between two readings gives a value close to the mean of the period between them.
 - Good: the form is the one an operator knows from the latency metrics of Apache Cassandra, a timer in microseconds with its total beside it.
 - Bad: each timer holds about 0.2 kilobytes more than a default timer of Apache Cassandra would. Its two arrays of counts are 1,184 bytes larger, and it shares the array of bucket offsets `DecayingEstimatedHistogramReservoir.DEFAULT_WITHOUT_ZERO_BUCKET_OFFSETS`, `DecayingEstimatedHistogramReservoir.java:103`, where a default timer builds an array of 1,016 bytes of its own.
 - Bad: the minimum, the maximum, the mean and the percentiles of a timer describe the compactions of the last minutes only. The reference page says so.

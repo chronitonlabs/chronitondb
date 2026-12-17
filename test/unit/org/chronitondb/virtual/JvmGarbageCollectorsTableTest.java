@@ -172,6 +172,7 @@ public class JvmGarbageCollectorsTableTest extends CQLTester
 
         List<String> expected = new ArrayList<>(TABLES_BEFORE_THE_VIEW);
         expected.add(TABLE);
+        expected.add("data_directories");
         assertThat(names).containsExactlyInAnyOrderElementsOf(expected);
 
         for (String table : TABLES_BEFORE_THE_VIEW)

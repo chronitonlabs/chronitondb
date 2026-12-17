@@ -351,6 +351,7 @@ public class JvmViewsDriverTest extends TestBaseImpl
         Set<String> expected = new HashSet<>(JvmMemoryPoolsTableTest.STOCK_SYSTEM_VIEWS);
         expected.add(JvmMemoryPoolsTable.TABLE_NAME);
         expected.add(JvmGarbageCollectorsTable.TABLE_NAME);
+        expected.add(org.chronitondb.virtual.DataDirectoriesTable.TABLE_NAME);
         return expected;
     }
 

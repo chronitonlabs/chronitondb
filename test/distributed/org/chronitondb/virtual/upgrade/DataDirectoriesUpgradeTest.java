@@ -36,6 +36,10 @@ import com.datastax.driver.core.SimpleStatement;
 import com.datastax.driver.core.exceptions.InvalidQueryException;
 import org.apache.cassandra.config.DatabaseDescriptor;
 import org.apache.cassandra.cql3.QueryProcessor;
+import org.apache.cassandra.db.virtual.SystemViewsKeyspace;
+import org.apache.cassandra.db.virtual.VirtualKeyspace;
+import org.apache.cassandra.db.virtual.VirtualKeyspaceRegistry;
+import org.apache.cassandra.db.virtual.VirtualTable;
 import org.apache.cassandra.distributed.UpgradeableCluster;
 import org.apache.cassandra.distributed.api.IInvokableInstance;
 import org.apache.cassandra.distributed.api.IUpgradeableInstance;
@@ -58,8 +62,8 @@ import static org.chronitondb.virtual.test.JvmViewsDriverTest.withSession;
  * The data directories table through the line's upgrade path and back, on two nodes with PasswordAuthenticator and
  * CassandraAuthorizer on, read through the Java driver. The release is Apache Cassandra 5.0.9, read from
  * {@code build/dtest-5.0.9.jar} as for {@code JvmViewsUpgradeTest}. A node of the release answers that the table
- * does not exist, a grant left on the table applies again once a node has the table again, and a node of the release
- * removes a prepared statement on the table.
+ * does not exist, a grant left on the table applies again once a node has the table again, and the preload of
+ * prepared statements removes a statement on the table where system_views lacks it.
  */
 public class DataDirectoriesUpgradeTest extends UpgradeTestBase
 {
@@ -174,19 +178,34 @@ public class DataDirectoriesUpgradeTest extends UpgradeTestBase
 
         try (UpgradeableCluster cluster = start(line))
         {
-            asSuperuser(cluster, 1, session -> assertThat(session.execute(session.prepare(query).bind()).all()).isNotEmpty());
-            assertThat(preparedQueries(cluster, 1)).contains(query);
+            for (int node = 1; node <= 2; node++)
+            {
+                asSuperuser(cluster, node, session -> assertThat(session.execute(session.prepare(query).bind()).all()).isNotEmpty());
+                assertThat(preparedQueries(cluster, node)).contains(query);
+            }
 
-            long mark = cluster.get(1).logs().mark();
+            // An in-JVM node does not preload its prepared statements when it starts, and no code of this test runs on
+            // a node of the release, whose class loader holds the release alone. So node 2 runs the preload of its start
+            // on a system_views without the table. The preload and the check of the table are the code of the release.
+            long mark = cluster.get(2).logs().mark();
+            invokable(cluster.get(2)).runOnInstance(() -> {
+                List<VirtualTable> tables = new ArrayList<>();
+                for (VirtualTable table : SystemViewsKeyspace.instance.tables())
+                {
+                    if (!table.metadata().name.equals(DataDirectoriesTable.TABLE_NAME))
+                        tables.add(table);
+                }
+                VirtualKeyspaceRegistry.instance.register(new VirtualKeyspace(SystemViewsKeyspace.instance.name(), tables));
+                QueryProcessor.instance.preloadPreparedStatements();
+            });
+            List<String> warnings = cluster.get(2).logs().grep(mark, RECREATION_WARN).getResult();
+            assertThat(warnings).as("the log of node 2").anyMatch(entry -> entry.contains("WARN") && entry.contains(query));
+            assertThat(preparedQueries(cluster, 2)).doesNotContain(query);
+
+            // A node of the release starts with the statement on the table in its own table of prepared statements.
             restartOn(cluster.get(1), release);
-            restartOn(cluster.get(2), release);
-            // An in-JVM node does not preload its prepared statements when it starts, so the test runs the preload
-            // of the release that a node runs at its start.
-            invokable(cluster.get(1)).runOnInstance(() -> QueryProcessor.instance.preloadPreparedStatements());
-
-            List<String> warnings = cluster.get(1).logs().grep(mark, RECREATION_WARN).getResult();
-            assertThat(warnings).as("the log of the node of the release").anyMatch(entry -> entry.contains("WARN") && entry.contains(query));
-            assertThat(preparedQueries(cluster, 1)).doesNotContain(query);
+            assertNoTable(cluster.get(1));
+            assertThat(preparedQueries(cluster, 1)).contains(query);
         }
     }
 

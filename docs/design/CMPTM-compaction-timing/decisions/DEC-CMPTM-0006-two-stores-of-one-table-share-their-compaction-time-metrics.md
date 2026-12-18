@@ -60,7 +60,6 @@ Chosen option: "The metrics of the feature behave as the table metrics of Apache
 
 1. Two table stores of one table in one process MUST share the timer and the counter of that table.
 2. The release of the metrics of a table store MUST remove the timer and the counter of its table from the registry and from JMX, whether or not another store of the table lives.
-3. The feature MUST NOT keep a count of the stores of a table.
 
 ### Consequences
 

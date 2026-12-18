@@ -54,11 +54,11 @@ What the feature does on a node, as the design record describes it:
 
 ## Decision outcome
 
-Chosen option: "No switch and no setting", because nothing needs the metrics turned off. Nodes share nothing of them, so no node has to wait for another ([PRINCIPLE-016](../../../process/principles.md#principle-016)). The work is a few updates of numbers at the end of each compaction, which is neither a background task, a cache nor a pool, so the feature arrives on, as a purely additive feature does ([PRINCIPLE-017](../../../process/principles.md#principle-017), [PRINCIPLE-018](../../../process/principles.md#principle-018)).
+Chosen option: "No switch and no setting", because nothing needs the metrics turned off. Nodes share nothing of them, so no node has to wait for another ([PRINCIPLE-016](../../../process/principles.md#principle-016)). The work is a few updates of numbers at the end of each compaction, which is neither a background task, a cache nor a pool, so the feature arrives on, as a purely additive feature does ([PRINCIPLE-017](../../../process/principles.md#principle-017), [PRINCIPLE-018](../../../process/principles.md#principle-018)). The design record names two risks on the compaction path, which the tables of a node share: a recording that throws, its problem 2, and a slower compaction, its problem 6. Neither needs the metrics turned off, because a requirement with its test holds each. The recording completes without an exception for every measured time (REQ-CMPTM-032). It allocates less than one byte for each call (REQ-CMPTM-021), and it is two comparisons and four updates of numbers for each run of a compaction task, whatever the size of the data.
 
 1. The metrics MUST be present on every node that runs a release with the feature.
 2. The feature MUST NOT add a setting, a system property, a command or any other switch.
-3. The feature MUST NOT add a metric to a metric type of Apache Cassandra and MUST NOT change one.
+3. The feature MUST NOT add a metric to a metric type of Apache Cassandra.
 
 ### Consequences
 

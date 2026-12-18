@@ -29,7 +29,7 @@ limitations under the License.
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
 | Decision maker | The maintainer who merges the pull request |
-| References | Issue #219. Version 2 of the design record `docs/design/DIRSP-directory-space-view/design-record.md`, its coverage file `docs/design/DIRSP-directory-space-view/ac-coverage.md` and the decision record DEC-DIRSP-0009 under `docs/design/DIRSP-directory-space-view/decisions/`. Version 1 of the record was reviewed in `docs/reviews/219-let-operators-see-each-data-directory-s-design.md`. |
+| References | Issue #219. Version 2 of the design record `docs/design/DIRSP-directory-space-view/design-record.md`, its coverage file `docs/design/DIRSP-directory-space-view/ac-coverage.md` and the decision records DEC-DIRSP-0009 and DEC-DIRSP-0010 under `docs/design/DIRSP-directory-space-view/decisions/`. Version 1 of the record was reviewed in `docs/reviews/219-let-operators-see-each-data-directory-s-design.md`. |
 
 A review record has no version. Its history is the commits of this file.
 
@@ -42,6 +42,7 @@ Only the project's own automation keeps this record: it is the committed record 
 - [1. Rounds](#1-rounds)
 - [2. Anomaly list](#2-anomaly-list)
 - [3. Decisions](#3-decisions)
+  - [D1. What does the log requirement say of a refused read sent between nodes](#d1-what-does-the-log-requirement-say-of-a-refused-read-sent-between-nodes)
 - [4. Limits](#4-limits)
 - [5. Exit decision](#5-exit-decision)
 
@@ -65,7 +66,7 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-5 | The method of a refused read of test 10, in `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:629` at `1a959aec3e` | The log check passes where the read of the log finds no entry at all. A breach is to prove that the log of that time was read. | correctness | Minor | Fixed in `6fe4b3bfc2` |
 | R1-6 | `PathUtils.tryOnFileStore` in point 5 of `4. Prior art reviewed`, `docs/design/DIRSP-directory-space-view/design-record.md:349` at `1a959aec3e` | Line 778 is the form that calls the handler. The form that says nothing is at line 773 of `PathUtils.java` at `df179a4e1f3b`, and is to be cited. | correctness | Minor | Fixed in `f9394e18ae` |
 | R1-7 | The paragraph on where the claims were read, before `Contents`, `docs/design/DIRSP-directory-space-view/design-record.md:68` at `1a959aec3e`, test 10 of `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:619` at `1a959aec3e`, the note under `Planned file list`, `docs/design/DIRSP-directory-space-view/design-record.md:772` at `1a959aec3e`, and the note on test 10 under `Coverage`, `docs/design/DIRSP-directory-space-view/ac-coverage.md:36` at `1a959aec3e` | Sentences tell what version 2 added. The record is to state the design as it is and leave the history to the revision row. | docs | Nit | Fixed in `28d74a7b66` |
-| R2-1 | REQ-DIRSP-045 in `Requirements`, `docs/design/DIRSP-directory-space-view/design-record.md:255` at `d69dc5f292` | Raises R1-2 again. The requirement covers every refused read, and the record says that one sent by message is logged at ERROR. Its coverage row is Covered for a client's read only. The requirement is to be scoped. | correctness, docs, security | Major | Open: the maintainers decide whether REQ-DIRSP-045 is narrowed to a read that a statement of a client starts. A narrowed requirement is an altered one, and point 3 of DEC-DIRSP-0009 says that version 2 alters no requirement. |
+| R2-1 | REQ-DIRSP-045 in `Requirements`, `docs/design/DIRSP-directory-space-view/design-record.md:255` at `d69dc5f292` | Raises R1-2 again. The requirement covers every refused read, and the record says that one sent by message is logged at ERROR. Its coverage row is Covered for a client's read only. The requirement is to be scoped. | correctness, docs, security | Major | Fixed in `7fd9008a18` |
 | R2-2 | `JVMStabilityInspector.uncaughtException` in test 10 of `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:643` at `d69dc5f292` | Line 69 of that method at `a548e76f4a5c` also adds one to `StorageMetrics.uncaughtExceptions`. Item 3 of the exceptions in `2. Decisions implemented` still says that no metric holds the number. Both places are to state it. | correctness | Minor | Fixed in `fcf9ffc866` |
 | R2-3 | The paragraph on failure behaviour in `13. Documentation`, `docs/design/DIRSP-directory-space-view/design-record.md:579` at `d69dc5f292` | Section 8 says that the Java driver 3.x closes the connection on a server error, which fails other statements and may mark the node down. The plan of the page omits it. | compatibility | Minor | Fixed in `9e5b7b0c02` |
 | R2-4 | The row of version 2 in the revision history, before `Contents`, `docs/design/DIRSP-directory-space-view/design-record.md:41` at `d69dc5f292` | The row omits what a node logs for a read by message, the rules of test 10 on a new session and on the proof of the log, and the corrected line of `PathUtils.tryOnFileStore`. | docs | Minor | Fixed in `47721183ca` |
@@ -78,7 +79,13 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 ## 3. Decisions
 
-No decisions.
+### D1. What does the log requirement say of a refused read sent between nodes
+
+- **Raised by:** R2-1.
+- **Options:** A. REQ-DIRSP-045 holds for a refused read that a statement of a client starts, and the record says what a node logs for a read that another node sends by message. B. REQ-DIRSP-045 stays for every refused read, and the change adds a catch for the overloaded error where Apache Cassandra handles a read message.
+- **Chosen:** A. REQ-DIRSP-045 holds for a refused read that a statement of a client starts, and the record says what a node logs for a read that another node sends by message.
+- **Reason:** The need behind the requirement is what an operator finds in the log of a node, and no client can send a read of the table by message. Option B edits a second file of Apache Cassandra for a read that only tests send.
+- **Decided by:** the maintainers, 2026-12-18, `DEC-DIRSP-0010` in `docs/design/DIRSP-directory-space-view/decisions/`.
 
 ## 4. Limits
 

@@ -69,7 +69,7 @@ Chosen option: "The design record lists one more test file", because the six gap
 
 1. The design record lists the file `test/distributed/org/chronitondb/virtual/test/DataDirectoriesFaultsTest.java` in its Planned file list, as `test`.
 2. The design record names the class of that file among its tests for this change. Its Testing section says what each test method of the class reads and what a breach looks like there, and names each failure that the class injects.
-3. The change of the record adds, removes and alters no requirement, and adds no other file to the Planned file list. The table, its errors and the tests of version 1 stay as that version plans them.
+3. The change of the record adds, removes and alters no requirement, and adds no other file to the Planned file list. The table, its errors and the tests of version 1 stay as that version plans them. The other text that the new version changes says what was read for the new class, which is what the Java driver does with the two errors, and which open pull requests share a file with the change.
 4. The new version of the record cites this decision record in its revision history.
 
 ### Consequences

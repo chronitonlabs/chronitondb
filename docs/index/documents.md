@@ -82,6 +82,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [feature spec of #161 Let operators see a node's JVM memory pools from CQL](../reviews/161-let-operators-see-a-node-s-jvm-memory-spec.md) | Closed |  |  |
 | [design record of #211 Let operators see how long a node has been up from CQL](../reviews/211-let-operators-see-how-long-a-node-has-design.md) | Closed |  |  |
 | [design record of #217 Let operators see which startup checks are enabled from CQL](../reviews/217-let-operators-see-which-startup-checks-design.md) | Closed |  |  |
+| [version 2 of the design record of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s-design-change-1.md) | Open |  |  |
 | [design record of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s-design.md) | Closed |  |  |
 | [version 2 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design-change-1.md) | Closed |  |  |
 | [design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design.md) | Closed |  |  |

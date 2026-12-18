@@ -65,7 +65,7 @@ Chosen option: "The design record lists one more test file", because the four pe
 
 ### Consequences
 
-- Good: the four permissions, each one granted and each one missing, have a test on real node processes that log a role in and read its grants, which runs with the other Python distributed test of the change.
+- Good: the four permissions, each one granted and each one missing, have a test on a cluster of real node processes with login on JMX, in which the node that nodetool reaches logs the role in and reads its grants. It runs with the other Python distributed test of the change.
 - Good: the review reads a test in place of an exception.
 - Bad: the code of the change waits until the new version of the record is merged, which is one more pull request and one more review.
 - Bad: one more Python distributed test, on three node processes, runs in every test run of the change.

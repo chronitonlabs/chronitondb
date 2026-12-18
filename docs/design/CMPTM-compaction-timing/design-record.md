@@ -260,7 +260,7 @@ This statement follows the form of [section 2.8 of the feature spec template](..
 
 Feature class: purely additive, because the feature is reachable only through MBeans and registry names that Apache Cassandra does not have.
 
-Not applicable: the feature has no switch, because nothing needs it turned off. Nodes share nothing of it, it writes nothing to disk, and it starts no thread, no task, no pool and no cache (DEC-CMPTM-0004, [PRINCIPLE-016](../../process/principles.md#principle-016)). The two risks that this record names on the compaction path, problems 2 and 6, need no switch either: REQ-CMPTM-032 and REQ-CMPTM-021 hold them, each with its test.
+Not applicable: the feature has no switch, because nothing needs it turned off. Nodes share nothing of it, it writes nothing to disk, and it starts no thread, no task, no pool and no cache (DEC-CMPTM-0004, [PRINCIPLE-016](../../process/principles.md#principle-016)). The two risks that this record names on the compaction path, problems 2 and 6, need no switch either. REQ-CMPTM-032 with its test holds problem 2. Of problem 6, REQ-CMPTM-021 with its test holds the allocation, the code review reads that the recording holds no lock and that a table store makes one timer and one counter, and the paired runs of `CompactionBench` show the time of a compaction. Their timings never block a pull request ([PRINCIPLE-053](../../process/principles.md#principle-053)): a slowdown that they show goes to the maintainers with its numbers and its cause, and the maintainers accept it, have it fixed or put it behind a switch ([PRINCIPLE-052](../../process/principles.md#principle-052)).
 
 No departures from stock.
 

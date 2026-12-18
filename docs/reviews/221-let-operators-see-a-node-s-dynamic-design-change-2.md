@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: version 3 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Design record: `docs/design/SNTCH-dynamic-snitch-scores/design-record.md` |
 | Pull request | #228 |
-| Version reviewed | Not reviewed yet |
+| Version reviewed | `fdfb1f05ee` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -49,6 +49,7 @@ Only the project's own automation keeps this record: it is the committed record 
 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-18 | `fdfb1f05ee` | The whole change | Clean | 0 | 0 | 4 | 1 |
 
 ## 2. Anomaly list
 
@@ -56,6 +57,11 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 | Id | Location | Description | Source | Classification | Disposition |
 |---|---|---|---|---|---|
+| R1-1 | Test 11 of section 14, `test_a_role_with_the_four_permissions_sees_the_scores`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:523` at `fdfb1f05ee` | The function never shows on its own cluster that JMX login is on: `replaces_in_file` of ccm matches nothing without a report. No run tries a wrong login. A failed login prints `Provided username`, not `Authentication error`. | Security review | Minor | Fixed in `349b30c392` |
+| R1-2 | The part `The nodes` of test 11 in `14. Testing`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:517` at `fdfb1f05ee` | The wait for `Created default superuser` with `Cluster.wait_for_any_log` names no bound. `TestAuth.prepare` gives 25 seconds. The record does not say that its expiry is a breach. | correctness | Minor | Fixed in `76b02ef22e` |
+| R1-3 | The part `The nodes` of test 11 in `14. Testing`, the comparison with `TestJMXAuth.prepare`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:517` at `fdfb1f05ee` | Says "the same two settings". `TestJMXAuth.prepare` also sets `permissions_validity_in_ms` to 0. The record neither names it nor says why test 11 leaves it out. | correctness | Minor | Fixed in `9abbd1bb6a` |
+| R1-4 | `Shared with open items`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:654` at `fdfb1f05ee` | Says that two pull requests change the index pages under `docs/index/`. #224 and #226 change them too, so four do. | correctness | Minor | Fixed in `cdc39319fe` |
+| R1-5 | Item 4 of `Decision outcome` of DEC-SNTCH-0006, `docs/design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0006-the-design-record-lists-a-python-test-of-the-four-jmx-permissions.md:64` at `fdfb1f05ee` | A binding item with no key word of BCP 14, unlike items 1 to 3. | docs | Nit | Fixed in `7e9c181936` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -72,4 +78,8 @@ None.
 
 ## 5. Exit decision
 
-Open.
+Accept: round 1 on `fdfb1f05ee` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
+
+Confirmation: the commits after `fdfb1f05ee` fix R1-1, R1-2, R1-3, R1-4 and R1-5 and close this record.
+
+Requested change: add one requirement that states the behaviour of the four JMX permissions, traced by test 11 and recorded in DEC-SNTCH-0006, with REQ-SNTCH-022 kept as merged, 2026-12-18. Fixed in `57fedef0a7`.

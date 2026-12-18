@@ -133,6 +133,8 @@ Each failure of a read, for a statement that a client sends, where no cause of w
 
 Each entry is logged for a request of a client that fails, so a tool that polls the table adds ERROR entries to the log while a fault lasts. The entries hold what was thrown, with the path of the directory, and no user data.
 
+A driver can do more with a server error than hand it to the client. Version 3.12.1 of the Java driver closes the connection that carried the statement. The other statements that the client has in flight on that connection then fail with a connection error, or go to another node where the client marked them idempotent. Where that connection was the last one that the client had open to the node, the driver takes the node for down until it has reached the node again. The driver does so for a server error of any statement on any table. So a client that reads the table with that driver reads it through a session of its own, built from a `Cluster` object of its own, and a failed read then reaches no other statement of the client. No other version of that driver was read for this.
+
 The disk failure policy of the node does not act on a failed read of this table, whatever `disk_failure_policy` is set to. The table reads no data file, and the error of a failed read is none of the errors on which that policy acts. No other rule by which a node stops itself acts on it either: the error is a plain error of Java with no cause.
 
 An out of memory error during a read of the table goes to the node's own handling of an out of memory error, as on any request.

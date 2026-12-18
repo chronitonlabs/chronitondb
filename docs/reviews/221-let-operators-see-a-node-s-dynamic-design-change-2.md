@@ -21,7 +21,7 @@ limitations under the License.
 |---|---|
 | Title | Review record: version 3 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Closed |
+| Status | Open |
 | Work product | Design record: `docs/design/SNTCH-dynamic-snitch-scores/design-record.md` |
 | Pull request | #228 |
 | Version reviewed | `fdfb1f05ee` |
@@ -51,6 +51,8 @@ Only the project's own automation keeps this record: it is the committed record 
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-18 | `fdfb1f05ee` | The whole change | Clean | 0 | 0 | 4 | 1 |
 
+After round 1 a maintainer asked, 2026-12-18, for one requirement that states the behaviour of the four JMX permissions, traced by test 11 and recorded in DEC-SNTCH-0006, with REQ-SNTCH-022 kept as merged. Commit `57fedef0a7` adds it as REQ-SNTCH-031. The confirmation pass of round 1, on `1846445337`, found one major, three minors and one nit: four of them in that commit and one in the fix of R1-2. A pass is no round and has no row. A maintainer then requested changes on the pull request, 2026-12-18: test 7 or the sentence on how it is built is corrected, and the minors and the nit are settled. Five changes answer the request. The text on REQ-SNTCH-031 says how test 7 is built, and test 7 names its one role and its cache setting: commits `08bd084512` and `dea1cd3de5`. That text names the tests behind a grant on a wider resource: commit `a3f1d5b88f`. DEC-SNTCH-0006 lists the options of its second question: commit `8f5a8904ec`. Test 11 cites line 1046 of `ccmlib/common.py`: commit `12e7a818fb`. DEC-SNTCH-0006 carries the day of its newest decision: commits `20b91c34a0` and `7462a15b3b`. The request opens round 2.
+
 ## 2. Anomaly list
 
 One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A finding raised again in a later round gets a new id and names the earlier one. The source says which checklist raised the finding, or that the security engineer's review did. On Critical risk work the security engineer's findings reach the record only through the reviewer, and stand here as rows like any other.
@@ -58,7 +60,7 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | Id | Location | Description | Source | Classification | Disposition |
 |---|---|---|---|---|---|
 | R1-1 | Test 11 of section 14, `test_a_role_with_the_four_permissions_sees_the_scores`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:523` at `fdfb1f05ee` | The function never shows on its own cluster that JMX login is on: `replaces_in_file` of ccm matches nothing without a report. No run tries a wrong login. A failed login prints `Provided username`, not `Authentication error`. | Security review | Minor | Fixed in `349b30c392` |
-| R1-2 | The part `The nodes` of test 11 in `14. Testing`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:517` at `fdfb1f05ee` | The wait for `Created default superuser` with `Cluster.wait_for_any_log` names no bound. `TestAuth.prepare` gives 25 seconds. The record does not say that its expiry is a breach. | correctness | Minor | Fixed in `76b02ef22e` |
+| R1-2 | The part `The nodes` of test 11 in `14. Testing`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:517` at `fdfb1f05ee` | The wait for `Created default superuser` with `Cluster.wait_for_any_log` names no bound. `TestAuth.prepare` gives 25 seconds. The record does not say that its expiry is a breach. | correctness | Minor | Fixed in `76b02ef22e` and `12e7a818fb` |
 | R1-3 | The part `The nodes` of test 11 in `14. Testing`, the comparison with `TestJMXAuth.prepare`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:517` at `fdfb1f05ee` | Says "the same two settings". `TestJMXAuth.prepare` also sets `permissions_validity_in_ms` to 0. The record neither names it nor says why test 11 leaves it out. | correctness | Minor | Fixed in `9abbd1bb6a` |
 | R1-4 | `Shared with open items`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:654` at `fdfb1f05ee` | Says that two pull requests change the index pages under `docs/index/`. #224 and #226 change them too, so four do. | correctness | Minor | Fixed in `cdc39319fe` |
 | R1-5 | Item 4 of `Decision outcome` of DEC-SNTCH-0006, `docs/design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0006-the-design-record-lists-a-python-test-of-the-four-jmx-permissions.md:64` at `fdfb1f05ee` | A binding item with no key word of BCP 14, unlike items 1 to 3. | docs | Nit | Fixed in `7e9c181936` |
@@ -78,8 +80,4 @@ None.
 
 ## 5. Exit decision
 
-Accept: round 1 on `fdfb1f05ee` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
-
-Confirmation: the commits after `fdfb1f05ee` fix R1-1, R1-2, R1-3, R1-4 and R1-5 and close this record.
-
-Requested change: add one requirement that states the behaviour of the four JMX permissions, traced by test 11 and recorded in DEC-SNTCH-0006, with REQ-SNTCH-022 kept as merged, 2026-12-18. Fixed in `57fedef0a7`.
+Open.

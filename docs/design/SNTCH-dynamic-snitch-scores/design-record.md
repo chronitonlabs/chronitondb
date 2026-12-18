@@ -39,7 +39,7 @@ Revision history, one row for each version:
 |---|---|---|---|
 | 1 | 2026-12-16 | First version | DEC-SNTCH-0001, DEC-SNTCH-0002, DEC-SNTCH-0003, DEC-SNTCH-0004 |
 | 2 | 2026-12-17 | Three more test files in the Planned file list, their classes in the tests for this change, and tests 8, 9 and 10 of section 14. No requirement changes | DEC-SNTCH-0005 |
-| 3 | 2026-12-18 | One more test file in the Planned file list, a Python distributed test of the four JMX permissions, test 11 of section 14 with the lines of the test plan that name it, and the rows of Shared with open items. One requirement added, REQ-SNTCH-031, on the JMX permissions that a role needs to run the command, and test 7 of section 14 names its one role and its cache setting, on which that requirement rests. No other requirement changes | DEC-SNTCH-0006 |
+| 3 | 2026-12-18 | One more test file in the Planned file list, a Python distributed test of the four JMX permissions, test 11 of section 14 with the lines of the test plan that name it, and the rows of Shared with open items. One requirement added, REQ-SNTCH-031, on the JMX permissions that a role needs to run the command, and test 7 of section 14 names its one role, its cache setting and the step that takes every grant of that role away before each run, on which that requirement rests. No other requirement changes | DEC-SNTCH-0006 |
 
 Full history in git: [commits of this file](https://github.com/chronitonlabs/chronitondb/commits/chronitondb-sandbox/docs/design/SNTCH-dynamic-snitch-scores/design-record.md)
 

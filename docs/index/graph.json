@@ -398,7 +398,7 @@
     "../process/areas.md#observability",
     "../process/areas.md#storage"
    ],
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "identifier": "DEC-CMPTM-0008",
    "isPartOf": [
     "../design/CMPTM-compaction-timing/"

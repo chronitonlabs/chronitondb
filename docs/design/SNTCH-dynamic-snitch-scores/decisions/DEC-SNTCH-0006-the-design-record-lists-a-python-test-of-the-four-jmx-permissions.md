@@ -61,7 +61,7 @@ Chosen option: "The design record lists one more test file", because the four pe
 1. The design record MUST list the file `test/distributed/org/chronitondb/nodetool/python/dynamic_snitch_scores_jmx_grants_test.py` in its Planned file list, as `test`.
 2. The design record MUST say in its Testing section what the test of that file reads and what a breach looks like there.
 3. The change of the record MUST NOT add, remove or alter a requirement, and MUST NOT add another file to the Planned file list. The command, its output, the four permissions and the tests of versions 1 and 2 stay as those versions plan them.
-4. The new version of the record cites this decision record in its revision history.
+4. The new version of the record MUST cite this decision record in its revision history.
 
 ### Consequences
 

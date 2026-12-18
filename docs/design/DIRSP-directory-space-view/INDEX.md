@@ -23,7 +23,7 @@ The documents of the feature `DIRSP`: those of this directory, and the design re
 
 | Document | Kind | Status | Version | Areas |
 |---|---|---|---|---|
-| [#219 Let operators see each data directory's free space from CQL](design-record.md) | Design record | Draft | 1 | `observability`, `storage` |
+| [#219 Let operators see each data directory's free space from CQL](design-record.md) | Design record | Draft | 2 | `observability`, `storage` |
 
 ## Decision records
 
@@ -37,3 +37,4 @@ The documents of the feature `DIRSP`: those of this directory, and the design re
 | [DEC-DIRSP-0006](decisions/DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md) | A refused read of the data directories table gets the overloaded error | Accepted | 2026-12-16 | `observability`, `storage` | None |
 | [DEC-DIRSP-0007](decisions/DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md) | The node keeps no count of the refused reads of the data directories table | Accepted | 2026-12-16 | `observability`, `storage` | None |
 | [DEC-DIRSP-0008](decisions/DEC-DIRSP-0008-a-key-that-names-no-data-directory-asks-no-file-system.md) | A key that names no data directory asks no file system | Accepted | 2026-12-16 | `observability`, `storage` | None |
+| [DEC-DIRSP-0009](decisions/DEC-DIRSP-0009-the-design-record-lists-one-more-test-file.md) | The design record lists one more test file | Accepted | 2026-12-17 | `observability`, `storage` | None |

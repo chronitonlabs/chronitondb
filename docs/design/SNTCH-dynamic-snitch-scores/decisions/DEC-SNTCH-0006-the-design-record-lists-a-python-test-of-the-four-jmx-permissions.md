@@ -23,7 +23,7 @@ limitations under the License.
 | Status | Accepted |
 | Date | 2026-12-17 |
 | Deciders | The maintainers |
-| References | Issue #221, the [design record](../design-record.md), pull request #224, [DEC-SNTCH-0001](DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md), [DEC-SNTCH-0005](DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md), [roles.md](../../../process/roles.md#tester), [testing.md](../../../process/testing.md#test-depth), [PRINCIPLE-067](../../../process/principles.md#principle-067) |
+| References | Issue #221, the [design record](../design-record.md), pull request #224, [DEC-SNTCH-0001](DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md), [DEC-SNTCH-0005](DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md), [roles.md](../../../process/roles.md#tester), [testing.md](../../../process/testing.md#test-depth), [quality-requirements.md](../../../process/quality-requirements.md#the-checklist), [PRINCIPLE-041](../../../process/principles.md#principle-041), [PRINCIPLE-067](../../../process/principles.md#principle-067) |
 | Areas | tools, observability |
 | Supersedes | None |
 
@@ -49,6 +49,8 @@ The in-JVM distributed tests cannot close the gap. The JMX server of a node of t
 
 A test that closes the gap needs a new test file. A test file is added only where the Planned file list of the merged design record holds it ([roles.md](../../../process/roles.md#tester), item 5). So the question was whether the record lists one more test file, or the tests stay as version 2 plans them.
 
+The requirements of version 2 leave a second point open. REQ-SNTCH-022 of the record binds the text of the reference page, which names the four permissions. No requirement of version 2 states what the tests of the permissions prove: that a role needs exactly the four to run the command. The four permissions decide who may use the one new entry point of the change, and each mitigation of the threat model of an entry point is a requirement ([PRINCIPLE-041](../../../process/principles.md#principle-041)). [quality-requirements.md](../../../process/quality-requirements.md#the-checklist) asks that each line of its checklist has requirements that meet it, or a stated reason why it does not apply, and its line on security is the one that this point falls under. So the second question was whether the new version of the record also gains that requirement, or the requirements stay as version 2 has them.
+
 ## Considered options
 
 1. The design record lists one more test file, a Python distributed test of the four permissions on real node processes with login on JMX, in a new version of the record.
@@ -58,20 +60,24 @@ A test that closes the gap needs a new test file. A test file is added only wher
 
 Chosen option: "The design record lists one more test file", because the four permissions are a security control and the test depth rules of [testing.md](../../../process/testing.md#test-depth) ask that such a control is proven on a cluster with login on. A test on running nodes is the kind of test that proves that claim ([PRINCIPLE-067](../../../process/principles.md#principle-067)). With option 2 the permissions would stay unproven on running nodes. [DEC-SNTCH-0005](DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md) made the same choice for three earlier gaps of depth.
 
+On the second question the maintainers decided on 2026-12-18 that the new version of the record gains one requirement, which states the behaviour of the four permissions and which the new test proves on running nodes. The permissions are a security control, so the line on security of the quality checklist is met by a requirement that states them, and not only by the requirement on the text of the page. With the requirements of version 2 alone, the tests of the permissions would trace to a requirement on a page. The change adds that one requirement and nothing else to the requirements.
+
 1. The design record MUST list the file `test/distributed/org/chronitondb/nodetool/python/dynamic_snitch_scores_jmx_grants_test.py` in its Planned file list, as `test`.
 2. The design record MUST say in its Testing section what the test of that file reads and what a breach looks like there.
-3. The change of the record MUST NOT add, remove or alter a requirement, and MUST NOT add another file to the Planned file list. The command, its output, the four permissions and the tests of versions 1 and 2 stay as those versions plan them.
-4. The new version of the record MUST cite this decision record in its revision history.
+3. The change of the record MUST add one requirement, REQ-SNTCH-031: on a node whose JMX access is authorised by roles, the JMX permissions that a role that is no superuser needs to run the command are exactly the four of section 10 of the record. The test of item 1 MUST be among the tests that prove it.
+4. Beyond that one requirement, the change of the record MUST NOT add, remove or alter a requirement, and MUST NOT add another file to the Planned file list. REQ-SNTCH-022 stays as version 2 has it. The command, its output, the four permissions and the tests of versions 1 and 2 stay as those versions plan them.
+5. The new version of the record MUST cite this decision record in its revision history.
 
 ### Consequences
 
 - Good: the four permissions, each one granted and each one missing, have a test on a cluster of real node processes with login on JMX, in which the node that nodetool reaches logs the role in and reads its grants. It runs with the other Python distributed test of the change.
 - Good: the review reads a test in place of an exception.
+- Good: the behaviour of the four permissions is a requirement of the record with its tests, so the line on security of the quality checklist is met by a requirement that states it.
 - Bad: the code of the change waits until the new version of the record is merged, which is one more pull request and one more review.
 - Bad: one more Python distributed test, on three node processes, runs in every test run of the change.
 
 ## More information
 
-- The [design record](../design-record.md): its Planned file list and test 11 of its Testing section.
+- The [design record](../design-record.md): its Planned file list, test 11 of its Testing section and REQ-SNTCH-031 of its Requirements.
 - [roles.md](../../../process/roles.md#tester): which tests are added to a change before its review, and where.
 - [additive.md](../../../process/additive.md#change-control-after-a-merge): how an approved document changes after its merge.

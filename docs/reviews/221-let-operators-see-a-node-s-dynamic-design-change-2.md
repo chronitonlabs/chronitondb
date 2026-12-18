@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: version 3 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Design record: `docs/design/SNTCH-dynamic-snitch-scores/design-record.md` |
 | Pull request | #228 |
-| Version reviewed | `fdfb1f05ee` |
+| Version reviewed | `6ba5178cf0` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -50,6 +50,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-18 | `fdfb1f05ee` | The whole change | Clean | 0 | 0 | 4 | 1 |
+| 2 | 2026-12-18 | `6ba5178cf0` | The changes since `1846445337` | Clean | 0 | 0 | 3 | 0 |
 
 After round 1 a maintainer asked, 2026-12-18, for one requirement that states the behaviour of the four JMX permissions, traced by test 11 and recorded in DEC-SNTCH-0006, with REQ-SNTCH-022 kept as merged. Commit `57fedef0a7` adds it as REQ-SNTCH-031. The confirmation pass of round 1, on `1846445337`, found one major, three minors and one nit: four of them in that commit and one in the fix of R1-2. A pass is no round and has no row. A maintainer then requested changes on the pull request, 2026-12-18: test 7 or the sentence on how it is built is corrected, and the minors and the nit are settled. Five changes answer the request. The text on REQ-SNTCH-031 says how test 7 is built, and test 7 names its one role and its cache setting: commits `08bd084512` and `dea1cd3de5`. That text names the tests behind a grant on a wider resource: commit `a3f1d5b88f`. DEC-SNTCH-0006 lists the options of its second question: commit `8f5a8904ec`. Test 11 cites line 1046 of `ccmlib/common.py`: commit `12e7a818fb`. DEC-SNTCH-0006 carries the day of its newest decision: commits `20b91c34a0` and `7462a15b3b`. The request opens round 2.
 
@@ -64,6 +65,9 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-3 | The part `The nodes` of test 11 in `14. Testing`, the comparison with `TestJMXAuth.prepare`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:517` at `fdfb1f05ee` | Says "the same two settings". `TestJMXAuth.prepare` also sets `permissions_validity_in_ms` to 0. The record neither names it nor says why test 11 leaves it out. | correctness | Minor | Fixed in `9abbd1bb6a` |
 | R1-4 | `Shared with open items`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:654` at `fdfb1f05ee` | Says that two pull requests change the index pages under `docs/index/`. #224 and #226 change them too, so four do. | correctness | Minor | Fixed in `cdc39319fe` |
 | R1-5 | Item 4 of `Decision outcome` of DEC-SNTCH-0006, `docs/design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0006-the-design-record-lists-a-python-test-of-the-four-jmx-permissions.md:64` at `fdfb1f05ee` | A binding item with no key word of BCP 14, unlike items 1 to 3. | docs | Nit | Fixed in `7e9c181936` |
+| R2-1 | Item 4 of `Decision outcome` of DEC-SNTCH-0006, `docs/design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0006-the-design-record-lists-a-python-test-of-the-four-jmx-permissions.md:72` at `6ba5178cf0`, and the row of version 3 in `Revision history`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:42` at `6ba5178cf0` | Item 4 allows one change to test 7 and names its role and its cache setting. Test 7 also gains `StubAuthorizer.clear` before each run. Neither item 4 nor the row names that step. | correctness | Minor | Fixed in `d492906e59` |
+| R2-2 | The paragraph `What REQ-SNTCH-031 binds` of `Requirements`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:215` at `6ba5178cf0` | Rests the rule for a grant on a wider resource on `AuthorizationProxyTest`. The list of suites of Apache Cassandra run unchanged, at lines 566 to 576, lacks that class. | tests | Minor | Fixed in `adcf075c3c` |
+| R2-3 | Test 7 of `14. Testing`, `docs/design/SNTCH-dynamic-snitch-scores/design-record.md:491` at `6ba5178cf0` | The claim that `cassandra-test-jaas.conf` names `test_role` at its line 3 cites no project, branch or commit. The claim itself is right. | correctness | Minor | Fixed in `d89c832409` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -80,4 +84,6 @@ None.
 
 ## 5. Exit decision
 
-Open.
+Accept: round 2 on `6ba5178cf0` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
+
+Confirmation: the commits after `6ba5178cf0` fix R2-1, R2-2 and R2-3 and close this record.

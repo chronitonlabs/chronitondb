@@ -38,7 +38,7 @@ Revision history, one row for each version:
 | Version | Date | Change | Decision record |
 |---|---|---|---|
 | 1 | 2026-12-16 | First version | DEC-DIRSP-0001, DEC-DIRSP-0002, DEC-DIRSP-0003, DEC-DIRSP-0004, DEC-DIRSP-0005, DEC-DIRSP-0006, DEC-DIRSP-0007, DEC-DIRSP-0008 |
-| 2 | 2026-12-18 | One more test file in the Planned file list, its class in the tests for this change, test 10 of section 14 with the lines of the test plan that name it, what was read of the Java driver for it in section 8, and the rows of Shared with open items. No requirement changes | DEC-DIRSP-0009 |
+| 2 | 2026-12-18 | One more test file in the Planned file list, its class in the tests for this change, test 10 of section 14 with the lines of the test plan that name it, what was read of the Java driver for it in section 8 with the plan of the page text on a connection that the driver closes, and the rows of Shared with open items. Test 10 opens a new session for each read after a lost connection and proves that it read the log it judges. Test 10 and item 3 of the exceptions in section 2 say what a node logs and counts for a read of the table that another node sends by message. Point 5 of section 4 cites the form of `PathUtils.tryOnFileStore` that says nothing. No requirement changes | DEC-DIRSP-0009 |
 
 Full history in git: [commits of this file](https://github.com/chronitonlabs/chronitondb/commits/chronitondb-sandbox/docs/design/DIRSP-directory-space-view/design-record.md)
 

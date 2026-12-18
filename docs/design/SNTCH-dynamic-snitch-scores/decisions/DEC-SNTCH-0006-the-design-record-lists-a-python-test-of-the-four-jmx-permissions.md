@@ -53,14 +53,18 @@ The requirements of version 2 leave a second point open. REQ-SNTCH-022 of the re
 
 ## Considered options
 
+Options 1 and 2 answer the first question, on the test file. Options 3 and 4 answer the second question, on the requirement.
+
 1. The design record lists one more test file, a Python distributed test of the four permissions on real node processes with login on JMX, in a new version of the record.
 2. The design record keeps the tests of version 2, and the gap is stated for the review as an exception to the test depth rules.
+3. The new version of the record gains one requirement, which states the JMX permissions that a role needs to run the command.
+4. The requirements stay as version 2 has them, and the tests of the permissions name REQ-SNTCH-022, the requirement on the text of the reference page.
 
 ## Decision outcome
 
-Chosen option: "The design record lists one more test file", because the four permissions are a security control and the test depth rules of [testing.md](../../../process/testing.md#test-depth) ask that such a control is proven on a cluster with login on. A test on running nodes is the kind of test that proves that claim ([PRINCIPLE-067](../../../process/principles.md#principle-067)). With option 2 the permissions would stay unproven on running nodes. [DEC-SNTCH-0005](DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md) made the same choice for three earlier gaps of depth.
+On the first question, chosen option: "The design record lists one more test file", because the four permissions are a security control and the test depth rules of [testing.md](../../../process/testing.md#test-depth) ask that such a control is proven on a cluster with login on. A test on running nodes is the kind of test that proves that claim ([PRINCIPLE-067](../../../process/principles.md#principle-067)). With option 2 the permissions would stay unproven on running nodes. [DEC-SNTCH-0005](DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md) made the same choice for three earlier gaps of depth.
 
-On the second question the maintainers decided on 2026-12-18 that the new version of the record gains one requirement, which states the behaviour of the four permissions and which the new test proves on running nodes. The permissions are a security control, so the line on security of the quality checklist is met by a requirement that states them, and not only by the requirement on the text of the page. With the requirements of version 2 alone, the tests of the permissions would trace to a requirement on a page. The change adds that one requirement and nothing else to the requirements.
+On the second question, chosen option: "The new version of the record gains one requirement", which the maintainers decided on 2026-12-18. The requirement states the behaviour of the four permissions, and the new test proves it on running nodes. The permissions are a security control, so the line on security of the quality checklist is met by a requirement that states them, and not only by the requirement on the text of the page. With option 4 the tests of the permissions would trace to a requirement on a page. The change adds that one requirement and nothing else to the requirements.
 
 1. The design record MUST list the file `test/distributed/org/chronitondb/nodetool/python/dynamic_snitch_scores_jmx_grants_test.py` in its Planned file list, as `test`.
 2. The design record MUST say in its Testing section what the test of that file reads and what a breach looks like there.

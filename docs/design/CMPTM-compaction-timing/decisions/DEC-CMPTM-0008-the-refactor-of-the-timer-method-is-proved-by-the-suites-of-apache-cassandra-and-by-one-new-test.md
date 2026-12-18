@@ -61,12 +61,12 @@ Chosen option: "One new test method proves what no suite of Apache Cassandra pro
 
 1. The suites of Apache Cassandra that build a table store are the proof of the first statement. It has no requirement and no test of its own.
 2. One test method of the project is the proof of the second statement. It makes a timer by the method, removes the MBean of the timer from JMX, calls the method again with the same name and finds the MBean in JMX.
-3. The same test method is the proof of the reservoir. It makes one timer in microseconds, the unit of every timer that Apache Cassandra makes through the method, and one in nanoseconds, the one unit for which `createReservoir` builds its other kind of reservoir. It updates each timer and a reservoir from `createReservoir` for the same unit with the same durations, and finds the same count in each bucket of both.
+3. The same test method is the proof of the reservoir. For each time unit it makes a timer by the method and compares the reservoir of that timer with a reservoir from `createReservoir` for the same unit: their class, their size, their number of stripes, and the count in each bucket after both took the same numbers of nanoseconds, among them the last nanosecond that is cut to each bucket edge and the first nanosecond after it.
 4. The test stands under two requirements of the design record, REQ-CMPTM-042 for the second statement and REQ-CMPTM-043 for the reservoir, because a requirement states one behaviour and the one other requirement on the refactor, REQ-CMPTM-035, is about the reservoir that the method `createReservoir` returns ([PRINCIPLE-063](../../../process/principles.md#principle-063)).
 
 ### Consequences
 
-- Good: a refactor that loses either of the two statements, or that gives the timer another reservoir, fails a test.
+- Good: a refactor that loses one of the two statements fails a suite of Apache Cassandra or the new test, and one that builds the timer over a reservoir that differs from the one of `createReservoir` in its class, its size, its number of stripes or the bucket in which it counts one of the numbers of rule 3 fails the new test.
 - Bad: the refactor of the method has two requirements and one test method, where the suites of Apache Cassandra alone were to prove it.
 
 ## More information

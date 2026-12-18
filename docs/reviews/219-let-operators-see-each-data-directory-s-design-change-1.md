@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Design record: `docs/design/DIRSP-directory-space-view/design-record.md` |
 | Pull request | #227 |
-| Version reviewed | Not reviewed yet |
+| Version reviewed | `1a959aec3e` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -49,6 +49,7 @@ Only the project's own automation keeps this record: it is the committed record 
 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-18 | `1a959aec3e` | The whole change | Changes requested | 0 | 1 | 5 | 1 |
 
 ## 2. Anomaly list
 
@@ -56,6 +57,13 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 | Id | Location | Description | Source | Classification | Disposition |
 |---|---|---|---|---|---|
+| R1-1 | Items 3 and 4 of `Test plan`, `docs/design/DIRSP-directory-space-view/design-record.md:739` at `1a959aec3e` | The line break before item 4 is lost, so problem 4 shows inside item 3 and the later items get other numbers. The break is to be restored. | docs, correctness | Major | Fixed in `9763f335da` |
+| R1-2 | The paragraph on what test 10 leaves out, in `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:641` at `1a959aec3e` | Needs verification: a refused read that arrives by message is likely logged at ERROR, so REQ-DIRSP-045 does not hold there. The record is to state it, and why it is accepted. | correctness | Minor | Fixed in `2d27f8e7f0` |
+| R1-3 | The sentence on the closed connection, in `8. Observability`, `docs/design/DIRSP-directory-space-view/design-record.md:504` at `1a959aec3e` | Needs verification: a connection that the Java driver 3.x closes may fail the other statements on it or mark the node down. It is to be read and stated. | compatibility | Minor | Fixed in `c4f9a5b810` |
+| R1-4 | The method of a failed read of test 10, in `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:631` at `1a959aec3e`, and the method of a node that is down of test 10, in `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:635` at `1a959aec3e` | The reads after a lost connection name no new session, so a session with a closed connection could fail the test falsely. | correctness | Minor | Fixed in `c7615c99f7` |
+| R1-5 | The method of a refused read of test 10, in `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:629` at `1a959aec3e` | The log check passes where the read of the log finds no entry at all. A breach is to prove that the log of that time was read. | correctness | Minor | Fixed in `6fe4b3bfc2` |
+| R1-6 | `PathUtils.tryOnFileStore` in point 5 of `4. Prior art reviewed`, `docs/design/DIRSP-directory-space-view/design-record.md:349` at `1a959aec3e` | Line 778 is the form that calls the handler. The form that says nothing is at line 773 of `PathUtils.java` at `df179a4e1f3b`, and is to be cited. | correctness | Minor | Fixed in `f9394e18ae` |
+| R1-7 | The paragraph on where the claims were read, before `Contents`, `docs/design/DIRSP-directory-space-view/design-record.md:68` at `1a959aec3e`, test 10 of `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:619` at `1a959aec3e`, the note under `Planned file list`, `docs/design/DIRSP-directory-space-view/design-record.md:772` at `1a959aec3e`, and the note on test 10 under `Coverage`, `docs/design/DIRSP-directory-space-view/ac-coverage.md:36` at `1a959aec3e` | Sentences tell what version 2 added. The record is to state the design as it is and leave the history to the revision row. | docs | Nit | Fixed in `28d74a7b66` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -68,7 +76,7 @@ No decisions.
 
 ## 4. Limits
 
-None.
+Round 1 did not check the claims on single lines inside ten citations that the change leaves as they were, at `docs/design/DIRSP-directory-space-view/design-record.md` lines 385, 395, 459, 551, 595, 596, 597, 606, 610 and 723 at `1a959aec3e`. The correctness checklist did not reach them in round 1. Round 2 reads them.
 
 ## 5. Exit decision
 

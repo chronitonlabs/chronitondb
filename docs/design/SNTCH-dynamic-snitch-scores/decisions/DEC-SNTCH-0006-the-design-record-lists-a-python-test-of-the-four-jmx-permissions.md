@@ -21,7 +21,7 @@ limitations under the License.
 |---|---|
 | Document type | Record (ISO/IEC/IEEE 15289), MADR |
 | Status | Accepted |
-| Date | 2026-12-17 |
+| Date | 2026-12-18 |
 | Deciders | The maintainers |
 | References | Issue #221, the [design record](../design-record.md), pull request #224, [DEC-SNTCH-0001](DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md), [DEC-SNTCH-0005](DEC-SNTCH-0005-the-design-record-lists-three-more-test-files.md), [roles.md](../../../process/roles.md#tester), [testing.md](../../../process/testing.md#test-depth), [quality-requirements.md](../../../process/quality-requirements.md#the-checklist), [PRINCIPLE-041](../../../process/principles.md#principle-041), [PRINCIPLE-067](../../../process/principles.md#principle-067) |
 | Areas | tools, observability |

@@ -928,7 +928,7 @@
     "../process/areas.md#observability",
     "../process/areas.md#tools"
    ],
-   "date": "2026-12-17",
+   "date": "2026-12-18",
    "identifier": "DEC-SNTCH-0006",
    "isPartOf": [
     "../design/SNTCH-dynamic-snitch-scores/"

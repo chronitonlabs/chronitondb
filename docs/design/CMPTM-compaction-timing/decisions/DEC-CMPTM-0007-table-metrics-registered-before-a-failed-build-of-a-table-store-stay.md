@@ -55,12 +55,12 @@ The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in a f
 
 Chosen option: "The compaction time metrics stay in the registry and in JMX, as the table metrics of Apache Cassandra for that store stay", because the metrics of Apache Cassandra for the same store stay in the same case under either option, and the second option edits a fourth file of Apache Cassandra for a failure that no client and no operator was found to cause ([PRINCIPLE-054](../../../process/principles.md#principle-054)).
 
-1. The change adds no release, no catch and no hook for a table store whose build fails: its edits to files of Apache Cassandra are the three of section 3 of the design record, and the code review reads that those files change by these edits and by nothing else.
+1. The change adds no release, no catch and no hook for a table store whose build fails. Its edits to files of Apache Cassandra are those that section 3 of the design record names for its three files. The code review reads that those files change by these edits and by nothing else, and that the constructor of `CompactionTimingMetrics` holds no catch.
 
 ### Consequences
 
 - Good: the change edits no file of Apache Cassandra beyond the three of the design record, and adds nothing to the building of a table store.
-- Bad: after such a failure the two MBeans and the two registry names of that table stay, beside the table metrics of Apache Cassandra for it, until the node restarts or a store of that table is built and released.
+- Bad: after such a failure the MBeans and the registry names of the feature that were registered for that table stay, beside the table metrics of Apache Cassandra for it, until the node restarts or a store of that table is built and released.
 
 ## More information
 

@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Design record: `docs/design/DIRSP-directory-space-view/design-record.md` |
 | Pull request | #227 |
-| Version reviewed | `1a959aec3e` |
+| Version reviewed | `d69dc5f292` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -50,6 +50,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-18 | `1a959aec3e` | The whole change | Changes requested | 0 | 1 | 5 | 1 |
+| 2 | 2026-12-18 | `d69dc5f292` | The changes since `1a959aec3e` | Changes requested | 0 | 1 | 3 | 1 |
 
 ## 2. Anomaly list
 
@@ -64,6 +65,11 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-5 | The method of a refused read of test 10, in `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:629` at `1a959aec3e` | The log check passes where the read of the log finds no entry at all. A breach is to prove that the log of that time was read. | correctness | Minor | Fixed in `6fe4b3bfc2` |
 | R1-6 | `PathUtils.tryOnFileStore` in point 5 of `4. Prior art reviewed`, `docs/design/DIRSP-directory-space-view/design-record.md:349` at `1a959aec3e` | Line 778 is the form that calls the handler. The form that says nothing is at line 773 of `PathUtils.java` at `df179a4e1f3b`, and is to be cited. | correctness | Minor | Fixed in `f9394e18ae` |
 | R1-7 | The paragraph on where the claims were read, before `Contents`, `docs/design/DIRSP-directory-space-view/design-record.md:68` at `1a959aec3e`, test 10 of `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:619` at `1a959aec3e`, the note under `Planned file list`, `docs/design/DIRSP-directory-space-view/design-record.md:772` at `1a959aec3e`, and the note on test 10 under `Coverage`, `docs/design/DIRSP-directory-space-view/ac-coverage.md:36` at `1a959aec3e` | Sentences tell what version 2 added. The record is to state the design as it is and leave the history to the revision row. | docs | Nit | Fixed in `28d74a7b66` |
+| R2-1 | REQ-DIRSP-045 in `Requirements`, `docs/design/DIRSP-directory-space-view/design-record.md:255` at `d69dc5f292` | Raises R1-2 again. The requirement covers every refused read, and the record says that one sent by message is logged at ERROR. Its coverage row is Covered for a client's read only. The requirement is to be scoped. | correctness, docs, security | Major | Open: the maintainers decide whether REQ-DIRSP-045 is narrowed to a read that a statement of a client starts. A narrowed requirement is an altered one, and point 3 of DEC-DIRSP-0009 says that version 2 alters no requirement. |
+| R2-2 | `JVMStabilityInspector.uncaughtException` in test 10 of `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:643` at `d69dc5f292` | Line 69 of that method at `a548e76f4a5c` also adds one to `StorageMetrics.uncaughtExceptions`. Item 3 of the exceptions in `2. Decisions implemented` still says that no metric holds the number. Both places are to state it. | correctness | Minor | Fixed in `fcf9ffc866` |
+| R2-3 | The paragraph on failure behaviour in `13. Documentation`, `docs/design/DIRSP-directory-space-view/design-record.md:579` at `d69dc5f292` | Section 8 says that the Java driver 3.x closes the connection on a server error, which fails other statements and may mark the node down. The plan of the page omits it. | compatibility | Minor | Fixed in `9e5b7b0c02` |
+| R2-4 | The row of version 2 in the revision history, before `Contents`, `docs/design/DIRSP-directory-space-view/design-record.md:41` at `d69dc5f292` | The row omits what a node logs for a read by message, the rules of test 10 on a new session and on the proof of the log, and the corrected line of `PathUtils.tryOnFileStore`. | docs | Minor | Fixed in `47721183ca` |
+| R2-5 | The Verification part of the pull request body | Needs verification: the body counts 148 code citations, and the check of round 2 counts 151. The number is to be counted again on the head and written, if it is the same measure. | docs | Nit | Fixed in the pull request body |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -76,7 +82,7 @@ No decisions.
 
 ## 4. Limits
 
-Round 1 did not check the claims on single lines inside ten citations that the change leaves as they were, at `docs/design/DIRSP-directory-space-view/design-record.md` lines 385, 395, 459, 551, 595, 596, 597, 606, 610 and 723 at `1a959aec3e`. The correctness checklist did not reach them in round 1. Round 2 reads them.
+Round 1 did not check the claims on single lines inside ten citations that the change leaves as they were, at `docs/design/DIRSP-directory-space-view/design-record.md` lines 385, 395, 459, 551, 595, 596, 597, 606, 610 and 723 at `1a959aec3e`. The correctness checklist did not reach them in round 1. Round 2 read them, and each holds. Round 2 left nothing unread.
 
 ## 5. Exit decision
 

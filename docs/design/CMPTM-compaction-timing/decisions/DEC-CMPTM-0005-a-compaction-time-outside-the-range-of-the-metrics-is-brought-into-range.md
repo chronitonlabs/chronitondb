@@ -58,7 +58,7 @@ The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in fil
 Chosen option: "Bring the measured time into range before it is recorded", because a monitoring system reads a counter that falls as a restart, and because a log line of Apache Cassandra never changes as a side effect of a feature ([PRINCIPLE-008](../../../process/principles.md#principle-008)). The addition is two comparisons at the end of each compaction, and what needs it is those two faults ([PRINCIPLE-055](../../../process/principles.md#principle-055), [PRINCIPLE-056](../../../process/principles.md#principle-056)).
 
 1. Where a run of a compaction task that completes has a measured time below zero, the node MUST record a duration of zero for that run, in the timers and in the counters.
-2. Where the duration of a compaction is longer than 18,165,375,903,306 microseconds, the node MUST record 18,165,375,903,306 microseconds for it in the timers.
+2. Where the duration of a timed compaction is longer than 18,165,375,903,306 microseconds, the node MUST record 18,165,375,903,306 microseconds for it in the timers.
 3. The node MUST add the whole duration of each timed compaction to the counters, however long it is.
 4. The reference page MUST say what a timer and a counter show for a compaction longer than 18,165,375,903,306 microseconds, and what they show for a measured time below zero.
 

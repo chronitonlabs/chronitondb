@@ -39,7 +39,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## Context and problem statement
 
-A node registers the table metrics of a table store while it builds the store: those of Apache Cassandra first, and those of the compaction time feature as the last statements of the same constructor. The build of the store goes on after that. When it fails part way, no store exists whose release would remove what is registered. The question is what happens to the compaction time metrics of that table then.
+A node registers the table metrics of a table store while it builds the store: those of Apache Cassandra first, and those of the compaction time feature by the last statements of the constructor of `TableMetrics`. The build of the store goes on after that. When it fails part way, no store exists whose release would remove what is registered. The question is what happens to the compaction time metrics of that table then.
 
 The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in a file that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
 

@@ -109,7 +109,7 @@ The overloaded error is the error with which Apache Cassandra answers a request 
 
 A driver can answer that error by sending the statement to another node, and the client then gets the rows of that other node, with nothing in them that says so. Version 3.29.0 of the Python driver does so by default, whatever the statement. A client that needs the rows of one node binds its statement to that node, so that its driver has no other node to send it to. `cqlsh` reads only the node it is connected to.
 
-The node writes no entry at WARN or at ERROR to its log for a refused read. The node keeps no count of the reads of the table that it refuses: no metric and no column of a table shows their number. The error that the refused client gets is the one signal of a refusal. Where the audit log is on, it records a refused read as it records every statement that fails.
+The node writes no entry at WARN or at ERROR to its log for a refused read of a statement that a client sends. The node keeps no count of the reads of the table that it refuses: no metric and no column of a table shows their number. The error that the refused client gets is the one signal of a refusal. Where the audit log is on, it records a refused read as it records every statement that fails.
 
 The limit is there for a file system that does not answer. A read asks the operating system, and waits for as long as the file system takes to answer. While a read of the table waits on a file system that does not answer, such as a network file system whose server is gone, the node refuses every read of the table, and the read that waits holds one request thread of the node and no more. The limit is one read and has no setting.
 
@@ -141,7 +141,7 @@ An out of memory error during a read of the table goes to the node's own handlin
 
 What the node answers and logs was read in the code of two commits: ChronitonDB™ `chronitondb-sandbox` at `df179a4e1f` and its base, Apache Cassandra `cassandra-5.0` at `76550e9314`. Neither commit is a release. This page says what the node answers and logs for the code of those two commits, and for no other code.
 
-A statement that the node refuses is no failed read. [One read at a time](#one-read-at-a-time) gives the refusal of a read that starts while an earlier read still runs, which the node does not log, [Who may read the table](#who-may-read-the-table) gives the refusals of a statement with no grant and of a write, and [Nodes without the table](#nodes-without-the-table) the refusals of a node that does not have the table.
+A statement that the node refuses is no failed read. [One read at a time](#one-read-at-a-time) gives the refusal of a statement whose read starts while an earlier read still runs, which the node does not log, [Who may read the table](#who-may-read-the-table) gives the refusals of a statement with no grant and of a write, and [Nodes without the table](#nodes-without-the-table) the refusals of a node that does not have the table.
 
 ## Nodes without the table
 

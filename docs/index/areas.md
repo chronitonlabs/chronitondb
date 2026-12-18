@@ -51,6 +51,7 @@ None.
 | [DEC-DIRSP-0007. The node keeps no count of the refused reads of the data directories table](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0008. A key that names no data directory asks no file system](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0008-a-key-that-names-no-data-directory-asks-no-file-system.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0009. The design record lists one more test file](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0009-the-design-record-lists-one-more-test-file.md) | Decision record | Accepted |  |
+| [DEC-DIRSP-0010. The log requirement of a refused read holds for a read that a client starts](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0010-the-log-requirement-of-a-refused-read-holds-for-a-read-that-a-client-starts.md) | Decision record | Accepted |  |
 
 ## `search`
 
@@ -83,6 +84,7 @@ None.
 | [DEC-DIRSP-0007. The node keeps no count of the refused reads of the data directories table](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0008. A key that names no data directory asks no file system](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0008-a-key-that-names-no-data-directory-asks-no-file-system.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0009. The design record lists one more test file](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0009-the-design-record-lists-one-more-test-file.md) | Decision record | Accepted |  |
+| [DEC-DIRSP-0010. The log requirement of a refused read holds for a read that a client starts](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0010-the-log-requirement-of-a-refused-read-holds-for-a-read-that-a-client-starts.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0001. The JVM memory pools view has no switch and is not held back](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0001-jvm-memory-pools-view-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0002. A memory pool with no maximum shows -1 as its maximum](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0002-a-pool-with-no-maximum-shows-minus-one.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0003. The JVM memory pools view stays at Normal risk with two faults named](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0003-jvm-memory-pools-view-stays-at-normal-risk.md) | Decision record | Superseded by DEC-JVMEM-0013 |  |

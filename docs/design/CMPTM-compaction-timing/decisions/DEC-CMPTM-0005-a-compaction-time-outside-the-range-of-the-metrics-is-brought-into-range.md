@@ -44,13 +44,14 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
 
 1. The clock of a node is by default the time source of the JVM for elapsed time: `Clock.Default.nanoTime`, `src/java/org/apache/cassandra/utils/Clock.java:117`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. A node started with the system property `cassandra.clock` uses the clock class that the property names: `Clock.Global`, `src/java/org/apache/cassandra/utils/Clock.java:52` to `74`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. With such a clock a task can measure a time below zero.
-2. A counter of Apache Cassandra adds a value as it comes, so a value below zero makes it fall: `LatencyMetrics.addNano`, `src/java/org/apache/cassandra/metrics/LatencyMetrics.java:153` to `158`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`.
+2. A counter of Apache Cassandra adds a value as it comes, so a value below zero makes it fall: `LatencyMetrics.addNano`, `src/java/org/apache/cassandra/metrics/LatencyMetrics.java:153` to `158`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. The timer beside that counter counts nothing for such a value, because the metrics library skips a duration below zero: `Timer.update` of the class `com.codahale.metrics.Timer` of `io.dropwizard.metrics:metrics-core` 4.2.28, the version that the build names at `.build/parent-pom-template.xml:695` to `696`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. So a latency of Apache Cassandra that is measured below zero lowers the counter and leaves the count of the timer as it was.
 3. A histogram of Apache Cassandra counts a value beyond its highest bucket in an overflow bucket: `DecayingEstimatedHistogramReservoir.findIndex`, `src/java/org/apache/cassandra/metrics/DecayingEstimatedHistogramReservoir.java:281` to `301`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. While the overflow bucket holds a value that has not faded, the maximum reads as the largest number a `long` holds, a read of the mean fails and a read of a percentile asks for a line at WARN that starts "EstimatedHistogram overflow": `DecayingEstimatedHistogramReservoir.AbstractSnapshot.getMax`, `DecayingEstimatedHistogramReservoir.AbstractSnapshot.getMean` and `DecayingEstimatedHistogramReservoir.AbstractSnapshot.getValue`, lines 537, 559 and 488 of the same file.
 4. That line at WARN goes through one logger that writes at most one such line in five minutes for all the histograms of the node together: the field `DecayingEstimatedHistogramReservoir.noSpamLogger`, line 90 of the same file. So a line for a timer of the feature could keep back the line for a histogram of Apache Cassandra.
+5. Apache Cassandra brings a value into the range of a histogram in one place: `ColumnFamilyStore.apply`, `src/java/org/apache/cassandra/db/ColumnFamilyStore.java:1508`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, caps the value that it gives the histogram `colUpdateTimeDeltaHistogram` of a table at 18,165,375,903,306, the same upper edge.
 
 ## Considered options
 
-1. Record the measured time as it comes, as the timers and counters of Apache Cassandra do.
+1. Record the measured time as it comes, as the latency metrics of Apache Cassandra do: a counter falls by a time below zero while its timer counts nothing for it, and a timer counts a time beyond its histogram in the overflow bucket.
 2. Bring the measured time into range before it is recorded: a time below zero counts as zero, and a timer takes a time longer than its histogram as the upper edge of its highest bucket.
 
 ## Decision outcome
@@ -67,7 +68,7 @@ Chosen option: "Bring the measured time into range before it is recorded", becau
 - Good: a measured time below zero cannot make a counter of the feature fall, and a run that completes with such a time still counts as one compaction.
 - Good: no value reaches the overflow bucket of a timer of the feature. Its maximum and its mean stay readable, and no read of it asks for the line "EstimatedHistogram overflow".
 - Bad: a timer shows a compaction longer than 210 days as one of 210 days. The counter holds the whole time, so a mean worked out from the counter is then larger than the values of the timer suggest.
-- Bad: the metrics of the feature differ here from the timers and counters of Apache Cassandra, which record a value as it comes ([PRINCIPLE-059](../../../process/principles.md#principle-059)).
+- Bad: the metrics of the feature differ here from the latency metrics of Apache Cassandra, whose counter falls by a value below zero, whose timer counts nothing for such a value and whose timer counts a value beyond its histogram in the overflow bucket ([PRINCIPLE-059](../../../process/principles.md#principle-059)). Apache Cassandra caps one histogram of a table at the same upper edge, as fact 5 says.
 - Bad: two comparisons are added at the end of each compaction.
 
 ## More information

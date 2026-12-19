@@ -43,7 +43,6 @@ Only the project's own automation keeps this record: it is the committed record 
 - [2. Anomaly list](#2-anomaly-list)
 - [3. Decisions](#3-decisions)
   - [D1. What does the log requirement say of a refused read sent between nodes](#d1-what-does-the-log-requirement-say-of-a-refused-read-sent-between-nodes)
-  - [D2. How does pull request #227 close after its last round](#d2-how-does-pull-request-227-close-after-its-last-round)
 - [4. Limits](#4-limits)
 - [5. Exit decision](#5-exit-decision)
 
@@ -98,17 +97,11 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 - **Reason:** The need behind the requirement is what an operator finds in the log of a node, and no client can send a read of the table by message. Option B edits a second file of Apache Cassandra for a read that only tests send.
 - **Decided by:** the maintainers, 2026-12-18, `DEC-DIRSP-0010` in `docs/design/DIRSP-directory-space-view/decisions/`.
 
-### D2. How does pull request #227 close after its last round
-
-- **Raised by:** round 3, the last of the three rounds, which found R3-1 to R3-9 and was not clean.
-- **Options:** A. The author fixes the nine findings of round 3, the maintainers then waive the cap of three rounds, and the reviewer posts one clean verdict that records the waiver and reads the fix commits. B. The maintainers waive the nine findings, and version 2 of the record merges as it is.
-- **Chosen:** A. The author fixes the nine findings of round 3, each with the smallest change that closes it, R3-1 by setting the disk failure policy of node 1 in test 10. The maintainers then waive the cap of three rounds, and the reviewer posts one clean verdict that records the waiver and reads the fix commits.
-- **Reason:** The major finding is a gap in the proof of a claim that the reference page makes to operators, and its fix fits in the test file that the record already plans.
-- **Decided by:** the maintainers, 2026-12-19.
-
 ## 4. Limits
 
 Round 1 did not check the claims on single lines inside ten citations that the change leaves as they were, at `docs/design/DIRSP-directory-space-view/design-record.md` lines 385, 395, 459, 551, 595, 596, 597, 606, 610 and 723 at `1a959aec3e`. The correctness checklist did not reach them in round 1. Round 2 read them, and each holds. Round 2 left nothing unread. Round 3 left nothing unread.
+
+Round 3 was the last of the three rounds, and it was not clean. On 2026-12-19 the maintainers asked that its nine findings be fixed before the merge, each with the smallest change that closes it. No round has read the commits that fix them.
 
 ## 5. Exit decision
 

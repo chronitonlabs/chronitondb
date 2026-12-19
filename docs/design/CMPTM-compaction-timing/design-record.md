@@ -652,7 +652,7 @@ docs/delta/README.md edit
 NEWS-chronitondb.txt edit
 ```
 
-The three stock files carry the edits of section 3 and nothing else. The file `CompactionTimingBench.java` is the benchmark of section 7. It is no JUnit class, so it stands in none of the five test lists of section 14. It lies under `test/unit/org/chronitondb/`, the path that the table Where things live of [conventions.md](../../process/conventions.md#where-things-live) names for the tests of the project, so the checks of the project read it as a file of the project. The coverage file and the page skeleton next to this record are not in the list: they change only with this record.
+The three stock files carry the edits of section 3 and nothing else. The file `CompactionTimingBench.java` is the benchmark of section 7. It is no JUnit class, so it stands in none of the five test lists of section 14. It lies under `test/unit/org/chronitondb/`, the path that the table Where things live of [conventions.md](../../process/conventions.md#where-things-live) names for the tests of the project, so the checks of the project read it as a file of the project. Waiver 2 below names the two rows of the process pages that this place departs from. The coverage file and the page skeleton next to this record are not in the list: they change only with this record.
 
 ### Shared with open items
 

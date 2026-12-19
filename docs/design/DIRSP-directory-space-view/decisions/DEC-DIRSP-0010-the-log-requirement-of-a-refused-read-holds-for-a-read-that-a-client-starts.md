@@ -23,7 +23,7 @@ limitations under the License.
 | Status | Accepted |
 | Date | 2026-12-18 |
 | Deciders | The maintainers |
-| References | Issue #219, the [design record](../design-record.md), pull request #226, [DEC-DIRSP-0006](DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md), [DEC-DIRSP-0009](DEC-DIRSP-0009-the-design-record-lists-one-more-test-file.md), [PRINCIPLE-009](../../../process/principles.md#principle-009), [PRINCIPLE-036](../../../process/principles.md#principle-036), [PRINCIPLE-054](../../../process/principles.md#principle-054), [PRINCIPLE-063](../../../process/principles.md#principle-063) |
+| References | Issue #219, the [design record](../design-record.md), pull request #226, [DEC-DIRSP-0006](DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md), [DEC-DIRSP-0007](DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md), [DEC-DIRSP-0009](DEC-DIRSP-0009-the-design-record-lists-one-more-test-file.md), [PRINCIPLE-009](../../../process/principles.md#principle-009), [PRINCIPLE-036](../../../process/principles.md#principle-036), [PRINCIPLE-054](../../../process/principles.md#principle-054), [PRINCIPLE-063](../../../process/principles.md#principle-063) |
 | Areas | observability, storage |
 | Supersedes | None |
 
@@ -66,11 +66,11 @@ Option 2 edits `ReadCommandVerbHandler.java`, a file of Apache Cassandra that ev
 Chosen option: "The requirement is narrowed", because the need behind the requirement is what an operator finds in the log of a node for what a client can do, and no client can send a read of this table by message. A statement that says more than the need is narrowed to the need before anything is built to meet it ([PRINCIPLE-054](../../../process/principles.md#principle-054)). Option 2 edits a file of Apache Cassandra for a read that only tests send, and such a file changes only where the work needs it ([PRINCIPLE-009](../../../process/principles.md#principle-009)).
 
 1. REQ-DIRSP-045 holds for a refused read of the table that a statement of a client starts. The node writes no log entry at WARN or at ERROR for such a read.
-2. Point 2 of DEC-DIRSP-0006 is read the same way: it holds for a refused read that a statement of a client starts. The other points of that record stand.
+2. Point 2 of DEC-DIRSP-0006 is read the same way: it holds for a refused read that a statement of a client starts. The other points of that record stand. Point 7 of [DEC-DIRSP-0007](DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md) says that the point of PRINCIPLE-036 on the log is met, because the node logs no refused read. That sentence is read the same way too: the point is met for a refused read that a statement of a client starts. The other points of that record stand.
 3. A refused read of the table that another node sends as a read message is outside the requirement. The entry at ERROR that a node writes for it, and the counter of Apache Cassandra that goes up for it, stay as Apache Cassandra has them. The change adds no catch and edits no file of Apache Cassandra for such a read.
 4. The design record says what a node logs and counts for a read of the table that arrived by message, and that this was read in the code and has no test.
 5. Version 2 of the design record alters this one requirement. It adds no requirement, removes none and alters no other, and it adds no file to the Planned file list beyond the one of DEC-DIRSP-0009. This takes the place of the words of point 3 of DEC-DIRSP-0009 that the change of the record alters no requirement. The other points of that record stand.
-6. The design record names, with its exception to [PRINCIPLE-036](../../../process/principles.md#principle-036), that the point of that principle on the log is not met for a refused read that arrived by message. That exception is for this table only.
+6. The design record names, with its exception to [PRINCIPLE-036](../../../process/principles.md#principle-036), that the point of that principle on the log is not met for a refused read that arrived by message, which point 7 of DEC-DIRSP-0007 is read with. That exception is for this table only.
 
 ### Consequences
 
@@ -79,11 +79,11 @@ Chosen option: "The requirement is narrowed", because the need behind the requir
 - Good: a client still cannot add to the log of a node by making it refuse reads of the table, because a client can start no read of the table by message.
 - Bad: a node logs a refused read of the table at ERROR where the read arrived by message. Code that sends such a read, added later to the project or brought in from Apache Cassandra, brings that entry about, and nothing of the change guards against it.
 - Bad: what a node logs for a read of the table by message was read in the code and has no test.
-- Bad: point 2 of DEC-DIRSP-0006 and point 3 of DEC-DIRSP-0009 are each read together with this record.
+- Bad: point 2 of DEC-DIRSP-0006, point 7 of DEC-DIRSP-0007 and point 3 of DEC-DIRSP-0009 are each read together with this record.
 
 ## More information
 
 - The [design record](../design-record.md): REQ-DIRSP-045 in section 1, item 3 of the exceptions in section 2, section 8 for what a node does with the error of a statement, and test 10 of section 14 for what a node logs for a read by message.
-- This record supersedes neither DEC-DIRSP-0006 nor DEC-DIRSP-0009. The option that each of them chose stands with its reason, and this record narrows one point of each.
+- This record supersedes none of DEC-DIRSP-0006, DEC-DIRSP-0007 and DEC-DIRSP-0009. The option that each of them chose stands with its reason, and this record narrows one point of each.
 - Option 2 was put out for the reasons of the outcome. Its catch was not designed, and what it does to the class of the work was not checked.
 - What Apache Kafka, the closest comparable system, logs for a request between brokers that it refuses was not read.

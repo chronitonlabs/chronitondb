@@ -41,7 +41,7 @@ None.
 
 | Document | Kind | Status | Version |
 |---|---|---|---|
-| [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 1 |
+| [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
 | [DEC-DIRSP-0001. The data directories table lists the data directories with the space the node can write](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0001-the-data-directories-table-lists-the-data-directories-with-the-space-the-node-can-write.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0002. The data directories table has no switch and is not held back](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0002-the-data-directories-table-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0003. The data directories table stays at Normal risk](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0003-the-data-directories-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
@@ -50,6 +50,8 @@ None.
 | [DEC-DIRSP-0006. A refused read of the data directories table gets the overloaded error](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0007. The node keeps no count of the refused reads of the data directories table](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0008. A key that names no data directory asks no file system](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0008-a-key-that-names-no-data-directory-asks-no-file-system.md) | Decision record | Accepted |  |
+| [DEC-DIRSP-0009. The design record lists one more test file](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0009-the-design-record-lists-one-more-test-file.md) | Decision record | Accepted |  |
+| [DEC-DIRSP-0010. The log requirement of a refused read holds for a read that a client starts](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0010-the-log-requirement-of-a-refused-read-holds-for-a-read-that-a-client-starts.md) | Decision record | Accepted |  |
 
 ## `search`
 
@@ -66,7 +68,7 @@ None.
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/feature-spec.md) | Feature spec | Draft | 1 |
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/plan.md) | Plan | Draft | 1 |
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/delivery-plan.md) | Delivery plan | Draft | 1 |
-| [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 1 |
+| [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
 | [#211 Let operators see how long a node has been up from CQL](../design/JVMRT-jvm-runtime-view/design-record.md) | Design record | Draft | 1 |
 | [#221 Let operators see a node's dynamic snitch scores with nodetool](../design/SNTCH-dynamic-snitch-scores/design-record.md) | Design record | Draft | 2 |
 | [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Design record | Draft | 1 |
@@ -81,6 +83,8 @@ None.
 | [DEC-DIRSP-0006. A refused read of the data directories table gets the overloaded error](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0006-a-refused-read-of-the-data-directories-table-gets-the-overloaded-error.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0007. The node keeps no count of the refused reads of the data directories table](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0008. A key that names no data directory asks no file system](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0008-a-key-that-names-no-data-directory-asks-no-file-system.md) | Decision record | Accepted |  |
+| [DEC-DIRSP-0009. The design record lists one more test file](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0009-the-design-record-lists-one-more-test-file.md) | Decision record | Accepted |  |
+| [DEC-DIRSP-0010. The log requirement of a refused read holds for a read that a client starts](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0010-the-log-requirement-of-a-refused-read-holds-for-a-read-that-a-client-starts.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0001. The JVM memory pools view has no switch and is not held back](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0001-jvm-memory-pools-view-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0002. A memory pool with no maximum shows -1 as its maximum](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0002-a-pool-with-no-maximum-shows-minus-one.md) | Decision record | Accepted |  |
 | [DEC-JVMEM-0003. The JVM memory pools view stays at Normal risk with two faults named](../design/JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0003-jvm-memory-pools-view-stays-at-normal-risk.md) | Decision record | Superseded by DEC-JVMEM-0013 |  |
@@ -171,6 +175,7 @@ Documents of a kind that has no `Areas` row, and documents merged before the row
 | [feature spec of #161 Let operators see a node's JVM memory pools from CQL](../reviews/161-let-operators-see-a-node-s-jvm-memory-spec.md) | Review record | Closed |  |
 | [design record of #211 Let operators see how long a node has been up from CQL](../reviews/211-let-operators-see-how-long-a-node-has-design.md) | Review record | Closed |  |
 | [design record of #217 Let operators see which startup checks are enabled from CQL](../reviews/217-let-operators-see-which-startup-checks-design.md) | Review record | Closed |  |
+| [version 2 of the design record of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s-design-change-1.md) | Review record | Open |  |
 | [design record of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s-design.md) | Review record | Closed |  |
 | [version 2 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design-change-1.md) | Review record | Closed |  |
 | [design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design.md) | Review record | Closed |  |

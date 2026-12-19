@@ -25,6 +25,8 @@ Skeleton of the reference page `docs/reference/compaction-timing.md`. The page h
 
 A node keeps a timer and a counter of the time its compactions take, for the whole node and for each table. An operator reads them over JMX, and a metrics reporter that the operator configured exports them with the other metrics of the node. The metrics have no setting and cannot be turned off. They are kept in memory only, so every one of them starts at zero at each start of a node.
 
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [RFC 2119] [RFC 8174] when, and only when, they appear in all capitals, as shown here.
+
 ## Contents
 
 - [The metrics](#the-metrics)

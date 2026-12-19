@@ -27,7 +27,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## Coverage
 
-This item is a fork feature that fits one item, with the key `CMPTM`. It adds no scenario, under waiver 1 of the design record's Waivers, so every requirement has one row that names its JUnit test or the reason it is deliberately not tested. A requirement proven at two levels names both tests. Section 14 of the design record says what each test reads and what a breach looks like there. "Problem n" is item n of the record's Where problems could occur.
+This item is a fork feature that fits one item, with the key `CMPTM`. It adds no scenario, under waiver 1 of the design record's Waivers, so every requirement has one row that names its JUnit test or the reason it is deliberately not tested. A requirement proven at two levels names both tests. Section 14 of the design record says what each test reads and what a breach looks like there. "Problem n" is item n of the record's Where problems could occur. The requirements are limited to a node whose stripe count is 1 or more, as the record says above its requirements (DEC-CMPTM-0004).
 
 The acceptance criteria of the issue. Criterion 1, how long the compactions of the whole node take, is covered by REQ-CMPTM-001, REQ-CMPTM-002, REQ-CMPTM-007 and REQ-CMPTM-008. Criterion 2, how long the compactions of each table take, is covered by REQ-CMPTM-003, REQ-CMPTM-004, REQ-CMPTM-009 and REQ-CMPTM-010, and for an index table by REQ-CMPTM-005 and REQ-CMPTM-006.
 

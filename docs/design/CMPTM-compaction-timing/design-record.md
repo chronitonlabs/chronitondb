@@ -506,7 +506,7 @@ This item adds no scenario, under waiver 1 of [Waivers](#waivers). Every require
 
 The rows of the surface matrix of [testing.md](../../process/testing.md#test-depth) that apply: settings, startup and nodetool, in its part on JMX (tests 1 to 3 and 5: the MBeans over a JMX connection, on a unit test node and on each node of a cluster, with a restart), and concurrency or shared state (tests 1 and 5: several threads and several compactions at once, with the repeats of rule 7). The rows that do not apply, each with its reason. CQL and the native protocol: the change adds no statement and no result. Schema and the lists of virtual tables: it adds no schema object and no table. Data on disk: it stores nothing, and both sstable formats still run because it touches compaction. Between nodes: it sends nothing. Security: it states no grant and no refusal. Tools, real node processes and packaging: it changes no output of cqlsh, of nodetool or of a tool and nothing of a package, and the in-JVM cluster test reaches the MBeans of each node over a JMX connection, so no Python distributed test is planned.
 
-No assertion, expected value or error text of a merged test of the project changes ([PRINCIPLE-065](../../process/principles.md#principle-065)): no merged test of the project reads the registry or the list of MBeans. No pre-existing test file of Apache Cassandra changes, and no Pinned listing line stands here: no test file and no test data file of Apache Cassandra on the line pins a complete list that the new metrics would join. Of the MBeans of a node, the stock test of the JMX getters reads only those whose domain starts with the package name of Apache Cassandra: `JMXGetterCheckTest.testAllValidGetters`, `test/distributed/org/apache/cassandra/distributed/test/jmx/JMXGetterCheckTest.java:98`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`.
+No assertion, expected value or error text of a merged test of the project changes ([PRINCIPLE-065](../../process/principles.md#principle-065)): no merged test of the project reads the registry or the list of MBeans. No pre-existing test file of Apache Cassandra changes, and no Pinned listing line stands here: no test file and no test data file of Apache Cassandra on the line pins a complete list that the new metrics would join. Of the MBeans of a node, the stock test of the JMX getters reads only those whose domain starts with the package name of Apache Cassandra: `JMXGetterCheckTest.testAllValidGetters`, `test/distributed/org/apache/cassandra/distributed/test/jmx/JMXGetterCheckTest.java:98`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. The stock test that compares the MBeans of a node with the dumps of earlier releases of Apache Cassandra, `JMXCompatibilityTest`, `test/unit/org/apache/cassandra/tools/JMXCompatibilityTest.java:63`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, reads only the domains of Apache Cassandra: `JMXTool.METRIC_PACKAGES`, `src/java/org/apache/cassandra/tools/JMXTool.java:86`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. So the new MBeans join no dump. That test fails where the refactor of section 3 loses an MBean of a timer of Apache Cassandra, so it stands in the two lists of suites below.
 
 What each new test reads and what a breach looks like there:
 
@@ -553,6 +553,7 @@ org.apache.cassandra.db.SecondaryIndexTest
 org.apache.cassandra.io.sstable.LegacySSTableTest
 org.apache.cassandra.tools.nodetool.CompactionHistoryTest
 org.apache.cassandra.tools.StandaloneSplitterTest
+org.apache.cassandra.tools.JMXCompatibilityTest
 org.apache.cassandra.distributed.test.metric.TableMetricTest
 org.apache.cassandra.distributed.test.jmx.JMXGetterCheckTest
 org.apache.cassandra.distributed.test.SecondaryIndexCompactionTest
@@ -577,6 +578,7 @@ org.apache.cassandra.db.SecondaryIndexTest
 org.apache.cassandra.io.sstable.LegacySSTableTest
 org.apache.cassandra.tools.nodetool.CompactionHistoryTest
 org.apache.cassandra.tools.StandaloneSplitterTest
+org.apache.cassandra.tools.JMXCompatibilityTest
 org.apache.cassandra.distributed.test.metric.TableMetricTest
 org.apache.cassandra.distributed.test.jmx.JMXGetterCheckTest
 org.apache.cassandra.distributed.test.SecondaryIndexCompactionTest
@@ -638,7 +640,7 @@ Candidate issues for what was found on the way:
 7. Problem 7: `CompactionTimingMetricsTest.testConcurrentRecordingLosesNoCount` and `CompactionTimingNodesTest.testConcurrentCompactionsAllCount`, each repeated as rule 7 of [testing.md](../../process/testing.md#test-depth) asks.
 8. Problem 8: every test of `CompactionTimingMetricsTest` that reads a count after a compaction fails when the second hook is gone, and every test that reads a table MBean fails when the first is gone. `CompactionTimingPageTest.testDeltaEntryHoldsEachHookLine` fails when a line of a hook changes and the delta entry does not. The tests run on every import, because an import runs the tests of the project.
 9. Problem 9: every test of `CompactionTimingPageTest`.
-10. Problem 10: `CompactionTimingMetricsTest.testCreateReservoirOfApacheCassandraIsUnchanged`, and the suites of Apache Cassandra `CassandraMetricsRegistryTest`, `DecayingEstimatedHistogramReservoirTest`, `LatencyMetricsTest` and `TableMetricsTest`, which run unchanged. For the move in `timer`: `CompactionTimingMetricsTest.testTimerOfApacheCassandraRegistersAMissingMBeanAgain` for the call of `registerMBean` on a name that the registry held before the call and for the reservoir of the timer, for the call of `register` every suite of Apache Cassandra that builds a table store, and for the call of `registerMBean` on a new timer whose first registration failed the code review, as the paragraph on the callers of section 14 says.
+10. Problem 10: `CompactionTimingMetricsTest.testCreateReservoirOfApacheCassandraIsUnchanged`, and the suites of Apache Cassandra `CassandraMetricsRegistryTest`, `DecayingEstimatedHistogramReservoirTest`, `LatencyMetricsTest`, `TableMetricsTest` and `JMXCompatibilityTest`, which run unchanged. For the move in `timer`: `CompactionTimingMetricsTest.testTimerOfApacheCassandraRegistersAMissingMBeanAgain` for the call of `registerMBean` on a name that the registry held before the call and for the reservoir of the timer, for the call of `register` every suite of Apache Cassandra that builds a table store, and for the call of `registerMBean` on a new timer whose first registration failed the code review, as the paragraph on the callers of section 14 says.
 
 ## Planned file list
 

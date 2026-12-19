@@ -23,7 +23,7 @@ limitations under the License.
 | Status | Accepted |
 | Date | 2026-12-17 |
 | Deciders | The maintainers |
-| References | Issue #219, the [design record](../design-record.md), pull request #226, [DEC-DIRSP-0001](DEC-DIRSP-0001-the-data-directories-table-lists-the-data-directories-with-the-space-the-node-can-write.md), [DEC-DIRSP-0004](DEC-DIRSP-0004-one-read-of-the-data-directories-table-builds-its-rows-at-a-time.md), [roles.md](../../../process/roles.md#tester), [testing.md](../../../process/testing.md#test-depth), [PRINCIPLE-067](../../../process/principles.md#principle-067) |
+| References | Issue #219, the [design record](../design-record.md), pull request #226, [DEC-DIRSP-0001](DEC-DIRSP-0001-the-data-directories-table-lists-the-data-directories-with-the-space-the-node-can-write.md), [DEC-DIRSP-0004](DEC-DIRSP-0004-one-read-of-the-data-directories-table-builds-its-rows-at-a-time.md), [DEC-DIRSP-0010](DEC-DIRSP-0010-the-log-requirement-of-a-refused-read-holds-for-a-read-that-a-client-starts.md), [roles.md](../../../process/roles.md#tester), [testing.md](../../../process/testing.md#test-depth), [PRINCIPLE-067](../../../process/principles.md#principle-067) |
 | Areas | observability, storage |
 | Supersedes | None |
 
@@ -69,7 +69,7 @@ Chosen option: "The design record lists one more test file", because the six gap
 
 1. The design record lists the file `test/distributed/org/chronitondb/virtual/test/DataDirectoriesFaultsTest.java` in its Planned file list, as `test`.
 2. The design record names the class of that file among its tests for this change. Its Testing section says what each test method of the class reads and what a breach looks like there, and names each failure that the class injects.
-3. The change of the record adds, removes and alters no requirement, and adds no other file to the Planned file list. The table, its errors and the tests of version 1 stay as that version plans them. The other text that the new version changes says what was read for the new class, which is what the Java driver does with the two errors, and which open pull requests share a file with the change.
+3. The change of the record adds, removes and alters no requirement, and adds no other file to the Planned file list. [DEC-DIRSP-0010](DEC-DIRSP-0010-the-log-requirement-of-a-refused-read-holds-for-a-read-that-a-client-starts.md) takes the place of the words on altering no requirement: version 2 of the record alters one requirement, REQ-DIRSP-045, which that record narrows. The table, its errors and the tests of version 1 stay as that version plans them. The other text that the new version changes says what was read for the new class, which is what the Java driver does with the two errors, and which open pull requests share a file with the change.
 4. The new version of the record cites this decision record in its revision history.
 
 ### Consequences
@@ -83,5 +83,6 @@ Chosen option: "The design record lists one more test file", because the six gap
 ## More information
 
 - The [design record](../design-record.md): its Planned file list, the list Tests for this change, and test 10 of its Testing section.
+- [DEC-DIRSP-0010](DEC-DIRSP-0010-the-log-requirement-of-a-refused-read-holds-for-a-read-that-a-client-starts.md): the one requirement that version 2 of the design record alters, which point 3 is read with.
 - [roles.md](../../../process/roles.md#tester): which tests are added to a change before its review, and where.
 - [additive.md](../../../process/additive.md#change-control-after-a-merge): how an approved document changes after its merge.

@@ -248,7 +248,7 @@ REQ-CMPTM-044 (event driven): When a node starts, the node MUST start every metr
 
 REQ-CMPTM-045 (ubiquitous): The node MUST keep the metrics of the feature in its memory only, so that the feature writes nothing to disk and sends nothing to another node. Source: [section 9](#9-compatibility) and [PRINCIPLE-062](../../process/principles.md#principle-062).
 
-REQ-CMPTM-046 (ubiquitous): Each MBean of the feature MUST be read only: it has no attribute that can be set and no operation other than `values` and `objectName`, which change nothing. Source: [PRINCIPLE-041](../../process/principles.md#principle-041) and [section 10](#10-threat-model-and-security).
+REQ-CMPTM-046 (ubiquitous): The node MUST keep each MBean of the feature read only: an MBean of the feature has no attribute that can be set and no operation other than `values` and `objectName`, which change nothing. Source: [PRINCIPLE-041](../../process/principles.md#principle-041) and [section 10](#10-threat-model-and-security).
 
 ## 2. Decisions implemented
 

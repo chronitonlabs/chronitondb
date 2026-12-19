@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Design record: `docs/design/DIRSP-directory-space-view/design-record.md` |
 | Pull request | #227 |
-| Version reviewed | `d69dc5f292` |
+| Version reviewed | `180aff81eb` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -43,6 +43,7 @@ Only the project's own automation keeps this record: it is the committed record 
 - [2. Anomaly list](#2-anomaly-list)
 - [3. Decisions](#3-decisions)
   - [D1. What does the log requirement say of a refused read sent between nodes](#d1-what-does-the-log-requirement-say-of-a-refused-read-sent-between-nodes)
+  - [D2. How does pull request #227 close after its last round](#d2-how-does-pull-request-227-close-after-its-last-round)
 - [4. Limits](#4-limits)
 - [5. Exit decision](#5-exit-decision)
 
@@ -52,6 +53,7 @@ Only the project's own automation keeps this record: it is the committed record 
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-18 | `1a959aec3e` | The whole change | Changes requested | 0 | 1 | 5 | 1 |
 | 2 | 2026-12-18 | `d69dc5f292` | The changes since `1a959aec3e` | Changes requested | 0 | 1 | 3 | 1 |
+| 3 | 2026-12-18 | `180aff81eb` | The changes since `d69dc5f292`, and the whole change for the tests checklist | Changes requested | 0 | 1 | 6 | 2 |
 
 ## 2. Anomaly list
 
@@ -71,6 +73,15 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R2-3 | The paragraph on failure behaviour in `13. Documentation`, `docs/design/DIRSP-directory-space-view/design-record.md:579` at `d69dc5f292` | Section 8 says that the Java driver 3.x closes the connection on a server error, which fails other statements and may mark the node down. The plan of the page omits it. | compatibility | Minor | Fixed in `9e5b7b0c02` |
 | R2-4 | The row of version 2 in the revision history, before `Contents`, `docs/design/DIRSP-directory-space-view/design-record.md:41` at `d69dc5f292` | The row omits what a node logs for a read by message, the rules of test 10 on a new session and on the proof of the log, and the corrected line of `PathUtils.tryOnFileStore`. | docs | Minor | Fixed in `47721183ca` |
 | R2-5 | The Verification part of the pull request body | Needs verification: the body counts 148 code citations, and the check of round 2 counts 151. The number is to be counted again on the head and written, if it is the same measure. | docs | Nit | Fixed in the pull request body |
+| R3-1 | The method of a failed read of test 10, in `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:632` at `180aff81eb` | The method sets no disk failure policy, so it passes under `ignore`. Problem 3 rests on a unit test with a stand in for the killer. An in-JVM cluster can set the policy, so the exception is refused. | tests | Major | Fixed in `27c0c03628` and `a8ef0d4fd3` |
+| R3-2 | `Known limitations` in `13. Documentation`, `docs/design/DIRSP-directory-space-view/design-record.md:582` at `180aff81eb`, and item 6 of `Known limitations`, `docs/design/DIRSP-directory-space-view/page-data-directories.md:187` at `180aff81eb` | Both still say that the log shows nothing of the refused reads. They are to be held to a read that a client starts. | correctness | Minor | Fixed in `cd23bc13dc` |
+| R3-3 | Point 7 of `Decision outcome`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0007-the-node-keeps-no-count-of-the-refused-reads-of-the-data-directories-table.md:76` at `180aff81eb`, and points 2 and 6 of `Decision outcome`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0010-the-log-requirement-of-a-refused-read-holds-for-a-read-that-a-client-starts.md:69` at `180aff81eb` | DEC-DIRSP-0007 says that the point of PRINCIPLE-036 on the log is met. DEC-DIRSP-0010 names only DEC-DIRSP-0006 and DEC-DIRSP-0009 as read with it, and is to name point 7 of DEC-DIRSP-0007 too. | correctness | Minor | Fixed in `11688e9bd4` |
+| R3-4 | Point 3 of `Decision outcome`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0009-the-design-record-lists-one-more-test-file.md:72` at `180aff81eb` | The point still says that version 2 alters no requirement and does not point to DEC-DIRSP-0010. The record is not merged yet, so it is to point there, in the point and in its references. | docs | Minor | Fixed in `c3c4e8c041` |
+| R3-5 | The method of a node that is down of test 10, in `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:636` at `180aff81eb` | No breach asserts that node 2 is down, so a stop that did nothing still passes. One is to be added, as `JvmViewsRestartTest.testNodeDownLeavesTheOtherNodesAnswering` has it. | tests | Minor | Fixed in `a8e990455f` |
+| R3-6 | `testWritesAndTruncationAreRefused` of test 1, in `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:611` at `180aff81eb` | The test depth rules ask for every error a client sees through the driver on a cluster. The refusals of REQ-DIRSP-018 run on one node only. They are to be added to a cluster test, or an exception stated. | tests | Minor | Fixed in `3714ba2fab` |
+| R3-7 | The paragraph on the edge cases, in `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:650` at `180aff81eb` | Needs verification: the test depth rules name empty and missing values. The list gives no test and no reason for an empty list of keys or for a null key. A sentence for each settles it. | tests | Minor | Fixed in `11a7958b1e` |
+| R3-8 | Item 3 of the exceptions in `2. Decisions implemented`, `docs/design/DIRSP-directory-space-view/design-record.md:304` at `180aff81eb` | Line 69 of `JVMStabilityInspector.uncaughtException` is named there with no file and no commit. It is to be cited in full, or the sentence is to point to test 10. | correctness | Nit | Fixed in `e5dab593ad` |
+| R3-9 | The reason of `Decision outcome`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0010-the-log-requirement-of-a-refused-read-holds-for-a-read-that-a-client-starts.md:66` at `180aff81eb` | The paraphrase gives PRINCIPLE-054 a rule that it does not state in its words. It is to be restated as the burden of proof on the catch of option 2. | correctness | Nit | Fixed in `8cde55e859` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -87,9 +98,17 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 - **Reason:** The need behind the requirement is what an operator finds in the log of a node, and no client can send a read of the table by message. Option B edits a second file of Apache Cassandra for a read that only tests send.
 - **Decided by:** the maintainers, 2026-12-18, `DEC-DIRSP-0010` in `docs/design/DIRSP-directory-space-view/decisions/`.
 
+### D2. How does pull request #227 close after its last round
+
+- **Raised by:** round 3, the last of the three rounds, which found R3-1 to R3-9 and was not clean.
+- **Options:** A. The author fixes the nine findings of round 3, the maintainers then waive the cap of three rounds, and the reviewer posts one clean verdict that records the waiver and reads the fix commits. B. The maintainers waive the nine findings, and version 2 of the record merges as it is.
+- **Chosen:** A. The author fixes the nine findings of round 3, each with the smallest change that closes it, R3-1 by setting the disk failure policy of node 1 in test 10. The maintainers then waive the cap of three rounds, and the reviewer posts one clean verdict that records the waiver and reads the fix commits.
+- **Reason:** The major finding is a gap in the proof of a claim that the reference page makes to operators, and its fix fits in the test file that the record already plans.
+- **Decided by:** the maintainers, 2026-12-19.
+
 ## 4. Limits
 
-Round 1 did not check the claims on single lines inside ten citations that the change leaves as they were, at `docs/design/DIRSP-directory-space-view/design-record.md` lines 385, 395, 459, 551, 595, 596, 597, 606, 610 and 723 at `1a959aec3e`. The correctness checklist did not reach them in round 1. Round 2 read them, and each holds. Round 2 left nothing unread.
+Round 1 did not check the claims on single lines inside ten citations that the change leaves as they were, at `docs/design/DIRSP-directory-space-view/design-record.md` lines 385, 395, 459, 551, 595, 596, 597, 606, 610 and 723 at `1a959aec3e`. The correctness checklist did not reach them in round 1. Round 2 read them, and each holds. Round 2 left nothing unread. Round 3 left nothing unread.
 
 ## 5. Exit decision
 

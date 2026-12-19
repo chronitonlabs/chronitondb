@@ -144,6 +144,7 @@ The MBeans are in JMX where the MBeans of Apache Cassandra are. A node that was 
 | A node restarts | Every metric starts at zero |
 | A table, an index, a materialized view or a keyspace is dropped | The metrics of its tables are gone from JMX and from the metrics registry. The metrics of the node keep what they counted |
 | A table is created again under the name of a dropped table | Its metrics start at zero, as its table metrics of Apache Cassandra do |
+| The node fails to build a table after it has registered metrics for it | The metrics registered up to the failure stay in JMX and in the metrics registry with no table behind them, as the table metrics of Apache Cassandra for that table stay. A restart of the node clears them |
 | A node runs Apache Cassandra or a release without these metrics | The node has none of the MBeans |
 | A compaction runs longer than 210 days | It counts once in the timer, as a compaction of 210 days. The counter adds its whole time |
 | The measured time of a timed compaction is below zero | It counts once in the timer, in the lowest bucket of its histogram. The counter adds nothing |

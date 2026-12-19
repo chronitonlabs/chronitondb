@@ -489,6 +489,7 @@ Failure behaviour, as the reference page states it:
 | A node runs Apache Cassandra or a release without the feature | The node has none of the MBeans |
 | A timed compaction ends | The timers of the table and of the node count it once. The counters add its duration in whole microseconds, and nothing for a time below zero |
 | A table is created again under the name of a dropped table | Its metrics start at zero, as its table metrics of Apache Cassandra do |
+| The node fails to build a table store after it has registered metrics for it | The table metrics registered up to the failure stay in JMX and in the registry with no store behind them, as those of Apache Cassandra for that store stay (DEC-CMPTM-0007). A restart of the node clears them |
 | A compaction runs longer than 210 days | It counts once in the timer, as a compaction of 210 days, and the counter adds its whole time |
 | The measured time of a timed compaction is below zero | It counts once in the timer, in the lowest bucket of its histogram, and the counter adds nothing |
 | The table `system.compaction_history` is compacted | The node times the compaction like that of every other table, and the table gains no row for that compaction |

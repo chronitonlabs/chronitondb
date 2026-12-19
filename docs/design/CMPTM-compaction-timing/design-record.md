@@ -59,7 +59,7 @@ The words of this record:
 6. "The registry" is the object `CassandraMetricsRegistry.Metrics`, in which Apache Cassandra keeps every metric of a node and from which a metrics reporter an operator configured reads.
 7. "Problem n" is item n of [Where problems could occur](#where-problems-could-occur), and "the reference page" is `docs/reference/compaction-timing.md` of [section 13](#13-documentation).
 
-Every claim about the code of the line was read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. The files of Apache Cassandra that this record cites are the same there as in the base of the line, Apache Cassandra cassandra-5.0 at `76550e931481`: the line changes none of them. [Section 4](#4-prior-art-reviewed) says what Apache Cassandra holds now.
+Every claim about the code of the line was read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`. The files of Apache Cassandra that this record cites are the same there as in the base of the line, Apache Cassandra cassandra-5.0 at `76550e931481`, but for one. The line changes the file `build.xml` at lines 47 and 48, which name the Java versions of the build, and no line of that file that this record cites. [Section 4](#4-prior-art-reviewed) says what Apache Cassandra holds now.
 
 ## Contents
 
@@ -295,7 +295,7 @@ Our line, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`:
 5. The project has no metric code on the line yet. The merged design records of the release version and of the commit log disk check plan counters in the domain `org.chronitondb.metrics`, each under a type of its own and with a `MetricName` from the constructor with five arguments. This record names its metrics the same way.
 6. Apache Cassandra has benchmarks of a compaction, of the recording of a latency and of the update of a reservoir. `CompactionBench.compactTest`, `test/microbench/org/apache/cassandra/test/microbench/CompactionBench.java:128`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, runs one major compaction for each call, on one thread, line 40 of that file, with background compaction turned off, lines 62 and 65. `LatencyTrackingBench.benchLatencyMetricsWrite`, `test/microbench/org/apache/cassandra/test/microbench/LatencyTrackingBench.java:93`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, calls `LatencyMetrics.addNano` on four threads, line 47 of that file. `DecayingEstimatedHistogramBench.update`, `test/microbench/org/apache/cassandra/test/microbench/DecayingEstimatedHistogramBench.java:85`, ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, updates one reservoir of 164 buckets on four threads, line 52 of that file. The first is the benchmark of the compaction path in section 7. The other two run code of Apache Cassandra alone and are the model for the benchmark of the recording that section 7 plans.
 
-The Apache Cassandra release the line is based on, Apache Cassandra cassandra-5.0 at `76550e931481`: the same as our line in every file this record cites. The line changes none of them.
+The Apache Cassandra release the line is based on, Apache Cassandra cassandra-5.0 at `76550e931481`: the same as our line in every file this record cites but `build.xml`. The line changes that file at lines 47 and 48, which name the Java versions of the build, and the lines of it that this record cites are the same in both.
 
 Apache Cassandra upstream now, read on 2026-12-16:
 

@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: version 2 of the design record of #219 Let operators see each data directory's free space from CQL |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Design record: `docs/design/DIRSP-directory-space-view/design-record.md` |
 | Pull request | #227 |
-| Version reviewed | `180aff81eb` |
+| Version reviewed | `1beffeb131` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -53,6 +53,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | 1 | 2026-12-18 | `1a959aec3e` | The whole change | Changes requested | 0 | 1 | 5 | 1 |
 | 2 | 2026-12-18 | `d69dc5f292` | The changes since `1a959aec3e` | Changes requested | 0 | 1 | 3 | 1 |
 | 3 | 2026-12-18 | `180aff81eb` | The changes since `d69dc5f292`, and the whole change for the tests checklist | Changes requested | 0 | 1 | 6 | 2 |
+| 4 | 2026-12-19 | `1beffeb131` | The changes since `180aff81eb` | Clean | 0 | 0 | 4 | 3 |
 
 ## 2. Anomaly list
 
@@ -81,6 +82,13 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R3-7 | The paragraph on the edge cases, in `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:650` at `180aff81eb` | Needs verification: the test depth rules name empty and missing values. The list gives no test and no reason for an empty list of keys or for a null key. A sentence for each settles it. | tests | Minor | Fixed in `11a7958b1e` |
 | R3-8 | Item 3 of the exceptions in `2. Decisions implemented`, `docs/design/DIRSP-directory-space-view/design-record.md:304` at `180aff81eb` | Line 69 of `JVMStabilityInspector.uncaughtException` is named there with no file and no commit. It is to be cited in full, or the sentence is to point to test 10. | correctness | Nit | Fixed in `e5dab593ad` |
 | R3-9 | The reason of `Decision outcome`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0010-the-log-requirement-of-a-refused-read-holds-for-a-read-that-a-client-starts.md:66` at `180aff81eb` | The paraphrase gives PRINCIPLE-054 a rule that it does not state in its words. It is to be restated as the burden of proof on the catch of option 2. | correctness | Nit | Waived by the maintainers: the finding is fixed in `8cde55e859`, and the waiver lets one more review read the fix after the last of the three rounds. |
+| R4-1 | The method of a failed read of test 10, in `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:632` at `1beffeb131`, and item 3 of `Test plan`, `docs/design/DIRSP-directory-space-view/design-record.md:746` at `1beffeb131` | Under `stop` a node stops nothing for the error of a corrupt sstable, so such an error passes the method. Node 1 is to run under `stop_paranoid`, or the record is to say that test 2 covers it. | correctness | Minor | Fixed in `47b906a21e` |
+| R4-2 | `Consequences`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0009-the-design-record-lists-one-more-test-file.md:81` at `1beffeb131` | The consequence says that two test methods rest on an injected failure. Three do: the refused read, the failed read and the clients at the same time. The count is to be corrected. | docs, correctness | Minor | Fixed in `f9b10183a5` |
+| R4-3 | Point 3 of `Decision outcome`, `docs/design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0009-the-design-record-lists-one-more-test-file.md:72` at `1beffeb131` | The point opens with the words that no requirement is altered, then takes them back. It is to state the outcome as it is. | docs | Nit | Accepted: point 3 keeps the words that the decision chose, and point 5 of DEC-DIRSP-0010 names them as the words it replaces. A point that states the outcome only leaves DEC-DIRSP-0010 no words to replace. |
+| R4-4 | The row of version 2 in the revision history, before `Contents`, `docs/design/DIRSP-directory-space-view/design-record.md:41` at `1beffeb131` | The row leaves out that DEC-DIRSP-0010 also narrows a sentence of point 7 of DEC-DIRSP-0007. | docs | Nit | Fixed in `c4c0c4e8ec` |
+| R4-5 | The method of a failed read of test 10, in `14. Testing`, `docs/design/DIRSP-directory-space-view/design-record.md:632` at `1beffeb131` | The method names lines 112 and 145 of the test of Apache Cassandra. After the fault that test reads the gossip at line 137. Lines 112, 137 and 145 are to be cited. | correctness | Nit | Fixed in `5004c6c512` |
+| R4-6 | The second paragraph of `4. Limits`, `docs/reviews/219-let-operators-see-each-data-directory-s-design-change-1.md:104` at `1beffeb131` | The paragraph says that the maintainers waived the findings of round 3, then that two rows carry the waiver, with no reason for the split. It is to say why R3-2 to R3-8 keep their fix commits only. | correctness, docs | Minor | Fixed in `2cce565e88` |
+| R4-7 | The `Waived` line of the pull request body | The line says that nothing new is waived, while the list of the maintainers' decisions gives R3-1 and R3-9 as waived. The line is to agree with the list. | correctness | Minor | Fixed in the pull request body |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -101,8 +109,12 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 Round 1 did not check the claims on single lines inside ten citations that the change leaves as they were, at `docs/design/DIRSP-directory-space-view/design-record.md` lines 385, 395, 459, 551, 595, 596, 597, 606, 610 and 723 at `1a959aec3e`. The correctness checklist did not reach them in round 1. Round 2 read them, and each holds. Round 2 left nothing unread. Round 3 left nothing unread.
 
-Round 3 was the last of the three rounds, and it was not clean. On 2026-12-19 the maintainers asked that its nine findings be fixed before the merge, each with the smallest change that closes it. No round has read the commits that fix them. On the same day the maintainers waived the findings of round 3, each already fixed, so that one more review reads those commits after the last of the three rounds. The waiver was asked for the nine findings as the range from R3-1 to R3-9. The check that holds this record to the maintainers' answers reads a waiver for a finding that is named by its id, which that range does for R3-1 and R3-9 only. So the rows of R3-1 and R3-9 carry the waiver. Each of R3-2 to R3-8 is fixed, and its row keeps the commit that fixes it, a disposition that needs no waiver.
+Round 3 was the last of the three rounds, and it was not clean. On 2026-12-19 the maintainers asked that its nine findings be fixed before the merge, each with the smallest change that closes it. On the same day the maintainers waived the findings of round 3, each already fixed, so that one more review reads the commits that fix them after the last of the three rounds. The waiver was asked for the nine findings as the range from R3-1 to R3-9. The check that holds this record to the maintainers' answers reads a waiver for a finding that is named by its id, which that range does for R3-1 and R3-9 only. So the rows of R3-1 and R3-9 carry the waiver. Each of R3-2 to R3-8 is fixed, and its row keeps the commit that fixes it, a disposition that needs no waiver.
+
+Round 4 is that review. It read the changes since `180aff81eb`, the commits that fix the findings of round 3 among them, and left nothing unread.
 
 ## 5. Exit decision
 
-Open.
+Accept: round 4 on `1beffeb131` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
+
+Confirmation: the commits after `1beffeb131` fix R4-1, R4-2, R4-4, R4-5 and R4-6 and close this record.

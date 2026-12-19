@@ -133,6 +133,8 @@ A metrics reporter exports each metric under its name in the metrics registry of
 | Timer of an index table | `org.chronitondb.metrics.IndexCompactionTiming.CompactionTime.<keyspace>.<table>.<index>` |
 | Counter of an index table | `org.chronitondb.metrics.IndexCompactionTiming.CompactionTotalTime.<keyspace>.<table>.<index>` |
 
+The MBeans are in JMX where the MBeans of Apache Cassandra are. A node that was started with the system property `org.apache.cassandra.disable_mbean_registration` of Apache Cassandra registers no MBean, of Apache Cassandra or of these metrics, and holds the metrics under these registry names only.
+
 ## When the metrics change
 
 | Event | What an operator sees |

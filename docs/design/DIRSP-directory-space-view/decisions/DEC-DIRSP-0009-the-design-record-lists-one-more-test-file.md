@@ -78,7 +78,7 @@ Chosen option: "The design record lists one more test file", because the six gap
 - Good: the review reads tests in place of six exceptions.
 - Bad: the code of the change waits until the new version of the record is merged, which is one more pull request and one more review.
 - Bad: one more test class on two nodes runs in every test run of the change.
-- Bad: two of its test methods rest on an injected failure, so they show what the node does with the failure and not that a file system of a host produces it.
+- Bad: three of its test methods rest on an injected failure, so they show what the node does with the failure and not that a file system of a host produces it.
 
 ## More information
 

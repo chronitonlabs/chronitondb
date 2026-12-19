@@ -39,7 +39,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## Context and problem statement
 
-The compaction time feature makes its timer by the method that makes the timers of Apache Cassandra, `CassandraMetricsRegistry.timer`. That method takes a unit and no reservoir, so the change moves its two statements into a second form that takes a reservoir, and the method of Apache Cassandra calls that form with the reservoir of its unit. The refactor has to keep what the method of Apache Cassandra does ([PRINCIPLE-010](../../../process/principles.md#principle-010)). The question is what proves that the refactor keeps each of the two moved statements, and the reservoir that the method gives its timer.
+The compaction time feature makes its timer by the method that makes the timers of Apache Cassandra®, `CassandraMetricsRegistry.timer`. That method takes a unit and no reservoir, so the change moves its two statements into a second form that takes a reservoir, and the method of Apache Cassandra calls that form with the reservoir of its unit. The refactor has to keep what the method of Apache Cassandra does ([PRINCIPLE-010](../../../process/principles.md#principle-010)). The question is what proves that the refactor keeps each of the two moved statements, and the reservoir that the method gives its timer.
 
 The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
 

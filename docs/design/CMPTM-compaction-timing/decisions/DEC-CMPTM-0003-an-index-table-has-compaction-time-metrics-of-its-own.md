@@ -39,7 +39,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## Context and problem statement
 
-A secondary index of the kind Apache Cassandra has had since before its storage attached index keeps its entries in a table of its own, the index table. The node compacts an index table as it compacts any table, by runs of a compaction task, so [DEC-CMPTM-0001](DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md) times them. The question is under which name an operator finds that time.
+A secondary index of the kind Apache Cassandra® has had since before its storage attached index keeps its entries in a table of its own, the index table. The node compacts an index table as it compacts any table, by runs of a compaction task, so [DEC-CMPTM-0001](DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md) times them. The question is under which name an operator finds that time.
 
 The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
 

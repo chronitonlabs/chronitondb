@@ -39,7 +39,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## Context and problem statement
 
-The node makes the compaction time metrics of a table when it builds the table store, and removes them when it releases the metrics that Apache Cassandra keeps for that store. A node holds one table store for each table. Code that builds a table store without the bookkeeping of a node can build a second store for a table that already has one in the same process, as tests of Apache Cassandra do. The question is what the metrics of the feature do then.
+The node makes the compaction time metrics of a table when it builds the table store, and removes them when it releases the metrics that Apache Cassandra® keeps for that store. A node holds one table store for each table. Code that builds a table store without the bookkeeping of a node can build a second store for a table that already has one in the same process, as tests of Apache Cassandra do. The question is what the metrics of the feature do then.
 
 The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
 

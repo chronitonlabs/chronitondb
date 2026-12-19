@@ -39,7 +39,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## Context and problem statement
 
-Issue #220 asks that an operator can read from the metrics of a node how long its compactions take, for the whole node and for each table. Apache Cassandra runs several kinds of work on its compaction threads, and the issue does not say which of them count as a compaction. The answer decides what one count of the new metrics is, so it is fixed before the design.
+Issue #220 asks that an operator can read from the metrics of a node how long its compactions take, for the whole node and for each table. Apache Cassandra® runs several kinds of work on its compaction threads, and the issue does not say which of them count as a compaction. The answer decides what one count of the new metrics is, so it is fixed before the design.
 
 The facts were read in ChronitonDB chronitondb-sandbox at `df179a4e1f3b`, in files that the line does not change against its base, Apache Cassandra cassandra-5.0 at `76550e931481`.
 

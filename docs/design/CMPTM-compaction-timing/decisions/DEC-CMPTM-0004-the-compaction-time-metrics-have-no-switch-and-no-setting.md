@@ -39,7 +39,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## Context and problem statement
 
-The feature adds metrics under names of the project's own, in the JMX domain `org.chronitondb.metrics`. It changes no metric of Apache Cassandra and nothing an application sees. [PRINCIPLE-016](../../../process/principles.md#principle-016) gives a purely additive feature a switch only when something needs it turned off, and asks its design to say why it needs none. The question is whether anything needs these metrics turned off, or tuned by a setting.
+The feature adds metrics under names of the project's own, in the JMX domain `org.chronitondb.metrics`. It changes no metric of Apache Cassandra® and nothing an application sees. [PRINCIPLE-016](../../../process/principles.md#principle-016) gives a purely additive feature a switch only when something needs it turned off, and asks its design to say why it needs none. The question is whether anything needs these metrics turned off, or tuned by a setting.
 
 What the feature does on a node, as the design record describes it:
 

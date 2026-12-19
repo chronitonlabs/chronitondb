@@ -76,9 +76,11 @@ These kinds of work are not timed:
 5. Anticompaction.
 6. An index build.
 7. A view build.
-8. A compaction that fails or is stopped before it completes.
-9. A compaction task that finds no sstable to compact.
-10. The work of a tool that runs offline, such as `sstablesplit`.
+8. The move of one sstable to another level under the leveled compaction strategy, which writes no sstable.
+9. The move of sstables out of a finished repair, which writes no sstable.
+10. A compaction that fails or is stopped before it completes.
+11. A compaction task that finds no sstable to compact.
+12. The work of a tool that runs offline, such as `sstablesplit`.
 
 Each timed compaction writes one row to the table `system.compaction_history`, but for one case. The node times a compaction of the table `system.compaction_history` itself like that of every other table, and writes no row to that table for it.
 
@@ -155,7 +157,7 @@ A node that runs Apache Cassandra, or a release without these metrics, holds non
 2. The minimum, the maximum, the mean and the percentiles of a timer describe the last minutes only.
 3. The time a task waits before it runs is not measured.
 4. A major compaction that the node splits into several tasks counts once for each task.
-5. Cleanup, scrub, verify, validation, anticompaction and builds are not timed.
+5. Cleanup, scrub, verify, validation, anticompaction, builds and the two moves of sstables that write no sstable are not timed.
 6. A tool that runs offline records nothing.
 7. No metric gives the time for each keyspace.
 8. A timer shows a compaction longer than 210 days as one of 210 days.

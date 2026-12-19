@@ -102,6 +102,8 @@ The minimum, the maximum, the mean and the percentiles describe the compactions 
 
 A counter has the one attribute `Count`. It holds the sum of the durations of the timed compactions, each cut to whole microseconds. It does not fall while that sum stays below the largest number a counter holds: [The range of a timer](#the-range-of-a-timer) says what a counter adds at the edges and how much it holds.
 
+Where the JMX authorisation of Apache Cassandra is on, a role reads these MBeans only with a grant that covers the domain `org.chronitondb.metrics`: a grant on all MBeans, or a grant on a name or a pattern in that domain. A grant on a pattern in the domain `org.apache.cassandra.metrics` does not cover them. A grant on the pattern `org.chronitondb.metrics:keyspace=<keyspace>,*` covers the metrics of the tables of one keyspace.
+
 ## The mean of a period
 
 The mean duration of the compactions of a period comes from two readings of the counter `CompactionTotalTime` and of the `Count` of the timer `CompactionTime`, one at the start of the period and one at its end. The rise of `CompactionTotalTime` over the period, divided by the rise of `Count` over the same period, is the mean duration in microseconds. Each duration is cut to whole microseconds and the two metrics are read one after the other, so the result is close to the mean of the period and is not exact.

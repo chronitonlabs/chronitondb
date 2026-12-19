@@ -408,6 +408,24 @@
    "type": "Decision record"
   },
   {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0009-the-node-metrics-carry-the-scope-all-in-the-metrics-registry.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-19",
+   "identifier": "DEC-CMPTM-0009",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "The node metrics carry the scope all in the metrics registry",
+   "type": "Decision record"
+  },
+  {
    "@id": "../design/CMPTM-compaction-timing/design-record.md",
    "@type": [
     "schema:DigitalDocument"
@@ -429,7 +447,8 @@
     "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md",
     "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0006-two-stores-of-one-table-share-their-compaction-time-metrics.md",
     "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0007-table-metrics-registered-before-a-failed-build-of-a-table-store-stay.md",
-    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0008-the-refactor-of-the-timer-method-is-proved-by-the-suites-of-apache-cassandra-and-by-one-new-test.md"
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0008-the-refactor-of-the-timer-method-is-proved-by-the-suites-of-apache-cassandra-and-by-one-new-test.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0009-the-node-metrics-carry-the-scope-all-in-the-metrics-registry.md"
    ],
    "status": "Draft",
    "title": "#220 Let operators monitor how long compactions take through metrics",

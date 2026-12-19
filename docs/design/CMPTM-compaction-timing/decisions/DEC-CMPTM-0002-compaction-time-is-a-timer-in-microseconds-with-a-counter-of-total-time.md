@@ -78,3 +78,4 @@ Chosen option: "A timer in microseconds with the histogram of 164 buckets, and a
 - The [design record](../design-record.md): section 1 for the requirements, section 5 for the match with Apache Cassandra and section 7 for the memory a timer holds.
 - [DEC-CMPTM-0003](DEC-CMPTM-0003-an-index-table-has-compaction-time-metrics-of-its-own.md) for the names of the metrics of an index table.
 - [DEC-CMPTM-0005](DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md) for a compaction time below zero or longer than the histogram.
+- [DEC-CMPTM-0009](DEC-CMPTM-0009-the-node-metrics-carry-the-scope-all-in-the-metrics-registry.md) for the names under which the metrics registry holds the metrics of the node.

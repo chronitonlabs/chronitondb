@@ -130,12 +130,14 @@ A metrics reporter exports each metric under its name in the metrics registry of
 
 | Metric | Name in the registry |
 |---|---|
-| Timer of the node | `org.chronitondb.metrics.CompactionTiming.CompactionTime` |
-| Counter of the node | `org.chronitondb.metrics.CompactionTiming.CompactionTotalTime` |
+| Timer of the node | `org.chronitondb.metrics.CompactionTiming.CompactionTime.all` |
+| Counter of the node | `org.chronitondb.metrics.CompactionTiming.CompactionTotalTime.all` |
 | Timer of a table | `org.chronitondb.metrics.CompactionTiming.CompactionTime.<keyspace>.<table>` |
 | Counter of a table | `org.chronitondb.metrics.CompactionTiming.CompactionTotalTime.<keyspace>.<table>` |
 | Timer of an index table | `org.chronitondb.metrics.IndexCompactionTiming.CompactionTime.<keyspace>.<table>.<index>` |
 | Counter of an index table | `org.chronitondb.metrics.IndexCompactionTiming.CompactionTotalTime.<keyspace>.<table>.<index>` |
+
+The registry names of the two metrics of the node end in `all`, as those of the totals of the table metrics of Apache Cassandra do. The names of their MBeans hold no such part.
 
 The MBeans are in JMX where the MBeans of Apache Cassandra are. A node that was started with the system property `org.apache.cassandra.disable_mbean_registration` of Apache Cassandra registers no MBean, of Apache Cassandra or of these metrics, and holds the metrics under these registry names only.
 

@@ -171,3 +171,4 @@ A node that runs Apache Cassandra, or a release without these metrics, holds non
 7. No metric gives the time for each keyspace.
 8. A timer shows a compaction longer than 210 days as one of 210 days.
 9. The table `system.compaction_history` holds no row for its own compactions, which the metrics count.
+10. A timer takes the stripe count of its histogram from the node, as the timers of Apache Cassandra do, and that count is 2 by default. Where the system property `cassandra.dehr_stripe_count` of Apache Cassandra sets a stripe count below 1, or one so high that the histograms of Apache Cassandra do not update, a compaction can end with an error from the recording of these metrics.

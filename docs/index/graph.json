@@ -1341,6 +1341,16 @@
    "type": "Review record"
   },
   {
+   "@id": "../reviews/220-let-operators-monitor-how-long-design.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/reviews/220-let-operators-monitor-how-long-design.md",
+   "status": "Open",
+   "title": "design record of #220 Let operators monitor how long compactions take through metrics",
+   "type": "Review record"
+  },
+  {
    "@id": "../reviews/221-let-operators-see-a-node-s-dynamic-design-change-1.md",
    "@type": [
     "schema:DigitalDocument"

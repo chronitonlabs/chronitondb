@@ -153,6 +153,8 @@ What a timer shows. The count of a timer and the value of a counter grow from th
 
 ### Requirements
 
+These requirements are limited to a node whose stripe count is 1 or more ([DEC-CMPTM-0004](decisions/DEC-CMPTM-0004-the-compaction-time-metrics-have-no-switch-and-no-setting.md)). The stripe count is the number of stripes that Apache Cassandra gives each of its reservoirs, which a node reads from the system property `cassandra.dehr_stripe_count` of Apache Cassandra, 2 by default. [Section 7](#7-performance) says what a stripe is and what a timer of the feature does at a count below 1.
+
 REQ-CMPTM-001 (event driven): When a node builds its first table store, the node MUST register the timer `org.chronitondb.metrics:type=CompactionTiming,name=CompactionTime`. Source: acceptance criterion 1 and DEC-CMPTM-0002.
 
 REQ-CMPTM-002 (event driven): When a node builds its first table store, the node MUST register the counter `org.chronitondb.metrics:type=CompactionTiming,name=CompactionTotalTime`. Source: acceptance criterion 1 and DEC-CMPTM-0002.

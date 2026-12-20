@@ -24,6 +24,7 @@ import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -31,6 +32,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import javax.management.JMX;
+import javax.management.MBeanServer;
 import javax.management.MBeanServerConnection;
 import javax.management.MalformedObjectNameException;
 import javax.management.ObjectName;
@@ -51,6 +53,7 @@ import org.apache.cassandra.locator.EndpointSnitchInfoMBean;
 import org.apache.cassandra.service.StorageServiceMBean;
 import org.apache.cassandra.tools.NodeProbe;
 import org.apache.cassandra.tools.Output;
+import org.apache.cassandra.utils.MBeanWrapper;
 import org.chronitondb.nodetool.DynamicSnitchScores;
 
 import static org.apache.cassandra.concurrent.ExecutorFactory.Global.executorFactory;
@@ -63,7 +66,8 @@ import static org.mockito.Mockito.when;
  * Three nodes whose dynamic snitch holds scores from real reads between them. The command class runs on a stand in
  * for the probe whose two reads go over JMX to the dynamic snitch of node 1 itself, since nodetool run through an
  * instance gets a new dynamic snitch at each run. Each run is compared with the map of node 1, read over the same
- * connection before and after the run.
+ * connection before and after the run. The runs at the same time run inside node 1 and read it through its own
+ * MBean server.
  */
 public class DynamicSnitchScoresRowsNodesTest extends TestBaseImpl
 {
@@ -324,61 +328,114 @@ public class DynamicSnitchScoresRowsNodesTest extends TestBaseImpl
         try (Cluster cluster = startCluster();
              JMXConnector jmx = JMXUtil.getJmxConnector(cluster.get(1).config()))
         {
-            MBeanServerConnection connection = jmx.getMBeanServerConnection();
-            readUntilEachNodeHasAScore(cluster, connection);
-            ExecutorPlus pool = executorFactory().pooled("DynamicSnitchScoresRuns", RUNS_AT_ONCE);
-            try
+            readUntilEachNodeHasAScore(cluster, jmx.getMBeanServerConnection());
+            long deadline = System.nanoTime() + WAIT_NANOS;
+            while (true)
             {
-                long deadline = System.nanoTime() + WAIT_NANOS;
-                while (true)
+                Object[] round = cluster.get(1).callOnInstance(DynamicSnitchScoresRowsNodesTest::runAtOnceOnTheNode);
+                @SuppressWarnings("unchecked")
+                Map<String, Double> before = (Map<String, Double>) round[0];
+                @SuppressWarnings("unchecked")
+                Map<String, Double> after = (Map<String, Double>) round[1];
+                @SuppressWarnings("unchecked")
+                List<List<String>> printed = (List<List<String>>) round[2];
+                if (before.equals(after))
                 {
-                    Map<String, Double> before = dynamicSnitch(connection).getScoresWithPort();
-                    List<List<String>> printed = runAtOnce(pool, connection);
-                    Map<String, Double> after = dynamicSnitch(connection).getScoresWithPort();
-                    if (before.equals(after))
-                    {
-                        for (int i = 0; i < RUNS_AT_ONCE; i++)
-                            assertThat(printed.get(i)).as("run %s of %s for the map %s", i + 1, RUNS_AT_ONCE, before)
-                                                      .containsExactlyElementsOf(expected(before, false));
-                        return;
-                    }
-                    if (System.nanoTime() > deadline)
-                        fail("the map of node 1 changed during every round of runs for 60 seconds");
-                    Thread.sleep(200);
+                    assertThat(printed).as("the outputs of the runs").hasSize(RUNS_AT_ONCE);
+                    for (int i = 0; i < RUNS_AT_ONCE; i++)
+                        assertThat(printed.get(i)).as("run %s of %s for the map %s", i + 1, RUNS_AT_ONCE, before)
+                                                  .containsExactlyElementsOf(expected(before, false));
+                    return;
                 }
-            }
-            finally
-            {
-                pool.shutdownNow();
-                assertThat(pool.awaitTermination(1, TimeUnit.MINUTES)).as("the runs ended").isTrue();
+                if (System.nanoTime() > deadline)
+                    fail("the map of node 1 changed during every round of runs for 60 seconds");
+                Thread.sleep(200);
             }
         }
     }
 
-    /** Starts the runs together, each on a stand in and an output of its own, and returns the lines of each. */
-    private static List<List<String>> runAtOnce(ExecutorPlus pool, MBeanServerConnection connection) throws Exception
+    /**
+     * A stand in for the probe, inside a node, whose two reads go to the MBeans of that node through its own MBean
+     * server, with no remote connection.
+     */
+    private static class ProbeInsideTheNode extends NodeProbe
     {
-        CountDownLatch start = new CountDownLatch(1);
-        List<ByteArrayOutputStream> outputs = new ArrayList<>();
-        List<Future<?>> runs = new ArrayList<>();
-        for (int i = 0; i < RUNS_AT_ONCE; i++)
+        private final MBeanServer server;
+
+        ProbeInsideTheNode(MBeanServer server, ByteArrayOutputStream bytes)
         {
-            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
-            NodeProbe probe = standIn(connection, bytes);
-            outputs.add(bytes);
-            runs.add(pool.submit(() -> {
-                start.await();
-                new DynamicSnitchScores().execute(probe);
-                return null;
-            }));
+            this.server = server;
+            PrintStream out = new PrintStream(bytes, true, StandardCharsets.UTF_8);
+            this.output = new Output(out, out);
         }
-        start.countDown();
-        List<List<String>> printed = new ArrayList<>();
-        for (int i = 0; i < RUNS_AT_ONCE; i++)
+
+        @Override
+        public EndpointSnitchInfoMBean getEndpointSnitchInfoProxy()
         {
-            runs.get(i).get(WAIT_NANOS, TimeUnit.NANOSECONDS);
-            printed.add(lines(outputs.get(i)));
+            return snitchInfo(server);
         }
-        return printed;
+
+        @Override
+        public DynamicEndpointSnitchMBean getDynamicEndpointSnitchInfoProxy()
+        {
+            return dynamicSnitch(server);
+        }
+    }
+
+    /**
+     * Runs inside node 1. Starts the runs together, each on a stand in and an output of its own, between one read
+     * of the map before the first run and one after the last. The runs read the node through its own MBean server,
+     * since runs over one remote connection share one socket factory of the test library, whose list of sockets is
+     * not safe for threads that open sockets at the same time. Returns the map before, the map after and the lines
+     * of each run. A run that throws fails the test with what it threw.
+     */
+    private static Object[] runAtOnceOnTheNode()
+    {
+        try
+        {
+            return runAtOnce(MBeanWrapper.instance.getMBeanServer());
+        }
+        catch (Exception e)
+        {
+            throw new AssertionError("a round of runs at the same time failed", e);
+        }
+    }
+
+    private static Object[] runAtOnce(MBeanServer server) throws Exception
+    {
+        ExecutorPlus pool = executorFactory().pooled("DynamicSnitchScoresRuns", RUNS_AT_ONCE);
+        try
+        {
+            CountDownLatch start = new CountDownLatch(1);
+            List<ByteArrayOutputStream> outputs = new ArrayList<>();
+            List<Future<?>> runs = new ArrayList<>();
+            for (int i = 0; i < RUNS_AT_ONCE; i++)
+            {
+                ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+                NodeProbe probe = new ProbeInsideTheNode(server, bytes);
+                outputs.add(bytes);
+                runs.add(pool.submit(() -> {
+                    start.await();
+                    new DynamicSnitchScores().execute(probe);
+                    return null;
+                }));
+            }
+            Map<String, Double> before = new HashMap<>(dynamicSnitch(server).getScoresWithPort());
+            start.countDown();
+            List<List<String>> printed = new ArrayList<>();
+            for (int i = 0; i < RUNS_AT_ONCE; i++)
+            {
+                runs.get(i).get(WAIT_NANOS, TimeUnit.NANOSECONDS);
+                printed.add(lines(outputs.get(i)));
+            }
+            Map<String, Double> after = new HashMap<>(dynamicSnitch(server).getScoresWithPort());
+            return new Object[]{ before, after, printed };
+        }
+        finally
+        {
+            pool.shutdownNow();
+            if (!pool.awaitTermination(1, TimeUnit.MINUTES))
+                throw new AssertionError("the runs did not end within one minute");
+        }
     }
 }

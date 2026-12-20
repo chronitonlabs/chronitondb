@@ -50,7 +50,10 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 public class DynamicSnitchScoresTest extends CQLTester
 {
-    /** The commands that {@code nodetool help} lists on the line before the command was added. */
+    /**
+     * The commands that {@code nodetool help} lists without this command. A test checks that the help still lists
+     * each of them, so adding the command to nodetool takes no other command away.
+     */
     static final List<String> EARLIER_COMMANDS = Arrays.asList(
         "assassinate", "autorepairstatus", "bootstrap", "checktokenmetadata", "cidrfilteringstats",
         "cleanup", "clearsnapshot", "clientstats", "compact", "compactionhistory", "compactionstats",

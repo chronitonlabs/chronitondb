@@ -49,6 +49,12 @@ public class DynamicSnitchScores extends NodeTool.NodeToolCmd
     public static final String ENDPOINT = "Endpoint";
     public static final String SCORE = "Score";
 
+    /**
+     * The form of a score in the table: eight decimal places, as {@code nodetool failuredetector} prints its values.
+     * The table applies it with {@link Locale#ROOT}, so the decimal mark is a point on every host.
+     */
+    private static final String SCORE_FORMAT = "%.8f";
+
     @Override
     public void execute(NodeProbe probe)
     {
@@ -108,7 +114,7 @@ public class DynamicSnitchScores extends NodeTool.NodeToolCmd
         {
             HostAndPort address = split(entry.getKey());
             table.add(printPort ? address.toString() : address.getHost(),
-                      String.format(Locale.ROOT, "%.8f", entry.getValue()));
+                      String.format(Locale.ROOT, SCORE_FORMAT, entry.getValue()));
         }
         return table;
     }

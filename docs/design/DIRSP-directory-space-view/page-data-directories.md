@@ -109,7 +109,7 @@ The overloaded error is the error with which Apache Cassandra answers a request 
 
 A driver can answer that error by sending the statement to another node, and the client then gets the rows of that other node, with nothing in them that says so. Version 3.29.0 of the Python driver does so by default, whatever the statement. A client that needs the rows of one node binds its statement to that node, so that its driver has no other node to send it to. `cqlsh` reads only the node it is connected to.
 
-The node writes no entry at WARN or at ERROR to its log for a refused read. The node keeps no count of the reads of the table that it refuses: no metric and no column of a table shows their number. The error that the refused client gets is the one signal of a refusal. Where the audit log is on, it records a refused read as it records every statement that fails.
+The node writes no entry at WARN or at ERROR to its log for a refused read of a statement that a client sends. The node keeps no count of the reads of the table that it refuses: no metric and no column of a table shows their number. The error that the refused client gets is the one signal of a refusal. Where the audit log is on, it records a refused read as it records every statement that fails.
 
 The limit is there for a file system that does not answer. A read asks the operating system, and waits for as long as the file system takes to answer. While a read of the table waits on a file system that does not answer, such as a network file system whose server is gone, the node refuses every read of the table, and the read that waits holds one request thread of the node and no more. The limit is one read and has no setting.
 
@@ -133,13 +133,15 @@ Each failure of a read, for a statement that a client sends, where no cause of w
 
 Each entry is logged for a request of a client that fails, so a tool that polls the table adds ERROR entries to the log while a fault lasts. The entries hold what was thrown, with the path of the directory, and no user data.
 
+A driver can do more with a server error than hand it to the client. Version 3.12.1 of the Java driver closes the connection that carried the statement. The other statements that the client has in flight on that connection then fail with a connection error, or go to another node where the client marked them idempotent. Where that connection was the last one that the client had open to the node, the driver takes the node for down until it has reached the node again. The driver does so for a server error of any statement on any table. So a client that reads the table with that driver reads it through a session of its own, built from a `Cluster` object of its own, and a failed read then reaches no other statement of the client. No other version of that driver was read for this.
+
 The disk failure policy of the node does not act on a failed read of this table, whatever `disk_failure_policy` is set to. The table reads no data file, and the error of a failed read is none of the errors on which that policy acts. No other rule by which a node stops itself acts on it either: the error is a plain error of Java with no cause.
 
 An out of memory error during a read of the table goes to the node's own handling of an out of memory error, as on any request.
 
 What the node answers and logs was read in the code of two commits: ChronitonDB™ `chronitondb-sandbox` at `df179a4e1f` and its base, Apache Cassandra `cassandra-5.0` at `76550e9314`. Neither commit is a release. This page says what the node answers and logs for the code of those two commits, and for no other code.
 
-A statement that the node refuses is no failed read. [One read at a time](#one-read-at-a-time) gives the refusal of a read that starts while an earlier read still runs, which the node does not log, [Who may read the table](#who-may-read-the-table) gives the refusals of a statement with no grant and of a write, and [Nodes without the table](#nodes-without-the-table) the refusals of a node that does not have the table.
+A statement that the node refuses is no failed read. [One read at a time](#one-read-at-a-time) gives the refusal of a statement whose read starts while an earlier read still runs, which the node does not log, [Who may read the table](#who-may-read-the-table) gives the refusals of a statement with no grant and of a write, and [Nodes without the table](#nodes-without-the-table) the refusals of a node that does not have the table.
 
 ## Nodes without the table
 
@@ -182,5 +184,5 @@ Once no node has the table, no node accepts a `REVOKE` that names it. A grant on
 3. One directory whose file system cannot be read fails the read of every row, a read that names another directory by its path too.
 4. One read builds the rows at a time on a node, so of two reads that a node gets at the same moment, one is refused.
 5. A read waits for as long as a file system takes to answer. On a node whose data directory lies on a file system that does not answer, a read of the table does not return until it does, it holds one request thread of the node, and the node refuses every other read of the table for that time. Where the file system never answers, that lasts until the node starts again.
-6. The node keeps no count of the refused reads, and its log shows nothing of them. An operator learns of refusals from the clients that were refused.
+6. The node keeps no count of the refused reads, and its log shows nothing of a refused read of a statement that a client sends. An operator learns of refusals from the clients that were refused.
 7. A driver can answer the error of a refused read by sending the statement to another node, so a client that does not bind its statement to one node can get the rows of another node in the place of a refusal ([One read at a time](#one-read-at-a-time)).

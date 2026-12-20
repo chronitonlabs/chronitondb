@@ -44,10 +44,10 @@ public class DynamicSnitchScores extends NodeTool.NodeToolCmd
 {
     public static final String NAME = "dynamicsnitchscores";
     public static final String DESCRIPTION = "Print the score that the dynamic snitch of the node holds for each node it has read from";
-    public static final String OFF_LINE = "The dynamic snitch is not enabled on this node";
-    public static final String NO_SCORES_LINE = "The dynamic snitch on this node does not hold any scores";
-    public static final String ENDPOINT = "Endpoint";
-    public static final String SCORE = "Score";
+    private static final String OFF_LINE = "The dynamic snitch is not enabled on this node";
+    private static final String NO_SCORES_LINE = "The dynamic snitch on this node does not hold any scores";
+    private static final String ENDPOINT = "Endpoint";
+    private static final String SCORE = "Score";
 
     /**
      * The form of a score in the table: eight decimal places, as {@code nodetool failuredetector} prints its values.

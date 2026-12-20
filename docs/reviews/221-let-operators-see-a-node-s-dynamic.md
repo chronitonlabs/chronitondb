@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Code change: `agent/221-let-operators-see-a-node-s-dynamic/chronitondb-sandbox` |
 | Pull request | #224 |
-| Version reviewed | Not reviewed yet |
+| Version reviewed | `fbfc887369` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Developer: chronitondb-agent |
@@ -49,6 +49,7 @@ Only the project's own automation keeps this record: it is the committed record 
 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-17 | `fbfc887369` | The whole change | Changes requested | 1 | 1 | 4 | 2 |
 
 ## 2. Anomaly list
 
@@ -56,6 +57,14 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 | Id | Location | Description | Source | Classification | Disposition |
 |---|---|---|---|---|---|
+| R1-1 | Exceptions, item 1, the pull request body at `fbfc887369` | The four JMX grants are proven on one unit test node only, not on running nodes. The reason rules out the in-JVM nodes, not the Python test. Add that test or name the limit (PRINCIPLE-067). | tests | Blocker | Fixed in `3be177ae41` |
+| R1-2 | Verification, and items 1 and 7 of the Evidence checklist, the pull request body at `fbfc887369` | Gives six classes, 37 tests, the Python test not run and base `d51cbb7592`, where the evidence gives nine classes, 46 tests, the Python test run and base `a548e76f4a5c`. | docs, tests | Major | Fixed in the pull request body |
+| R1-3 | `Columns`, `docs/reference/nodetool/dynamicsnitchscores.md:63` at `fbfc887369`, and `Which nodes have a row`, `docs/reference/nodetool/dynamicsnitchscores.md:71` at `fbfc887369` | Says the severity is always added and always ranks a node with no row. Not so with `cassandra.ignore_dynamic_snitch_severity` set, per `DynamicEndpointSnitch.USE_SEVERITY`. | correctness | Minor | Fixed in `4d5495d4e3` |
+| R1-4 | What, the pull request body at `fbfc887369` | Does not name the review record, the three test classes the tester added or the fix of the Python test that the commits carry. | docs | Minor | Fixed in the pull request body |
+| R1-5 | `DynamicSnitchScores.execute`, `src/java/org/chronitondb/nodetool/DynamicSnitchScores.java:52` at `fbfc887369` | Does four jobs: the check that the snitch is on, the read with its catch, the sort and the table. Small private methods would read better. | maintainability | Minor | Fixed in `0177d26e18` |
+| R1-6 | `DynamicSnitchScores.OFF_LINE`, `NO_SCORES_LINE`, `ENDPOINT` and `SCORE`, `src/java/org/chronitondb/nodetool/DynamicSnitchScores.java:46` at `fbfc887369` | Public, yet the distributed tests repeat the same text in constants of their own. Use them in the tests or narrow them. | maintainability | Minor | Fixed in `7c94bf8075` |
+| R1-7 | `DynamicSnitchScores.execute`, `src/java/org/chronitondb/nodetool/DynamicSnitchScores.java:95` at `fbfc887369` | The format `%.8f` is a design decision with no name. | maintainability | Nit | Fixed in `02bddfd02c` |
+| R1-8 | `DynamicSnitchScoresTest.EARLIER_COMMANDS`, `test/unit/org/chronitondb/nodetool/DynamicSnitchScoresTest.java:53` at `fbfc887369` | The Javadoc tells when the list was taken, not what it is for. | docs | Nit | Fixed in `73bc65ce7e` |
 
 ## 3. Decisions
 

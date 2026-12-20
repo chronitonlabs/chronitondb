@@ -29,7 +29,7 @@ limitations under the License.
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
 | Decision maker | The maintainer who merges the pull request |
-| References | Issue #220. The design record `docs/design/CMPTM-compaction-timing/design-record.md`, its coverage file `docs/design/CMPTM-compaction-timing/ac-coverage.md`, the page skeleton `docs/design/CMPTM-compaction-timing/page-compaction-timing.md` and the decision records DEC-CMPTM-0001 to DEC-CMPTM-0008 under `docs/design/CMPTM-compaction-timing/decisions/`. |
+| References | Issue #220. The design record `docs/design/CMPTM-compaction-timing/design-record.md`, its coverage file `docs/design/CMPTM-compaction-timing/ac-coverage.md`, the page skeleton `docs/design/CMPTM-compaction-timing/page-compaction-timing.md` and the decision records DEC-CMPTM-0001 to DEC-CMPTM-0009 under `docs/design/CMPTM-compaction-timing/decisions/`. |
 
 A review record has no version. Its history is the commits of this file.
 
@@ -42,6 +42,9 @@ Only the project's own automation keeps this record: it is the committed record 
 - [1. Rounds](#1-rounds)
 - [2. Anomaly list](#2-anomaly-list)
 - [3. Decisions](#3-decisions)
+  - [D1. Which registry name do the node metrics get?](#d1-which-registry-name-do-the-node-metrics-get)
+  - [D2. Where does the stripe count that the requirements cover end?](#d2-where-does-the-stripe-count-that-the-requirements-cover-end)
+  - [D3. Does the reference page name the limit on the stripe count?](#d3-does-the-reference-page-name-the-limit-on-the-stripe-count)
 - [4. Limits](#4-limits)
 - [5. Exit decision](#5-exit-decision)
 
@@ -60,19 +63,19 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-1 | Section 14, `CompactionTimingOperationsTest.testEachKindOfCompactionIsTimed`, `docs/design/CMPTM-compaction-timing/design-record.md:509` at `cc58a48f9c` | The breach lets a kind that ran no task pass. On a fresh test node `upgradesstables`, `recompress_sstables` and `relocatesstables` skip every sstable. Each kind needs at least one new history row (PRINCIPLE-063). | tests, correctness | Major | Fixed in `a9c8cc3191` |
 | R1-2 | Section 14, `CompactionTimingOperationsTest.testRunThatDoesNotCompleteIsNotTimed`, `docs/design/CMPTM-compaction-timing/design-record.md:509` at `cc58a48f9c` | A major compaction of a table with no sstable builds no task, and no breach shows that the stopped task had begun. The reason given for no offline case does not hold (PRINCIPLE-063, PRINCIPLE-066). | tests, correctness | Major | Fixed in `db675e42eb` |
 | R1-3 | Section 14, `CompactionTimingOperationsTest.testOtherWorkOnTheCompactionThreadsIsNotTimed`, `docs/design/CMPTM-compaction-timing/design-record.md:509` at `cc58a48f9c` | The only breach is a metric that changed, and nothing shows that each kind of work ran. A cleanup on a node that owns every range skips every sstable (PRINCIPLE-063). | tests, correctness | Major | Fixed in `0eb3a8a127` |
-| R1-4 | Details of form, item 1, in `5. Idiom and consistency`, `docs/design/CMPTM-compaction-timing/design-record.md:338` at `cc58a48f9c`, and `Names in the metrics registry`, `docs/design/CMPTM-compaction-timing/page-compaction-timing.md:127` at `cc58a48f9c` | The registry name of a node metric is the start of the name of each table metric. Apache Cassandra® gives a total the scope `all`. The maintainers choose before a release ships the name (PRINCIPLE-057, PRINCIPLE-082). | docs, correctness | Major | Open: the maintainers choose the registry names of the node metrics. |
+| R1-4 | Details of form, item 1, in `5. Idiom and consistency`, `docs/design/CMPTM-compaction-timing/design-record.md:338` at `cc58a48f9c`, and `Names in the metrics registry`, `docs/design/CMPTM-compaction-timing/page-compaction-timing.md:127` at `cc58a48f9c` | The registry name of a node metric is the start of the name of each table metric. Apache Cassandra® gives a total the scope `all`. The maintainers choose before a release ships the name (PRINCIPLE-057, PRINCIPLE-082). | docs, correctness | Major | Fixed in `1ff935db23` |
 | R1-5 | Choice 6 in `5. Idiom and consistency`, `docs/design/CMPTM-compaction-timing/design-record.md:332` at `cc58a48f9c`, and DEC-CMPTM-0005, `Considered options`, `docs/design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md:53` at `cc58a48f9c` | The record says a timer of Apache Cassandra records a value below zero as it comes. `Timer.update` of the metrics library skips it, and `ColumnFamilyStore.apply` caps one histogram at the same upper edge (PRINCIPLE-059, PRINCIPLE-078). | correctness | Minor | Fixed in `67ce7f70ec` |
 | R1-6 | The paragraph on the commit read in the opening part of `Design: #220 Let operators monitor how long compactions take through metrics`, `docs/design/CMPTM-compaction-timing/design-record.md:62` at `cc58a48f9c` | The sentence that the line changes none of the cited files is not true for `build.xml`. Section 4 says the same (PRINCIPLE-078). | reviewer | Minor | Fixed in `ce59dcadaf` |
 | R1-7 | Rule 3 of `DEC-CMPTM-0001`, `docs/design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md:47` at `cc58a48f9c`, and `REQ-CMPTM-012`, `docs/design/CMPTM-compaction-timing/design-record.md:180` at `cc58a48f9c` | The move of one sstable to another level and the move of sstables out of a finished repair are untimed background work that the decision, the requirement and the list of the page do not name. | correctness, tests | Minor | Fixed in `ca2f718584` |
 | R1-8 | The first hook in `Apache Cassandra hook points`, `docs/design/CMPTM-compaction-timing/design-record.md:279` at `cc58a48f9c`, and `REQ-CMPTM-001`, `docs/design/CMPTM-compaction-timing/design-record.md:158` at `cc58a48f9c` | No sentence says whether the feature makes the node metrics once and holds them, or asks the registry at each build of a table store. After a wipe of the registry the two differ. | correctness | Minor | Fixed in `7eb25bdeb7` |
-| R1-9 | The opening sentence of `Requirements`, `docs/design/CMPTM-compaction-timing/design-record.md:156` at `cc58a48f9c` | The limit to a stripe count of 1 or more names no upper end, and the same unchecked arithmetic fails at very high counts. The maintainers say the upper end. | correctness, tests | Minor | Open: the maintainers say the upper end of the stripe count that the requirements cover. |
+| R1-9 | The opening sentence of `Requirements`, `docs/design/CMPTM-compaction-timing/design-record.md:156` at `cc58a48f9c` | The limit to a stripe count of 1 or more names no upper end, and the same unchecked arithmetic fails at very high counts. The maintainers say the upper end. | correctness, tests | Minor | Fixed in `a06b25893e` |
 | R1-10 | `REQ-CMPTM-001` to `REQ-CMPTM-006`, `docs/design/CMPTM-compaction-timing/design-record.md:158` at `cc58a48f9c` | The requirements register an MBean with no condition. With the system property of Apache Cassandra that disables MBean registration a node registers none. The page does not say where the MBeans are. | correctness, docs | Minor | Fixed in `5dc130fce6` |
 | R1-11 | The rows of REQ-CMPTM-008, REQ-CMPTM-010 and REQ-CMPTM-041 in `Coverage`, `docs/design/CMPTM-compaction-timing/ac-coverage.md:47` at `cc58a48f9c` | The index table test reads counts only, and the two counter rows do not name it. No planned test reads the counter of a base table after its index table compacts (PRINCIPLE-063). | tests, correctness, docs | Minor | Fixed in `5ab4d78680` |
 | R1-12 | The rows of REQ-CMPTM-027 and REQ-CMPTM-030 in `Coverage`, `docs/design/CMPTM-compaction-timing/ac-coverage.md:66` at `cc58a48f9c` | The restart test and the upgrade test prove what a node does, under requirements on what the page says. The upgrade test upgrades one node only and gives no reason (PRINCIPLE-063). | correctness, tests, compatibility, docs | Minor | Fixed in `bb460ce473` |
 | R1-13 | Section 14, `CompactionTimingMetricsTest.testRecordStoresWholeMicroseconds`, `docs/design/CMPTM-compaction-timing/design-record.md:508` at `cc58a48f9c` | Neither value lies at a bucket edge, so the test cannot tell a timer that cuts from one that rounds (REQ-CMPTM-013). | tests | Minor | Fixed in `3d7bb11eb5` |
 | R1-14 | The edge cases in `14. Testing`, `docs/design/CMPTM-compaction-timing/design-record.md:515` at `cc58a48f9c` | A failed registration of an MBean of the feature while a table store is built has no test and no stated reason. | tests | Minor | Fixed in `7c41bf3433` |
 | R1-15 | `When the metrics change`, `docs/design/CMPTM-compaction-timing/page-compaction-timing.md:141` at `cc58a48f9c`, and the failure table in `13. Documentation`, `docs/design/CMPTM-compaction-timing/design-record.md:483` at `cc58a48f9c` | The rows on a dropped table and on a table created again name no case in which metrics stay. DEC-CMPTM-0007 lets them stay after a failed build of a table store (PRINCIPLE-077). | docs | Minor | Fixed in `e65039c569` |
-| R1-16 | `Known limitations`, `docs/design/CMPTM-compaction-timing/page-compaction-timing.md:152` at `cc58a48f9c` | A stripe count below 1, at which the recording can throw at the end of a compaction, is on no row of the failure table and in no known limitation (PRINCIPLE-077). | docs | Minor | Open: the maintainers say whether the reference page names the limit on the stripe count. |
+| R1-16 | `Known limitations`, `docs/design/CMPTM-compaction-timing/page-compaction-timing.md:152` at `cc58a48f9c` | A stripe count below 1, at which the recording can throw at the end of a compaction, is on no row of the failure table and in no known limitation (PRINCIPLE-077). | docs | Minor | Fixed in `238fd87a54` |
 | R1-17 | Section 14, `Existing suites at risk`, `docs/design/CMPTM-compaction-timing/design-record.md:532` at `cc58a48f9c` | `JMXCompatibilityTest`, which compares every MBean of a node with the dumps of earlier releases, is in neither list of suites. It fails when the refactor loses an MBean. | compatibility | Minor | Fixed in `961d14d5c7` |
 | R1-18 | DEC-CMPTM-0008, rule 3 in `Decision outcome`, `docs/design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0008-the-refactor-of-the-timer-method-is-proved-by-the-suites-of-apache-cassandra-and-by-one-new-test.md:65` at `cc58a48f9c` | The rule asks for each bucket edge in every time unit. For seconds and coarser units the edges pass the largest `long` of nanoseconds. | correctness | Minor | Fixed in `2c074a8275` |
 | R1-19 | Section 14, `CompactionTimingOperationsTest.testEachKindOfCompactionIsTimed`, the automatic upgrade, `docs/design/CMPTM-compaction-timing/design-record.md:509` at `cc58a48f9c` | The reason given for no test of the automatic sstable upgrade does not hold: `LegacySSTableTest.loadLegacyTable` loads older sstables into a running test node. | tests | Minor | Fixed in `7c1c9d1f48` |
@@ -94,7 +97,29 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 ## 3. Decisions
 
-No decisions.
+### D1. Which registry name do the node metrics get?
+
+- **Raised by:** R1-4.
+- **Options:** A. The name as written, with no scope. B. The name with the scope `all` at its end.
+- **Chosen:** B. The name with the scope `all` at its end.
+- **Reason:** It is the form in which Apache Cassandra holds the total of a table metric over all tables (PRINCIPLE-060), and a release that ships the names fixes them for the line (PRINCIPLE-082).
+- **Decided by:** the maintainers, 2026-12-19, `DEC-CMPTM-0009` in `docs/design/CMPTM-compaction-timing/decisions/`.
+
+### D2. Where does the stripe count that the requirements cover end?
+
+- **Raised by:** R1-9.
+- **Options:** A. Where the histograms of Apache Cassandra still update. B. At a number, 453,168.
+- **Chosen:** A. Where the histograms of Apache Cassandra still update.
+- **Reason:** A timer of the feature has a reservoir of the kind those histograms have, so the limit holds with no number. A number would follow from arithmetic of Apache Cassandra that an import can change (PRINCIPLE-054).
+- **Decided by:** the maintainers, 2026-12-19, `DEC-CMPTM-0004` in `docs/design/CMPTM-compaction-timing/decisions/`.
+
+### D3. Does the reference page name the limit on the stripe count?
+
+- **Raised by:** R1-16.
+- **Options:** A. Yes, as one known limitation, with a requirement of the page and its test. B. No, the design record alone says it.
+- **Chosen:** A. Yes, as one known limitation, with a requirement of the page and its test.
+- **Reason:** The page then documents the cause of an error at the end of a compaction with the metrics (PRINCIPLE-077). The sentence adds no check and no guard.
+- **Decided by:** the maintainers, 2026-12-19, `DEC-CMPTM-0004` in `docs/design/CMPTM-compaction-timing/decisions/`.
 
 ## 4. Limits
 

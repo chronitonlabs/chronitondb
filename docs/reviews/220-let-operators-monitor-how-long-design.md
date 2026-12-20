@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Design record: `docs/design/CMPTM-compaction-timing/design-record.md` |
 | Pull request | #232 |
-| Version reviewed | `cc58a48f9c` |
+| Version reviewed | `0ae060682b` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -53,6 +53,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-19 | `cc58a48f9c` | The whole change | Changes requested | 0 | 4 | 23 | 2 |
+| 2 | 2026-12-20 | `0ae060682b` | The whole change | Changes requested | 0 | 1 | 9 | 0 |
 
 ## 2. Anomaly list
 
@@ -89,6 +90,16 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-27 | DEC-CMPTM-0004, `Decision outcome`, `docs/design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0004-the-compaction-time-metrics-have-no-switch-and-no-setting.md:57` at `cc58a48f9c` | The outcome is one paragraph of about 600 words, and it names three options that the list of considered options does not hold. | docs | Minor | Fixed in `be7c6ee5cd` |
 | R1-28 | The References row of `Design: #220 Let operators monitor how long compactions take through metrics`, `docs/design/CMPTM-compaction-timing/design-record.md:28` at `cc58a48f9c` | The first use of Apache Cassandra carries no registered mark in the record, the coverage file and the decision records. The page skeleton has it. | docs | Nit | Fixed in `48e505166f` |
 | R1-29 | The paragraph under the list in `Planned file list`, `docs/design/CMPTM-compaction-timing/design-record.md:658` at `cc58a48f9c` | The points of wording that the pull request text lists stand in the documents unchanged, for example the five test lists this paragraph names. | reviewer | Nit | Fixed in `adf59e04c5` and `be7c6ee5cd` |
+| R2-1 | The edge cases of the requirements in `14. Testing`, `docs/design/CMPTM-compaction-timing/design-record.md:549` at `0ae060682b`, and `Consequences` of DEC-CMPTM-0009, `docs/design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0009-the-node-metrics-carry-the-scope-all-in-the-metrics-registry.md:70` at `0ae060682b` | No planned test creates a keyspace named `all`, whose table metrics start with the name of a node metric. Add it to `testNamesLikeAMetricHoldTheirMetrics` with a breach after its drop, or state why it cannot occur. | tests | Major | Fixed in `e691ed5d31` |
+| R2-2 | `REQ-CMPTM-045`, `docs/design/CMPTM-compaction-timing/design-record.md:249` at `0ae060682b` | The requirement states three behaviours and its one test reads none of them. The breaches of the upgrade test stand under no requirement. Raised before as R1-12 (PRINCIPLE-063). | tests, correctness, docs | Minor | Fixed in `b8e1ed1b1d` and `3512622be6` |
+| R2-3 | Section 14, `CompactionTimingMetricsTest.testRecordStoresWholeMicroseconds`, `docs/design/CMPTM-compaction-timing/design-record.md:528` at `0ae060682b` | At the highest bucket edge the test fails on a correct build, because REQ-CMPTM-037 brings the next value back to that edge. Name an edge below the highest. | tests, correctness | Minor | Fixed in `5ddb0974ee` |
+| R2-4 | Section 14, `CompactionTimingNodesTest.testRestartStartsTheMetricsAtZero`, `docs/design/CMPTM-compaction-timing/design-record.md:532` at `0ae060682b` | REQ-CMPTM-044 says every metric. After the restart the test reads neither the timer of the node nor the two metrics of an index table (PRINCIPLE-063). | tests, correctness | Minor | Fixed in `d57e0d6a45` |
+| R2-5 | The paragraph on the registration of a metric in `Requirements`, `docs/design/CMPTM-compaction-timing/design-record.md:159` at `0ae060682b` | The paragraph names one case with no MBean. Section 14 accepts a second, a registration that fails, which REQ-CMPTM-001 to REQ-CMPTM-006 as written do not allow. | correctness, docs | Minor | Fixed in `be42a82bb6` |
+| R2-6 | Details of form, item 1, in `5. Idiom and consistency`, `docs/design/CMPTM-compaction-timing/design-record.md:355` at `0ae060682b`, and `Names in the metrics registry`, `docs/design/CMPTM-compaction-timing/page-compaction-timing.md:135` at `0ae060682b` | The registry names of the four table metrics have no requirement and no test, where the two node names now have both (PRINCIPLE-063, PRINCIPLE-082). | correctness, docs | Minor | Fixed in `761077eef0` |
+| R2-7 | Item 1 in `10. Threat model and security`, `docs/design/CMPTM-compaction-timing/design-record.md:471` at `0ae060682b`, the Security row in `14. Testing`, `docs/design/CMPTM-compaction-timing/design-record.md:522` at `0ae060682b`, and the sentences on JMX grants in `Reading a timer`, `docs/design/CMPTM-compaction-timing/page-compaction-timing.md:107` at `0ae060682b` | The three sentences on JMX grants have no requirement and no row in the page test. The page now states a grant and a refusal, so the reason for no security test no longer holds as worded. | security, docs, tests | Minor | Fixed in `697ba1119f` |
+| R2-8 | Items 1 and 2 in `10. Threat model and security`, `docs/design/CMPTM-compaction-timing/design-record.md:471` at `0ae060682b` | The threat model says that nothing a reader does changes the metrics. A read of the attribute `RecentValues` changes what the next read of it returns, as for every timer of Apache Cassandra. | security, docs | Minor | Fixed in `2f82401e3d` |
+| R2-9 | Fact 3 of `Context and problem statement` in DEC-CMPTM-0001, `docs/design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md:48` at `0ae060682b` | The move out of a finished repair does not always change the metadata of its sstables: for a transient replica the task marks them obsolete. The outcome holds (PRINCIPLE-078). | correctness | Minor | Fixed in `31ee31f959` |
+| R2-10 | Section 14, the test of the automatic sstable upgrade, `CompactionTimingOperationsTest.testEachKindOfCompactionIsTimed`, `docs/design/CMPTM-compaction-timing/design-record.md:529` at `0ae060682b`, and the test of the relocation, `CompactionTimingNodesTest.testRelocationOfAMisplacedSSTableIsTimed`, `docs/design/CMPTM-compaction-timing/design-record.md:532` at `0ae060682b` | Two planned tests repeat the steps of private methods of tests of Apache Cassandra. `LegacySSTableTest` has public methods for the first. The record gives no reason for the second (PRINCIPLE-010). | reviewer | Minor | Fixed in `66bf403aad` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -123,7 +134,7 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 ## 4. Limits
 
-None.
+Round 2 did not read how the merge of the line into the branch resolved two generated index pages, and it did not read the signatures of the commits: the review's read access to the repository showed neither. The check of the generated index pages passed at `0ae060682b`.
 
 ## 5. Exit decision
 

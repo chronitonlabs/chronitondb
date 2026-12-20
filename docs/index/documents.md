@@ -44,7 +44,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | Document | Status | Version | Areas |
 |---|---|---|---|
 | [#112 Warn at startup when the commit log shares a disk with the data directories](../design/CLD-commitlog-disk-check/design-record.md) | Draft | 1 |  |
-| [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Draft | 1 | `observability`, `storage` |
+| [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Draft | 2 | `observability`, `storage` |
 | [#211 Let operators see how long a node has been up from CQL](../design/JVMRT-jvm-runtime-view/design-record.md) | Draft | 1 | `observability` |
 | [#221 Let operators see a node's dynamic snitch scores with nodetool](../design/SNTCH-dynamic-snitch-scores/design-record.md) | Draft | 2 | `tools`, `observability` |
 | [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Draft | 1 | `observability`, `configuration` |
@@ -82,6 +82,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [feature spec of #161 Let operators see a node's JVM memory pools from CQL](../reviews/161-let-operators-see-a-node-s-jvm-memory-spec.md) | Closed |  |  |
 | [design record of #211 Let operators see how long a node has been up from CQL](../reviews/211-let-operators-see-how-long-a-node-has-design.md) | Closed |  |  |
 | [design record of #217 Let operators see which startup checks are enabled from CQL](../reviews/217-let-operators-see-which-startup-checks-design.md) | Closed |  |  |
+| [version 2 of the design record of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s-design-change-1.md) | Closed |  |  |
 | [design record of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s-design.md) | Closed |  |  |
 | [version 2 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design-change-1.md) | Closed |  |  |
 | [design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design.md) | Closed |  |  |
@@ -94,16 +95,16 @@ Every record whose `Exceptions` row names a principle of [principles.md](../proc
 |---|---|---|---|---|
 | [PRINCIPLE-003](../process/principles.md#principle-003) | [#161 Let operators see a node's JVM memory pools from CQL](../design/161-let-operators-see-a-node-s-jvm-memory/short-record.md) | Short record | Draft | 1 |
 | [PRINCIPLE-003](../process/principles.md#principle-003) | [#172 Let operators see a node's JVM garbage collectors from CQL](../design/172-let-operators-see-a-node-s-jvm-garbage/short-record.md) | Short record | Draft | 1 |
-| [PRINCIPLE-003](../process/principles.md#principle-003) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 1 |
+| [PRINCIPLE-003](../process/principles.md#principle-003) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
 | [PRINCIPLE-003](../process/principles.md#principle-003) | [#211 Let operators see how long a node has been up from CQL](../design/JVMRT-jvm-runtime-view/design-record.md) | Design record | Draft | 1 |
 | [PRINCIPLE-003](../process/principles.md#principle-003) | [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Design record | Draft | 1 |
-| [PRINCIPLE-033](../process/principles.md#principle-033) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 1 |
-| [PRINCIPLE-036](../process/principles.md#principle-036) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 1 |
-| [PRINCIPLE-039](../process/principles.md#principle-039) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 1 |
-| [PRINCIPLE-046](../process/principles.md#principle-046) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 1 |
-| [PRINCIPLE-051](../process/principles.md#principle-051) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 1 |
+| [PRINCIPLE-033](../process/principles.md#principle-033) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
+| [PRINCIPLE-036](../process/principles.md#principle-036) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
+| [PRINCIPLE-039](../process/principles.md#principle-039) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
+| [PRINCIPLE-046](../process/principles.md#principle-046) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
+| [PRINCIPLE-051](../process/principles.md#principle-051) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
 | [PRINCIPLE-089](../process/principles.md#principle-089) | [#161 Let operators see a node's JVM memory pools from CQL](../design/161-let-operators-see-a-node-s-jvm-memory/short-record.md) | Short record | Draft | 1 |
 | [PRINCIPLE-089](../process/principles.md#principle-089) | [#172 Let operators see a node's JVM garbage collectors from CQL](../design/172-let-operators-see-a-node-s-jvm-garbage/short-record.md) | Short record | Draft | 1 |
-| [PRINCIPLE-089](../process/principles.md#principle-089) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 1 |
+| [PRINCIPLE-089](../process/principles.md#principle-089) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
 | [PRINCIPLE-089](../process/principles.md#principle-089) | [#211 Let operators see how long a node has been up from CQL](../design/JVMRT-jvm-runtime-view/design-record.md) | Design record | Draft | 1 |
 | [PRINCIPLE-089](../process/principles.md#principle-089) | [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Design record | Draft | 1 |

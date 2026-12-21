@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Code change: `agent/221-let-operators-see-a-node-s-dynamic/chronitondb-sandbox` |
 | Pull request | #224 |
-| Version reviewed | `fbfc887369` |
+| Version reviewed | `f7c82f366e` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Developer: chronitondb-agent |
@@ -50,6 +50,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-17 | `fbfc887369` | The whole change | Changes requested | 1 | 1 | 4 | 2 |
+| 2 | 2026-12-21 | `f7c82f366e` | The commits after `fbfc887369` | Changes requested | 0 | 1 | 3 | 0 |
 
 ## 2. Anomaly list
 
@@ -65,6 +66,10 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-6 | `DynamicSnitchScores.OFF_LINE`, `NO_SCORES_LINE`, `ENDPOINT` and `SCORE`, `src/java/org/chronitondb/nodetool/DynamicSnitchScores.java:46` at `fbfc887369` | Public, yet the distributed tests repeat the same text in constants of their own. Use them in the tests or narrow them. | maintainability | Minor | Fixed in `7c94bf8075` |
 | R1-7 | `DynamicSnitchScores.execute`, `src/java/org/chronitondb/nodetool/DynamicSnitchScores.java:95` at `fbfc887369` | The format `%.8f` is a design decision with no name. | maintainability | Nit | Fixed in `02bddfd02c` |
 | R1-8 | `DynamicSnitchScoresTest.EARLIER_COMMANDS`, `test/unit/org/chronitondb/nodetool/DynamicSnitchScoresTest.java:53` at `fbfc887369` | The Javadoc tells when the list was taken, not what it is for. | docs | Nit | Fixed in `73bc65ce7e` |
+| R2-1 | `TestDynamicSnitchScoresJmxGrants.prepare`, `test/distributed/org/chronitondb/nodetool/python/dynamic_snitch_scores_jmx_grants_test.py:90` at `f7c82f366e` | In repeat run 1 the four grants function timed out at cluster start and passed only on a retry. The body says 3 of 3 with no cause. Explain it, or rerun with no retry (PRINCIPLE-066). | tests | Major | Fixed in `53cfc62323` |
+| R2-2 | `DynamicSnitchScoresRowsNodesTest.testRunsAtTheSameTime`, `test/distributed/org/chronitondb/nodetool/test/DynamicSnitchScoresRowsNodesTest.java:335` at `f7c82f366e` | The eight runs now read node 1 inside the node through its own MBean server. Test 8 of the design record says each run and each map read goes over JMX. Record the departure and why. | tests | Minor | Fixed in the pull request body |
+| R2-3 | Which tests prove which claim, and Impact analysis, the pull request body at `f7c82f366e` | Still names `a548e76f4a5c` for citations and base `d51cbb7592` for the impact analysis. The base is `6ec65dabf282`. Name the commit that was read. | docs, tests | Minor | Fixed in the pull request body |
+| R2-4 | `DynamicSnitchScores.split`, `src/java/org/chronitondb/nodetool/DynamicSnitchScores.java:127` at `f7c82f366e`, and `DynamicSnitchScores.NAME` and `DESCRIPTION`, `src/java/org/chronitondb/nodetool/DynamicSnitchScores.java:45` at `f7c82f366e` | `split` is package private and `NAME` and `DESCRIPTION` are public, yet only the class itself uses them. Narrow them, as R1-6 did for the other four. | maintainability | Minor | Fixed in `abcc583d9e` |
 
 ## 3. Decisions
 

@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: code change of #221 Let operators see a node's dynamic snitch scores with nodetool |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Code change: `agent/221-let-operators-see-a-node-s-dynamic/chronitondb-sandbox` |
 | Pull request | #224 |
-| Version reviewed | `f7c82f366e` |
+| Version reviewed | `b22193eeb4` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Developer: chronitondb-agent |
@@ -51,6 +51,7 @@ Only the project's own automation keeps this record: it is the committed record 
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-17 | `fbfc887369` | The whole change | Changes requested | 1 | 1 | 4 | 2 |
 | 2 | 2026-12-21 | `f7c82f366e` | The commits after `fbfc887369` | Changes requested | 0 | 1 | 3 | 0 |
+| 3 | 2026-12-21 | `b22193eeb4` | The commits after `f7c82f366e` | Clean | 0 | 0 | 0 | 0 |
 
 ## 2. Anomaly list
 
@@ -81,4 +82,6 @@ None.
 
 ## 5. Exit decision
 
-Open.
+Accept: round 3 on `b22193eeb4` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
+
+Confirmation: the commits after `b22193eeb4` close this record.

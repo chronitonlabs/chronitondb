@@ -164,6 +164,7 @@ Documents of a kind that has no `Areas` row, and documents merged before the row
 | [#67 Let operators see a node's ChronitonDB version from nodetool](../design/VER-release-version/design-record.md) | Design record | Draft | 1 |
 | [Import order check suppressed for ChronitonDB code](../delta/checkstyle-import-order-suppression.md) | Delta entry | Dropped | 5 |
 | [Data directories view in system_views](../delta/data-directories-view.md) | Delta entry | Current | 1 |
+| [nodetool command dynamicsnitchscores](../delta/dynamic-snitch-scores-command.md) | Delta entry | Current | 1 |
 | [Apache workflow actions pinned to commits](../delta/github-actions-pinned.md) | Delta entry | Current | 3 |
 | [Apache GitHub checks run on pull requests to the lines](../delta/github-checks-on-pull-requests.md) | Delta entry | Current | 4 |
 | [Apache's pull request template removed](../delta/github-pull-request-template-removed.md) | Delta entry | Current | 1 |
@@ -184,6 +185,7 @@ Documents of a kind that has no `Areas` row, and documents merged before the row
 | [version 2 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design-change-1.md) | Review record | Closed |  |
 | [version 3 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design-change-2.md) | Review record | Closed |  |
 | [design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design.md) | Review record | Closed |  |
+| [code change of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic.md) | Review record | Closed |  |
 | [0001. The first maintainers](../decisions/0001-initial-maintainers.md) | Decision record | Accepted |  |
 | [0002. What nodetool version prints on a ChronitonDB node](../decisions/0002-nodetool-version-output-on-a-chronitondb-node.md) | Decision record | Accepted |  |
 | [0003. Where the tests prove the release version before a package exists](../decisions/0003-release-version-tests-before-a-package-exists.md) | Decision record | Accepted |  |

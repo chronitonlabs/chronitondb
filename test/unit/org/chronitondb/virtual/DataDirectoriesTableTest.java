@@ -195,19 +195,20 @@ public class DataDirectoriesTableTest extends CQLTester
         for (String path : paths)
         {
             FileStore store = Files.getFileStore(Paths.get(path));
-            boolean compared = false;
-            for (int attempt = 0; attempt < 10 && !compared; attempt++)
+            // Other processes write to a shared disk, so a block can be taken and given back between two readings.
+            // An attempt counts only when the usable space before the read, the table's value and the usable space
+            // after it are all equal. A table that reports some other value never matches.
+            List<String> seen = new ArrayList<>();
+            boolean matched = false;
+            for (int attempt = 0; attempt < 50 && !matched; attempt++)
             {
                 long before = store.getUsableSpace();
                 long free = executeNet("SELECT free_bytes FROM " + TABLE + " WHERE path = ?", path).one().getLong("free_bytes");
                 long after = store.getUsableSpace();
-                if (before == after)
-                {
-                    assertThat(free).as("free_bytes of %s", path).isEqualTo(before);
-                    compared = true;
-                }
+                matched = before == free && free == after;
+                seen.add(before + " " + free + " " + after);
             }
-            assertThat(compared).as("two equal readings of the usable space of %s in ten attempts", path).isTrue();
+            assertThat(matched).as("free_bytes of %s equal to the usable space read before and after it, readings %s", path, seen).isTrue();
         }
     }
 

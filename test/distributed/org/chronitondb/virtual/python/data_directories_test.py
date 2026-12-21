@@ -80,16 +80,20 @@ class TestDataDirectoriesOfEachProcess(Tester):
             assert set(rows) == directories[node.name], "the paths of %s: %r" % (node.name, sorted(rows))
             assert not set(rows) & directories[other.name], "paths of %s on %s" % (other.name, node.name)
             for path, row in rows.items():
-                compared = False
-                for _ in range(10):
+                # Other processes write to a shared disk, so a block can be taken and given back between two runs
+                # of df. An attempt counts only when df before the read, the table's value and df after it are all
+                # equal. A table that reports some other value never matches.
+                seen = []
+                matched = False
+                for _ in range(50):
                     size, before = df(path)
                     free = int(table_rows(node)[path]["free_bytes"])
                     _, after = df(path)
-                    if before == after:
-                        assert free == before, "free_bytes of %s on %s: %d, df: %d" % (path, node.name, free, before)
-                        compared = True
+                    seen.append((before, free, after))
+                    if before == free == after:
+                        matched = True
                         break
-                assert compared, "no two runs of df agreed for %s on %s" % (path, node.name)
+                assert matched, "free_bytes of %s on %s never equal to df before and after it: %r" % (path, node.name, seen)
                 assert int(row["total_bytes"]) == size, "total_bytes of %s on %s: %s, df: %d" % (path, node.name, row["total_bytes"], size)
 
     def test_a_node_with_a_local_system_data_directory_shows_it_as_a_row(self):

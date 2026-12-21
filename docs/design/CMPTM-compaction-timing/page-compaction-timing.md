@@ -141,7 +141,7 @@ A metrics reporter exports each metric under its name in the metrics registry of
 
 The registry names of the two metrics of the node end in `all`, as those of the totals of the table metrics of Apache Cassandra do. The names of their MBeans hold no such part.
 
-The MBeans are in JMX where the MBeans of Apache Cassandra are. A node that was started with the system property `org.apache.cassandra.disable_mbean_registration` of Apache Cassandra registers no MBean, of Apache Cassandra or of these metrics, and holds the metrics under these registry names only.
+The MBeans are in JMX where the MBeans of Apache Cassandra are. A node that was started with the system property `org.apache.cassandra.disable_mbean_registration` of Apache Cassandra registers no MBean, of Apache Cassandra or of these metrics, and holds the metrics under these registry names only. Where the MBean server of the JVM refuses the registration of one of these MBeans, the node logs the failure and holds that metric under its registry name only, as it does for a metric of Apache Cassandra.
 
 ## When the metrics change
 

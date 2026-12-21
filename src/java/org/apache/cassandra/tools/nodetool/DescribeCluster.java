@@ -39,6 +39,14 @@ public class DescribeCluster extends NodeToolCmd
     private String keyspace = null;
     private Collection<String> joiningNodes, leavingNodes, movingNodes, liveNodes, unreachableNodes;
 
+    /**
+     * Whether a node runs the dynamic snitch, from the snitch name its EndpointSnitchInfo MBean gives.
+     */
+    public static boolean isDynamicSnitch(String snitchName)
+    {
+        return snitchName.equals(DynamicEndpointSnitch.class.getName());
+    }
+
     @Override
     public void execute(NodeProbe probe)
     {
@@ -48,7 +56,7 @@ public class DescribeCluster extends NodeToolCmd
         out.println("\tName: " + probe.getClusterName());
         String snitch = probe.getEndpointSnitchInfoProxy().getSnitchName();
         boolean dynamicSnitchEnabled = false;
-        if (snitch.equals(DynamicEndpointSnitch.class.getName()))
+        if (isDynamicSnitch(snitch))
         {
             snitch = probe.getDynamicEndpointSnitchInfoProxy().getSubsnitchClassName();
             dynamicSnitchEnabled = true;

@@ -55,6 +55,7 @@ import org.apache.cassandra.tools.nodetool.*;
 import org.apache.cassandra.tools.nodetool.GuardrailsConfigCommand.GetGuardrailsConfig;
 import org.apache.cassandra.tools.nodetool.GuardrailsConfigCommand.SetGuardrailsConfig;
 import org.apache.cassandra.utils.FBUtilities;
+import org.chronitondb.nodetool.DynamicSnitchScores;
 
 import com.google.common.collect.Maps;
 
@@ -122,6 +123,7 @@ public class NodeTool
                 DisableOldProtocolVersions.class,
                 Drain.class,
                 DropCIDRGroup.class,
+                DynamicSnitchScores.class,
                 EnableAuditLog.class,
                 EnableAutoCompaction.class,
                 EnableBackup.class,

@@ -104,7 +104,7 @@ The minimum, the maximum, the mean and the percentiles describe the compactions 
 
 A counter has the one attribute `Count`. It holds the sum of the durations of the timed compactions, each cut to whole microseconds. It does not fall while that sum stays below the largest number a counter holds: [The range of a timer](#the-range-of-a-timer) says what a counter adds at the edges and how much it holds.
 
-Where the JMX authorisation of Apache Cassandra is on, a role reads these MBeans only with a grant that covers the domain `org.chronitondb.metrics`: a grant on all MBeans, or a grant on a name or a pattern in that domain. A grant on a pattern in the domain `org.apache.cassandra.metrics` does not cover them. A grant on the pattern `org.chronitondb.metrics:keyspace=<keyspace>,*` covers the metrics of the tables of one keyspace.
+Where the JMX authorisation of Apache Cassandra is on, a superuser reads these MBeans with no grant. Any other role reads one of them only with a grant that covers the MBean and gives the permission that the read needs. A grant covers an MBean when it is a grant on all MBeans, or a grant on a name or a pattern that matches the name of the MBean. Such a role is refused a query of the names that match a pattern unless its grants cover every MBean that the pattern matches. A grant on a pattern in the domain `org.apache.cassandra.metrics` covers none of these MBeans. A grant on the pattern `org.chronitondb.metrics:keyspace=<keyspace>,*` covers the metrics of the tables, the materialized views and the index tables of one keyspace.
 
 ## The mean of a period
 

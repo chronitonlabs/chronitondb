@@ -20,6 +20,7 @@ import uuid
 from cassandra import ConsistencyLevel
 from cassandra.query import SimpleStatement
 from ccmlib.node import ToolError
+from flaky import flaky
 
 from dtest import Tester
 from tools.jmxutils import apply_jmx_authentication
@@ -72,7 +73,12 @@ def role_without(left):
 
 
 class TestDynamicSnitchScoresJmxGrants(Tester):
-    """The command run by roles that log in over JMX with a password, on node 1 of three real node processes."""
+    """
+    The command run by roles that log in over JMX with a password, on node 1 of three real node processes.
+
+    Each test function runs once. Tester of cassandra-dtest runs a function a second time when the first run ends
+    in a timeout of ccm or of the driver, so a slow start would pass unseen. Here such a timeout fails the test.
+    """
 
     def prepare(self):
         """
@@ -110,6 +116,7 @@ class TestDynamicSnitchScoresJmxGrants(Tester):
         except ToolError as e:
             return e.exit_status, e.stdout, e.stderr
 
+    @flaky(max_runs=1)
     def test_a_role_with_the_four_permissions_sees_the_scores(self):
         node1, session = self.prepare()
         self.make_role(session, ALL_FOUR, FOUR)
@@ -142,6 +149,7 @@ class TestDynamicSnitchScoresJmxGrants(Tester):
             assert time.time() < deadline, "no row for each node in %r" % stdout
             time.sleep(1)
 
+    @flaky(max_runs=1)
     def test_a_role_that_lacks_one_of_the_four_is_refused(self):
         node1, session = self.prepare()
         for left in FOUR:

@@ -246,13 +246,13 @@ REQ-CMPTM-043 (event driven): When the method `CassandraMetricsRegistry.timer` w
 
 REQ-CMPTM-044 (event driven): When a node starts, the node MUST start every metric of the feature at zero. Source: [section 9](#9-compatibility) and [PRINCIPLE-062](../../process/principles.md#principle-062).
 
-REQ-CMPTM-045 (state driven): While one node of a cluster runs a release with the feature and another node runs Apache Cassandra 5.0.9, the cluster MUST serve the reads and the writes of a client through each of the two nodes. Source: [section 9](#9-compatibility) and [PRINCIPLE-062](../../process/principles.md#principle-062).
+REQ-CMPTM-045 (state driven): While one node of a cluster runs a release with the feature and another node runs the release of Apache Cassandra that `tools/chronitondb/upgrade-source.txt` pins, the cluster MUST serve the reads and the writes of a client through each of the two nodes. Source: [section 9](#9-compatibility) and [PRINCIPLE-062](../../process/principles.md#principle-062).
 
 REQ-CMPTM-046 (ubiquitous): The node MUST keep each MBean of the feature read only: an MBean of the feature has no attribute that can be set and no operation other than `values` and `objectName`, which change nothing. Source: [PRINCIPLE-041](../../process/principles.md#principle-041) and [section 10](#10-threat-model-and-security).
 
 REQ-CMPTM-047 (ubiquitous): The reference page MUST say that a compaction can end with an error from the recording of the metrics of the feature where the system property `cassandra.dehr_stripe_count` of Apache Cassandra sets a stripe count below 1 or one at which the histograms of Apache Cassandra do not update. Source: DEC-CMPTM-0004 and [PRINCIPLE-077](../../process/principles.md#principle-077).
 
-REQ-CMPTM-048 (event driven): When a node is moved back from a release with the feature to Apache Cassandra 5.0.9, the node MUST return every row that was written before the move back. Source: [section 9](#9-compatibility) and [PRINCIPLE-062](../../process/principles.md#principle-062).
+REQ-CMPTM-048 (event driven): When a node is moved back from a release with the feature to the release of Apache Cassandra that `tools/chronitondb/upgrade-source.txt` pins, the node MUST return every row that was written before the move back. Source: [section 9](#9-compatibility) and [PRINCIPLE-062](../../process/principles.md#principle-062).
 
 REQ-CMPTM-049 (ubiquitous): The reference page MUST say who reads the MBeans of the feature where the JMX authorisation of Apache Cassandra is on, as item 1 of section 10 gives it. Source: [PRINCIPLE-041](../../process/principles.md#principle-041), [PRINCIPLE-077](../../process/principles.md#principle-077) and [section 10](#10-threat-model-and-security).
 

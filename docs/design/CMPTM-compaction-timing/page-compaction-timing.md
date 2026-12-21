@@ -98,7 +98,9 @@ A timer has the attributes of every timer of Apache Cassandra®:
 | `Min`, `Max`, `Mean`, `StdDev` and the percentiles | The durations of the compactions of the last minutes only, in microseconds. |
 | `DurationUnit` | `microseconds`. |
 | `MeanRate`, `OneMinuteRate`, `FiveMinuteRate` and `FifteenMinuteRate` | Timed compactions for each second. |
+| `RateUnit` | `events/second`, the unit of the four rates. |
 | `values` | The number of timed compactions in each bucket of the histogram since the node started, or since the node built the table. These numbers do not fade. |
+| `RecentValues` | The number of timed compactions in each bucket of the histogram since the last read of this attribute by any reader. The first read gives the numbers since the node started, or since the node built the table. So each read changes what the next read returns. |
 
 The minimum, the maximum, the mean and the percentiles describe the compactions of the last minutes only. The weight of a duration in them halves every 60 seconds, as in every timer of Apache Cassandra. A table may compact once in many minutes, so between two compactions these values are often empty: the maximum reads 0 and the mean is not a number. They are not a mean since the start of the node.
 

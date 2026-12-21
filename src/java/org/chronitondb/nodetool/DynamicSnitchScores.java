@@ -39,11 +39,10 @@ import org.apache.cassandra.tools.nodetool.formatter.TableBuilder;
  * the lowest score first. It reads two JMX attributes of the node and changes nothing there. It builds every row
  * before it prints the first, so a key it cannot split ends the run with no row printed.
  */
-@Command(name = DynamicSnitchScores.NAME, description = DynamicSnitchScores.DESCRIPTION)
+@Command(name = "dynamicsnitchscores",
+         description = "Print the score that the dynamic snitch of the node holds for each node it has read from")
 public class DynamicSnitchScores extends NodeTool.NodeToolCmd
 {
-    public static final String NAME = "dynamicsnitchscores";
-    public static final String DESCRIPTION = "Print the score that the dynamic snitch of the node holds for each node it has read from";
     private static final String OFF_LINE = "The dynamic snitch is not enabled on this node";
     private static final String NO_SCORES_LINE = "The dynamic snitch on this node does not hold any scores";
     private static final String ENDPOINT = "Endpoint";
@@ -124,7 +123,7 @@ public class DynamicSnitchScores extends NodeTool.NodeToolCmd
      * holds a host name that can be empty, the mark {@code /}, then the address and the port, as the node writes
      * them. Nothing here asks a name service or the network interfaces of this host about the address.
      */
-    static HostAndPort split(String key)
+    private static HostAndPort split(String key)
     {
         String addressAndPort = key.substring(key.lastIndexOf('/') + 1);
         HostAndPort address;

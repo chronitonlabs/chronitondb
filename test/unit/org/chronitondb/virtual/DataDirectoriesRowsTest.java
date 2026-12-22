@@ -30,6 +30,7 @@ import java.nio.file.attribute.FileAttributeView;
 import java.nio.file.attribute.FileStoreAttributeView;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -155,7 +156,6 @@ public class DataDirectoriesRowsTest extends CQLTester
         Map<String, long[]> rows = readRows();
         assertRow(rows, directories.get(0), Long.MAX_VALUE, 40);
         assertRow(rows, directories.get(1), 80, Long.MAX_VALUE);
-        assertThat(Long.MAX_VALUE).isEqualTo(9223372036854775807L);
     }
 
     @Test
@@ -1028,7 +1028,7 @@ public class DataDirectoriesRowsTest extends CQLTester
      */
     private static Map<String, long[]> readRows()
     {
-        Map<String, long[]> rows = new java.util.LinkedHashMap<>();
+        Map<String, long[]> rows = new LinkedHashMap<>();
         for (UntypedResultSet.Row row : QueryProcessor.executeInternal("SELECT * FROM " + TEST_TABLE))
             rows.put(row.getString("path"), new long[]{ row.getLong("total_bytes"), row.getLong("free_bytes") });
         return rows;

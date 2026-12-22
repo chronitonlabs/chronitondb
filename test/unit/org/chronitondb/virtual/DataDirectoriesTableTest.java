@@ -199,9 +199,10 @@ public class DataDirectoriesTableTest extends CQLTester
         for (String path : paths)
         {
             FileStore store = Files.getFileStore(Paths.get(path));
-            // Other processes write to a shared disk, so a block can be taken and given back between two readings.
-            // An attempt counts only when the usable space before the read, the table's value and the usable space
-            // after it are all equal. A table that reports some other value never matches.
+            // Other processes write to a shared disk, so the usable space can change between two readings, and on a
+            // busy disk it changes in every attempt. An attempt counts when the table's value lies between the usable
+            // space before the read and the usable space after it, both included. A table that reports some other
+            // value, such as the usable space less the reserve of the node, lies outside them.
             List<String> seen = new ArrayList<>();
             boolean matched = false;
             for (int attempt = 0; attempt < 50 && !matched; attempt++)
@@ -209,10 +210,10 @@ public class DataDirectoriesTableTest extends CQLTester
                 long before = store.getUsableSpace();
                 long free = executeNet("SELECT free_bytes FROM " + TABLE + " WHERE path = ?", path).one().getLong("free_bytes");
                 long after = store.getUsableSpace();
-                matched = before == free && free == after;
+                matched = Math.min(before, after) <= free && free <= Math.max(before, after);
                 seen.add(before + " " + free + " " + after);
             }
-            assertThat(matched).as("free_bytes of %s equal to the usable space read before and after it, readings %s", path, seen).isTrue();
+            assertThat(matched).as("free_bytes of %s between the usable space read before and after it, readings %s", path, seen).isTrue();
         }
     }
 

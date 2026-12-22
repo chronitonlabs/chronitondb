@@ -29,7 +29,7 @@ limitations under the License.
 | Reviewer | The project's review App |
 | Author | Developer: chronitondb-agent |
 | Decision maker | The maintainer who merges the pull request |
-| References | Issue #219. The design record `docs/design/DIRSP-directory-space-view/design-record.md`, its coverage file `docs/design/DIRSP-directory-space-view/ac-coverage.md` and the decision records DEC-DIRSP-0001 to DEC-DIRSP-0008 under `docs/design/DIRSP-directory-space-view/decisions/`. |
+| References | Issue #219. The design record `docs/design/DIRSP-directory-space-view/design-record.md`, its coverage file `docs/design/DIRSP-directory-space-view/ac-coverage.md` and the decision records DEC-DIRSP-0001 to DEC-DIRSP-0010 under `docs/design/DIRSP-directory-space-view/decisions/`. |
 
 A review record has no version. Its history is the commits of this file.
 

@@ -387,21 +387,26 @@ public class DataDirectoriesRowsTest extends CQLTester
         DataDirectoriesTable table = new DataDirectoriesTable(TEST_KEYSPACE, () -> { supplied.incrementAndGet(); return directories; }, waiting::lookUp);
 
         Thread first = start(table::data, waiting.firstResult);
-        waiting.awaitCalled();
-        assertThat(supplied.get()).isEqualTo(1);
+        try
+        {
+            waiting.awaitCalled();
+            assertThat(supplied.get()).isEqualTo(1);
 
-        Throwable refused = callElsewhere(table::data);
-        assertThat(refused).isExactlyInstanceOf(OverloadedException.class).hasMessage(REFUSED);
-        assertThat(waiting.calls.get()).as("calls of the look up").isEqualTo(1);
-        assertThat(supplied.get()).as("calls of the supplier").isEqualTo(1);
+            Throwable refused = callElsewhere(table::data);
+            assertThat(refused).isExactlyInstanceOf(OverloadedException.class).hasMessage(REFUSED);
+            assertThat(waiting.calls.get()).as("calls of the look up").isEqualTo(1);
+            assertThat(supplied.get()).as("calls of the supplier").isEqualTo(1);
 
-        DecoratedKey key = key(table, directories.get(0).location.path());
-        refused = callElsewhere(() -> table.data(key));
-        assertThat(refused).isExactlyInstanceOf(OverloadedException.class).hasMessage(REFUSED);
-        assertThat(waiting.calls.get()).as("calls of the look up").isEqualTo(1);
-        assertThat(supplied.get()).as("calls of the supplier, one for the key").isEqualTo(2);
-
-        waiting.release();
+            DecoratedKey key = key(table, directories.get(0).location.path());
+            refused = callElsewhere(() -> table.data(key));
+            assertThat(refused).isExactlyInstanceOf(OverloadedException.class).hasMessage(REFUSED);
+            assertThat(waiting.calls.get()).as("calls of the look up").isEqualTo(1);
+            assertThat(supplied.get()).as("calls of the supplier, one for the key").isEqualTo(2);
+        }
+        finally
+        {
+            waiting.release();
+        }
         first.join(TimeUnit.SECONDS.toMillis(WAIT_SECONDS));
         assertThat(first.isAlive()).isFalse();
         assertThat(waiting.firstResult.get()).isInstanceOf(AbstractVirtualTable.DataSet.class);
@@ -416,18 +421,23 @@ public class DataDirectoriesRowsTest extends CQLTester
         DataDirectoriesTable table = new DataDirectoriesTable(TEST_KEYSPACE, () -> directories, waiting::lookUp);
 
         Thread first = start(table::data, waiting.firstResult);
-        waiting.awaitCalled();
+        try
+        {
+            waiting.awaitCalled();
 
-        DecoratedKey key = key(table, root.toString());
-        AtomicReference<Object> answer = new AtomicReference<>();
-        Thread second = start(() -> table.data(key), answer);
-        second.join(TimeUnit.SECONDS.toMillis(WAIT_SECONDS));
-        assertThat(second.isAlive()).as("the read by a key of no data directory has ended").isFalse();
-        assertThat(answer.get()).isInstanceOf(AbstractVirtualTable.DataSet.class);
-        assertThat(((AbstractVirtualTable.DataSet) answer.get()).isEmpty()).isTrue();
-        assertThat(waiting.calls.get()).as("calls of the look up").isEqualTo(1);
-
-        waiting.release();
+            DecoratedKey key = key(table, root.toString());
+            AtomicReference<Object> answer = new AtomicReference<>();
+            Thread second = start(() -> table.data(key), answer);
+            second.join(TimeUnit.SECONDS.toMillis(WAIT_SECONDS));
+            assertThat(second.isAlive()).as("the read by a key of no data directory has ended").isFalse();
+            assertThat(answer.get()).isInstanceOf(AbstractVirtualTable.DataSet.class);
+            assertThat(((AbstractVirtualTable.DataSet) answer.get()).isEmpty()).isTrue();
+            assertThat(waiting.calls.get()).as("calls of the look up").isEqualTo(1);
+        }
+        finally
+        {
+            waiting.release();
+        }
         first.join(TimeUnit.SECONDS.toMillis(WAIT_SECONDS));
         assertThat(waiting.firstResult.get()).isInstanceOf(AbstractVirtualTable.DataSet.class);
         assertThat(((AbstractVirtualTable.DataSet) waiting.firstResult.get()).isEmpty()).isFalse();
@@ -461,9 +471,15 @@ public class DataDirectoriesRowsTest extends CQLTester
         Waiting waiting = new Waiting();
         DataDirectoriesTable waitingTable = new DataDirectoriesTable(TEST_KEYSPACE, () -> directories, waiting::lookUp);
         Thread first = start(waitingTable::data, waiting.firstResult);
-        waiting.awaitCalled();
-        assertThat(callElsewhere(waitingTable::data)).isInstanceOf(OverloadedException.class);
-        waiting.release();
+        try
+        {
+            waiting.awaitCalled();
+            assertThat(callElsewhere(waitingTable::data)).isInstanceOf(OverloadedException.class);
+        }
+        finally
+        {
+            waiting.release();
+        }
         first.join(TimeUnit.SECONDS.toMillis(WAIT_SECONDS));
         assertThat(first.isAlive()).isFalse();
         assertThat(waitingTable.data().isEmpty()).as("the read after a refused read").isFalse();

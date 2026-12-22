@@ -46,6 +46,7 @@ Only the project's own automation keeps this record: it is the committed record 
   - [D2. Where does the stripe count that the requirements cover end?](#d2-where-does-the-stripe-count-that-the-requirements-cover-end)
   - [D3. Does the reference page name the limit on the stripe count?](#d3-does-the-reference-page-name-the-limit-on-the-stripe-count)
   - [D4. How does the design record go on after its third review round?](#d4-how-does-the-design-record-go-on-after-its-third-review-round)
+  - [D5. How does the design record go on after the read of its round 3 fixes?](#d5-how-does-the-design-record-go-on-after-the-read-of-its-round-3-fixes)
 - [4. Limits](#4-limits)
 - [5. Exit decision](#5-exit-decision)
 
@@ -55,7 +56,7 @@ Only the project's own automation keeps this record: it is the committed record 
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-19 | `cc58a48f9c` | The whole change | Changes requested | 0 | 4 | 23 | 2 |
 | 2 | 2026-12-20 | `0ae060682b` | The whole change | Changes requested | 0 | 1 | 9 | 0 |
-| 3 | 2026-12-20 | `f5211f8db0` | The whole change | Changes requested | 0 | 1 | 7 | 3 |
+| 3 | 2026-12-20 | `f5211f8db0` | The whole change, and the changes since `f5211f8db0` read at `a2530881c3` on 2026-12-22 | Changes requested | 0 | 4 | 15 | 4 |
 
 ## 2. Anomaly list
 
@@ -113,6 +114,18 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R3-9 | The sentences on JMX grants in `Reading a timer`, `docs/design/CMPTM-compaction-timing/page-compaction-timing.md:107` at `f5211f8db0` | They name no permission: a read needs `SELECT`, `values` needs `EXECUTE`, and a listing needs `DESCRIBE`. | docs | Nit | Waived by the maintainers: fixed in `bfcaa888ff`, and a maintainer read the fix in place of a fourth review round. |
 | R3-10 | The rows of `REQ-CMPTM-005` and `REQ-CMPTM-006` in `Coverage`, `docs/design/CMPTM-compaction-timing/ac-coverage.md:44` at `f5211f8db0` | Test 1 checks an index named like a metric, but these rows do not list `testNamesLikeAMetricHoldTheirMetrics`. | docs | Nit | Waived by the maintainers: fixed in `d03af104d9`, and a maintainer read the fix in place of a fourth review round. |
 | R3-11 | `Names in the metrics registry`, `docs/design/CMPTM-compaction-timing/page-compaction-timing.md:142` at `f5211f8db0` | The page names one case of a metric with no MBean, a disabled registration. The record names a second, a refused registration. | docs | Nit | Waived by the maintainers: fixed in `e8affc41d0`, and a maintainer read the fix in place of a fourth review round. |
+| R3-12 | The paragraph on what an operator sees in `3. Apache Cassandra behaviour preservation`, `docs/design/CMPTM-compaction-timing/design-record.md:287` at `a2530881c3`, and the Security row of `14. Testing`, `docs/design/CMPTM-compaction-timing/design-record.md:526` at `a2530881c3` | Once the new MBeans exist, a role whose grants cover only Apache Cassandra domains is refused a JMX query by a wildcard domain pattern. The record says operators see no change and plans no delta or NEWS line (PRINCIPLE-002). | compatibility, correctness, docs, security, compliance | Major | Fixed in `a2e13dc720` |
+| R3-13 | The Security row of `14. Testing`, `docs/design/CMPTM-compaction-timing/design-record.md:526` at `a2530881c3` | No planned test runs the pattern query with and without the new MBeans, or a GRANT on the keyspace pattern of the page before and after the keyspace holds a table. The cited stock tests stub the MBean server (PRINCIPLE-067). | tests | Major | Fixed in `11286d5f40` |
+| R3-14 | The `Exceptions` row, `docs/design/CMPTM-compaction-timing/design-record.md:34` at `a2530881c3`, and the last paragraph of `2. Decisions implemented`, `docs/design/CMPTM-compaction-timing/design-record.md:273` at `a2530881c3`, against test 5 of `14. Testing`, `docs/design/CMPTM-compaction-timing/design-record.md:536` at `a2530881c3` | Section 14 says the relocation test repeats two loops of a private stock test method against PRINCIPLE-010. The Exceptions row says None and section 2 says the record departs from no principle, so the index does not list it. | correctness, docs, reviewer | Major | Fixed in `377d23b778` |
+| R3-15 | Item 5 of `9. Compatibility`, `docs/design/CMPTM-compaction-timing/design-record.md:465` at `a2530881c3`, and `Nodes without the metrics`, `docs/design/CMPTM-compaction-timing/page-compaction-timing.md:163` at `a2530881c3` | Moving back is said to need no step. A GRANT on the keyspace pattern is refused on a node without the feature or for a keyspace with no table, and its REVOKE is refused after a move back. | compatibility, correctness, docs, security, compliance | Minor | Fixed in `7efbc45f28` |
+| R3-16 | Item 3 of `9. Compatibility`, `docs/design/CMPTM-compaction-timing/design-record.md:463` at `a2530881c3`, and `Nodes without the metrics`, `docs/design/CMPTM-compaction-timing/page-compaction-timing.md:163` at `a2530881c3` | With the JMX authorisation on, a node without the feature answers Access Denied to a role whose grants do not cover the name. The record and the page say the client is told the MBean does not exist. | compatibility, correctness, docs, security, compliance | Minor | Fixed in `8a28dc896c` |
+| R3-17 | The grants paragraph of `Reading a timer`, `docs/design/CMPTM-compaction-timing/page-compaction-timing.md:109` at `a2530881c3`, and item 1 of `10. Threat model and security`, `docs/design/CMPTM-compaction-timing/design-record.md:475` at `a2530881c3` | DESCRIBE is named for a query of names only. It is needed for `getMBeanInfo`, `isRegistered`, `getInstanceOf` and `isInstanceOf` too, and a query with no name needs it on all MBeans (PRINCIPLE-077). | correctness, docs, security, compliance | Minor | Fixed in `bf40796fd2` |
+| R3-18 | Test 5, `CompactionTimingNodesTest.testConcurrentCompactionsAllCount`, `docs/design/CMPTM-compaction-timing/design-record.md:536` at `a2530881c3` | After the wait that the fix of R3-5 added, more than the four tasks can change a count. A background task handed out before compaction is turned off, but not yet begun, passes the wait (PRINCIPLE-066). | correctness | Minor | Fixed in `6479907689` |
+| R3-19 | Test 2, `CompactionTimingOperationsTest.testRunThatDoesNotCompleteIsNotTimed`, `docs/design/CMPTM-compaction-timing/design-record.md:533` at `a2530881c3` | The injected throw of the history write is not limited to the third case and undone after it, so two other methods of the class can fail on a correct build by run order (PRINCIPLE-066). | tests, correctness | Minor | Fixed in `9d2c45d744` |
+| R3-20 | The text before the table of page texts in `14. Testing`, `docs/design/CMPTM-compaction-timing/design-record.md:539` at `a2530881c3`, and `testPageGivesTheRangeOfTheHistogram`, `docs/design/CMPTM-compaction-timing/design-record.md:545` at `a2530881c3` | No rule says where a matched text ends. That text ends in a colon on the page, before a list, so one matcher fails the planned page and another misses the breach. | tests, docs | Minor | Fixed in `afa2541b28` |
+| R3-21 | The rows `RecentValues` and `RateUnit` of the timer table, `docs/design/CMPTM-compaction-timing/page-compaction-timing.md:103` at `a2530881c3` | The rows that the fix of R3-7 added have no requirement, no page test row and no coverage row, so the page can drop them with every test passing (PRINCIPLE-077). | docs | Minor | Fixed in `e173740b2b` |
+| R3-22 | Item 4 of `9. Compatibility`, `docs/design/CMPTM-compaction-timing/design-record.md:464` at `a2530881c3` | It cites REQ-CMPTM-044 for keeping the metrics in memory only, and that requirement says only that they start at zero. | docs, compliance | Minor | Fixed in `5b5767d121` |
+| R3-23 | Test 6, `CompactionTimingUpgradeTest`, `docs/design/CMPTM-compaction-timing/design-record.md:537` at `a2530881c3` | The setup and the breaches spell out 5.0.9, where REQ-CMPTM-045 and REQ-CMPTM-048 name the release that the pin file gives. | correctness, compatibility, docs | Nit | Fixed in `1f54b27df2` |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -151,6 +164,14 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 - **Options:** A. Fix all eleven findings, and a maintainer reads the fixes. B. Fix the major only, and waive the ten others. C. Waive all eleven, and merge the record as it stands.
 - **Chosen:** A. Fix all eleven findings, and a maintainer reads the fixes.
 - **Reason:** Each finding is a small change of text, and without it a requirement that is false about access, or a planned test that cannot end, would reach the code (PRINCIPLE-041, PRINCIPLE-077, PRINCIPLE-066). No review round is left after the third, so a maintainer reads the fixes in place of a fourth.
+- **Decided by:** the maintainers, 2026-12-22.
+
+### D5. How does the design record go on after the read of its round 3 fixes?
+
+- **Raised by:** R3-12 to R3-23, the findings of the read of the fixes of R3-1 to R3-11, after the last review round that the cap of three allows.
+- **Options:** A. Fix all twelve findings, each in its own commit, and a maintainer reads the fixes before their waiver is asked. B. Fix the three majors, and waive the nine others. C. Waive all twelve, and merge the record as it stands.
+- **Chosen:** A. Fix all twelve findings, each in its own commit, and a maintainer reads the fixes before their waiver is asked.
+- **Reason:** Without the fixes the record would say that operators see no change where the node refuses a JMX query, and planned tests could fail on a correct build or miss a breach (PRINCIPLE-002, PRINCIPLE-066, PRINCIPLE-067). No review round is left after the third.
 - **Decided by:** the maintainers, 2026-12-22.
 
 ## 4. Limits

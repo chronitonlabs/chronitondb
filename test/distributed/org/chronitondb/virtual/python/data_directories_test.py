@@ -80,9 +80,10 @@ class TestDataDirectoriesOfEachProcess(Tester):
             assert set(rows) == directories[node.name], "the paths of %s: %r" % (node.name, sorted(rows))
             assert not set(rows) & directories[other.name], "paths of %s on %s" % (other.name, node.name)
             for path, row in rows.items():
-                # Other processes write to a shared disk, so a block can be taken and given back between two runs
-                # of df. An attempt counts only when df before the read, the table's value and df after it are all
-                # equal. A table that reports some other value never matches.
+                # Other processes write to a shared disk, so the free space can change between df and the read of
+                # the table, which runs cqlsh and takes about a second. An attempt counts when the table's value lies
+                # between df before the read and df after it, both included. A table that reports some other value,
+                # such as the free space less the reserve of the node, lies outside them.
                 seen = []
                 matched = False
                 for _ in range(50):
@@ -90,10 +91,10 @@ class TestDataDirectoriesOfEachProcess(Tester):
                     free = int(table_rows(node)[path]["free_bytes"])
                     _, after = df(path)
                     seen.append((before, free, after))
-                    if before == free == after:
+                    if min(before, after) <= free <= max(before, after):
                         matched = True
                         break
-                assert matched, "free_bytes of %s on %s never equal to df before and after it: %r" % (path, node.name, seen)
+                assert matched, "free_bytes of %s on %s never between df before and after it: %r" % (path, node.name, seen)
                 assert int(row["total_bytes"]) == size, "total_bytes of %s on %s: %s, df: %d" % (path, node.name, row["total_bytes"], size)
 
     def test_a_node_with_a_local_system_data_directory_shows_it_as_a_row(self):

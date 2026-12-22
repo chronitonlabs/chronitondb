@@ -75,6 +75,8 @@ public class DataDirectoriesTableTest extends CQLTester
     private static final String TABLE = "system_views." + DataDirectoriesTable.TABLE_NAME;
     private static final String TEST_KEYSPACE = "chronitondb_test_directories_net";
     private static final String TEST_TABLE = TEST_KEYSPACE + '.' + DataDirectoriesTable.TABLE_NAME;
+    // The text a client reads is written out here and not taken from the table class, so a change of the text
+    // fails this test, as the reference page and the design record give it.
     private static final String REFUSED = "Cannot read system_views.data_directories: an earlier read of the table still runs on this node";
 
     private static Path root;

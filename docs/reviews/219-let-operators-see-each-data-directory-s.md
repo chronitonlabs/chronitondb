@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Code change: `agent/219-let-operators-see-each-data-directory-s/chronitondb-sandbox` |
 | Pull request | #226 |
-| Version reviewed | Not reviewed yet |
+| Version reviewed | `b09ee64b58` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Developer: chronitondb-agent |
@@ -49,6 +49,7 @@ Only the project's own automation keeps this record: it is the committed record 
 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-21 | `b09ee64b58` | The whole change | Changes requested | 0 | 2 | 11 | 6 |
 
 ## 2. Anomaly list
 
@@ -56,6 +57,25 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 | Id | Location | Description | Source | Classification | Disposition |
 |---|---|---|---|---|---|
+| R1-1 | `One read at a time`, `docs/reference/virtual-tables/data-directories.md:110` at `b09ee64b58`, `When a read fails`, `docs/reference/virtual-tables/data-directories.md:140` at `b09ee64b58` and `Known limitations`, `docs/reference/virtual-tables/data-directories.md:183` at `b09ee64b58` | The page keeps version 1 text. The skeleton narrows each section to a client's statement (DEC-DIRSP-0010) and has a Java driver paragraph the page lacks. Take the three sections from the skeleton. | correctness, docs | Major | Fixed in `a20969c7c0` |
+| R1-2 | `DataDirectoriesUpgradeTest.testPreparedStatementOnTheTableAfterMovingBack`, `test/distributed/org/chronitondb/virtual/upgrade/DataDirectoriesUpgradeTest.java:191` at `b09ee64b58` | Needs verification: REQ-DIRSP-032 is proven only by the line's preload standing in for 5.0.9, with no exception in the test plan. Settle by a 5.0.9 process test, or a stated exception with a check (PRINCIPLE-063). | tests | Major | Fixed in the pull request body |
+| R1-3 | `A prepared statement on the table`, `docs/reference/virtual-tables/data-directories.md:174` at `b09ee64b58` | Says the WARN and the removal are tested on 5.0.9 nodes. The test runs the line's preload on a line node. Say what the test does. | compatibility | Minor | Fixed in `cea8f2197f` |
+| R1-4 | `When a read fails`, `docs/reference/virtual-tables/data-directories.md:138` at `b09ee64b58` and `Nodes without the table`, `docs/reference/virtual-tables/data-directories.md:148` at `b09ee64b58` | Needs verification: the behaviour is pinned to `df179a4e1f`, which lacks the table class. Pin it to a commit that holds `DataDirectoriesTable`, read again there. | docs | Minor | Fixed in `8269b300c6` |
+| R1-5 | `DataDirectoriesRowsTest.testAReadIsRefusedWhileAnEarlierReadBuildsItsRows`, `test/unit/org/chronitondb/virtual/DataDirectoriesRowsTest.java:404` at `b09ee64b58`, and the two tests at lines 430 and 466 of that file | `waiting.release()` runs only on success. A failed assertion leaves a reader parked and fails a later test too. Release in a finally block, as TEST-9 does. | concurrency | Minor | Fixed in `16da60a06f` |
+| R1-6 | `DataDirectoriesTableTest.testTotalIsTheSizeOfTheFileSystem`, `test/unit/org/chronitondb/virtual/DataDirectoriesTableTest.java:182` at `b09ee64b58` | Asserts inside a loop over rows only, so it passes on an empty table. Assert the rows are not empty, as line 194 does. | tests | Minor | Fixed in `0e87052ad2` |
+| R1-7 | Row on the list of system_views of the impact analysis, the pull request body at `b09ee64b58` | `JvmMemoryPoolsNodesTest` and `JvmGarbageCollectorsNodesTest` read the keyspace's tables and are not named or run. Name them with a run, or say why they are unaffected. | tests | Minor | Fixed in the pull request body |
+| R1-8 | Verification, the pull request body at `b09ee64b58` | The evidence sentence lists 11 classes and 96 tests and leaves out `DataDirectoriesFaultsTest`, 7 tests. Write it from the junit XML. | tests | Minor | Fixed in the pull request body |
+| R1-9 | `Index`, `docs/delta/README.md:72` at `b09ee64b58` | The new Virtual tables row sits before the Tools row at line 73. The index is ordered by area, then by name. | docs, correctness | Minor | Fixed in `4bad51331c` |
+| R1-10 | `References`, `docs/reviews/219-let-operators-see-each-data-directory-s.md:32` at `b09ee64b58` | Names DEC-DIRSP-0001 to 0008. The merged record runs to DEC-DIRSP-0010. | correctness | Minor | Fixed in `cbedf5b8c1` |
+| R1-11 | `Touches`, `docs/design/DIRSP-directory-space-view/design-record.md:33` at `b09ee64b58` and `Hot path statement`, `docs/design/DIRSP-directory-space-view/design-record.md:444` at `b09ee64b58` | The code has shared state, the read flag, and a request path, a read on a request thread. The row names neither, and line 444 says no request path. A record change, or an accepted reason. | performance | Minor | Accepted: the merged design record is the designer's. Its section 7 gives why no request path is named, which the maintainers approved with the merges of #223 and #227. Rewording the row is a follow-up for a record revision. |
+| R1-12 | `DataDirectoriesFaultsTest.directoriesOf`, `test/distributed/org/chronitondb/virtual/test/DataDirectoriesFaultsTest.java:620` at `b09ee64b58` | The same expected paths helper is in four test classes, with `pathsOf` in three. Hold the in-JVM ones in one helper. | maintainability | Minor | Accepted: one shared helper needs a new test file, which the merged Planned file list does not name, so it needs a change of the design record. The tester accepted the same finding for the faults test. |
+| R1-13 | `DataDirectoriesTableTest.fixedStore`, `test/unit/org/chronitondb/virtual/DataDirectoriesTableTest.java:333` at `b09ee64b58` | Builds the nested `DataDirectoriesRowsTest.TestStore`. Make the store a class of its own in the package. | maintainability | Minor | Accepted: a class of its own is a new test file, and the merged Planned file list names none, so a new file is a change of the design record and not of this pull request. |
+| R1-14 | `DataDirectoriesRowsTest`, `test/unit/org/chronitondb/virtual/DataDirectoriesRowsTest.java:82` at `b09ee64b58` | 1,070 lines, over the test file warning of 1,000. The class file scans could be a class of their own. | maintainability | Nit | Accepted: the class file scans in a class of their own need a new test file, and the merged Planned file list names none. The line count is a warning, and the style check passes. |
+| R1-15 | `DataDirectoriesRowsTest.testNegativeSizeShowsAsTheLargestValue`, `test/unit/org/chronitondb/virtual/DataDirectoriesRowsTest.java:158` at `b09ee64b58` | Ends with a constant compared with its own literal, which checks nothing. Also an inline `java.util.LinkedHashMap` at line 1015. | maintainability | Nit | Fixed in `4ef91a47ca` |
+| R1-16 | `DataDirectoriesFaultsTest`, `test/distributed/org/chronitondb/virtual/test/DataDirectoriesFaultsTest.java:93` at `b09ee64b58`, its message constants | The refusal and failure texts are copied in three test classes. Say in a comment that they are pinned on purpose. | maintainability | Nit | Fixed in `fd6d73792b` and `ce6e7b0f1e` |
+| R1-17 | `DataDirectoriesTable`, `src/java/org/chronitondb/virtual/DataDirectoriesTable.java:17` at `b09ee64b58`, its file header | Two blank lines before `package`. Its sibling tables have one. | maintainability | Nit | Fixed in `63b9ccad13` |
+| R1-18 | `JvmViewsDriverTest`, `test/distributed/org/chronitondb/virtual/test/JvmViewsDriverTest.java:354` at `b09ee64b58` | Names the table class in full where the file imports its siblings. | maintainability | Nit | Fixed in `14a921857b` |
+| R1-19 | What, the pull request body at `b09ee64b58` | Names neither the review record file nor the free space test change of `f14fe7f985`. | docs | Nit | Fixed in the pull request body |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.

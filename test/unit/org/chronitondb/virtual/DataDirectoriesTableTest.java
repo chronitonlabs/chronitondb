@@ -179,7 +179,9 @@ public class DataDirectoriesTableTest extends CQLTester
     @Test
     public void testTotalIsTheSizeOfTheFileSystem() throws IOException
     {
-        for (Row row : executeNet("SELECT * FROM " + TABLE))
+        List<Row> rows = executeNet("SELECT * FROM " + TABLE).all();
+        assertThat(rows).isNotEmpty();
+        for (Row row : rows)
         {
             String path = row.getString("path");
             long total = Files.getFileStore(Paths.get(path)).getTotalSpace();

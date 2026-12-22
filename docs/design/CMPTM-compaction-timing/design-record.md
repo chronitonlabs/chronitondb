@@ -31,7 +31,7 @@ limitations under the License.
 | Size | Normal: one class of the project, one import, one field and two statements in a file of Apache Cassandra, one statement in another, two methods split in two in a third, names that are kept for the line once shipped, tests at three levels and one benchmark. |
 | Reach | One area: compaction as an operator watches it. Code of the project in the new package `org.chronitondb.metrics`, one field with its two statements and two methods split in two in `org.apache.cassandra.metrics`, and one statement in `org.apache.cassandra.db.compaction`. |
 | Touches | public interface (jmx mbeans (including metrics)), shared state (the timer and the counter of the node, which every compaction thread updates, and those of each table), new feature or switch, compaction |
-| Exceptions | None |
+| Exceptions | PRINCIPLE-010 |
 
 Revision history, one row for each version:
 
@@ -270,7 +270,7 @@ REQ-CMPTM-049 (ubiquitous): The reference page MUST say who reads the MBeans of 
 
 No decision record on the tags of these nine is newer than they are: the directory is new, and the decision records of the whole project under `docs/decisions/` hold none on compaction or on the metrics of a table.
 
-The Exceptions row says None: the record departs from no principle.
+The Exceptions row names one principle, [PRINCIPLE-010](../../process/principles.md#principle-010), which asks that the code of the project share the logic of Apache Cassandra and never copy it. The test `CompactionTimingNodesTest.testRelocationOfAMisplacedSSTableIsTimed` of test 5 in [section 14](#14-testing) repeats two loops of the private method `MultipleDataDirectoryTest.setupMisplacedSSTables` of a test of Apache Cassandra. In place of the rest of that method, the test calls the public methods of Apache Cassandra that the method calls. The reason: no public method holds the two loops, and this item changes no test file of Apache Cassandra to share them ([PRINCIPLE-013](../../process/principles.md#principle-013)). The maintainers decide this exception by merging this record.
 
 ## 3. Apache Cassandra behaviour preservation
 

@@ -103,6 +103,7 @@ Every record whose `Exceptions` row names a principle of [principles.md](../proc
 | [PRINCIPLE-003](../process/principles.md#principle-003) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
 | [PRINCIPLE-003](../process/principles.md#principle-003) | [#211 Let operators see how long a node has been up from CQL](../design/JVMRT-jvm-runtime-view/design-record.md) | Design record | Draft | 1 |
 | [PRINCIPLE-003](../process/principles.md#principle-003) | [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Design record | Draft | 1 |
+| [PRINCIPLE-010](../process/principles.md#principle-010) | [#220 Let operators monitor how long compactions take through metrics](../design/CMPTM-compaction-timing/design-record.md) | Design record | Draft | 1 |
 | [PRINCIPLE-033](../process/principles.md#principle-033) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
 | [PRINCIPLE-036](../process/principles.md#principle-036) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
 | [PRINCIPLE-039](../process/principles.md#principle-039) | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |

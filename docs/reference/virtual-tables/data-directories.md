@@ -137,7 +137,7 @@ The disk failure policy of the node does not act on a failed read of this table,
 
 An out of memory error during a read of the table goes to the node's own handling of an out of memory error, as on any request.
 
-What the node answers and logs was read in the code of two commits: ChronitonDB™ `chronitondb-sandbox` at `df179a4e1f` and its base, Apache Cassandra `cassandra-5.0` at `76550e9314`. Neither commit is a release. This page says what the node answers and logs for the code of those two commits, and for no other code.
+What the node answers and logs was read in the code of two commits: ChronitonDB™ at `b09ee64b58`, a commit that holds this table, and its base, Apache Cassandra `cassandra-5.0` at `76550e9314`. Neither commit is a release. This page says what the node answers and logs for the code of those two commits, and for no other code.
 
 A statement that the node refuses is no failed read. [One read at a time](#one-read-at-a-time) gives the refusal of a statement whose read starts while an earlier read still runs, which the node does not log, [Who may read the table](#who-may-read-the-table) gives the refusals of a statement with no grant and of a write, and [Nodes without the table](#nodes-without-the-table) the refusals of a node that does not have the table.
 
@@ -147,7 +147,7 @@ A node of a release without the table refuses a read of it, as it refuses a read
 
 A node without the table also refuses a `GRANT` or a `REVOKE` that names it. A node of Apache Cassandra 5.0.9 refuses a `REVOKE` that a superuser sends and that names a role that exists with `Resource <table system_views.data_directories> doesn't exist`. The node tests two things before it looks for the table. It tests first that the sender may revoke, so a sender who is no superuser and lacks the permission to revoke gets the unauthorized error of Apache Cassandra. It tests next that the role exists, so a statement that names a role that does not exist is refused for that.
 
-What a node without the table answers was read in the code of two commits and one release: ChronitonDB `chronitondb-sandbox` at `df179a4e1f`, its base, Apache Cassandra `cassandra-5.0` at `76550e9314`, and the release Apache Cassandra 5.0.9. The refusal of a read, sent as text and sent to be prepared, and the refusal of a `REVOKE` are tested on nodes of Apache Cassandra 5.0.9. The refusal of a `GRANT` is not tested there. This page says what such a node answers for that code, and for no other code. An earlier release of the line is cut from another commit, so it is other code, and so is another release of Apache Cassandra.
+What a node without the table answers was read in the code of two commits and one release: ChronitonDB `chronitondb-sandbox` at `df179a4e1f`, a commit of the line before the table, its base, Apache Cassandra `cassandra-5.0` at `76550e9314`, and the release Apache Cassandra 5.0.9. The refusal of a read, sent as text and sent to be prepared, and the refusal of a `REVOKE` are tested on nodes of Apache Cassandra 5.0.9. The refusal of a `GRANT` is not tested there. This page says what such a node answers for that code, and for no other code. An earlier release of the line is cut from another commit, so it is other code, and so is another release of Apache Cassandra.
 
 ## Moving back
 

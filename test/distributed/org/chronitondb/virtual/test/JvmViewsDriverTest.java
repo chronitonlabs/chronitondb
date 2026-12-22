@@ -54,6 +54,7 @@ import org.apache.cassandra.distributed.Cluster;
 import org.apache.cassandra.distributed.api.IInvokableInstance;
 import org.apache.cassandra.distributed.test.TestBaseImpl;
 import org.apache.cassandra.distributed.util.SingleHostLoadBalancingPolicy;
+import org.chronitondb.virtual.DataDirectoriesTable;
 import org.chronitondb.virtual.JvmGarbageCollectorsTable;
 import org.chronitondb.virtual.JvmMemoryPoolsTable;
 import org.chronitondb.virtual.JvmMemoryPoolsTableTest;
@@ -351,7 +352,7 @@ public class JvmViewsDriverTest extends TestBaseImpl
         Set<String> expected = new HashSet<>(JvmMemoryPoolsTableTest.STOCK_SYSTEM_VIEWS);
         expected.add(JvmMemoryPoolsTable.TABLE_NAME);
         expected.add(JvmGarbageCollectorsTable.TABLE_NAME);
-        expected.add(org.chronitondb.virtual.DataDirectoriesTable.TABLE_NAME);
+        expected.add(DataDirectoriesTable.TABLE_NAME);
         return expected;
     }
 

@@ -36,6 +36,7 @@ import org.junit.Test;
 import net.bytebuddy.ByteBuddy;
 import net.bytebuddy.agent.ByteBuddyAgent;
 import net.bytebuddy.asm.Advice;
+import net.bytebuddy.dynamic.ClassFileLocator;
 import net.bytebuddy.dynamic.loading.ClassReloadingStrategy;
 
 import org.apache.cassandra.ServerTestUtils;
@@ -604,7 +605,9 @@ public class CompactionTimingOperationsTest extends CQLTester
         static void install()
         {
             ByteBuddyAgent.install();
-            new ByteBuddy().redefine(SystemKeyspace.class)
+            // Read the class as the JVM holds it, so a method that a coverage agent added stays in the new version.
+            ClassFileLocator loaded = ClassFileLocator.ForInstrumentation.fromInstalledAgent(SystemKeyspace.class.getClassLoader());
+            new ByteBuddy().redefine(SystemKeyspace.class, loaded)
                            .visit(Advice.to(HistoryWriteFault.class).on(named("updateCompactionHistory")))
                            .make()
                            .load(SystemKeyspace.class.getClassLoader(), ClassReloadingStrategy.fromInstalledAgent());

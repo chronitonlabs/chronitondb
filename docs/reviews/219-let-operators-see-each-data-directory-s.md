@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: code change of #219 Let operators see each data directory's free space from CQL |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Code change: `agent/219-let-operators-see-each-data-directory-s/chronitondb-sandbox` |
 | Pull request | #226 |
-| Version reviewed | `b09ee64b58` |
+| Version reviewed | `9967eaabc7` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Developer: chronitondb-agent |
@@ -50,6 +50,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-21 | `b09ee64b58` | The whole change | Changes requested | 0 | 2 | 11 | 6 |
+| 2 | 2026-12-23 | `9967eaabc7` | The changes since `b09ee64b58` | Clean | 0 | 0 | 3 | 1 |
 
 ## 2. Anomaly list
 
@@ -76,6 +77,10 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-17 | `DataDirectoriesTable`, `src/java/org/chronitondb/virtual/DataDirectoriesTable.java:17` at `b09ee64b58`, its file header | Two blank lines before `package`. Its sibling tables have one. | maintainability | Nit | Fixed in `63b9ccad13` |
 | R1-18 | `JvmViewsDriverTest`, `test/distributed/org/chronitondb/virtual/test/JvmViewsDriverTest.java:354` at `b09ee64b58` | Names the table class in full where the file imports its siblings. | maintainability | Nit | Fixed in `14a921857b` |
 | R1-19 | What, the pull request body at `b09ee64b58` | Names neither the review record file nor the free space test change of `f14fe7f985`. | docs | Nit | Fixed in the pull request body |
+| R2-1 | `TestDataDirectoriesOfEachProcess.test_each_node_process_shows_its_own_directories_as_df_shows_them`, `test/distributed/org/chronitondb/virtual/python/data_directories_test.py:94` at `9967eaabc7`, and `DataDirectoriesTableTest.testFreeIsTheUsableSpaceOfTheFileSystem`, `test/unit/org/chronitondb/virtual/DataDirectoriesTableTest.java:213` at `9967eaabc7` | The band between the two readings has no bound, so a free value less the 50 MiB reserve passes when the disk moves that much in one attempt. Bound the band, or narrow the comments and the body. | correctness, tests | Minor | Fixed in `74816d92b8` |
+| R2-2 | `When a read fails`, `docs/reference/virtual-tables/data-directories.md:140` at `9967eaabc7` | Pins the behaviour to `b09ee64b58`, a branch commit that the squash merge leaves off the line. Name pull request #226 with it, or the release that carries the table. | correctness | Minor | Fixed in `93aecc2081` |
+| R2-3 | `A prepared statement on the table`, `docs/reference/virtual-tables/data-directories.md:176` at `9967eaabc7` | "starts with the statement still in its table" reads as surviving a real 5.0.9 start. Say that the in-JVM start runs no preload. | correctness | Minor | Fixed in `4963241b01` |
+| R2-4 | `Departure from the design record`, the pull request body at `9967eaabc7` | Gives the drift as 64 KB up to 1.7 MB, where commit `54f601bdcb` says tens of kilobytes up to 1.5 MB. Name the run, or give one figure. | docs | Nit | Fixed in the pull request body |
 
 1. **Fixed in `<hash>`**: the commit that fixes the finding, a commit of the pull request's branch. Several commits are joined with "and". A finding on the pull request's title or body is "Fixed in the pull request title" or "body".
 2. **Accepted: `<reason>`**: the work product stays as it is, for the reason given. The reviewer judges the reason in the next round.
@@ -92,4 +97,6 @@ None.
 
 ## 5. Exit decision
 
-Open.
+Accept: round 2 on `9967eaabc7` found no blocker and no major, and every finding has a disposition.
+
+Confirmation: the commits after `9967eaabc7` fix R2-1, R2-2 and R2-3 and close this record.

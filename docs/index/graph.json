@@ -1457,7 +1457,7 @@
     "schema:DigitalDocument"
    ],
    "identifier": "docs/reviews/219-let-operators-see-each-data-directory-s.md",
-   "status": "Open",
+   "status": "Closed",
    "title": "code change of #219 Let operators see each data directory's free space from CQL",
    "type": "Review record"
   },

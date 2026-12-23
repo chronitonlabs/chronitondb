@@ -86,7 +86,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [design record of #217 Let operators see which startup checks are enabled from CQL](../reviews/217-let-operators-see-which-startup-checks-design.md) | Closed |  |  |
 | [version 2 of the design record of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s-design-change-1.md) | Closed |  |  |
 | [design record of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s-design.md) | Closed |  |  |
-| [design record of #220 Let operators monitor how long compactions take through metrics](../reviews/220-let-operators-monitor-how-long-design.md) | Open |  |  |
+| [design record of #220 Let operators monitor how long compactions take through metrics](../reviews/220-let-operators-monitor-how-long-design.md) | Closed |  |  |
 | [version 2 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design-change-1.md) | Closed |  |  |
 | [version 3 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design-change-2.md) | Closed |  |  |
 | [design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design.md) | Closed |  |  |

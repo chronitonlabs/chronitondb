@@ -1446,7 +1446,7 @@
     "schema:DigitalDocument"
    ],
    "identifier": "docs/reviews/220-let-operators-monitor-how-long-design.md",
-   "status": "Open",
+   "status": "Closed",
    "title": "design record of #220 Let operators monitor how long compactions take through metrics",
    "type": "Review record"
   },

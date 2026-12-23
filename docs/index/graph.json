@@ -282,6 +282,205 @@
    "version": "1"
   },
   {
+   "@id": "../design/CMPTM-compaction-timing/",
+   "@type": [
+    "Feature"
+   ],
+   "identifier": "CMPTM"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-16",
+   "identifier": "DEC-CMPTM-0001",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "Compaction time is measured for each run of a compaction task that completes",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-16",
+   "identifier": "DEC-CMPTM-0002",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "Compaction time is a timer in microseconds with a counter of total time beside it",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0003-an-index-table-has-compaction-time-metrics-of-its-own.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-16",
+   "identifier": "DEC-CMPTM-0003",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "An index table has compaction time metrics of its own",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0004-the-compaction-time-metrics-have-no-switch-and-no-setting.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-16",
+   "identifier": "DEC-CMPTM-0004",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "The compaction time metrics have no switch and no setting",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-16",
+   "identifier": "DEC-CMPTM-0005",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "A compaction time outside the range of the metrics is brought into range",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0006-two-stores-of-one-table-share-their-compaction-time-metrics.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-16",
+   "identifier": "DEC-CMPTM-0006",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "Two stores of one table share their compaction time metrics",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0007-table-metrics-registered-before-a-failed-build-of-a-table-store-stay.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-17",
+   "identifier": "DEC-CMPTM-0007",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "Table metrics registered before a failed build of a table store stay",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0008-the-refactor-of-the-timer-method-is-proved-by-the-suites-of-apache-cassandra-and-by-one-new-test.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-18",
+   "identifier": "DEC-CMPTM-0008",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "The refactor of the timer method is proved by the suites of Apache Cassandra and by one new test",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0009-the-node-metrics-carry-the-scope-all-in-the-metrics-registry.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "date": "2026-12-19",
+   "identifier": "DEC-CMPTM-0009",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "status": "Accepted",
+   "title": "The node metrics carry the scope all in the metrics registry",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/CMPTM-compaction-timing/design-record.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability",
+    "../process/areas.md#storage"
+   ],
+   "identifier": "docs/design/CMPTM-compaction-timing/design-record.md",
+   "isPartOf": [
+    "../design/CMPTM-compaction-timing/"
+   ],
+   "line": "chronitondb-sandbox",
+   "references": [
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0003-an-index-table-has-compaction-time-metrics-of-its-own.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0004-the-compaction-time-metrics-have-no-switch-and-no-setting.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0006-two-stores-of-one-table-share-their-compaction-time-metrics.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0007-table-metrics-registered-before-a-failed-build-of-a-table-store-stay.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0008-the-refactor-of-the-timer-method-is-proved-by-the-suites-of-apache-cassandra-and-by-one-new-test.md",
+    "../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0009-the-node-metrics-carry-the-scope-all-in-the-metrics-registry.md"
+   ],
+   "status": "Draft",
+   "title": "#220 Let operators monitor how long compactions take through metrics",
+   "type": "Design record",
+   "version": "1"
+  },
+  {
    "@id": "../design/DIRSP-directory-space-view/",
    "@type": [
     "Feature"
@@ -1260,6 +1459,16 @@
    "identifier": "docs/reviews/219-let-operators-see-each-data-directory-s.md",
    "status": "Open",
    "title": "code change of #219 Let operators see each data directory's free space from CQL",
+   "type": "Review record"
+  },
+  {
+   "@id": "../reviews/220-let-operators-monitor-how-long-design.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/reviews/220-let-operators-monitor-how-long-design.md",
+   "status": "Closed",
+   "title": "design record of #220 Let operators monitor how long compactions take through metrics",
    "type": "Review record"
   },
   {

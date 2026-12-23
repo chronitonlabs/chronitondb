@@ -61,6 +61,7 @@ import org.apache.cassandra.metrics.SnapshottingReservoir;
 import org.apache.cassandra.metrics.SnapshottingTimer;
 import org.apache.cassandra.utils.MBeanWrapper;
 
+import static org.apache.cassandra.concurrent.ExecutorFactory.Global.executorFactory;
 import static org.apache.cassandra.metrics.CassandraMetricsRegistry.Metrics;
 import static org.apache.cassandra.utils.Clock.Global.nanoTime;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -660,7 +661,7 @@ public class CompactionTimingMetricsTest extends CQLTester
         List<Thread> workers = new ArrayList<>();
         for (int t = 0; t < threads; t++)
         {
-            Thread worker = new Thread(() -> {
+            Thread worker = executorFactory().startThread("compaction-timing-recorder-" + t, () -> {
                 try
                 {
                     start.await();
@@ -672,7 +673,6 @@ public class CompactionTimingMetricsTest extends CQLTester
                 for (int i = 0; i < calls; i++)
                     metrics.record(1000L);
             });
-            worker.start();
             workers.add(worker);
         }
         start.countDown();

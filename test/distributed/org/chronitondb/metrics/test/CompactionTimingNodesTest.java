@@ -59,6 +59,7 @@ import org.apache.cassandra.io.sstable.format.TOCComponent;
 import org.apache.cassandra.io.util.File;
 import org.apache.cassandra.metrics.DecayingEstimatedHistogramReservoir;
 
+import static org.apache.cassandra.concurrent.ExecutorFactory.Global.executorFactory;
 import static org.apache.cassandra.distributed.api.Feature.GOSSIP;
 import static org.apache.cassandra.distributed.api.Feature.JMX;
 import static org.apache.cassandra.distributed.api.Feature.NATIVE_PROTOCOL;
@@ -380,7 +381,7 @@ public class CompactionTimingNodesTest extends TestBaseImpl
             for (String table : tables)
             {
                 ColumnFamilyStore store = Keyspace.open(keyspace).getColumnFamilyStore(table);
-                Thread thread = new Thread(() -> {
+                Thread thread = executorFactory().startThread("compaction-timing-" + table, () -> {
                     try (LifecycleTransaction txn = store.getTracker().tryModify(store.getLiveSSTables(), OperationType.COMPACTION))
                     {
                         new CompactionTask(store, txn, 0).execute(tracker);
@@ -392,9 +393,8 @@ public class CompactionTimingNodesTest extends TestBaseImpl
                             failures.add(t);
                         }
                     }
-                }, "compaction-timing-" + table);
+                });
                 threads.add(thread);
-                thread.start();
             }
             for (Thread thread : threads)
                 thread.join(TimeUnit.MINUTES.toMillis(2));

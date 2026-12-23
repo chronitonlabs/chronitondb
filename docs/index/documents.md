@@ -64,6 +64,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | Document | Status | Version | Areas |
 |---|---|---|---|
 | [Import order check suppressed for ChronitonDB code](../delta/checkstyle-import-order-suppression.md) | Dropped | 5 |  |
+| [Compaction time metrics](../delta/compaction-timing.md) | Current | 1 |  |
 | [nodetool command dynamicsnitchscores](../delta/dynamic-snitch-scores-command.md) | Current | 1 |  |
 | [Apache workflow actions pinned to commits](../delta/github-actions-pinned.md) | Current | 3 |  |
 | [Apache GitHub checks run on pull requests to the lines](../delta/github-checks-on-pull-requests.md) | Current | 4 |  |

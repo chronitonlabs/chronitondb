@@ -31,11 +31,12 @@ import org.junit.Test;
 
 import org.apache.cassandra.distributed.UpgradeableCluster;
 import org.apache.cassandra.distributed.api.ConsistencyLevel;
+import org.apache.cassandra.distributed.api.IInvokableInstance;
 import org.apache.cassandra.distributed.api.IUpgradeableInstance;
 import org.apache.cassandra.distributed.impl.AbstractCluster;
-import org.apache.cassandra.distributed.shared.Metrics;
 import org.apache.cassandra.distributed.shared.Versions;
 import org.apache.cassandra.distributed.upgrade.UpgradeTestBase;
+import org.apache.cassandra.metrics.CassandraMetricsRegistry;
 
 import static org.apache.cassandra.distributed.api.Feature.GOSSIP;
 import static org.apache.cassandra.distributed.api.Feature.NETWORK;
@@ -135,9 +136,13 @@ public class CompactionTimingUpgradeTest extends UpgradeTestBase
         assertThat(featureNames(node)).as("names of the feature on node %s of the pinned release", node.config().num()).isEmpty();
     }
 
+    /**
+     * The count of a timer, read from the registry inside a node of the line, since the metrics reader of the test
+     * cluster gives no count of a timer. The lambda is a class of the line, so a node of the pinned release cannot run it.
+     */
     private static long timerCount(IUpgradeableInstance node, String name)
     {
-        return (long) node.metrics().getTimer(name, Metrics.MetricValue.COUNT);
+        return ((IInvokableInstance) node).callOnInstance(() -> CassandraMetricsRegistry.Metrics.getTimers().get(name).getCount());
     }
 
     /** Writes the next two rows through the node {@code coordinator}, on both replicas, and returns the rows so far. */

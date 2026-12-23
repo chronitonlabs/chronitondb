@@ -41,7 +41,17 @@ None.
 
 | Document | Kind | Status | Version |
 |---|---|---|---|
+| [#220 Let operators monitor how long compactions take through metrics](../design/CMPTM-compaction-timing/design-record.md) | Design record | Draft | 1 |
 | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
+| [DEC-CMPTM-0001. Compaction time is measured for each run of a compaction task that completes](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0002. Compaction time is a timer in microseconds with a counter of total time beside it](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0003. An index table has compaction time metrics of its own](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0003-an-index-table-has-compaction-time-metrics-of-its-own.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0004. The compaction time metrics have no switch and no setting](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0004-the-compaction-time-metrics-have-no-switch-and-no-setting.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0005. A compaction time outside the range of the metrics is brought into range](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0006. Two stores of one table share their compaction time metrics](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0006-two-stores-of-one-table-share-their-compaction-time-metrics.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0007. Table metrics registered before a failed build of a table store stay](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0007-table-metrics-registered-before-a-failed-build-of-a-table-store-stay.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0008. The refactor of the timer method is proved by the suites of Apache Cassandra and by one new test](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0008-the-refactor-of-the-timer-method-is-proved-by-the-suites-of-apache-cassandra-and-by-one-new-test.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0009. The node metrics carry the scope all in the metrics registry](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0009-the-node-metrics-carry-the-scope-all-in-the-metrics-registry.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0001. The data directories table lists the data directories with the space the node can write](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0001-the-data-directories-table-lists-the-data-directories-with-the-space-the-node-can-write.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0002. The data directories table has no switch and is not held back](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0002-the-data-directories-table-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0003. The data directories table stays at Normal risk](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0003-the-data-directories-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
@@ -68,6 +78,7 @@ None.
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/feature-spec.md) | Feature spec | Draft | 1 |
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/plan.md) | Plan | Draft | 1 |
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/delivery-plan.md) | Delivery plan | Draft | 1 |
+| [#220 Let operators monitor how long compactions take through metrics](../design/CMPTM-compaction-timing/design-record.md) | Design record | Draft | 1 |
 | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
 | [#211 Let operators see how long a node has been up from CQL](../design/JVMRT-jvm-runtime-view/design-record.md) | Design record | Draft | 1 |
 | [#221 Let operators see a node's dynamic snitch scores with nodetool](../design/SNTCH-dynamic-snitch-scores/design-record.md) | Design record | Draft | 3 |
@@ -75,6 +86,15 @@ None.
 | [#161 Let operators see a node's JVM memory pools from CQL](../design/161-let-operators-see-a-node-s-jvm-memory/short-record.md) | Short record | Draft | 1 |
 | [#172 Let operators see a node's JVM garbage collectors from CQL](../design/172-let-operators-see-a-node-s-jvm-garbage/short-record.md) | Short record | Draft | 1 |
 | [#176 Bring the tests of the JVM memory pools and garbage collectors views up to the test depth rules](../design/176-bring-the-tests-of-the-jvm-memory-pools/short-record.md) | Short record | Draft | 1 |
+| [DEC-CMPTM-0001. Compaction time is measured for each run of a compaction task that completes](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0001-compaction-time-is-measured-for-each-run-of-a-compaction-task-that-completes.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0002. Compaction time is a timer in microseconds with a counter of total time beside it](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0002-compaction-time-is-a-timer-in-microseconds-with-a-counter-of-total-time.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0003. An index table has compaction time metrics of its own](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0003-an-index-table-has-compaction-time-metrics-of-its-own.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0004. The compaction time metrics have no switch and no setting](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0004-the-compaction-time-metrics-have-no-switch-and-no-setting.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0005. A compaction time outside the range of the metrics is brought into range](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0005-a-compaction-time-outside-the-range-of-the-metrics-is-brought-into-range.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0006. Two stores of one table share their compaction time metrics](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0006-two-stores-of-one-table-share-their-compaction-time-metrics.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0007. Table metrics registered before a failed build of a table store stay](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0007-table-metrics-registered-before-a-failed-build-of-a-table-store-stay.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0008. The refactor of the timer method is proved by the suites of Apache Cassandra and by one new test](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0008-the-refactor-of-the-timer-method-is-proved-by-the-suites-of-apache-cassandra-and-by-one-new-test.md) | Decision record | Accepted |  |
+| [DEC-CMPTM-0009. The node metrics carry the scope all in the metrics registry](../design/CMPTM-compaction-timing/decisions/DEC-CMPTM-0009-the-node-metrics-carry-the-scope-all-in-the-metrics-registry.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0001. The data directories table lists the data directories with the space the node can write](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0001-the-data-directories-table-lists-the-data-directories-with-the-space-the-node-can-write.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0002. The data directories table has no switch and is not held back](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0002-the-data-directories-table-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-DIRSP-0003. The data directories table stays at Normal risk](../design/DIRSP-directory-space-view/decisions/DEC-DIRSP-0003-the-data-directories-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
@@ -180,6 +200,7 @@ Documents of a kind that has no `Areas` row, and documents merged before the row
 | [design record of #217 Let operators see which startup checks are enabled from CQL](../reviews/217-let-operators-see-which-startup-checks-design.md) | Review record | Closed |  |
 | [version 2 of the design record of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s-design-change-1.md) | Review record | Closed |  |
 | [design record of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s-design.md) | Review record | Closed |  |
+| [design record of #220 Let operators monitor how long compactions take through metrics](../reviews/220-let-operators-monitor-how-long-design.md) | Review record | Closed |  |
 | [version 2 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design-change-1.md) | Review record | Closed |  |
 | [version 3 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design-change-2.md) | Review record | Closed |  |
 | [design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design.md) | Review record | Closed |  |

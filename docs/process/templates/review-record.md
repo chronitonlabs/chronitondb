@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open or Closed |
 | Work product | {Design record, fix record, code change, feature spec, plan and delivery plan, milestone report, change control, import, release proposal, release promotion, dependency update or documentation change}: `{the main document's path, or the branch}` |
 | Pull request | #{n} |
-| Version reviewed | {the head commit the newest round read, by its short hash, or Not reviewed yet} |
+| Version reviewed | {the head commit the newest round or waiver pass read, by its short hash, or Not reviewed yet} |
 | Review type | {Inspection or Technical review} (ISO/IEC 20246) |
 | Reviewer | {the GitHub account that posts the verdict: the project's review App. Never the author's account} |
 | Author | {role}: {GitHub username} |
@@ -37,7 +37,7 @@ Location: `docs/reviews/<work>.md`, where `<work>` is the pull request's branch 
 
 Only the project's own automation keeps this record: it is the committed record of the review of a pull request the automation wrote. An outside contributor writes none, and on such a pull request the verdict's own review comment for the round carries the findings, one row for each finding. The author keeps this record current and commits it with the change: when the pull request opens, after each review round and after the last one. It states in the third person what each round found, what was done about each finding and what the maintainers decided.
 
-{How the record is kept. The pull request opens with it: Status Open, Version reviewed `Not reviewed yet`, the Rounds table and the anomaly list with their header rows only, `No decisions.`, `None.` and `Open.`. After each round, and before the work goes back to the reviewer, the author adds the round's row, one row for each finding with its disposition, each decision a maintainer took and what the round did not read. The counts of a round equal the counts of the reviewer's comment for that round, and every finding of an earlier round has a disposition. After a clean review the author adds its round and its findings, sets Status to Closed and writes the exit decision. Entries are short and plain: what was found, where, what was done about it and who decided. A decision is stated cleanly, with its options and its reason, never in a maintainer's own words from a conversation. The record cites nothing a reader of the repository cannot open.}
+{How the record is kept. The pull request opens with it: Status Open, Version reviewed `Not reviewed yet`, the Rounds table and the anomaly list with their header rows only, `No decisions.`, `None.` and `Open.`. After each round, and before the work goes back to the reviewer, the author adds the round's row, one row for each finding with its disposition, each decision a maintainer took and what the round did not read. The counts of a round equal the counts of the reviewer's comment for that round, and every finding of an earlier round has a disposition. After a clean review the author adds its round and its findings, sets Status to Closed and writes the exit decision. After a waiver pass that was not clean the author adds its row, `W<round>`, and its findings the same way. A waived row of the pass that names a fix, and the exit decision, say who checked the fix. Entries are short and plain: what was found, where, what was done about it and who decided. A decision is stated cleanly, with its options and its reason, never in a maintainer's own words from a conversation. The record cites nothing a reader of the repository cannot open.}
 
 ## Contents
 
@@ -56,7 +56,7 @@ Only the project's own automation keeps this record: it is the committed record 
 
 ## 2. Anomaly list
 
-One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A finding raised again in a later round gets a new id and names the earlier one. The source says which checklist raised the finding, or that the security engineer's review did. On Critical risk work the security engineer's findings reach the record only through the reviewer, and stand here as rows like any other.
+One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A finding of a waiver pass has the id `W<round>-<number>`, and the Round cell of its row in the rounds is `W<round>`. A finding raised again in a later round gets a new id and names the earlier one. The source says which checklist raised the finding, or that the security engineer's review did. On Critical risk work the security engineer's findings reach the record only through the reviewer, and stand here as rows like any other.
 
 | Id | Location | Description | Source | Classification | Disposition |
 |---|---|---|---|---|---|
@@ -85,4 +85,4 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 ## 5. Exit decision
 
-{While Status is Open, the one line "Open.". Once Closed, one of these three. Accept: round {n} on `{short hash}` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging. Rework: after round {n} blockers or majors remain, and the open points went to the maintainers as decision D{n}. Reject: the maintainers closed the pull request, for the reason given.}
+{While Status is Open, the one line "Open.". Once Closed, one of these four. Accept: round {n} on `{short hash}` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging. Accept: {round 3 or the waiver pass of round 3} on `{short hash}` was not clean, and the maintainers waived its findings. {After a waiver pass, who checked the fixes: A separate automated read checked the fixes for the maintainers, who decided on its result. Or: A maintainer read the fixes, and the maintainers decided on the result.} The maintainers decide by merging. Rework: after round {n} blockers or majors remain, and the open points went to the maintainers as decision D{n}. Reject: the maintainers closed the pull request, for the reason given.}

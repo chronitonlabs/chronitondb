@@ -77,6 +77,9 @@ public class DataDirectoriesTableTest extends CQLTester
     private static final String TEST_TABLE = TEST_KEYSPACE + '.' + DataDirectoriesTable.TABLE_NAME;
     // The text a client reads is written out here and not taken from the table class, so a change of the text
     // fails this test, as the reference page and the design record give it.
+    // The widest change of the usable space between the two readings of one attempt that the free space test takes. The
+    // reserve of a node, 50 MiB by default, is far wider, so a value less the reserve lies outside the readings.
+    private static final long WIDEST_CHANGE = 4L << 20;
     private static final String REFUSED = "Cannot read system_views.data_directories: an earlier read of the table still runs on this node";
 
     private static Path root;
@@ -200,9 +203,10 @@ public class DataDirectoriesTableTest extends CQLTester
         {
             FileStore store = Files.getFileStore(Paths.get(path));
             // Other processes write to a shared disk, so the usable space can change between two readings, and on a
-            // busy disk it changes in every attempt. An attempt counts when the table's value lies between the usable
-            // space before the read and the usable space after it, both included. A table that reports some other
-            // value, such as the usable space less the reserve of the node, lies outside them.
+            // busy disk it changes in every attempt. An attempt counts when the two readings differ by at most 4 MiB
+            // and the table's value lies between the usable space before the read and the usable space after it, both
+            // included. A table that reports some other value, such as the usable space less the reserve of the node,
+            // 50 MiB by default, lies outside them.
             List<String> seen = new ArrayList<>();
             boolean matched = false;
             for (int attempt = 0; attempt < 50 && !matched; attempt++)
@@ -210,10 +214,10 @@ public class DataDirectoriesTableTest extends CQLTester
                 long before = store.getUsableSpace();
                 long free = executeNet("SELECT free_bytes FROM " + TABLE + " WHERE path = ?", path).one().getLong("free_bytes");
                 long after = store.getUsableSpace();
-                matched = Math.min(before, after) <= free && free <= Math.max(before, after);
+                matched = Math.abs(before - after) <= WIDEST_CHANGE && Math.min(before, after) <= free && free <= Math.max(before, after);
                 seen.add(before + " " + free + " " + after);
             }
-            assertThat(matched).as("free_bytes of %s between the usable space read before and after it, readings %s", path, seen).isTrue();
+            assertThat(matched).as("free_bytes of %s between the usable space read before and after it, at most 4 MiB apart, readings %s", path, seen).isTrue();
         }
     }
 

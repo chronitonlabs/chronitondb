@@ -20,6 +20,10 @@ from dtest import Tester
 
 TABLE = "system_views.data_directories"
 
+# The widest change of the free space between the two df readings of one attempt that the free space test takes. The
+# reserve of a node, 50 MiB by default, is far wider, so a value less the reserve lies outside the readings.
+WIDEST_CHANGE = 4 << 20
+
 
 # The line's runner copies only the test files that a change adds or changes into cassandra-dtest, each on its own,
 # so this file holds its own parser of the table that cqlsh prints.
@@ -81,9 +85,10 @@ class TestDataDirectoriesOfEachProcess(Tester):
             assert not set(rows) & directories[other.name], "paths of %s on %s" % (other.name, node.name)
             for path, row in rows.items():
                 # Other processes write to a shared disk, so the free space can change between df and the read of
-                # the table, which runs cqlsh and takes about a second. An attempt counts when the table's value lies
-                # between df before the read and df after it, both included. A table that reports some other value,
-                # such as the free space less the reserve of the node, lies outside them.
+                # the table, which runs cqlsh and takes about a second. An attempt counts when the two df readings
+                # differ by at most 4 MiB and the table's value lies between df before the read and df after it, both
+                # included. A table that reports some other value, such as the free space less the reserve of the
+                # node, 50 MiB by default, lies outside them.
                 seen = []
                 matched = False
                 for _ in range(50):
@@ -91,10 +96,10 @@ class TestDataDirectoriesOfEachProcess(Tester):
                     free = int(table_rows(node)[path]["free_bytes"])
                     _, after = df(path)
                     seen.append((before, free, after))
-                    if min(before, after) <= free <= max(before, after):
+                    if abs(before - after) <= WIDEST_CHANGE and min(before, after) <= free <= max(before, after):
                         matched = True
                         break
-                assert matched, "free_bytes of %s on %s never between df before and after it: %r" % (path, node.name, seen)
+                assert matched, "free_bytes of %s on %s never between df before and after it, at most 4 MiB apart: %r" % (path, node.name, seen)
                 assert int(row["total_bytes"]) == size, "total_bytes of %s on %s: %s, df: %d" % (path, node.name, row["total_bytes"], size)
 
     def test_a_node_with_a_local_system_data_directory_shows_it_as_a_row(self):

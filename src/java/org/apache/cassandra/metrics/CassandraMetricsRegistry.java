@@ -119,7 +119,12 @@ public class CassandraMetricsRegistry extends MetricRegistry
 
     public SnapshottingTimer timer(MetricName name, TimeUnit durationUnit)
     {
-        SnapshottingTimer timer = register(name, new SnapshottingTimer(CassandraMetricsRegistry.createReservoir(durationUnit)));
+        return timer(name, CassandraMetricsRegistry.createReservoir(durationUnit));
+    }
+
+    public SnapshottingTimer timer(MetricName name, SnapshottingReservoir reservoir)
+    {
+        SnapshottingTimer timer = register(name, new SnapshottingTimer(reservoir));
         registerMBean(timer, name.getMBeanName());
         return timer;
     }
@@ -136,9 +141,21 @@ public class CassandraMetricsRegistry extends MetricRegistry
         SnapshottingReservoir reservoir;
         if (durationUnit != TimeUnit.NANOSECONDS)
         {
-            SnapshottingReservoir underlying = new DecayingEstimatedHistogramReservoir(DecayingEstimatedHistogramReservoir.DEFAULT_ZERO_CONSIDERATION,
-                                                                           DecayingEstimatedHistogramReservoir.LOW_BUCKET_COUNT,
-                                                                           DecayingEstimatedHistogramReservoir.DEFAULT_STRIPE_COUNT);
+            reservoir = createReservoir(durationUnit, DecayingEstimatedHistogramReservoir.LOW_BUCKET_COUNT);
+        }
+        else
+        {
+            // Use more buckets if timer is created with nanos resolution.
+            reservoir = new DecayingEstimatedHistogramReservoir();
+        }
+        return reservoir;
+    }
+
+    public static SnapshottingReservoir createReservoir(TimeUnit durationUnit, int bucketCount)
+    {
+        SnapshottingReservoir underlying = new DecayingEstimatedHistogramReservoir(DecayingEstimatedHistogramReservoir.DEFAULT_ZERO_CONSIDERATION,
+                                                                       bucketCount,
+                                                                       DecayingEstimatedHistogramReservoir.DEFAULT_STRIPE_COUNT);
             // fewer buckets should suffice if timer is not based on nanos
             reservoir = new ScalingReservoir(underlying,
                                              // timer update values in nanos.

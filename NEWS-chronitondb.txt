@@ -37,6 +37,17 @@ New features
    and has no setting. nodetool help lists the command. A nodetool of a release without
    it ends with exit status 1 for the command. See
    docs/reference/nodetool/dynamicsnitchscores.md.
+ - Each node keeps a timer and a counter of the time its compactions take, in the JMX
+   domain org.chronitondb.metrics: the metric types CompactionTiming, for the whole node
+   and for each table, and IndexCompactionTiming, for each index table, each with the
+   timer CompactionTime and the counter CompactionTotalTime, in microseconds. They count
+   each compaction that completes and have no setting. See
+   docs/reference/compaction-timing.md. Where the JMX authorisation is on, a role that is
+   not a superuser and whose grants cover the domains of Apache Cassandra only is refused
+   a query of the names that match a pattern with a wildcard in its domain, such as
+   *:keyspace=<keyspace>,*, once the pattern matches one of the new MBeans. A grant of
+   DESCRIBE on the MBeans org.chronitondb.metrics:* lets the role make that query again,
+   and a grant of SELECT on them lets it also read their values.
 
 Upgrading
 ---------
@@ -44,6 +55,12 @@ Upgrading
    with "table jvm_memory_pools does not exist".
  - During a rolling upgrade, a node that does not have the table yet refuses a read of
    system_views.jvm_garbage_collectors with "table jvm_garbage_collectors does not exist".
+ - Where the JMX authorisation is on, give a role that is not a superuser and that queries
+   names by a pattern with a wildcard in its domain the grant of DESCRIBE on the MBeans
+   org.chronitondb.metrics:*, and of SELECT on them where it reads their values, once
+   the first node runs a release with the compaction time metrics. Make the grants
+   through a node that has the metrics: a node without them refuses a grant on that
+   domain with an error that says the resource does not exist.
 
 Moving back
 -----------

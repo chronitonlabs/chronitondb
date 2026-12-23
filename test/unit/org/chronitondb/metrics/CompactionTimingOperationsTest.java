@@ -291,7 +291,8 @@ public class CompactionTimingOperationsTest extends CQLTester
         assertThat(anticompacted.getLiveSSTables()).as("sstables after the anticompaction").hasSize(sstablesBefore + 1);
 
         ColumnFamilyStore indexed = filledTable();
-        assertNothingTimed("an index build", () -> createIndex("CREATE INDEX ON %s (v)"));
+        // The storage attached index does not take the partitioner this class keeps, so the index is of the legacy kind.
+        assertNothingTimed("an index build", () -> createIndex("CREATE INDEX ON %s (v) " + CompactionTimingMetricsTest.LEGACY_INDEX));
         assertThat(executeFormattedQuery(String.format("SELECT k FROM %s.%s WHERE v = 2", KEYSPACE, indexed.name))).as("rows the index returns").isNotEmpty();
 
         ColumnFamilyStore viewed = filledTable();

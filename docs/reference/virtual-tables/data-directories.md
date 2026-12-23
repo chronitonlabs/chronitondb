@@ -137,7 +137,7 @@ The disk failure policy of the node does not act on a failed read of this table,
 
 An out of memory error during a read of the table goes to the node's own handling of an out of memory error, as on any request.
 
-What the node answers and logs was read in the code of two commits: ChronitonDB™ at `b09ee64b58`, a commit that holds this table, and its base, Apache Cassandra `cassandra-5.0` at `76550e9314`. Neither commit is a release. This page says what the node answers and logs for the code of those two commits, and for no other code.
+What the node answers and logs was read in the code of two commits: ChronitonDB™ at `b09ee64b58`, a commit of pull request #226, which adds this table, and its base, Apache Cassandra `cassandra-5.0` at `76550e9314`. Neither commit is a release. The merge of pull request #226 brings the same code of the table to the line under a commit of its own. This page says what the node answers and logs for the code of those two commits, and for no other code.
 
 A statement that the node refuses is no failed read. [One read at a time](#one-read-at-a-time) gives the refusal of a statement whose read starts while an earlier read still runs, which the node does not log, [Who may read the table](#who-may-read-the-table) gives the refusals of a statement with no grant and of a write, and [Nodes without the table](#nodes-without-the-table) the refusals of a node that does not have the table.
 

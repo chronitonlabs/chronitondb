@@ -42,6 +42,7 @@ import com.codahale.metrics.Reservoir;
 import com.codahale.metrics.Timer;
 
 import org.apache.cassandra.Util;
+import org.apache.cassandra.concurrent.ScheduledExecutors;
 import org.apache.cassandra.config.DatabaseDescriptor;
 import org.apache.cassandra.cql3.CQLTester;
 import org.apache.cassandra.db.ColumnFamilyStore;
@@ -162,9 +163,14 @@ public class CompactionTimingMetricsTest extends CQLTester
         return counterValue(NODE_COUNTER_REGISTRY_NAME);
     }
 
-    /** Every metric of the feature in the registry by its registry name, a timer by its count, a counter by its value. */
+    /**
+     * Every metric of the feature in the registry by its registry name, a timer by its count, a counter by its value.
+     * It first waits for the tables that earlier tests left to be dropped, so that no drop removes a metric between
+     * two readings of one test.
+     */
     public static Map<String, Long> featureReadings()
     {
+        waitForEarlierDrops();
         Map<String, Long> readings = new HashMap<>();
         for (Map.Entry<String, Metric> entry : Metrics.getMetrics().entrySet())
         {
@@ -177,6 +183,22 @@ public class CompactionTimingMetricsTest extends CQLTester
                 readings.put(entry.getKey(), ((Counter) metric).getCount());
         }
         return readings;
+    }
+
+    /**
+     * The base class drops the tables of a test after it ends, in a task on the one thread of the optional tasks.
+     * A task put on that thread now runs after each such drop, so its end means the drops are done.
+     */
+    public static void waitForEarlierDrops()
+    {
+        try
+        {
+            ScheduledExecutors.optionalTasks.submit(() -> {}).get(2, TimeUnit.MINUTES);
+        }
+        catch (Exception e)
+        {
+            throw new AssertionError("the drops of the tables of earlier tests did not end within two minutes", e);
+        }
     }
 
     public static Set<String> featureNames()

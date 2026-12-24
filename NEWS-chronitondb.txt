@@ -32,6 +32,10 @@ New features
    the JVM of the node that answers the read: the name of each collector, the number of
    collections it has run and their total time in milliseconds. It is read only and has
    no setting. See docs/reference/virtual-tables/jvm-garbage-collectors.md.
+ - The virtual table system_views.data_directories shows each data directory of the node
+   that answers the read, with the size in bytes of the file system it is on and the
+   space in bytes of that file system that the node can write. It is read only and has no
+   setting. See docs/reference/virtual-tables/data-directories.md.
  - The command nodetool dynamicsnitchscores prints the score that the dynamic snitch of
    the node holds for each node it has read from, the lowest score first. It is read only
    and has no setting. nodetool help lists the command. A nodetool of a release without
@@ -55,6 +59,8 @@ Upgrading
    with "table jvm_memory_pools does not exist".
  - During a rolling upgrade, a node that does not have the table yet refuses a read of
    system_views.jvm_garbage_collectors with "table jvm_garbage_collectors does not exist".
+ - During a rolling upgrade, a node that does not have the table yet refuses a read of
+   system_views.data_directories with "table data_directories does not exist".
  - Where the JMX authorisation is on, give a role that is not a superuser and that queries
    names by a pattern with a wildcard in its domain the grant of DESCRIBE on the MBeans
    org.chronitondb.metrics:*, and of SELECT on them where it reads their values, once
@@ -75,3 +81,12 @@ Moving back
    it, with LIST ALL PERMISSIONS ON system_views.jvm_garbage_collectors NORECURSIVE, and
    for each role listed run REVOKE ALL PERMISSIONS ON system_views.jvm_garbage_collectors
    FROM <role>. A node without the table refuses both statements.
+ - Before the last node that has system_views.data_directories moves back to a release
+   without it, an operator sends two statements as a superuser, to a node that has the
+   table: LIST ALL PERMISSIONS ON system_views.data_directories NORECURSIVE, and for each
+   role listed REVOKE ALL PERMISSIONS ON system_views.data_directories FROM <role>.
+   A node without the table refuses both statements. A grant left on the table gives its
+   role its permissions on the table again once a node has the table again. At its start
+   a node without the table logs one WARN that starts with "Prepared statement recreation
+   error, removing statement" for each prepared statement on the table that the preload
+   of prepared statements reaches, and removes that statement.

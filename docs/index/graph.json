@@ -104,6 +104,17 @@
    "version": "1"
   },
   {
+   "@id": "../delta/data-directories-view.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/delta/data-directories-view.md",
+   "status": "Current",
+   "title": "Data directories view in system_views",
+   "type": "Delta entry",
+   "version": "1"
+  },
+  {
    "@id": "../delta/dynamic-snitch-scores-command.md",
    "@type": [
     "schema:DigitalDocument"
@@ -1449,6 +1460,16 @@
    "identifier": "docs/reviews/219-let-operators-see-each-data-directory-s-design.md",
    "status": "Closed",
    "title": "design record of #219 Let operators see each data directory's free space from CQL",
+   "type": "Review record"
+  },
+  {
+   "@id": "../reviews/219-let-operators-see-each-data-directory-s.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/reviews/219-let-operators-see-each-data-directory-s.md",
+   "status": "Closed",
+   "title": "code change of #219 Let operators see each data directory's free space from CQL",
    "type": "Review record"
   },
   {

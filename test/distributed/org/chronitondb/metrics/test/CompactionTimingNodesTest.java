@@ -117,6 +117,9 @@ public class CompactionTimingNodesTest extends TestBaseImpl
         long nodeBefore = count(cluster.get(1), NODE_TIMER);
         long tableBefore = count(cluster.get(1), tableMBean("owned", "CompactionTime"));
         long otherBefore = count(cluster.get(2), tableMBean("owned", "CompactionTime"));
+        long nodeTotalBefore = count(cluster.get(1), NODE_COUNTER);
+        long tableTotalBefore = count(cluster.get(1), tableMBean("owned", "CompactionTotalTime"));
+        long otherTotalBefore = count(cluster.get(2), tableMBean("owned", "CompactionTotalTime"));
         for (int flush = 0; flush < 2; flush++)
         {
             for (int k = 0; k < 10; k++)
@@ -128,6 +131,9 @@ public class CompactionTimingNodesTest extends TestBaseImpl
         assertThat(count(cluster.get(1), NODE_TIMER)).as("the count of node 1").isGreaterThan(nodeBefore);
         assertThat(count(cluster.get(1), tableMBean("owned", "CompactionTime"))).as("the count of the table on node 1").isGreaterThan(tableBefore);
         assertThat(count(cluster.get(2), tableMBean("owned", "CompactionTime"))).as("the count of the table on node 2").isEqualTo(otherBefore);
+        assertThat(count(cluster.get(1), NODE_COUNTER)).as("the counter of node 1").isGreaterThan(nodeTotalBefore);
+        assertThat(count(cluster.get(1), tableMBean("owned", "CompactionTotalTime"))).as("the counter of the table on node 1").isGreaterThan(tableTotalBefore);
+        assertThat(count(cluster.get(2), tableMBean("owned", "CompactionTotalTime"))).as("the counter of the table on node 2").isEqualTo(otherTotalBefore);
     }
 
     @Test

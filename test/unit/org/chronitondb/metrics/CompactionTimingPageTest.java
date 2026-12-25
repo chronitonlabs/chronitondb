@@ -253,16 +253,23 @@ public class CompactionTimingPageTest extends CQLTester
         String news = read(NEWS);
         for (String name : new String[]{ "org.chronitondb.metrics", "CompactionTiming", "IndexCompactionTiming", "CompactionTime", "CompactionTotalTime",
                                          PAGE, "DESCRIBE", "org.chronitondb.metrics:*" })
-            assertThat(news).as("the news file").contains(name);
+            assertHoldsName(news, "the news file", name);
     }
 
     @Test
     public void testDeltaEntryNamesTheHooks() throws IOException
     {
         String delta = read(DELTA);
-        for (String name : new String[]{ TABLE_METRICS, COMPACTION_TASK, REGISTRY, "CompactionTimingMetrics", "compactionTiming", "createReservoir", "timer",
-                                         "org.chronitondb.metrics:*", "Access Denied" })
-            assertThat(delta).as("the delta entry").contains(name);
+        for (String name : new String[]{ TABLE_METRICS, COMPACTION_TASK, REGISTRY, "CompactionTimingMetrics", "CompactionTiming", "IndexCompactionTiming",
+                                         "compactionTiming", "createReservoir", "timer", "org.chronitondb.metrics:*", "Access Denied" })
+            assertHoldsName(delta, "the delta entry", name);
+    }
+
+    /** The text holds the name as a word of its own: no letter, no digit and no `_` stands just before or after it. */
+    private static void assertHoldsName(String text, String what, String name)
+    {
+        Pattern word = Pattern.compile("(?<![A-Za-z0-9_])" + Pattern.quote(name) + "(?![A-Za-z0-9_])");
+        assertThat(word.matcher(text).find()).as("%s names %s as a word of its own", what, name).isTrue();
     }
 
     @Test

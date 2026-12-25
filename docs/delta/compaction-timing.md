@@ -51,7 +51,7 @@ The fields follow Debian's [DEP-3 patch header convention](https://dep-team.page
 
 | Field | Value |
 |---|---|
-| Description | `TableMetrics` makes and releases the compaction time metrics of ChronitonDB for each table store, `CompactionTask` records the duration of each compaction that completes, and `CassandraMetricsRegistry` gains two public methods that build and register a timer with the code of Apache Cassandra. |
+| Description | `TableMetrics` makes and releases the compaction time metrics of ChronitonDB for each table store, `CompactionTask` records the duration of each compaction that completes, and `CassandraMetricsRegistry` gains two public methods that build and register a timer with the code of Apache Cassandra®. |
 | Origin | ChronitonDB. |
 | Bug | none |
 | Bug-ChronitonDB | [#220](https://github.com/chronitonlabs/chronitondb/issues/220) |

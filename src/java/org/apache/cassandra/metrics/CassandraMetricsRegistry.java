@@ -141,6 +141,7 @@ public class CassandraMetricsRegistry extends MetricRegistry
         SnapshottingReservoir reservoir;
         if (durationUnit != TimeUnit.NANOSECONDS)
         {
+            // fewer buckets should suffice if timer is not based on nanos
             reservoir = createReservoir(durationUnit, DecayingEstimatedHistogramReservoir.LOW_BUCKET_COUNT);
         }
         else
@@ -156,7 +157,6 @@ public class CassandraMetricsRegistry extends MetricRegistry
         SnapshottingReservoir underlying = new DecayingEstimatedHistogramReservoir(DecayingEstimatedHistogramReservoir.DEFAULT_ZERO_CONSIDERATION,
                                                                        bucketCount,
                                                                        DecayingEstimatedHistogramReservoir.DEFAULT_STRIPE_COUNT);
-        // fewer buckets should suffice if timer is not based on nanos
         return new ScalingReservoir(underlying,
                                     // timer update values in nanos.
                                     v -> durationUnit.convert(v, TimeUnit.NANOSECONDS));

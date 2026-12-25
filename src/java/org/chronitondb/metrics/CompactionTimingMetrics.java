@@ -40,7 +40,9 @@ import static org.apache.cassandra.metrics.CassandraMetricsRegistry.Metrics;
  * of up to 210 days fits, and the counters add the whole microseconds of each duration.
  * <p>
  * Any compaction thread calls {@link #record} with no lock, at the same time as other compaction threads. Each of the
- * four metrics adds a value by atomic operations of its own, so no value is lost. A reader may see one value in one
+ * four metrics adds a value by atomic operations of its own, so the count of a timer and the counters lose no value.
+ * A value that a timer records while another thread rescales its histogram can be missing from the minimum, the
+ * maximum, the mean and the percentiles, as for every timer of Apache Cassandra. A reader may see one value in one
  * metric before it is in the others.
  */
 public final class CompactionTimingMetrics implements TableMetrics.ReleasableMetric

@@ -96,7 +96,7 @@ Moving back
    metrics moves back to a release without them, list the grants as a superuser, on a
    node that has the metrics, with LIST ALL PERMISSIONS, and for each row whose resource
    is an MBean name or pattern in the domain org.chronitondb.metrics, such as
-   <mbean org.chronitondb.metrics:*>, run REVOKE <permission> ON MBEANS '<name>' FROM
+   <mbean org.chronitondb.metrics:*>, run REVOKE <permission> ON MBEAN '<name>' FROM
    <role> through such a node. A node without the metrics refuses the revoke with an
    error that says the resource does not exist, and a grant left behind stays in place
    and covers nothing.

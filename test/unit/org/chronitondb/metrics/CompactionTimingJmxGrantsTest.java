@@ -21,9 +21,11 @@ package org.chronitondb.metrics;
 import java.nio.file.Paths;
 import java.rmi.server.RMISocketFactory;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 import javax.management.MBeanServerConnection;
 import javax.management.ObjectName;
 import javax.management.remote.JMXConnector;
@@ -31,6 +33,8 @@ import javax.management.remote.JMXConnectorFactory;
 
 import org.junit.BeforeClass;
 import org.junit.Test;
+
+import com.datastax.driver.core.Row;
 
 import org.apache.cassandra.auth.AuthKeyspace;
 import org.apache.cassandra.auth.AuthTestUtils;
@@ -59,6 +63,9 @@ public class CompactionTimingJmxGrantsTest extends CQLTester
     private static final String PASSWORD = UUID.randomUUID().toString();
     private static final String ROLE = "compaction_timing_reader";
     private static final String ACCESS_DENIED = "Access Denied";
+    /** The pattern of the grant in the upgrade step of the news file, and the resource a listing shows for it. */
+    private static final String DOMAIN_PATTERN = "org.chronitondb.metrics:*";
+    private static final String DOMAIN_RESOURCE = "<mbean " + DOMAIN_PATTERN + '>';
 
     /** The role manager of {@code CQLTester.requireAuthentication}, whose setup writes the default superuser. */
     private static class RoleManager extends AuthTestUtils.LocalCassandraRoleManager
@@ -135,6 +142,60 @@ public class CompactionTimingJmxGrantsTest extends CQLTester
             useSuperUser();
             executeNet("DROP ROLE IF EXISTS " + ROLE);
         }
+    }
+
+    /**
+     * The statements that the upgrade step and the moving back step of the news file give, run in their forms: the
+     * grant on the pattern of the domain with {@code ON MBEANS}, the listing that shows it as a row, and the revoke
+     * of that row with {@code ON MBEAN}, after which the node refuses the query by a pattern again.
+     */
+    @Test
+    public void testGrantListAndRevokeOfTheNewsFileRunOnTheNewDomain() throws Throwable
+    {
+        useSuperUser();
+        String keyspace = createKeyspace("CREATE KEYSPACE %s WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1}");
+        String table = createTable(keyspace, "CREATE TABLE %s (k int PRIMARY KEY, v int)");
+        executeNet(String.format("CREATE ROLE %s WITH PASSWORD = '%s' AND LOGIN = true AND SUPERUSER = false", ROLE, PASSWORD));
+        try (JMXConnector connector = connect(ROLE))
+        {
+            executeNet(String.format("GRANT DESCRIBE ON MBEAN 'org.apache.cassandra.*:*' TO %s", ROLE));
+            MBeanServerConnection connection = connector.getMBeanServerConnection();
+            ObjectName pattern = new ObjectName("*:keyspace=" + keyspace + ",*");
+            assertThatThrownBy(() -> connection.queryNames(pattern, null)).as("the query before the grant of the upgrade step")
+                                                                         .isInstanceOf(SecurityException.class)
+                                                                         .hasMessage(ACCESS_DENIED);
+
+            executeNet(String.format("GRANT DESCRIBE ON MBEANS '%s' TO %s", DOMAIN_PATTERN, ROLE));
+            assertThat(connection.queryNames(pattern, null)).as("names of the keyspace after the grant of the upgrade step")
+                                                            .contains(tableMBean(keyspace, table, "CompactionTime"),
+                                                                      tableMBean(keyspace, table, "CompactionTotalTime"));
+            assertThat(rowsOfTheRole()).as("rows of the role in the listing of the moving back step")
+                                       .anySatisfy(row -> {
+                                           assertThat(row.getString("resource")).isEqualTo(DOMAIN_RESOURCE);
+                                           assertThat(row.getString("permission")).isEqualTo("DESCRIBE");
+                                       });
+
+            executeNet(String.format("REVOKE DESCRIBE ON MBEAN '%s' FROM %s", DOMAIN_PATTERN, ROLE));
+            assertThat(rowsOfTheRole()).as("rows of the role in the listing after the revoke of the moving back step")
+                                       .noneSatisfy(row -> assertThat(row.getString("resource")).isEqualTo(DOMAIN_RESOURCE));
+            assertThatThrownBy(() -> connection.queryNames(pattern, null)).as("the query after the revoke of the moving back step")
+                                                                         .isInstanceOf(SecurityException.class)
+                                                                         .hasMessage(ACCESS_DENIED);
+        }
+        finally
+        {
+            useSuperUser();
+            executeNet("DROP ROLE IF EXISTS " + ROLE);
+        }
+    }
+
+    /** The rows of the role in the listing {@code LIST ALL PERMISSIONS}, run as a superuser. */
+    private List<Row> rowsOfTheRole() throws Throwable
+    {
+        useSuperUser();
+        return executeNet("LIST ALL PERMISSIONS").all().stream()
+                                                 .filter(row -> ROLE.equals(row.getString("role")))
+                                                 .collect(Collectors.toList());
     }
 
     private static JMXConnector connect(String role) throws Exception

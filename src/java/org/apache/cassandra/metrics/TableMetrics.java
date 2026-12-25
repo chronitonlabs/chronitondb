@@ -126,6 +126,7 @@ public class TableMetrics
     public final MovingAverage flushSizeOnDisk;
     /** Total number of bytes written by compaction since server [re]start */
     public final Counter compactionBytesWritten;
+    /** How long the compactions of this table took since server [re]start, as a timer and a counter */
     public final CompactionTimingMetrics compactionTiming;
     /** Estimate of number of pending compactios for this table */
     public final Gauge<Integer> pendingCompactions;

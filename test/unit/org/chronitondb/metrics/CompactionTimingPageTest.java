@@ -28,6 +28,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import javax.management.MBeanAttributeInfo;
@@ -194,6 +195,7 @@ public class CompactionTimingPageTest extends CQLTester
         long highest = ((Timer) metric(NODE_TIMER_REGISTRY_NAME)).getSnapshot().getMax();
         String edge = String.format("%,d", highest);
         assertPageHolds(String.format("A timer shows a compaction longer than %s microseconds as a compaction of %s microseconds:", edge, edge));
+        assertPageHolds(String.format("Its highest bucket ends at %s microseconds, which is %d days.", edge, TimeUnit.MICROSECONDS.toDays(highest)));
     }
 
     @Test

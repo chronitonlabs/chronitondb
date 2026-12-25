@@ -103,7 +103,7 @@ public class CompactionTimingPageTest extends CQLTester
                 assertThat(row[2]).as("the unit of %s", pattern).isEqualTo(jmxConnection.getAttribute(name, "DurationUnit"));
             else
                 assertThat(row[2]).as("the unit of %s", pattern).isEqualTo("microseconds");
-            assertThat(row[3]).as("what one count of %s is", pattern).isNotBlank();
+            assertThat(row[3]).as("what one count of %s is", pattern).isEqualTo(whatOneCountIs(name, timer));
         }
         assertThat(held).as("the names the node holds, with a table %s and its index table", table).containsExactlyInAnyOrderElementsOf(rows.keySet());
     }
@@ -329,6 +329,22 @@ public class CompactionTimingPageTest extends CQLTester
                    .append("IndexCompactionTiming".equals(type) ? "<table>.<index>" : "<table>");
         }
         return pattern.append(",name=").append(name.getKeyProperty("name")).toString();
+    }
+
+    /**
+     * What one count of a metric is: a timed compaction for a timer, a microsecond of one for a counter, of any table
+     * of the node, of the table or of the index table that the name of the MBean gives.
+     */
+    private static String whatOneCountIs(ObjectName name, boolean timer)
+    {
+        String of;
+        if (name.getKeyProperty("keyspace") == null)
+            of = "any table of the node";
+        else if ("IndexCompactionTiming".equals(name.getKeyProperty("type")))
+            of = "the index table";
+        else
+            of = "the table";
+        return (timer ? "One timed compaction of " : "One microsecond of a timed compaction of ") + of;
     }
 
     private static boolean hasAttribute(MBeanInfo info, String attribute)

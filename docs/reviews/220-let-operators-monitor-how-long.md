@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Code change: `agent/220-let-operators-monitor-how-long/chronitondb-sandbox` |
 | Pull request | #236 |
-| Version reviewed | Not reviewed yet |
+| Version reviewed | `295685fe17` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Developer: chronitondb-agent |
@@ -49,6 +49,7 @@ Only the project's own automation keeps this record: it is the committed record 
 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-25 | `295685fe17` | The whole change | Changes requested | 0 | 5 | 13 | 9 |
 
 ## 2. Anomaly list
 
@@ -56,6 +57,33 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 | Id | Location | Description | Source | Classification | Disposition |
 |---|---|---|---|---|---|
+| R1-1 | `Moving back`, `NEWS-chronitondb.txt:71` at `295685fe17` | No entry revokes the grants on `org.chronitondb.metrics` before the last node with the metrics moves back. After that a node refuses the revoke. | compatibility, docs | Major | Fixed in `6ea25347cd` |
+| R1-2 | `CompactionTimingNodesTest.testEachNodeTimesItsOwnCompactions`, `test/distributed/org/chronitondb/metrics/test/CompactionTimingNodesTest.java:128` at `295685fe17` | No test through running nodes reads a rise of `CompactionTotalTime` that a compaction caused, as the test plan claims for REQ-CMPTM-008 and REQ-CMPTM-010. | tests | Major | Fixed in `746ff53b66` |
+| R1-3 | `CompactionTimingPageTest.testPageGivesEachNameWithItsKindUnitAndCount`, `test/unit/org/chronitondb/metrics/CompactionTimingPageTest.java:106` at `295685fe17` | What one count of each metric is, REQ-CMPTM-022, is checked only as not blank, so swapped cells pass. | tests | Major | Fixed in `aa26366047` |
+| R1-4 | `CompactionTimingOperationsTest.testRunThatDoesNotCompleteIsNotTimed`, `test/unit/org/chronitondb/metrics/CompactionTimingOperationsTest.java:388` at `295685fe17` | The offline case never releases the reader it writes, and the repeat logs show a leak for its table. | concurrency | Major | Fixed in `143e29c753` |
+| R1-5 | `CompactionTimingBench`, `test/unit/org/chronitondb/metrics/microbench/CompactionTimingBench.java:51` at `295685fe17`, and the Performance part of the pull request body | No sealed evidence holds a run of either benchmark. The ratios give no direction, JDK or collector. | performance, tests | Major | Fixed in the pull request body |
+| R1-6 | `CompactionTimingMetrics.timerName` and `counterName`, `src/java/org/chronitondb/metrics/CompactionTimingMetrics.java:112` at `295685fe17` | Two public methods that nothing calls, at 0% coverage. | maintainability, performance, tests | Minor | Fixed in `e1ee38927c` |
+| R1-7 | `CompactionTimingMetrics.GROUP` to `HIGHEST_TIMER_VALUE_NANOS`, `src/java/org/chronitondb/metrics/CompactionTimingMetrics.java:44` at `295685fe17`, and `CompactionTimingMetrics.tableMetricName`, `src/java/org/chronitondb/metrics/CompactionTimingMetrics.java:122` at `295685fe17` | Public, with no Javadoc, and used only inside the class. | maintainability | Minor | Fixed in `e1ee38927c` |
+| R1-8 | `CassandraMetricsRegistry.createReservoir(TimeUnit, int)`, `src/java/org/apache/cassandra/metrics/CassandraMetricsRegistry.java:159` at `295685fe17` | The moved stock comment on fewer buckets stands where the count is a parameter, and the call site that picks the count lost it (PRINCIPLE-009). | maintainability | Minor | Fixed in `edcbbda5fd` |
+| R1-9 | `CompactionTimingMetrics.record`, `src/java/org/chronitondb/metrics/CompactionTimingMetrics.java:90` at `295685fe17` | The class does not say that any compaction thread calls it at once with no lock. Only the pull request body says so. | concurrency | Minor | Fixed in `b59cf55012` |
+| R1-10 | `CompactionTimingNodesTest.compactTogetherOnTheNode`, `test/distributed/org/chronitondb/metrics/test/CompactionTimingNodesTest.java:400` at `295685fe17` | The timed join is not checked, so a stuck task outlives the test, and the failures list is read outside its lock. | concurrency | Minor | Fixed in `202fb01898` |
+| R1-11 | `CompactionTimingMetricsTest`, `test/unit/org/chronitondb/metrics/CompactionTimingMetricsTest.java:87` at `295685fe17` | About 20 public static helpers of this test class serve four other test classes. | maintainability | Minor | Accepted: a helper class of its own is a new file outside the Planned file list of the merged design record. The helpers stay where they are until a change of that record plans such a file. |
+| R1-12 | `CompactionTimingPageTest.testPageGivesEachAttributeAndOperationOfATimer`, `test/unit/org/chronitondb/metrics/CompactionTimingPageTest.java:131` at `295685fe17` | Only the names are compared, so what each attribute shows, REQ-CMPTM-051, is not held. | tests | Minor | Fixed in `58f699d5f7` |
+| R1-13 | `CompactionTimingPageTest.testDeltaEntryNamesTheHooks`, `test/unit/org/chronitondb/metrics/CompactionTimingPageTest.java:239` at `295685fe17`, and `testNewsNamesTheMetrics`, `test/unit/org/chronitondb/metrics/CompactionTimingPageTest.java:230` at `295685fe17` | `IndexCompactionTiming` is not checked in the delta entry, and `CompactionTiming` and `timer` pass as parts of longer words (REQ-CMPTM-028, REQ-CMPTM-029). | tests | Minor | Fixed in `e146a84f0e` |
+| R1-14 | `CompactionTimingPageTest.testPageGivesTheRangeOfTheHistogram`, `test/unit/org/chronitondb/metrics/CompactionTimingPageTest.java:172` at `295685fe17` | The day count that REQ-CMPTM-026 asks for is in no matched sentence. | tests | Minor | Fixed in `6eadf809b9` |
+| R1-15 | `Upgrading`, `NEWS-chronitondb.txt:64` at `295685fe17` | The upgrade step describes the grant in words and gives no CQL statement, where the entries beside it give theirs. | compatibility | Minor | Fixed in `3bdf6fbfc5` |
+| R1-16 | Section Verification of the pull request body | It names the gate on `33252a2d6f`, base `fe671581c1` and 29 methods. The sealed gate ran on `295685fe17`, base `318fada33f`, 19 methods. | tests | Minor | Fixed in the pull request body |
+| R1-17 | `Touches` row, `docs/design/CMPTM-compaction-timing/design-record.md:33` at `295685fe17` | The change alters one answer of the stock JMX authorisation, as DEC-CMPTM-0004 decided, and the row does not name stock behaviour. | reviewer | Minor | Accepted: the merged design record is outside this change. Its section 3, DEC-CMPTM-0004, the delta entry and NEWS name the changed answer. A change of the record can correct the row. |
+| R1-18 | `Nodes without the metrics`, `docs/reference/compaction-timing.md:162` at `295685fe17`, and `Upgrading`, `NEWS-chronitondb.txt:64` at `295685fe17` | The upgrade step names only a grant on the whole domain, wider than a keyspace pattern needs (PRINCIPLE-041). | Security review | Minor | Waived by the maintainers: the upgrade step keeps the grant on the whole domain as the design record has it. |
+| R1-19 | `Reading a timer`, `docs/reference/compaction-timing.md:108` at `295685fe17` | The words "read their values" can be read as the operation `values`, which needs `EXECUTE` (PRINCIPLE-077). | Security review | Nit | Waived by the maintainers: the page keeps the sentence on grants as the design record words it. |
+| R1-20 | `TableMetrics.compactionTiming`, `src/java/org/apache/cassandra/metrics/TableMetrics.java:129` at `295685fe17` | The new field has no comment where its neighbours have one. | maintainability | Nit | Fixed in `7d8bd04d37` |
+| R1-21 | `Header`, `docs/delta/compaction-timing.md:54` at `295685fe17` | The first use of Apache Cassandra carries no registered mark, as the reference page does. | docs | Nit | Fixed in `b99d8a9d31` |
+| R1-22 | `Nodes without the metrics`, `docs/reference/compaction-timing.md:162` at `295685fe17` | One paragraph of about 330 words holds the failure, the rollback and the upgrade rules. | docs | Nit | Fixed in `b4cbf02f05` |
+| R1-23 | Section What of the pull request body | No line names the review record that the commits carry. | docs | Nit | Fixed in the pull request body |
+| R1-24 | `CompactionTimingJmxGrantsTest.RoleManager`, `test/unit/org/chronitondb/metrics/CompactionTimingJmxGrantsTest.java:64` at `295685fe17` | It repeats three lines of `CQLTester.requireAuthentication`, with its reason stated. | maintainability | Nit | Accepted: that role manager is an anonymous class of a stock test file this change may not edit (PRINCIPLE-013), and `requireAuthentication` skips `StorageService.doAuthSetup`, which the JMX login needs. |
+| R1-25 | `CompactionTimingNodesTest`, `test/distributed/org/chronitondb/metrics/test/CompactionTimingNodesTest.java:415` at `295685fe17`, `CompactionTimingUpgradeTest`, `test/distributed/org/chronitondb/metrics/upgrade/CompactionTimingUpgradeTest.java:55` at `295685fe17`, and `CompactionTimingReleaseTest`, `test/unit/org/chronitondb/metrics/CompactionTimingReleaseTest.java:109` at `295685fe17` | A registry prefix, a table name and a metric name are spelled out where constants of the class hold them. | maintainability | Nit | Fixed in `71c0434d3e` |
+| R1-26 | `CompactionTimingPageTest.testDeltaEntryHoldsEachHookLine`, `test/unit/org/chronitondb/metrics/CompactionTimingPageTest.java:260` at `295685fe17` | The count 5 has no name, and the copy loop is hard to read. | maintainability | Nit | Fixed in `e65148539f` |
+| R1-27 | `CompactionTimingOperationsTest.testEachKindOfCompactionIsTimed`, `test/unit/org/chronitondb/metrics/CompactionTimingOperationsTest.java:154` at `295685fe17` | One method holds three phases, so a failure does not name its phase. | maintainability | Nit | Fixed in `13bdf742f5` |
 
 ## 3. Decisions
 
@@ -63,7 +91,7 @@ No decisions.
 
 ## 4. Limits
 
-None.
+Round 1 ran neither benchmark of the change: no sealed evidence of that head held a run of either (R1-5). The runs at the final head go with the evidence of the tester.
 
 ## 5. Exit decision
 

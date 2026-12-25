@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Code change: `agent/220-let-operators-monitor-how-long/chronitondb-sandbox` |
 | Pull request | #236 |
-| Version reviewed | `295685fe17` |
+| Version reviewed | `9ca0378557` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Developer: chronitondb-agent |
@@ -50,6 +50,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-25 | `295685fe17` | The whole change | Changes requested | 0 | 5 | 13 | 9 |
+| 2 | 2026-12-25 | `9ca0378557` | The whole change | Changes requested | 0 | 2 | 4 | 1 |
 
 ## 2. Anomaly list
 
@@ -84,6 +85,13 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-25 | `CompactionTimingNodesTest`, `test/distributed/org/chronitondb/metrics/test/CompactionTimingNodesTest.java:415` at `295685fe17`, `CompactionTimingUpgradeTest`, `test/distributed/org/chronitondb/metrics/upgrade/CompactionTimingUpgradeTest.java:55` at `295685fe17`, and `CompactionTimingReleaseTest`, `test/unit/org/chronitondb/metrics/CompactionTimingReleaseTest.java:109` at `295685fe17` | A registry prefix, a table name and a metric name are spelled out where constants of the class hold them. | maintainability | Nit | Fixed in `71c0434d3e` |
 | R1-26 | `CompactionTimingPageTest.testDeltaEntryHoldsEachHookLine`, `test/unit/org/chronitondb/metrics/CompactionTimingPageTest.java:260` at `295685fe17` | The count 5 has no name, and the copy loop is hard to read. | maintainability | Nit | Fixed in `e65148539f` |
 | R1-27 | `CompactionTimingOperationsTest.testEachKindOfCompactionIsTimed`, `test/unit/org/chronitondb/metrics/CompactionTimingOperationsTest.java:154` at `295685fe17` | One method holds three phases, so a failure does not name its phase. | maintainability | Nit | Fixed in `13bdf742f5` |
+| R2-1 | Header table, field `Last-Update`, `docs/delta/compaction-timing.md:60` at `9ca0378557`, and its index row, `docs/delta/README.md:72` at `9ca0378557` | `Last-Update` and the index row read 2026-12-23, but `7d8bd04d37` changed the entry on 2026-12-25 (PRINCIPLE-011). | docs | Major | Fixed in `08d599d8af` |
+| R2-2 | Section 4 Limits, `docs/reviews/220-let-operators-monitor-how-long.md:94` at `9ca0378557` | It says the benchmark runs at the final head go with the evidence of the tester. They ran at `2c77d637dc`, are in the pull request body, and no sealed evidence holds them. | reviewer | Major | Fixed in `da03e7570a` |
+| R2-3 | `Moving back`, `NEWS-chronitondb.txt:101` at `9ca0378557`, and `Nodes without the metrics`, `docs/reference/compaction-timing.md:164` at `9ca0378557` | They say a grant left behind covers nothing. `AuthorizationProxy.checkExact` applies it again once a node has the MBeans (PRINCIPLE-003). | security | Minor | Fixed in `ca8f0f63a3` |
+| R2-4 | `Moving back`, `NEWS-chronitondb.txt:95` at `9ca0378557` | It does not say that the revoke of a row for the MBean of a dropped table, or for the pattern of a keyspace with no table, is refused on every node, so its grant stays. | correctness, compatibility | Minor | Fixed in `6037958a06` |
+| R2-5 | `Upgrading` and `Moving back`, `NEWS-chronitondb.txt:67` and `NEWS-chronitondb.txt:99` at `9ca0378557` | No test runs the grant with `ON MBEANS`, the listed row, or the revoke with `ON MBEAN` and a pattern. | tests | Minor | Fixed in `5d9509fb4f` |
+| R2-6 | Class comment of `CompactionTimingMetrics`, `src/java/org/chronitondb/metrics/CompactionTimingMetrics.java:43` at `9ca0378557` | It says no value is lost. `DecayingEstimatedHistogramReservoir.rescaleIfNeeded` can drop a value recorded during a rescale from the recent percentiles. The count and the counters lose none. | concurrency | Minor | Fixed in `8e28088de8` |
+| R2-7 | Section Which tests prove which claim of the pull request body, first paragraph | It tells the history of the rounds, where it should state the final claims and the head they hold at. | docs | Nit | Fixed in the pull request body |
 
 ## 3. Decisions
 

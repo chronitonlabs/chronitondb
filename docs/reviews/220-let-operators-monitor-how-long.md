@@ -91,7 +91,7 @@ No decisions.
 
 ## 4. Limits
 
-Round 1 ran neither benchmark of the change: no sealed evidence of that head held a run of either (R1-5). The runs at the final head go with the evidence of the tester.
+Round 1 ran neither benchmark of the change: no sealed evidence of that head held a run of either (R1-5). The tester ran both at `2c77d637dc`, and the pull request body gives their results. The later commits change no code that either benchmark runs. No gate step runs a benchmark, so no sealed evidence holds these runs.
 
 ## 5. Exit decision
 

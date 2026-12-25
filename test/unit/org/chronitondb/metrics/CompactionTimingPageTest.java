@@ -31,6 +31,7 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 import javax.management.MBeanAttributeInfo;
 import javax.management.MBeanInfo;
 import javax.management.MBeanOperationInfo;
@@ -60,6 +61,15 @@ public class CompactionTimingPageTest extends CQLTester
     private static final String TABLE_METRICS = "src/java/org/apache/cassandra/metrics/TableMetrics.java";
     private static final String COMPACTION_TASK = "src/java/org/apache/cassandra/db/compaction/CompactionTask.java";
     private static final String REGISTRY = "src/java/org/apache/cassandra/metrics/CassandraMetricsRegistry.java";
+
+    /**
+     * The lines of the two hooks: in {@code TableMetrics} the import, the field, the line that builds the metrics and
+     * the line that adds them to the metrics the store releases, and in {@code CompactionTask} the line that records.
+     */
+    private static final int HOOK_LINES = 5;
+
+    /** The line that closes a method of the registry, as the file indents it. */
+    private static final String METHOD_END = "    }";
 
     /** The four methods of the registry that the refactor touches, by their first line. */
     private static final String[] REGISTRY_METHODS = { "public SnapshottingTimer timer(MetricName name, TimeUnit durationUnit)",
@@ -290,24 +300,17 @@ public class CompactionTimingPageTest extends CQLTester
                     hookLines.add(line.strip());
             }
         }
-        assertThat(hookLines).as("the lines of the two hooks").hasSize(5);
+        assertThat(hookLines).as("the lines of the two hooks").hasSize(HOOK_LINES);
 
         List<String> registry = List.of(read(REGISTRY).split("\n"));
         for (String first : REGISTRY_METHODS)
         {
-            int start = -1;
-            for (int i = 0; i < registry.size(); i++)
-            {
-                if (registry.get(i).strip().equals(first))
-                    start = i;
-            }
+            int start = registry.stream().map(String::strip).collect(Collectors.toList()).indexOf(first);
             assertThat(start).as("the line %s in the registry", first).isNotNegative();
-            int i = start;
-            do
-            {
-                hookLines.add(registry.get(i).strip());
-            }
-            while (!registry.get(i++).equals("    }"));
+            int end = registry.subList(start, registry.size()).indexOf(METHOD_END);
+            assertThat(end).as("the closing brace of %s in the registry", first).isNotNegative();
+            for (String line : registry.subList(start, start + end + 1))
+                hookLines.add(line.strip());
         }
 
         for (String line : hookLines)

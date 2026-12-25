@@ -112,23 +112,47 @@ public class CompactionTimingPageTest extends CQLTester
     public void testPageGivesEachAttributeAndOperationOfATimer() throws Throwable
     {
         String table = createTable("CREATE TABLE %s (k int PRIMARY KEY, v int)");
-        MBeanInfo info = jmxConnection.getMBeanInfo(tableMBean(KEYSPACE, table, "CompactionTime"));
+        ObjectName timer = tableMBean(KEYSPACE, table, "CompactionTime");
+        MBeanInfo info = jmxConnection.getMBeanInfo(timer);
         Set<String> names = new HashSet<>();
         for (MBeanAttributeInfo attribute : info.getAttributes())
             names.add(attribute.getName());
         for (MBeanOperationInfo operation : info.getOperations())
             names.add(operation.getName());
 
-        Set<String> column = new HashSet<>();
+        Map<String, String> shows = new HashMap<>();
         for (String line : section(read(PAGE), "## Reading a timer"))
         {
             if (!line.startsWith("| `"))
                 continue;
-            Matcher name = Pattern.compile("`([^`]+)`").matcher(cells(line)[0]);
+            String[] cells = cells(line);
+            Matcher name = Pattern.compile("`([^`]+)`").matcher(cells[0]);
             while (name.find())
-                column.add(name.group(1));
+                shows.put(name.group(1), cells[1]);
         }
-        assertThat(column).as("the first column of the table of the attributes of a timer").containsExactlyInAnyOrderElementsOf(names);
+        assertThat(shows.keySet()).as("the first column of the table of the attributes of a timer").containsExactlyInAnyOrderElementsOf(names);
+
+        Map<String, String> meaning = whatEachAttributeShows(timer);
+        for (String name : names)
+            assertThat(shows.get(name)).as("what the page says %s shows", name).contains(meaning.get(name));
+    }
+
+    /** A part of what the page says each attribute and each operation of a timer shows, by its name. */
+    private static Map<String, String> whatEachAttributeShows(ObjectName timer) throws Exception
+    {
+        Map<String, String> meaning = new HashMap<>();
+        meaning.put("Count", "The number of timed compactions since the node started");
+        for (String recent : new String[]{ "Min", "Max", "Mean", "StdDev", "50thPercentile", "75thPercentile", "95thPercentile", "98thPercentile",
+                                           "99thPercentile", "999thPercentile" })
+            meaning.put(recent, "The durations of the compactions of the last minutes only, in microseconds.");
+        meaning.put("DurationUnit", "`" + jmxConnection.getAttribute(timer, "DurationUnit") + "`.");
+        for (String rate : new String[]{ "MeanRate", "OneMinuteRate", "FiveMinuteRate", "FifteenMinuteRate" })
+            meaning.put(rate, "Timed compactions for each second.");
+        meaning.put("RateUnit", "`" + jmxConnection.getAttribute(timer, "RateUnit") + "`, the unit of the four rates.");
+        meaning.put("values", "The number of timed compactions in each bucket of the histogram since the node started");
+        meaning.put("RecentValues", "The number of timed compactions in each bucket of the histogram since the last read of this attribute");
+        meaning.put("objectName", "The name of the MBean.");
+        return meaning;
     }
 
     @Test

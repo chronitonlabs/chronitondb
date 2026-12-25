@@ -403,9 +403,16 @@ public class CompactionTimingNodesTest extends TestBaseImpl
                 threads.add(thread);
             }
             for (Thread thread : threads)
+            {
                 thread.join(TimeUnit.MINUTES.toMillis(2));
-            if (!failures.isEmpty())
-                throw new AssertionError("a compaction task failed", failures.get(0));
+                if (thread.isAlive())
+                    throw new AssertionError("the compaction task on " + thread.getName() + " still runs after two minutes");
+            }
+            synchronized (failures)
+            {
+                if (!failures.isEmpty())
+                    throw new AssertionError("a compaction task failed", failures.get(0));
+            }
             Map<String, Long> after = timerCounts();
 
             long[] result = new long[3 + tables.length];

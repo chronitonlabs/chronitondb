@@ -38,6 +38,10 @@ import static org.apache.cassandra.metrics.CassandraMetricsRegistry.Metrics;
  * A compaction task that completes records its measured time once, into the metrics of its store and into those
  * of the node. The timers keep their values in microseconds in a histogram of 164 buckets, so that a compaction
  * of up to 210 days fits, and the counters add the whole microseconds of each duration.
+ * <p>
+ * Any compaction thread calls {@link #record} with no lock, at the same time as other compaction threads. Each of the
+ * four metrics adds a value by atomic operations of its own, so no value is lost. A reader may see one value in one
+ * metric before it is in the others.
  */
 public final class CompactionTimingMetrics implements TableMetrics.ReleasableMetric
 {
@@ -86,7 +90,8 @@ public final class CompactionTimingMetrics implements TableMetrics.ReleasableMet
 
     /**
      * Records the measured time of a compaction task that completed. A time below zero counts as zero, and the
-     * timers take a time beyond their highest bucket as the upper edge of that bucket.
+     * timers take a time beyond their highest bucket as the upper edge of that bucket. Any compaction thread calls it
+     * with no lock, as the class comment says.
      */
     public void record(long measuredNanos)
     {

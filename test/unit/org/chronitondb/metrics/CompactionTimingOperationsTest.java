@@ -153,6 +153,14 @@ public class CompactionTimingOperationsTest extends CQLTester
     @Test
     public void testEachKindOfCompactionIsTimed() throws Throwable
     {
+        assertEachKindOfEachStrategyIsTimed();
+        assertTombstoneCompactionIsTimed();
+        assertAutomaticUpgradeIsTimed();
+    }
+
+    /** The first phase of the test: each kind of work, under each compaction strategy. */
+    private void assertEachKindOfEachStrategyIsTimed() throws Throwable
+    {
         for (String strategy : STRATEGIES)
         {
             String table = strategyTable(strategy, "");
@@ -183,7 +191,11 @@ public class CompactionTimingOperationsTest extends CQLTester
             writeSSTables(store, 2);
             assertKindIsTimed("garbagecollect", store, () -> CompactionManager.instance.performGarbageCollection(store, CompactionParams.TombstoneOption.ROW, 1));
         }
+    }
 
+    /** The second phase of the test: a tombstone compaction of one sstable, under each strategy that runs one. */
+    private void assertTombstoneCompactionIsTimed() throws Throwable
+    {
         for (String strategy : TOMBSTONE_STRATEGIES)
         {
             String options = ", 'tombstone_threshold': '0.01', 'tombstone_compaction_interval': '1', 'unchecked_tombstone_compaction': 'true'";
@@ -198,7 +210,11 @@ public class CompactionTimingOperationsTest extends CQLTester
             Thread.sleep(2000);
             assertKindIsTimed("a tombstone compaction", store, () -> runBackgroundUntil(store, () -> historyRows(store) > 0));
         }
+    }
 
+    /** The third phase of the test: the upgrade of an sstable that the node starts by itself. */
+    private static void assertAutomaticUpgradeIsTimed() throws Throwable
+    {
         String version = LegacySSTableTest.legacyVersions[LegacySSTableTest.legacyVersions.length - 1];
         LegacySSTableTest.truncateLegacyTables(version);
         LegacySSTableTest.loadLegacyTables(version);
@@ -427,7 +443,14 @@ public class CompactionTimingOperationsTest extends CQLTester
         long rows = historyRows(store);
         long tableCount = timerCount(tableRegistryName(keyspace, store.name, TIMER));
         long count = nodeCount();
-        work.run();
+        try
+        {
+            work.run();
+        }
+        catch (Throwable t)
+        {
+            throw new AssertionError(String.format("%s on %s failed", kind, store.name), t);
+        }
         waitForNoCompaction();
         long newRows = historyRows(store) - rows;
         assertThat(newRows).as("rows %s added to the compaction history of %s", kind, store.name).isPositive();

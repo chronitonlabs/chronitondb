@@ -64,10 +64,11 @@ The fields follow Debian's [DEP-3 patch header convention](https://dep-team.page
 
 ChronitonDB keeps a timer `CompactionTime` and a counter `CompactionTotalTime` of the time compactions take, for the whole node and for each table, in the JMX domain `org.chronitondb.metrics`. The node metrics have the type `CompactionTiming`, the metrics of a table the type `CompactionTiming` with the keys `keyspace` and `scope`, and the metrics of an index table the type `IndexCompactionTiming`. Their names, units and limits are on the reference page [compaction-timing.md](../reference/compaction-timing.md). The code of the feature lives in `org.chronitondb.metrics.CompactionTimingMetrics`. Three files of Apache Cassandra carry it.
 
-`src/java/org/apache/cassandra/metrics/TableMetrics.java` gains one import, one field after the field `compactionBytesWritten`, and two statements at the end of the constructor, after the statement that assigns `formatSpecificGauges`. The two statements make the metrics of the table store and add them to the set `all`, so `TableMetrics.release` releases them with the table metrics of Apache Cassandra. These are the lines:
+`src/java/org/apache/cassandra/metrics/TableMetrics.java` gains one import, one field with its comment after the field `compactionBytesWritten`, and two statements at the end of the constructor, after the statement that assigns `formatSpecificGauges`. The two statements make the metrics of the table store and add them to the set `all`, so `TableMetrics.release` releases them with the table metrics of Apache Cassandra. These are the lines:
 
 ```java
 import org.chronitondb.metrics.CompactionTimingMetrics;
+    /** How long the compactions of this table took since server [re]start, as a timer and a counter */
     public final CompactionTimingMetrics compactionTiming;
         compactionTiming = new CompactionTimingMetrics(cfs);
         all.add(compactionTiming);

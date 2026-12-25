@@ -385,17 +385,24 @@ public class CompactionTimingOperationsTest extends CQLTester
         ColumnFamilyStore offline = filledTable();
         Set<SSTableReader> originals = offline.getLiveSSTables();
         assertNothingTimed("a task that runs offline", () -> {
+            Set<SSTableReader> written = new HashSet<>();
             try (LifecycleTransaction txn = LifecycleTransaction.offline(OperationType.COMPACTION, originals))
             {
                 new CompactionTask(offline, txn, 0).execute(ActiveCompactionsTracker.NOOP);
-                assertThat(txn.tracker.getView().liveSSTables()).as("live sstables of the offline transaction")
-                                                                .hasSize(1)
-                                                                .doesNotContainAnyElementsOf(originals);
+                written.addAll(txn.tracker.getView().liveSSTables());
+                assertThat(written).as("live sstables of the offline transaction").hasSize(1).doesNotContainAnyElementsOf(originals);
             }
             finally
             {
                 // The node did not see the offline compaction, so the test takes the replaced sstables out itself.
+                // The commit of the transaction released their references. The new sstable belongs to no table
+                // store of the node, so the test releases the reference that the transaction left on it.
                 offline.getTracker().removeUnsafe(originals);
+                for (SSTableReader reader : written)
+                {
+                    if (!originals.contains(reader))
+                        reader.selfRef().release();
+                }
             }
         });
     }

@@ -76,8 +76,9 @@ public class CompactionTimingNodesTest extends TestBaseImpl
     private static final String KS = "compaction_timing_nodes";
     private static final String NODE_TIMER = "org.chronitondb.metrics:type=CompactionTiming,name=CompactionTime";
     private static final String NODE_COUNTER = "org.chronitondb.metrics:type=CompactionTiming,name=CompactionTotalTime";
-    private static final String NODE_TIMER_REGISTRY_NAME = "org.chronitondb.metrics.CompactionTiming.CompactionTime.all";
     private static final String TIMER_PREFIX = "org.chronitondb.metrics.";
+    private static final String TABLE_TIMER_PREFIX = TIMER_PREFIX + "CompactionTiming.CompactionTime.";
+    private static final String NODE_TIMER_REGISTRY_NAME = TABLE_TIMER_PREFIX + "all";
     private static final String DISABLED = " WITH compaction = {'class': 'SizeTieredCompactionStrategy', 'enabled': 'false'}";
     private static final long HUNDRED_DAYS_MICROS = TimeUnit.DAYS.toMicros(100);
 
@@ -425,7 +426,7 @@ public class CompactionTimingNodesTest extends TestBaseImpl
             }
             for (int i = 0; i < tables.length; i++)
             {
-                String name = TIMER_PREFIX + "CompactionTiming.CompactionTime." + keyspace + '.' + tables[i];
+                String name = TABLE_TIMER_PREFIX + keyspace + '.' + tables[i];
                 result[3 + i] = after.get(name) - before.get(name);
             }
             return result;

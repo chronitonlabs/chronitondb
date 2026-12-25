@@ -51,8 +51,9 @@ public class CompactionTimingUpgradeTest extends UpgradeTestBase
     private static final String KS = "compaction_timing_upgrade";
     private static final String TABLE = KS + ".tbl";
     private static final String FEATURE_PREFIX = "org.chronitondb.";
-    private static final String NODE_TIMER = "org.chronitondb.metrics.CompactionTiming.CompactionTime.all";
-    private static final String TABLE_TIMER = "org.chronitondb.metrics.CompactionTiming.CompactionTime." + KS + ".tbl";
+    private static final String TIMER_PREFIX = FEATURE_PREFIX + "metrics.CompactionTiming.CompactionTime.";
+    private static final String NODE_TIMER = TIMER_PREFIX + "all";
+    private static final String TABLE_TIMER = TIMER_PREFIX + TABLE;
 
     @Test
     public void testMetricsOnEachNodeThroughUpgradeAndRollback() throws Throwable

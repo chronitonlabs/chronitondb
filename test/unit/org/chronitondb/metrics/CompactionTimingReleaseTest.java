@@ -47,7 +47,9 @@ import static org.chronitondb.metrics.CompactionTimingMetricsTest.timerCount;
  */
 public class CompactionTimingReleaseTest extends CQLTester
 {
-    private static final String[] METRICS = { "CompactionTime", "CompactionTotalTime" };
+    private static final String TIMER = "CompactionTime";
+    private static final String COUNTER = "CompactionTotalTime";
+    private static final String[] METRICS = { TIMER, COUNTER };
 
     @BeforeClass
     public static void setUpJmx() throws Exception
@@ -106,7 +108,7 @@ public class CompactionTimingReleaseTest extends CQLTester
 
         String keyspace = createKeyspace("CREATE KEYSPACE %s WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1}");
         String inKeyspace = createTable(keyspace, "CREATE TABLE %s (k int PRIMARY KEY, v int)");
-        assertThat(Metrics.getMetrics()).containsKey(tableRegistryName(keyspace, inKeyspace, "CompactionTime"));
+        assertThat(Metrics.getMetrics()).containsKey(tableRegistryName(keyspace, inKeyspace, TIMER));
         schemaChange("DROP KEYSPACE " + keyspace);
         assertNoTableMetric(keyspace, inKeyspace);
     }
@@ -130,12 +132,12 @@ public class CompactionTimingReleaseTest extends CQLTester
     {
         String table = createTable("CREATE TABLE %s (k int PRIMARY KEY, v int)");
         getColumnFamilyStore(KEYSPACE, table).metric.compactionTiming.record(1_000_000L);
-        assertThat(timerCount(tableRegistryName(KEYSPACE, table, "CompactionTime"))).isEqualTo(1);
+        assertThat(timerCount(tableRegistryName(KEYSPACE, table, TIMER))).isEqualTo(1);
         schemaChange(String.format("DROP TABLE %s.%s", KEYSPACE, table));
 
         schemaChange(String.format("CREATE TABLE %s.%s (k int PRIMARY KEY, v int)", KEYSPACE, table));
-        assertThat(timerCount(tableRegistryName(KEYSPACE, table, "CompactionTime"))).as("the count of the table created again").isZero();
-        assertThat(jmxConnection.getAttribute(tableMBean(KEYSPACE, table, "CompactionTotalTime"), "Count")).isEqualTo(0L);
+        assertThat(timerCount(tableRegistryName(KEYSPACE, table, TIMER))).as("the count of the table created again").isZero();
+        assertThat(jmxConnection.getAttribute(tableMBean(KEYSPACE, table, COUNTER), "Count")).isEqualTo(0L);
     }
 
     @Test
@@ -157,11 +159,11 @@ public class CompactionTimingReleaseTest extends CQLTester
         ColumnFamilyStore first = getColumnFamilyStore(KEYSPACE, table);
         ColumnFamilyStore second = new ColumnFamilyStore(first.keyspace, first.getTableName(), Util.newSeqGen(), first.metadata,
                                                          first.getDirectories(), false, false, true);
-        ObjectName timer = tableMBean(KEYSPACE, table, "CompactionTime");
+        ObjectName timer = tableMBean(KEYSPACE, table, TIMER);
         long before = (Long) jmxConnection.getAttribute(timer, "Count");
         second.metric.compactionTiming.record(1_000_000L);
         assertThat(jmxConnection.getAttribute(timer, "Count")).as("the count of the table after a recording on the second store").isEqualTo(before + 1);
-        assertThat(jmxConnection.getAttribute(tableMBean(KEYSPACE, table, "CompactionTotalTime"), "Count")).isEqualTo(1000L);
+        assertThat(jmxConnection.getAttribute(tableMBean(KEYSPACE, table, COUNTER), "Count")).isEqualTo(1000L);
 
         second.metric.release();
         assertNoTableMetric(KEYSPACE, table);

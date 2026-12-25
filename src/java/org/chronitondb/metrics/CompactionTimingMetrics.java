@@ -41,24 +41,25 @@ import static org.apache.cassandra.metrics.CassandraMetricsRegistry.Metrics;
  */
 public final class CompactionTimingMetrics implements TableMetrics.ReleasableMetric
 {
-    public static final String GROUP = "org.chronitondb.metrics";
-    public static final String TYPE = "CompactionTiming";
-    public static final String INDEX_TYPE = "IndexCompactionTiming";
-    public static final String TIMER_NAME = "CompactionTime";
-    public static final String COUNTER_NAME = "CompactionTotalTime";
+    /** The JMX domain of the metrics, the type of a table store or of the node, and the names of the two metrics. */
+    private static final String GROUP = "org.chronitondb.metrics";
+    private static final String TYPE = "CompactionTiming";
+    private static final String INDEX_TYPE = "IndexCompactionTiming";
+    private static final String TIMER_NAME = "CompactionTime";
+    private static final String COUNTER_NAME = "CompactionTotalTime";
 
     /** The scope of the node metrics in the registry, as Apache Cassandra holds the total of a table metric. */
-    public static final String NODE_SCOPE = "all";
+    private static final String NODE_SCOPE = "all";
 
     /** The number of buckets of a timer, which ends at 210 days in microseconds. */
-    public static final int BUCKET_COUNT = DecayingEstimatedHistogramReservoir.DEFAULT_BUCKET_COUNT;
+    private static final int BUCKET_COUNT = DecayingEstimatedHistogramReservoir.DEFAULT_BUCKET_COUNT;
 
     /** The upper edge of the highest bucket of a timer in nanoseconds. A longer duration counts as this value. */
-    public static final long HIGHEST_TIMER_VALUE_NANOS = TimeUnit.MICROSECONDS.toNanos(
+    private static final long HIGHEST_TIMER_VALUE_NANOS = TimeUnit.MICROSECONDS.toNanos(
         DecayingEstimatedHistogramReservoir.DEFAULT_WITHOUT_ZERO_BUCKET_OFFSETS[DecayingEstimatedHistogramReservoir.DEFAULT_WITHOUT_ZERO_BUCKET_OFFSETS.length - 1]);
 
-    public static final MetricName NODE_TIMER_NAME = new MetricName(GROUP, TYPE, TIMER_NAME, NODE_SCOPE, mbeanName(TYPE, null, null, TIMER_NAME));
-    public static final MetricName NODE_COUNTER_NAME = new MetricName(GROUP, TYPE, COUNTER_NAME, NODE_SCOPE, mbeanName(TYPE, null, null, COUNTER_NAME));
+    private static final MetricName NODE_TIMER_NAME = new MetricName(GROUP, TYPE, TIMER_NAME, NODE_SCOPE, mbeanName(TYPE, null, null, TIMER_NAME));
+    private static final MetricName NODE_COUNTER_NAME = new MetricName(GROUP, TYPE, COUNTER_NAME, NODE_SCOPE, mbeanName(TYPE, null, null, COUNTER_NAME));
 
     private static final Timer nodeTimer = createTimer(NODE_TIMER_NAME);
     private static final Counter nodeCounter = Metrics.counter(NODE_COUNTER_NAME);
@@ -109,17 +110,8 @@ public final class CompactionTimingMetrics implements TableMetrics.ReleasableMet
         Metrics.remove(counterName);
     }
 
-    public MetricName timerName()
-    {
-        return timerName;
-    }
-
-    public MetricName counterName()
-    {
-        return counterName;
-    }
-
-    public static MetricName tableMetricName(String type, String keyspace, String table, String metric)
+    /** The registry name and the MBean name of one metric of a table store or an index table. */
+    private static MetricName tableMetricName(String type, String keyspace, String table, String metric)
     {
         String name = metric + '.' + keyspace + '.' + table;
         return new MetricName(GROUP, type, name, null, mbeanName(type, keyspace, table, metric));

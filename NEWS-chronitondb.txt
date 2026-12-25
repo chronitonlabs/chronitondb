@@ -98,6 +98,8 @@ Moving back
    is an MBean name or pattern in the domain org.chronitondb.metrics, such as
    <mbean org.chronitondb.metrics:*>, run REVOKE <permission> ON MBEAN '<name>' FROM
    <role> through such a node. A node without the metrics refuses the revoke with an
-   error that says the resource does not exist. A grant left behind stays in place and
-   gives its role its permissions on the MBeans it matches again once a node has the
-   metrics again.
+   error that says the resource does not exist. Every node refuses it the same way for a
+   row whose name or pattern matches none of its MBeans, such as the MBean of a dropped
+   table or the pattern of a keyspace that holds no table, so the grant of such a row
+   stays too. A grant left behind stays in place and gives its role its permissions on
+   the MBeans it matches again once a node has the metrics again.

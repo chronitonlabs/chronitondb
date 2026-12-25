@@ -57,7 +57,7 @@ The fields follow Debian's [DEP-3 patch header convention](https://dep-team.page
 | Bug-ChronitonDB | [#220](https://github.com/chronitonlabs/chronitondb/issues/220) |
 | Forwarded | Not needed. It is a feature of ChronitonDB, and features are offered to Apache Cassandra only when the maintainers decide. |
 | Added | 2026-12-23 |
-| Last-Update | 2026-12-23 |
+| Last-Update | 2026-12-25 |
 | Pull requests | `chronitondb-sandbox`: [#236](https://github.com/chronitonlabs/chronitondb/pull/236), not merged yet. |
 
 ## What
@@ -79,7 +79,7 @@ import org.chronitondb.metrics.CompactionTimingMetrics;
             cfs.metric.compactionTiming.record(durationInNano);
 ```
 
-`src/java/org/apache/cassandra/metrics/CassandraMetricsRegistry.java` gains two public methods, `createReservoir` with a number of buckets and `timer` with a reservoir. The statements of the two new methods are those that `createReservoir` with one argument and `timer` with a unit held before, with the number of buckets and the reservoir taken from the arguments. The two methods of Apache Cassandra now call the new ones, with `LOW_BUCKET_COUNT` and with the reservoir that `createReservoir` returns for the unit, so a timer of Apache Cassandra is built and registered by the same statements with the same values as before. No other line of the file changes. These are the four methods as the file holds them:
+`src/java/org/apache/cassandra/metrics/CassandraMetricsRegistry.java` gains two public methods, `createReservoir` with a number of buckets and `timer` with a reservoir. The statements of the two new methods are those that `createReservoir` with one argument and `timer` with a unit held before, with the number of buckets and the reservoir taken from the arguments. The two methods of Apache Cassandra now call the new ones, with `LOW_BUCKET_COUNT` and with the reservoir that `createReservoir` returns for the unit, so a timer of Apache Cassandra is built and registered by the same statements with the same values as before. The comment of Apache Cassandra on fewer buckets stays on the statement that picks `LOW_BUCKET_COUNT`, and the comment on nanoseconds moves with the statement it explains. No other line of the file changes. These are the four methods as the file holds them:
 
 ```java
     public SnapshottingTimer timer(MetricName name, TimeUnit durationUnit)
@@ -99,6 +99,7 @@ import org.chronitondb.metrics.CompactionTimingMetrics;
         SnapshottingReservoir reservoir;
         if (durationUnit != TimeUnit.NANOSECONDS)
         {
+            // fewer buckets should suffice if timer is not based on nanos
             reservoir = createReservoir(durationUnit, DecayingEstimatedHistogramReservoir.LOW_BUCKET_COUNT);
         }
         else
@@ -114,7 +115,6 @@ import org.chronitondb.metrics.CompactionTimingMetrics;
         SnapshottingReservoir underlying = new DecayingEstimatedHistogramReservoir(DecayingEstimatedHistogramReservoir.DEFAULT_ZERO_CONSIDERATION,
                                                                        bucketCount,
                                                                        DecayingEstimatedHistogramReservoir.DEFAULT_STRIPE_COUNT);
-        // fewer buckets should suffice if timer is not based on nanos
         return new ScalingReservoir(underlying,
                                     // timer update values in nanos.
                                     v -> durationUnit.convert(v, TimeUnit.NANOSECONDS));

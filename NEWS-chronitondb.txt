@@ -101,5 +101,7 @@ Moving back
    error that says the resource does not exist. Every node refuses it the same way for a
    row whose name or pattern matches none of its MBeans, such as the MBean of a dropped
    table or the pattern of a keyspace that holds no table, so the grant of such a row
-   stays too. A grant left behind stays in place and gives its role its permissions on
-   the MBeans it matches again once a node has the metrics again.
+   stays too. A drop of a table leaves a grant on the name of its MBean in place, and
+   that grant covers a table created again under the same name, so revoke it before the
+   drop. A grant left behind stays in place and gives its role its permissions on the
+   MBeans it matches again once a node has the metrics again.

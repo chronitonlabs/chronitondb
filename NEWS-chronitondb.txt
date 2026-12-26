@@ -96,12 +96,13 @@ Moving back
    metrics moves back to a release without them, list the grants as a superuser, on a
    node that has the metrics, with LIST ALL PERMISSIONS, and for each row whose resource
    is an MBean name or pattern in the domain org.chronitondb.metrics, such as
-   <mbean org.chronitondb.metrics:*>, run REVOKE <permission> ON MBEAN '<name>' FROM
+   <mbean org.chronitondb.metrics:*>, or a pattern with a wildcard in its domain that
+   matches only these MBeans, such as <mbean org.chronitondb.*:*>, run REVOKE <permission> ON MBEAN '<name>' FROM
    <role> through such a node. A node without the metrics refuses the revoke with an
    error that says the resource does not exist. Every node refuses it the same way for a
    row whose name or pattern matches none of its MBeans, such as the MBean of a dropped
    table or the pattern of a keyspace that holds no table, so the grant of such a row
-   stays too. A drop of a table leaves a grant on the name of its MBean in place, and
-   that grant covers a table created again under the same name, so revoke it before the
-   drop. A grant left behind stays in place and gives its role its permissions on the
+   stays too. A drop of a table, an index, a materialized view or a keyspace leaves a
+   grant on the name or the pattern of its MBeans in place, and that grant covers one
+   created again under the same name, so revoke it before the drop. A grant left behind stays in place and gives its role its permissions on the
    MBeans it matches again once a node has the metrics again.

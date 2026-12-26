@@ -113,3 +113,5 @@ Accept: round 3 on `8021b211f4` found no blocker and no major, and every finding
 Confirmation: the commits after `8021b211f4` fix R3-1, R3-2 and R3-4 and close this record.
 
 Requested change: name the drop of an index, a materialized view or a keyspace beside the drop of a table, and a pattern with a wildcard in its domain that matches only these MBeans, in the grant steps of the release notes and the reference page, 2026-12-26. Fixed in `771b5a6996`.
+
+Requested change: add tests of the grant steps for a dropped index, a dropped materialized view, a dropped keyspace and a pattern with a wildcard in its domain, 2026-12-26. Fixed in `7f79243992`.

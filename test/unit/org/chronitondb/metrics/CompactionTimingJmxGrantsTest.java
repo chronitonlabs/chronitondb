@@ -51,6 +51,7 @@ import static org.apache.cassandra.config.CassandraRelevantProperties.COM_SUN_MA
 import static org.apache.cassandra.config.CassandraRelevantProperties.JAVA_SECURITY_AUTH_LOGIN_CONFIG;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.chronitondb.metrics.CompactionTimingMetricsTest.indexMBean;
 import static org.chronitondb.metrics.CompactionTimingMetricsTest.tableMBean;
 
 /**
@@ -65,7 +66,11 @@ public class CompactionTimingJmxGrantsTest extends CQLTester
     private static final String ACCESS_DENIED = "Access Denied";
     /** The pattern of the grant in the upgrade step of the news file, and the resource a listing shows for it. */
     private static final String DOMAIN_PATTERN = "org.chronitondb.metrics:*";
-    private static final String DOMAIN_RESOURCE = "<mbean " + DOMAIN_PATTERN + '>';
+    /** A pattern with a wildcard in its domain that matches only the MBeans of the project, as the news file names it. */
+    private static final String WILDCARD_DOMAIN_PATTERN = "org.chronitondb.*:*";
+    private static final String CREATE_KEYSPACE = "CREATE KEYSPACE %s WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1}";
+    private static final String INDEX = "by_v";
+    private static final String VIEW = "by_v_view";
 
     /** The role manager of {@code CQLTester.requireAuthentication}, whose setup writes the default superuser. */
     private static class RoleManager extends AuthTestUtils.LocalCassandraRoleManager
@@ -86,6 +91,7 @@ public class CompactionTimingJmxGrantsTest extends CQLTester
     @BeforeClass
     public static void setUpPasswordLoginAndRoleGrants() throws Exception
     {
+        DatabaseDescriptor.setMaterializedViewsEnabled(true);
         DatabaseDescriptor.setAuthenticator(new AuthTestUtils.LocalPasswordAuthenticator());
         DatabaseDescriptor.setAuthorizer(new AuthTestUtils.LocalCassandraAuthorizer());
         DatabaseDescriptor.setNetworkAuthorizer(new AuthTestUtils.LocalCassandraNetworkAuthorizer());
@@ -112,7 +118,7 @@ public class CompactionTimingJmxGrantsTest extends CQLTester
     public void testPatternQueryNeedsAGrantOnTheNewDomain() throws Throwable
     {
         useSuperUser();
-        String keyspace = createKeyspace("CREATE KEYSPACE %s WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1}");
+        String keyspace = createKeyspace(CREATE_KEYSPACE);
         executeNet(String.format("CREATE ROLE %s WITH PASSWORD = '%s' AND LOGIN = true AND SUPERUSER = false", ROLE, PASSWORD));
         try (JMXConnector connector = connect(ROLE))
         {
@@ -152,41 +158,17 @@ public class CompactionTimingJmxGrantsTest extends CQLTester
     @Test
     public void testGrantListAndRevokeOfTheNewsFileRunOnTheNewDomain() throws Throwable
     {
-        useSuperUser();
-        String keyspace = createKeyspace("CREATE KEYSPACE %s WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1}");
-        String table = createTable(keyspace, "CREATE TABLE %s (k int PRIMARY KEY, v int)");
-        executeNet(String.format("CREATE ROLE %s WITH PASSWORD = '%s' AND LOGIN = true AND SUPERUSER = false", ROLE, PASSWORD));
-        try (JMXConnector connector = connect(ROLE))
-        {
-            executeNet(String.format("GRANT DESCRIBE ON MBEAN 'org.apache.cassandra.*:*' TO %s", ROLE));
-            MBeanServerConnection connection = connector.getMBeanServerConnection();
-            ObjectName pattern = new ObjectName("*:keyspace=" + keyspace + ",*");
-            assertThatThrownBy(() -> connection.queryNames(pattern, null)).as("the query before the grant of the upgrade step")
-                                                                         .isInstanceOf(SecurityException.class)
-                                                                         .hasMessage(ACCESS_DENIED);
+        assertGrantListAndRevokeOfTheNewsFile(DOMAIN_PATTERN);
+    }
 
-            executeNet(String.format("GRANT DESCRIBE ON MBEANS '%s' TO %s", DOMAIN_PATTERN, ROLE));
-            assertThat(connection.queryNames(pattern, null)).as("names of the keyspace after the grant of the upgrade step")
-                                                            .contains(tableMBean(keyspace, table, "CompactionTime"),
-                                                                      tableMBean(keyspace, table, "CompactionTotalTime"));
-            assertThat(rowsOfTheRole()).as("rows of the role in the listing of the moving back step")
-                                       .anySatisfy(row -> {
-                                           assertThat(row.getString("resource")).isEqualTo(DOMAIN_RESOURCE);
-                                           assertThat(row.getString("permission")).isEqualTo("DESCRIBE");
-                                       });
-
-            executeNet(String.format("REVOKE DESCRIBE ON MBEAN '%s' FROM %s", DOMAIN_PATTERN, ROLE));
-            assertThat(rowsOfTheRole()).as("rows of the role in the listing after the revoke of the moving back step")
-                                       .noneSatisfy(row -> assertThat(row.getString("resource")).isEqualTo(DOMAIN_RESOURCE));
-            assertThatThrownBy(() -> connection.queryNames(pattern, null)).as("the query after the revoke of the moving back step")
-                                                                         .isInstanceOf(SecurityException.class)
-                                                                         .hasMessage(ACCESS_DENIED);
-        }
-        finally
-        {
-            useSuperUser();
-            executeNet("DROP ROLE IF EXISTS " + ROLE);
-        }
+    /**
+     * The same statements for a pattern with a wildcard in its domain that matches only the MBeans of the project,
+     * which the moving back step of the news file names beside the pattern of the domain.
+     */
+    @Test
+    public void testGrantListAndRevokeOfTheNewsFileRunOnAWildcardDomain() throws Throwable
+    {
+        assertGrantListAndRevokeOfTheNewsFile(WILDCARD_DOMAIN_PATTERN);
     }
 
     /**
@@ -198,32 +180,140 @@ public class CompactionTimingJmxGrantsTest extends CQLTester
     public void testGrantOnTheMBeanOfATableOutlivesItsDrop() throws Throwable
     {
         useSuperUser();
-        String keyspace = createKeyspace("CREATE KEYSPACE %s WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1}");
+        String keyspace = createKeyspace(CREATE_KEYSPACE);
         String table = createTable(keyspace, "CREATE TABLE %s (k int PRIMARY KEY, v int)");
-        // The listing shows the name of the MBean in its canonical form, whose keys are in alphabetical order.
-        String timer = tableMBean(keyspace, table, "CompactionTime").getCanonicalName();
-        String timerResource = "<mbean " + timer + '>';
+        assertGrantOutlivesTheDrop("table",
+                                   tableMBean(keyspace, table, "CompactionTime"),
+                                   tableMBean(keyspace, table, "CompactionTime"),
+                                   String.format("DROP TABLE %s.%s", keyspace, table),
+                                   String.format("CREATE TABLE %s.%s (k int PRIMARY KEY, v int)", keyspace, table));
+    }
+
+    /** The same for the name of the MBean of the table of an index. */
+    @Test
+    public void testGrantOnTheMBeanOfAnIndexOutlivesItsDrop() throws Throwable
+    {
+        useSuperUser();
+        String keyspace = createKeyspace(CREATE_KEYSPACE);
+        String table = createTable(keyspace, "CREATE TABLE %s (k int PRIMARY KEY, v int)");
+        String createIndex = String.format("CREATE INDEX %s ON %s.%s (v) %s", INDEX, keyspace, table, CompactionTimingMetricsTest.LEGACY_INDEX);
+        schemaChange(createIndex);
+        assertGrantOutlivesTheDrop("index",
+                                   indexMBean(keyspace, table, INDEX, "CompactionTime"),
+                                   indexMBean(keyspace, table, INDEX, "CompactionTime"),
+                                   String.format("DROP INDEX %s.%s", keyspace, INDEX),
+                                   createIndex);
+    }
+
+    /** The same for the name of the MBean of a materialized view. */
+    @Test
+    public void testGrantOnTheMBeanOfAViewOutlivesItsDrop() throws Throwable
+    {
+        useSuperUser();
+        String keyspace = createKeyspace(CREATE_KEYSPACE);
+        String table = createTable(keyspace, "CREATE TABLE %s (k int PRIMARY KEY, v int)");
+        String createView = String.format("CREATE MATERIALIZED VIEW %s.%s AS SELECT k, v FROM %s.%s WHERE k IS NOT NULL AND v IS NOT NULL PRIMARY KEY (v, k)",
+                                          keyspace, VIEW, keyspace, table);
+        schemaChange(createView);
+        assertGrantOutlivesTheDrop("materialized view",
+                                   tableMBean(keyspace, VIEW, "CompactionTime"),
+                                   tableMBean(keyspace, VIEW, "CompactionTime"),
+                                   String.format("DROP MATERIALIZED VIEW %s.%s", keyspace, VIEW),
+                                   createView);
+    }
+
+    /** The same for the pattern of the MBeans of a keyspace, which covers a keyspace created again with a table. */
+    @Test
+    public void testGrantOnTheMBeansOfAKeyspaceOutlivesItsDrop() throws Throwable
+    {
+        useSuperUser();
+        String keyspace = createKeyspace(CREATE_KEYSPACE);
+        String table = createTable(keyspace, "CREATE TABLE %s (k int PRIMARY KEY, v int)");
+        assertGrantOutlivesTheDrop("keyspace",
+                                   new ObjectName("org.chronitondb.metrics:keyspace=" + keyspace + ",*"),
+                                   tableMBean(keyspace, table, "CompactionTime"),
+                                   "DROP KEYSPACE " + keyspace,
+                                   String.format(CREATE_KEYSPACE, keyspace),
+                                   String.format("CREATE TABLE %s.%s (k int PRIMARY KEY, v int)", keyspace, table));
+    }
+
+    /**
+     * Runs the statements of the news file on the pattern: the grant with {@code ON MBEANS}, the listing that shows
+     * it as a row, and the revoke of that row with {@code ON MBEAN}, after which the node refuses the query by a
+     * pattern again.
+     */
+    private void assertGrantListAndRevokeOfTheNewsFile(String granted) throws Throwable
+    {
+        String resource = "<mbean " + granted + '>';
+        useSuperUser();
+        String keyspace = createKeyspace(CREATE_KEYSPACE);
+        String table = createTable(keyspace, "CREATE TABLE %s (k int PRIMARY KEY, v int)");
+        executeNet(String.format("CREATE ROLE %s WITH PASSWORD = '%s' AND LOGIN = true AND SUPERUSER = false", ROLE, PASSWORD));
+        try (JMXConnector connector = connect(ROLE))
+        {
+            executeNet(String.format("GRANT DESCRIBE ON MBEAN 'org.apache.cassandra.*:*' TO %s", ROLE));
+            MBeanServerConnection connection = connector.getMBeanServerConnection();
+            ObjectName pattern = new ObjectName("*:keyspace=" + keyspace + ",*");
+            assertThatThrownBy(() -> connection.queryNames(pattern, null)).as("the query before the grant on %s", granted)
+                                                                         .isInstanceOf(SecurityException.class)
+                                                                         .hasMessage(ACCESS_DENIED);
+
+            executeNet(String.format("GRANT DESCRIBE ON MBEANS '%s' TO %s", granted, ROLE));
+            assertThat(connection.queryNames(pattern, null)).as("names of the keyspace after the grant on %s", granted)
+                                                            .contains(tableMBean(keyspace, table, "CompactionTime"),
+                                                                      tableMBean(keyspace, table, "CompactionTotalTime"));
+            assertThat(rowsOfTheRole()).as("rows of the role in the listing after the grant on %s", granted)
+                                       .anySatisfy(row -> {
+                                           assertThat(row.getString("resource")).isEqualTo(resource);
+                                           assertThat(row.getString("permission")).isEqualTo("DESCRIBE");
+                                       });
+
+            executeNet(String.format("REVOKE DESCRIBE ON MBEAN '%s' FROM %s", granted, ROLE));
+            assertThat(rowsOfTheRole()).as("rows of the role in the listing after the revoke on %s", granted)
+                                       .noneSatisfy(row -> assertThat(row.getString("resource")).isEqualTo(resource));
+            assertThatThrownBy(() -> connection.queryNames(pattern, null)).as("the query after the revoke on %s", granted)
+                                                                         .isInstanceOf(SecurityException.class)
+                                                                         .hasMessage(ACCESS_DENIED);
+        }
+        finally
+        {
+            useSuperUser();
+            executeNet("DROP ROLE IF EXISTS " + ROLE);
+        }
+    }
+
+    /**
+     * Grants {@code SELECT} on the name or the pattern and reads the count of the timer as the role, then runs the
+     * drop. The listing keeps the row of the grant and its revoke is refused while no MBean matches it. After the
+     * statements that create the object again under the same names, the role reads the count of the new timer.
+     */
+    private void assertGrantOutlivesTheDrop(String object, ObjectName granted, ObjectName timer, String drop, String... createAgain) throws Throwable
+    {
+        // The listing shows a name in its canonical form, whose keys are in alphabetical order.
+        String grantedName = granted.getCanonicalName();
+        String resource = "<mbean " + grantedName + '>';
         executeNet(String.format("CREATE ROLE %s WITH PASSWORD = '%s' AND LOGIN = true AND SUPERUSER = false", ROLE, PASSWORD));
         try (JMXConnector connector = connect(ROLE))
         {
             MBeanServerConnection connection = connector.getMBeanServerConnection();
-            executeNet(String.format("GRANT SELECT ON MBEAN '%s' TO %s", timer, ROLE));
-            assertThat(connection.getAttribute(new ObjectName(timer), "Count")).as("the count of the timer after the grant")
-                                                                             .isEqualTo(0L);
+            executeNet(String.format("GRANT SELECT ON MBEAN '%s' TO %s", grantedName, ROLE));
+            assertThat(connection.getAttribute(timer, "Count")).as("the count of the timer of the %s after the grant", object)
+                                                              .isEqualTo(0L);
 
-            schemaChange(String.format("DROP TABLE %s.%s", keyspace, table));
-            assertThat(rowsOfTheRole()).as("rows of the role in the listing after the drop of the table")
+            schemaChange(drop);
+            assertThat(rowsOfTheRole()).as("rows of the role in the listing after the drop of the %s", object)
                                        .anySatisfy(row -> {
-                                           assertThat(row.getString("resource")).isEqualTo(timerResource);
+                                           assertThat(row.getString("resource")).isEqualTo(resource);
                                            assertThat(row.getString("permission")).isEqualTo("SELECT");
                                        });
-            String revoke = String.format("REVOKE SELECT ON MBEAN '%s' FROM %s", timer, ROLE);
-            assertThatThrownBy(() -> executeNet(revoke)).as("the revoke after the drop of the table")
+            String revoke = String.format("REVOKE SELECT ON MBEAN '%s' FROM %s", grantedName, ROLE);
+            assertThatThrownBy(() -> executeNet(revoke)).as("the revoke after the drop of the %s", object)
                                                         .hasMessageContaining("doesn't exist");
 
-            schemaChange(String.format("CREATE TABLE %s.%s (k int PRIMARY KEY, v int)", keyspace, table));
-            assertThat(connection.getAttribute(new ObjectName(timer), "Count")).as("the count of the timer of the table created again")
-                                                                             .isEqualTo(0L);
+            for (String statement : createAgain)
+                schemaChange(statement);
+            assertThat(connection.getAttribute(timer, "Count")).as("the count of the timer of the %s created again", object)
+                                                              .isEqualTo(0L);
         }
         finally
         {

@@ -93,6 +93,17 @@
    "version": "5"
   },
   {
+   "@id": "../delta/compaction-timing.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/delta/compaction-timing.md",
+   "status": "Current",
+   "title": "Compaction time metrics",
+   "type": "Delta entry",
+   "version": "1"
+  },
+  {
    "@id": "../delta/data-directories-view.md",
    "@type": [
     "schema:DigitalDocument"
@@ -1469,6 +1480,16 @@
    "identifier": "docs/reviews/220-let-operators-monitor-how-long-design.md",
    "status": "Closed",
    "title": "design record of #220 Let operators monitor how long compactions take through metrics",
+   "type": "Review record"
+  },
+  {
+   "@id": "../reviews/220-let-operators-monitor-how-long.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/reviews/220-let-operators-monitor-how-long.md",
+   "status": "Open",
+   "title": "code change of #220 Let operators monitor how long compactions take through metrics",
    "type": "Review record"
   },
   {

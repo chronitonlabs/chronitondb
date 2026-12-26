@@ -64,6 +64,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | Document | Status | Version | Areas |
 |---|---|---|---|
 | [Import order check suppressed for ChronitonDB code](../delta/checkstyle-import-order-suppression.md) | Dropped | 5 |  |
+| [Compaction time metrics](../delta/compaction-timing.md) | Current | 1 |  |
 | [Data directories view in system_views](../delta/data-directories-view.md) | Current | 1 |  |
 | [nodetool command dynamicsnitchscores](../delta/dynamic-snitch-scores-command.md) | Current | 1 |  |
 | [Apache workflow actions pinned to commits](../delta/github-actions-pinned.md) | Current | 3 |  |
@@ -89,6 +90,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [design record of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s-design.md) | Closed |  |  |
 | [code change of #219 Let operators see each data directory's free space from CQL](../reviews/219-let-operators-see-each-data-directory-s.md) | Closed |  |  |
 | [design record of #220 Let operators monitor how long compactions take through metrics](../reviews/220-let-operators-monitor-how-long-design.md) | Closed |  |  |
+| [code change of #220 Let operators monitor how long compactions take through metrics](../reviews/220-let-operators-monitor-how-long.md) | Open |  |  |
 | [version 2 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design-change-1.md) | Closed |  |  |
 | [version 3 of the design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design-change-2.md) | Closed |  |  |
 | [design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design.md) | Closed |  |  |

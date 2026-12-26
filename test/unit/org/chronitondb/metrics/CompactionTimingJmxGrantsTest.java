@@ -130,7 +130,7 @@ public class CompactionTimingJmxGrantsTest extends CQLTester
                                                                          .isInstanceOf(SecurityException.class)
                                                                          .hasMessage(ACCESS_DENIED);
 
-            executeNet(String.format("GRANT DESCRIBE ON MBEAN 'org.chronitondb.metrics:*' TO %s", ROLE));
+            executeNet(String.format("GRANT DESCRIBE ON MBEAN '%s' TO %s", DOMAIN_PATTERN, ROLE));
             Set<ObjectName> names = connection.queryNames(pattern, null);
             assertThat(names).as("names of the keyspace after the grant on the domain of the project")
                              .contains(tableMBean(keyspace, table, "CompactionTime"), tableMBean(keyspace, table, "CompactionTotalTime"));

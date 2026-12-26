@@ -189,6 +189,49 @@ public class CompactionTimingJmxGrantsTest extends CQLTester
         }
     }
 
+    /**
+     * The grant on the name of the MBean of a table, as the moving back step of the news file and the reference page
+     * describe it: a drop of the table leaves the grant in place, its revoke is refused while no MBean has the name,
+     * and the grant covers a table created again under the same name.
+     */
+    @Test
+    public void testGrantOnTheMBeanOfATableOutlivesItsDrop() throws Throwable
+    {
+        useSuperUser();
+        String keyspace = createKeyspace("CREATE KEYSPACE %s WITH replication = {'class': 'SimpleStrategy', 'replication_factor': 1}");
+        String table = createTable(keyspace, "CREATE TABLE %s (k int PRIMARY KEY, v int)");
+        // The listing shows the name of the MBean in its canonical form, whose keys are in alphabetical order.
+        String timer = tableMBean(keyspace, table, "CompactionTime").getCanonicalName();
+        String timerResource = "<mbean " + timer + '>';
+        executeNet(String.format("CREATE ROLE %s WITH PASSWORD = '%s' AND LOGIN = true AND SUPERUSER = false", ROLE, PASSWORD));
+        try (JMXConnector connector = connect(ROLE))
+        {
+            MBeanServerConnection connection = connector.getMBeanServerConnection();
+            executeNet(String.format("GRANT SELECT ON MBEAN '%s' TO %s", timer, ROLE));
+            assertThat(connection.getAttribute(new ObjectName(timer), "Count")).as("the count of the timer after the grant")
+                                                                             .isEqualTo(0L);
+
+            schemaChange(String.format("DROP TABLE %s.%s", keyspace, table));
+            assertThat(rowsOfTheRole()).as("rows of the role in the listing after the drop of the table")
+                                       .anySatisfy(row -> {
+                                           assertThat(row.getString("resource")).isEqualTo(timerResource);
+                                           assertThat(row.getString("permission")).isEqualTo("SELECT");
+                                       });
+            String revoke = String.format("REVOKE SELECT ON MBEAN '%s' FROM %s", timer, ROLE);
+            assertThatThrownBy(() -> executeNet(revoke)).as("the revoke after the drop of the table")
+                                                        .hasMessageContaining("doesn't exist");
+
+            schemaChange(String.format("CREATE TABLE %s.%s (k int PRIMARY KEY, v int)", keyspace, table));
+            assertThat(connection.getAttribute(new ObjectName(timer), "Count")).as("the count of the timer of the table created again")
+                                                                             .isEqualTo(0L);
+        }
+        finally
+        {
+            useSuperUser();
+            executeNet("DROP ROLE IF EXISTS " + ROLE);
+        }
+    }
+
     /** The rows of the role in the listing {@code LIST ALL PERMISSIONS}, run as a superuser. */
     private List<Row> rowsOfTheRole() throws Throwable
     {

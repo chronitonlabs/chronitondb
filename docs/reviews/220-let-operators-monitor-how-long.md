@@ -110,4 +110,4 @@ Round 1 ran neither benchmark of the change: no sealed evidence of that head hel
 
 Accept: round 3 on `8021b211f4` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
 
-Confirmation: the commits after `8021b211f4` fix R3-1 and R3-4 and close this record.
+Confirmation: the commits after `8021b211f4` fix R3-1 and R3-4, close this record, and add the test of the grant on the MBean of a dropped table that the tester asked for, `33df0437e0`.

@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: code change of #220 Let operators monitor how long compactions take through metrics |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Code change: `agent/220-let-operators-monitor-how-long/chronitondb-sandbox` |
 | Pull request | #236 |
-| Version reviewed | `9ca0378557` |
+| Version reviewed | `8021b211f4` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Developer: chronitondb-agent |
@@ -51,6 +51,7 @@ Only the project's own automation keeps this record: it is the committed record 
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-25 | `295685fe17` | The whole change | Changes requested | 0 | 5 | 13 | 9 |
 | 2 | 2026-12-25 | `9ca0378557` | The whole change | Changes requested | 0 | 2 | 4 | 1 |
+| 3 | 2026-12-26 | `8021b211f4` | The whole change | Clean | 0 | 0 | 2 | 2 |
 
 ## 2. Anomaly list
 
@@ -92,6 +93,10 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R2-5 | `Upgrading`, `NEWS-chronitondb.txt:67` at `9ca0378557`, and `Moving back`, `NEWS-chronitondb.txt:99` at `9ca0378557` | No test runs the grant with `ON MBEANS`, the listed row, or the revoke with `ON MBEAN` and a pattern. | tests | Minor | Fixed in `5d9509fb4f` |
 | R2-6 | Class comment of `CompactionTimingMetrics`, `src/java/org/chronitondb/metrics/CompactionTimingMetrics.java:43` at `9ca0378557` | It says no value is lost. `DecayingEstimatedHistogramReservoir.rescaleIfNeeded` can drop a value recorded during a rescale from the recent percentiles. The count and the counters lose none. | concurrency | Minor | Fixed in `8e28088de8` |
 | R2-7 | Section Which tests prove which claim of the pull request body, first paragraph | It tells the history of the rounds, where it should state the final claims and the head they hold at. | docs | Nit | Fixed in the pull request body |
+| R3-1 | `Moving back`, `NEWS-chronitondb.txt:101` at `8021b211f4`, and `Nodes without the metrics`, `docs/reference/compaction-timing.md:164` at `8021b211f4` | They say the grant on the MBean of a dropped table stays, but not that it then covers a table created again under that name, nor to revoke it before the drop (PRINCIPLE-003). | security | Minor | Fixed in `208446cbdd` |
+| R3-2 | Exception 2 of Which tests prove which claim of the pull request body, against `14. Testing`, `docs/design/CMPTM-compaction-timing/design-record.md:534` at `8021b211f4` | Its reason, a stock test for each case, does not hold for the revoke refused where no MBean matches, which the news file states: section 14 names none. | tests | Minor | Fixed in the pull request body |
+| R3-3 | `Nodes without the metrics`, `docs/reference/compaction-timing.md:164` at `8021b211f4` | The page says a grant left behind applies again, where the merged page skeleton says it covers nothing, and nothing says the page departs from it on purpose. | docs | Nit | Fixed in the pull request body |
+| R3-4 | `CompactionTimingJmxGrantsTest.testPatternQueryNeedsAGrantOnTheNewDomain`, `test/unit/org/chronitondb/metrics/CompactionTimingJmxGrantsTest.java:133` at `8021b211f4` | The grant spells out `org.chronitondb.metrics:*`, which the constant `DOMAIN_PATTERN` holds. | maintainability | Nit | Fixed in `4d599866a3` |
 
 ## 3. Decisions
 
@@ -103,4 +108,6 @@ Round 1 ran neither benchmark of the change: no sealed evidence of that head hel
 
 ## 5. Exit decision
 
-Open.
+Accept: round 3 on `8021b211f4` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
+
+Confirmation: the commits after `8021b211f4` fix R3-1 and R3-4 and close this record.

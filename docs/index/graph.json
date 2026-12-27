@@ -1488,7 +1488,7 @@
     "schema:DigitalDocument"
    ],
    "identifier": "docs/reviews/220-let-operators-monitor-how-long.md",
-   "status": "Open",
+   "status": "Closed",
    "title": "code change of #220 Let operators monitor how long compactions take through metrics",
    "type": "Review record"
   },

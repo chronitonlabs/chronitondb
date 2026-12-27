@@ -41,6 +41,17 @@ New features
    and has no setting. nodetool help lists the command. A nodetool of a release without
    it ends with exit status 1 for the command. See
    docs/reference/nodetool/dynamicsnitchscores.md.
+ - Each node keeps a timer and a counter of the time its compactions take, in the JMX
+   domain org.chronitondb.metrics: the metric types CompactionTiming, for the whole node
+   and for each table, and IndexCompactionTiming, for each index table, each with the
+   timer CompactionTime and the counter CompactionTotalTime, in microseconds. They count
+   each compaction that completes and have no setting. See
+   docs/reference/compaction-timing.md. Where the JMX authorisation is on, a role that is
+   not a superuser and whose grants cover the domains of Apache Cassandra only is refused
+   a query of the names that match a pattern with a wildcard in its domain, such as
+   *:keyspace=<keyspace>,*, once the pattern matches one of the new MBeans. A grant of
+   DESCRIBE on the MBeans org.chronitondb.metrics:* lets the role make that query again,
+   and a grant of SELECT on them lets it also read their values.
 
 Upgrading
 ---------
@@ -50,6 +61,14 @@ Upgrading
    system_views.jvm_garbage_collectors with "table jvm_garbage_collectors does not exist".
  - During a rolling upgrade, a node that does not have the table yet refuses a read of
    system_views.data_directories with "table data_directories does not exist".
+ - Where the JMX authorisation is on, once the first node runs a release with the
+   compaction time metrics, give each role that is not a superuser and that queries names
+   by a pattern with a wildcard in its domain the grant
+   GRANT DESCRIBE ON MBEANS 'org.chronitondb.metrics:*' TO <role>, and where the role
+   reads their values also GRANT SELECT ON MBEANS 'org.chronitondb.metrics:*' TO <role>.
+   Run the statements as a superuser through a node that has the metrics: a node without
+   them refuses a grant on that domain with an error that says the resource does not
+   exist.
 
 Moving back
 -----------
@@ -73,3 +92,17 @@ Moving back
    a node without the table logs one WARN that starts with "Prepared statement recreation
    error, removing statement" for each prepared statement on the table that the preload
    of prepared statements reaches, and removes that statement.
+ - Where the JMX authorisation is on, before the last node that has the compaction time
+   metrics moves back to a release without them, list the grants as a superuser, on a
+   node that has the metrics, with LIST ALL PERMISSIONS, and for each row whose resource
+   is an MBean name or pattern in the domain org.chronitondb.metrics, such as
+   <mbean org.chronitondb.metrics:*>, or a pattern with a wildcard in its domain that
+   matches only these MBeans, such as <mbean org.chronitondb.*:*>, run REVOKE <permission> ON MBEAN '<name>' FROM
+   <role> through such a node. A node without the metrics refuses the revoke with an
+   error that says the resource does not exist. Every node refuses it the same way for a
+   row whose name or pattern matches none of its MBeans, such as the MBean of a dropped
+   table or the pattern of a keyspace that holds no table, so the grant of such a row
+   stays too. A drop of a table, an index, a materialized view or a keyspace leaves a
+   grant on the name or the pattern of its MBeans in place, and that grant covers one
+   created again under the same name, so revoke it before the drop. A grant left behind stays in place and gives its role its permissions on the
+   MBeans it matches again once a node has the metrics again.

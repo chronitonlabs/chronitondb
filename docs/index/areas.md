@@ -81,6 +81,7 @@ None.
 | [#220 Let operators monitor how long compactions take through metrics](../design/CMPTM-compaction-timing/design-record.md) | Design record | Draft | 1 |
 | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
 | [#211 Let operators see how long a node has been up from CQL](../design/JVMRT-jvm-runtime-view/design-record.md) | Design record | Draft | 1 |
+| [#237 Let operators see a node's garbage collection pauses from CQL](../design/PAUSE-gc-pauses-view/design-record.md) | Design record | Draft | 1 |
 | [#221 Let operators see a node's dynamic snitch scores with nodetool](../design/SNTCH-dynamic-snitch-scores/design-record.md) | Design record | Draft | 3 |
 | [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Design record | Draft | 1 |
 | [#161 Let operators see a node's JVM memory pools from CQL](../design/161-let-operators-see-a-node-s-jvm-memory/short-record.md) | Short record | Draft | 1 |
@@ -122,6 +123,9 @@ None.
 | [DEC-JVMRT-0002. The table is named jvm_runtime, with the columns key, started_at and uptime_millis](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0002-the-table-is-named-jvm-runtime.md) | Decision record | Accepted |  |
 | [DEC-JVMRT-0003. The jvm_runtime table has no switch and is not held back](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0003-the-jvm-runtime-table-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-JVMRT-0004. The jvm_runtime table stays at Normal risk](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0004-the-jvm-runtime-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
+| [DEC-PAUSE-0001. The table keeps its own interval, fed by the stock garbage collection listener](../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0001-the-table-keeps-its-own-interval-fed-by-the-stock-garbage-collection-listener.md) | Decision record | Accepted |  |
+| [DEC-PAUSE-0002. The table is named jvm_gc_pauses](../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0002-the-table-is-named-jvm-gc-pauses.md) | Decision record | Accepted |  |
+| [DEC-PAUSE-0003. The GC pauses table stays at Normal risk](../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0003-the-gc-pauses-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
 | [DEC-SNTCH-0001. nodetool gains the command dynamicsnitchscores](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md) | Decision record | Accepted |  |
 | [DEC-SNTCH-0002. The command lists the nodes the snitch holds a score for, lowest score first](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0002-the-command-lists-the-nodes-the-snitch-holds-a-score-for.md) | Decision record | Accepted |  |
 | [DEC-SNTCH-0003. A node with the dynamic snitch off answers in one line, with exit status 0](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0003-a-node-with-the-dynamic-snitch-off-answers-in-one-line.md) | Decision record | Accepted |  |

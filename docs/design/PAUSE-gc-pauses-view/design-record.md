@@ -25,31 +25,33 @@ limitations under the License.
 | Version | 1 |
 | Author | Designer: chronitondb-agent |
 | Approver | The maintainer who merges the pull request |
-| References | Issue #237. Line `chronitondb-sandbox`. Apache base commit `76550e931481e965ae3283d8cf4a59c320d74c55` (Apache Cassandra `cassandra-5.0`). No feature spec and no plan: the one-item path, with the feature key `PAUSE`. Decision records: pending the maintainers' answers. |
+| References | Issue #237. Line `chronitondb-sandbox`. Apache base commit `76550e931481e965ae3283d8cf4a59c320d74c55` (Apache Cassandra `cassandra-5.0`). No feature spec and no plan: the one-item path. Decision records [DEC-PAUSE-0001](decisions/DEC-PAUSE-0001-the-table-keeps-its-own-interval-fed-by-the-stock-garbage-collection-listener.md), [DEC-PAUSE-0002](decisions/DEC-PAUSE-0002-the-table-is-named-jvm-gc-pauses.md) and [DEC-PAUSE-0003](decisions/DEC-PAUSE-0003-the-gc-pauses-table-stays-at-normal-risk.md). The coverage file [ac-coverage.md](ac-coverage.md) and the page skeleton [page-jvm-gc-pauses.md](page-jvm-gc-pauses.md). |
 | Areas | observability |
-| Risk | Normal: pending the maintainers' answer on the class. The worst Bug Category is Correctness, a wrong value in the table, which the class table of [classification.md](../../process/classification.md#risk) rates Critical. The floor of [classification.md](../../process/classification.md#the-floor) keeps the work at Normal at least, because it adds a virtual table. |
-| Size | Normal: one table class, one class that keeps the interval, one hook in a file of Apache Cassandra, and names kept for the line once shipped. |
-| Reach | One area: virtual tables, with the package `org.chronitondb.virtual` and one hook in `org.apache.cassandra.service`. |
-| Touches | public interface (virtual tables), new input or privilege (a table that a grant can name), new feature or switch |
+| Risk | Normal: kept by decision record [DEC-PAUSE-0003](decisions/DEC-PAUSE-0003-the-gc-pauses-table-stays-at-normal-risk.md), as a departure from the class table for this table only. The worst Bug Categories are Correctness, a wrong value in the table, and Availability, a node that does not start because of the table or of the hook. The class table of [classification.md](../../process/classification.md#risk) rates both Critical. Problems 1 to 3 of [Where problems could occur](#where-problems-could-occur) name them with their tests. The floor of [classification.md](../../process/classification.md#the-floor), which keeps a change to a public interface at Normal risk at least, applies, because the feature adds a virtual table. No area of the Critical floor is touched: the change reads no data file and takes no part in flush, compaction, streaming, repair or consensus. The issue carries `risk:normal`. |
+| Size | Normal: two classes of the project, a hook line in each of two files of Apache Cassandra, names that are kept for the line once shipped, a state that two threads share, and tests at four levels with three merged tests of the project whose expected list gains one line. |
+| Reach | One area: virtual tables, for observability. Fork code in the package `org.chronitondb.virtual`, with one hook in `org.apache.cassandra.db.virtual` and one in `org.apache.cassandra.service`. |
+| Touches | public interface (virtual tables), new input or privilege (the key a client supplies in a read of the table, and a table that a grant can name), shared state (the interval that the garbage collection listener and the reads of the table share), new feature or switch |
 | Exceptions | PRINCIPLE-003, PRINCIPLE-089 |
 
 Revision history, one row for each version:
 
 | Version | Date | Change | Decision record |
 |---|---|---|---|
-| 1 | {RFC 3339 date} | First version | {the id of the decision record behind this version, or None} |
+| 1 | 2026-12-29 | First version | DEC-PAUSE-0001, DEC-PAUSE-0002, DEC-PAUSE-0003 |
 
-Full history in git: [commits of this file]({the address `tools/chronitondb/doclint.py history --write` puts here})
+Full history in git: [commits of this file](https://github.com/chronitonlabs/chronitondb/commits/chronitondb-sandbox/docs/design/PAUSE-gc-pauses-view/design-record.md)
 
-Location: `docs/design/<issue>-<slug>/`, or `docs/design/<KEY>-<slug>/` for a fork feature that fits one item (see [feature keys](../additive.md#feature-keys-and-requirement-ids)), with the coverage file `ac-coverage.md` next to it. For a fork feature that fits one item, the designer proposes a free key in this record's pull request, and the key is reserved when a maintainer merges it. Every section is filled, or says "does not apply, because" with the reason. The section Where problems could occur has its own rule, given there. An empty section blocks approval.
+Location: `docs/design/PAUSE-gc-pauses-view/`, the directory of the fork feature with the key `PAUSE`, which this record proposes and the merge of its pull request reserves ([feature keys](../../process/additive.md#feature-keys-and-requirement-ids)), with the coverage file `ac-coverage.md` next to it. Every section is filled, or says "does not apply, because" with the reason.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in all capitals, as shown here.
 
-A rule of the project is cited by its id from [principles.md](../principles.md), as a link to its entry, for example `[PRINCIPLE-001](../principles.md#principle-001)`. This document cites nothing that a reader of the repository cannot open.
+A rule of the project is cited by its id from [principles.md](../../process/principles.md), as a link to its entry. This document cites nothing that a reader of the repository cannot open.
 
-The Risk, Size and Reach rows are the item's class, as [classification.md](../classification.md) defines it, and match the issue's `risk:`, `size:` and `reach:` labels. Each value is the level, a colon and the reason. Touches lists what the change touches, from the phrases in the row, or says none. A public interface names its area in brackets, one of the compatibility areas in [classification.md](../classification.md#the-floor), such as public interface (configuration). A public interface or stock behaviour in Touches means the risk is Normal or Critical. On-disk files, flush, compaction, streaming and repair name what the code of the change does, in Apache Cassandra's files or in ChronitonDB's own, and any of them in Touches means the risk is Critical, unless the maintainers said for this change that it is not. A change whose code takes part in authentication, authorisation, encryption, audit logging or the decoding of bytes from the network is Critical too: its Risk row says so, since Touches has no phrase for it. See [classification.md](../classification.md#the-critical-floor).
+The Risk, Size and Reach rows are the item's class, as [classification.md](../../process/classification.md) defines it, and match the issue's `risk:normal`, `size:normal` and `reach:one-area` labels. The issue also carries `kind:additive`, so the item is a fork feature that fits one item. It has no feature spec and no plan. Its requirements carry the ids `REQ-PAUSE-nnn`, and [section 3](#3-apache-cassandra-behaviour-preservation) states the feature class.
 
-The Exceptions row marks a record that departs from a principle in a way the principle does not itself allow, or by an exception the principle says is marked here. It names each such principle by its id, joined by commas, or says None. Section 2 states each exception: what this record does in place of the principle, and the reason. The maintainers decide the exception by merging this record, and the generated index lists every record that carries one. See [principles.md](../principles.md#how-to-read-and-cite-a-principle).
+The Exceptions row names two principles this record departs from. [Section 2](#2-decisions-implemented) states each exception: what this record does in place of the principle, and the reason. The maintainers decide the exception by merging this record.
+
+In this record "the table" is `system_views.jvm_gc_pauses`, "the listener" is the garbage collection listener of Apache Cassandra, `GCInspector`, "the interval" is the interval the table keeps, "problem n" is item n of [Where problems could occur](#where-problems-could-occur), and "the reference page" is `docs/reference/virtual-tables/jvm-gc-pauses.md` of [section 13](#13-documentation). Every claim about the code of the line was read in ChronitonDB chronitondb-sandbox at `f32d07feeee9`.
 
 ## Contents
 
@@ -101,27 +103,159 @@ The acceptance criteria of the issue:
 3. The operator sees their total time.
 4. The operator sees their longest time.
 
+The maintainers decided on 2026-12-29 how they are met ([section 2](#2-decisions-implemented)). The node gains the read only virtual table `system_views.jvm_gc_pauses`. It has one row, keyed `local`. The row shows the pauses of one interval: how long the interval lasted, how many pauses it held, their total time and the longest of them. A read that builds the row ends the interval it shows and starts the next one. The table counts the same pauses, with the same durations, as `nodetool gcstats`, and keeps an interval of its own, so a read of the table and a run of `nodetool gcstats` do not end each other's interval. The table has no switch.
+
+```
+cqlsh> SELECT * FROM system_views.jvm_gc_pauses;
+
+ key   | interval_millis | max_pause_millis | pause_count | total_pause_millis
+-------+-----------------+------------------+-------------+--------------------
+ local |           60012 |               41 |           7 |                118
+```
+
+**How the listener counts a pause.** `GCInspector.handleNotification`, `src/java/org/apache/cassandra/service/GCInspector.java:229`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, receives one notification of the JVM for each collection. It takes the duration of the collection in milliseconds from the notification at line 240. For a collector that it treats as partly concurrent, it takes in place of that the growth of the collector's `getCollectionTime` since the last notification, at lines 248 to 254. It then adds the duration to its one state by a compare and set loop at lines 276 to 281, and that state is what `nodetool gcstats` shows ([section 4](#4-prior-art-reviewed)).
+
+**The hook.** One line is added to `GCInspector.handleNotification`, directly after the loop at line 281: `GcPauseInterval.instance.add(duration);`, with its import. It passes to the table's interval the same value of `duration` that the loop above it added to the listener's state. Nothing else in the listener changes: its state, its reset, its MBean and its log lines stay as they are.
+
+**The interval.** The class `GcPauseInterval` in the package `org.chronitondb.virtual` keeps the interval. It holds one `AtomicReference` to an immutable value with four fields: the time the interval started, by `Clock.Global.nanoTime`, which the listener uses at line 105 of its file, and the count, the total and the largest of the durations added, each a `long` of milliseconds. Its field `instance` holds the one interval of the node, on `Clock.Global.nanoTime`. A second constructor takes the clock as a `LongSupplier` of nanoseconds, so that a test can set it. No code of the server calls it.
+
+1. `add(long durationMillis)` replaces the value by one with the count one higher, the duration added to the total, and the larger of the old largest and the duration, by a compare and set loop, as the listener adds to its own state. It allocates one small object and does arithmetic on `long` values, and it reads no clock, takes no lock, logs nothing and calls nothing else.
+2. `take()` reads the clock once, swaps in a new value with that time as its start and zero for the rest by one `getAndSet`, and returns the old value with the milliseconds from its start to that time. So the interval a read ends and the next one meet at the same instant, and each duration added lands in exactly one interval: an `add` whose compare and set lost to a `take` repeats on the new value.
+3. The first interval starts when the class is first used on the node: at the first collection after the listener is registered, or when the node builds the table, whichever comes first. Both happen while the node starts.
+
+**The table.** The class `JvmGcPausesTable` in the package `org.chronitondb.virtual` extends `AbstractVirtualTable`, as the other tables of the line do, for example `JvmGarbageCollectorsTable`, `src/java/org/chronitondb/virtual/JvmGarbageCollectorsTable.java:41`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`. It is added to `system_views` by one line in the constructor of `SystemViewsKeyspace`, after the line of the data directories table: `SystemViewsKeyspace.SystemViewsKeyspace`, `src/java/org/apache/cassandra/db/virtual/SystemViewsKeyspace.java:33`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, that line at 63. Its constructor takes the keyspace and passes `GcPauseInterval.instance` to a second constructor, which a test may call with an interval of its own. It is public, as the same constructor of the garbage collectors table is at line 60 of its file, because the tests that use it lie in other packages. No code of the server calls it.
+
+**A read takes the interval only when it reaches the row.** Apache Cassandra asks a virtual table for its data at every read, also at a read that cannot return the row. A range read calls `data()` with no regard to its range: `AbstractVirtualTable.select`, `src/java/org/apache/cassandra/db/virtual/AbstractVirtualTable.java:91`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, at line 93. A read by key calls `data(DecoratedKey)` at line 80 of the same file, in the method of the same name at line 78. Both methods are final. So a table that took the interval in `data()` would end it at the second page of a paged read, which returns nothing, and lose the pauses of the first page's interval. The table so takes the interval at the last step a read makes before it has the row. Its method `data()` takes nothing and returns a data set of the class's own, which implements the interface `AbstractVirtualTable.DataSet` at line 143 of the same file:
+
+1. `isEmpty` answers false and takes nothing.
+2. `getPartition(key)` returns one partition of the class's own for the key `local`, and `null` for any other key, which `select` at line 82 answers with no row.
+3. `getPartitions(range)` returns that partition where `DataRange.contains`, `src/java/org/apache/cassandra/db/DataRange.java:206`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, holds for the key `local`, and no partition otherwise.
+4. The partition's `toRowIterator(metadata, clusteringIndexFilter, columnFilter, now)` asks `ClusteringIndexFilter.selects`, `src/java/org/apache/cassandra/db/filter/ClusteringIndexFilter.java:113`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, for the one row's clustering, `Clustering.EMPTY`, since the table has no clustering column. Where it is not selected, the partition returns an iterator with no row and takes nothing. Where it is selected, the partition calls `take()`, builds the row in a `SimpleDataSet` and returns that row's iterator. `select` calls `toRowIterator` once for each partition of a read, at line 86 for a read by key and line 108 for a range read.
+
+A paged read by key reads the key `local` again for its next page, with a clustering filter that starts after the last row returned: `SinglePartitionPager.nextPageReadQuery`, `src/java/org/apache/cassandra/service/pager/SinglePartitionPager.java:86`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, builds it from that row at lines 88 to 93. Such a filter does not select the one row, so that read takes nothing. A paged range read reads the keys after the last one returned for its next page, which do not hold `local`: `PartitionRangeQueryPager.nextPageReadQuery`, `src/java/org/apache/cassandra/service/pager/PartitionRangeQueryPager.java:77`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`. REQ-PAUSE-012 states the result and a test proves it at a page size of 1, both by key and by range.
+
+One kind of read still takes the interval and returns no row: a read whose filter on a regular column leaves the row out, such as `WHERE pause_count > 10`. A virtual table adds `ALLOW FILTERING` to such a read by itself: `VirtualTable.allowFilteringImplicitly`, `src/java/org/apache/cassandra/db/virtual/VirtualTable.java:86`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`. The filter is applied to what the table returns, after the row is built: `SinglePartitionReadCommand.VirtualTableSinglePartitionReadCommand.executeLocally`, `src/java/org/apache/cassandra/db/SinglePartitionReadCommand.java:1413`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, at lines 1416 and 1417, and the range read at lines 556 and 557 of `PartitionRangeReadCommand.java`. The table cannot see that filter, so the reference page states this case.
+
+The base of the line, Apache Cassandra cassandra-5.0 at `76550e931481`, and Apache Cassandra cassandra-5.0 at `22adc0f21c31` hold `GCInspector.java`, `AbstractVirtualTable.java`, `VirtualTable.java`, `SinglePartitionReadCommand.java`, `PartitionRangeReadCommand.java`, `SinglePartitionPager.java` and `AbstractQueryPager.java` with no line changed from our line.
+
 ### Requirements
 
-Pending the maintainers' answers on where the interval comes from, what counts as a pause, the names of the table and its columns, and the class. The requirements are written from those answers.
+REQ-PAUSE-001 (ubiquitous): The node MUST hold the virtual table `system_views.jvm_gc_pauses` from its startup. Source: acceptance criterion 1, DEC-PAUSE-0001 and DEC-PAUSE-0002.
+
+REQ-PAUSE-002 (ubiquitous): The table MUST have the partition key `key` of type `text`, the regular columns `interval_millis`, `pause_count`, `total_pause_millis` and `max_pause_millis`, each of type `bigint`, and no other column. Source: DEC-PAUSE-0002.
+
+REQ-PAUSE-003 (event driven): When a statement reads all rows of the table or the key `local`, the node MUST return exactly one row, whose `key` is the text `local`. Source: DEC-PAUSE-0002.
+
+REQ-PAUSE-004 (event driven): When a read builds the row, the `pause_count` column MUST hold the number of durations added to the interval that the read ends. Source: acceptance criterion 2.
+
+REQ-PAUSE-005 (event driven): When a read builds the row, the `total_pause_millis` column MUST hold the sum of the durations added to the interval that the read ends. Source: acceptance criterion 3.
+
+REQ-PAUSE-006 (event driven): When a read builds the row, the `max_pause_millis` column MUST hold the largest duration added to the interval that the read ends, or 0 where no duration was added. Source: acceptance criterion 4.
+
+REQ-PAUSE-007 (event driven): When a read builds the row, the `interval_millis` column MUST hold the milliseconds from the start of the interval that the read ends to the instant at which the read ends it. Source: acceptance criterion 1.
+
+REQ-PAUSE-008 (event driven): When a read builds the row, the table MUST start the next interval at the instant at which it ends the interval the row shows. Source: acceptance criterion 1 and DEC-PAUSE-0001.
+
+REQ-PAUSE-009 (event driven): When the listener adds a duration to the state that `nodetool gcstats` reads, the listener MUST add the same duration to the interval. Source: DEC-PAUSE-0001.
+
+REQ-PAUSE-010 (ubiquitous): The interval MUST hold each duration added to it in exactly one interval that a read ends or in the interval still open. Source: acceptance criteria 1 to 4 and DEC-PAUSE-0001.
+
+REQ-PAUSE-011 (unwanted behaviour): If a read names a key other than `local`, then the node MUST return no row for that key. Source: DEC-PAUSE-0002.
+
+REQ-PAUSE-012 (unwanted behaviour): If a read does not select the row by its key, its range or its clustering filter, then the table MUST NOT end the interval. Source: acceptance criterion 1 and problem 4.
+
+REQ-PAUSE-013 (ubiquitous): The table MUST NOT read or end the state that `nodetool gcstats` reads. Source: DEC-PAUSE-0001.
+
+REQ-PAUSE-014 (ubiquitous): The node MUST answer a read of the table from the interval of its own listener. Source: acceptance criterion 1, which asks for the pauses of the node that is read.
+
+REQ-PAUSE-015 (state driven): While no statement reads the table, the table and the interval MUST run no thread and no scheduled task. Source: [PRINCIPLE-051](../../process/principles.md#principle-051), as section 7 says.
+
+REQ-PAUSE-016 (ubiquitous): The node MUST apply to a statement on the table the permission check that Apache Cassandra applies to a table of `system_views`, with no check of the table's own. Source: [PRINCIPLE-045](../../process/principles.md#principle-045).
+
+REQ-PAUSE-017 (event driven): When a statement writes to the table or truncates it, the node MUST refuse it, with the error that Apache Cassandra gives that statement on a read only virtual table. Source: DEC-PAUSE-0002, which names a read only table.
+
+REQ-PAUSE-018 (ubiquitous): The node MUST still hold every table that `system_views` held before the change. Source: [PRINCIPLE-001](../../process/principles.md#principle-001) and [PRINCIPLE-002](../../process/principles.md#principle-002).
+
+REQ-PAUSE-019 (event driven): When a role that may read it reads a table that `system_views` held before the change, on a node that went through the startup of the server, the node MUST answer the read with no error. Source: [PRINCIPLE-001](../../process/principles.md#principle-001) and [PRINCIPLE-002](../../process/principles.md#principle-002).
+
+REQ-PAUSE-020 (ubiquitous): The reference page `docs/reference/virtual-tables/jvm-gc-pauses.md` MUST name the table and each of its columns, each column with its type and its meaning. Source: [PRINCIPLE-077](../../process/principles.md#principle-077).
+
+REQ-PAUSE-021 (ubiquitous): The reference page MUST say that every reader of the table shares its one interval. Source: problem 5.
+
+REQ-PAUSE-022 (ubiquitous): The reference page MUST say that a read whose filter on a column leaves the row out still ends the interval. Source: problem 5.
+
+REQ-PAUSE-023 (ubiquitous): The reference page MUST say that the table counts the collections that `nodetool gcstats` counts, with the same durations. Source: DEC-PAUSE-0001 and problem 6.
+
+REQ-PAUSE-024 (ubiquitous): The reference page MUST say that a node without the table refuses a read of it with `table jvm_gc_pauses does not exist`. Source: section 2, which holds the table back from no node.
+
+REQ-PAUSE-025 (ubiquitous): The reference page MUST name the step for moving back to a release without the table. Source: [PRINCIPLE-003](../../process/principles.md#principle-003), in its rule that moving back needs documented steps, which the exception of section 2 leaves in force.
+
+REQ-PAUSE-026 (ubiquitous): The file `NEWS-chronitondb.txt` MUST name the step for moving back to a release without the table. Source: [PRINCIPLE-003](../../process/principles.md#principle-003), in the same rule.
+
+REQ-PAUSE-027 (ubiquitous): The change MUST NOT add a setting, a system property, a command or a JMX MBean. Source: section 2, which gives the table no switch, and [PRINCIPLE-002](../../process/principles.md#principle-002).
+
+REQ-PAUSE-028 (ubiquitous): The delta entry `docs/delta/gc-pauses-view.md` MUST name the files `GCInspector.java` and `SystemViewsKeyspace.java`, the classes `GcPauseInterval` and `JvmGcPausesTable` and the table `system_virtual_schema.tables`. Source: [PRINCIPLE-011](../../process/principles.md#principle-011).
+
+A node that went through the startup of the server is named in REQ-PAUSE-019 because two tables of Apache Cassandra in `system_views`, `cidr_filtering_metrics_counts` and `cidr_filtering_metrics_latencies`, answer only where the node set up its CIDR authorizer, as the [design record of the JVM runtime table](../JVMRT-jvm-runtime-view/design-record.md#requirements) shows in the code. [Section 14](#14-testing) says which test reads which table.
 
 ## 2. Decisions implemented
 
-{Each decision record by its id, with a one line reminder and its date. Then each principle the Exceptions row names, with what this record does in its place and the reason.}
+The maintainers answered the two visible choices of the change and the question of its risk on 2026-12-29. Each answer is a decision record of this feature.
+
+1. [DEC-PAUSE-0001](decisions/DEC-PAUSE-0001-the-table-keeps-its-own-interval-fed-by-the-stock-garbage-collection-listener.md), 2026-12-29: the table keeps an interval of its own, fed by one added line in the listener, and counts what `nodetool gcstats` counts. Sharing the interval of `nodetool gcstats`, and an interval without the concurrent cycles of ZGC and Shenandoah, were the other options.
+2. [DEC-PAUSE-0002](decisions/DEC-PAUSE-0002-the-table-is-named-jvm-gc-pauses.md), 2026-12-29: the table is `system_views.jvm_gc_pauses`, with the columns `key`, `interval_millis`, `pause_count`, `total_pause_millis` and `max_pause_millis`. `gc_stats` was the other name.
+3. [DEC-PAUSE-0003](decisions/DEC-PAUSE-0003-the-gc-pauses-table-stays-at-normal-risk.md), 2026-12-29: the work stays at Normal risk, with the faults that the class table rates Critical named in the Risk row and in problems 1 to 3, each with its test. Critical risk was the other option.
+
+One record of the whole project binds the change: [DEC-GOV-0001](../../decisions/DEC-GOV-0001-what-stays-as-apache-cassandra-has-it.md), on what stays as Apache Cassandra has it.
+
+The exceptions the Exceptions row names:
+
+1. **[PRINCIPLE-003](../../process/principles.md#principle-003) and the edge of [PRINCIPLE-089](../../process/principles.md#principle-089).** Both let only a feature that is held back until every node has it add a definition to a keyspace that Apache Cassandra defines in code, and `system_views` is such a keyspace. In their place the table is present on every node of a release that has it, from startup, with no switch and no hold back, for this table only. The reason: the table keeps a few numbers in the memory of its node, writes nothing to disk, and nodes share nothing of it. A hold back protects a node from state it cannot read, and the table gives no node such state. The memory pools, garbage collectors, JVM runtime and data directories tables of the line took the same exception for the same reason, each for its own table only ([DEC-JVMEM-0001](../JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0001-jvm-memory-pools-view-has-no-switch.md), [DEC-JVMRT-0003](../JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0003-the-jvm-runtime-table-has-no-switch.md) and [DEC-DIRSP-0002](../DIRSP-directory-space-view/decisions/DEC-DIRSP-0002-the-data-directories-table-has-no-switch.md)).
 
 ## 3. Apache Cassandra behaviour preservation
 
-{One row per departure from stock, in this table. Write "No departures from stock." in place of the table when there are none. Code defaults in stock classes unchanged. In the switch column, link each departure to its switch's row in the feature spec's section 2.8. A departure with no switch, such as a fix to a defect in stock, says so in that column with the reason. The last column says how a user or operator sees the departure in effect, for example the text of an error or a warning, a log line, a setting or a metric. A fork feature that fits one item has no feature spec: state its class and the class of each switch above the table, in the form of [section 2.8 of the feature spec](feature-spec.md#28-feature-class-and-switches), and link to that. Keep its columns exact, since a check may read the table. Cite each behaviour in the first column as [conventions.md](../conventions.md#claims-about-code) says: `Apache Cassandra <branch> at <hash>`, the symbol, and the file and line.}
+This statement follows the form of [section 2.8 of the feature spec template](../../process/templates/feature-spec.md#28-feature-class-and-switches), because a fork feature that fits one item has no feature spec.
 
-| Apache Cassandra behaviour today (file and line) | This change | Switch that controls it | How a user or operator sees it in effect |
-|---|---|---|---|
-| {Apache Cassandra behaviour, cited} | {change} | {switch, or the reason there is none} | {an error, a warning, a log line, a setting or a metric, by its exact text or name} |
+Feature class: purely additive, because the feature is reachable only through a virtual table that Apache Cassandra does not have, and the hook in the listener changes nothing that the listener shows or does.
+
+Not applicable: the feature has no switch, because nothing needs it turned off ([PRINCIPLE-016](../../process/principles.md#principle-016)). A read of the table does a fixed amount of work, the hook adds one small object and one compare and set to each collection, the interval holds four numbers, and nodes share nothing of it.
+
+No departures from stock.
+
+What an application sees from Apache Cassandra is unchanged. A statement on `system_views.jvm_gc_pauses` is one that Apache Cassandra refuses only because it does not have the table ([PRINCIPLE-005](../../process/principles.md#principle-005)). The surfaces of Apache Cassandra that list the tables a node holds show one more table of `system_views`: the tables `system_virtual_schema.tables` and `system_virtual_schema.columns`, `DESCRIBE`, and the schema metadata a driver reads from those tables. The edge of [PRINCIPLE-002](../../process/principles.md#principle-002) says that such a surface shows what the project adds and that this is no difference to record. The delta entry of the hook still names it, as the entries of the earlier tables do.
+
+What operators see from Apache Cassandra is unchanged too. The hook adds to the table's interval the value the listener has already added to its own state, and touches neither that state nor anything after the loop: `nodetool gcstats`, the MBean `org.apache.cassandra.service:type=GCInspector`, the listener's log lines at TRACE, INFO and WARN, the status log it triggers and the deletions it reschedules stay as they are (REQ-PAUSE-013, REQ-PAUSE-027). The hook can throw only what an allocation of the JVM throws, which the loop above it would have thrown first for its own new state.
+
+Fork code and the logic of Apache Cassandra ([PRINCIPLE-010](../../process/principles.md#principle-010)). The interval keeps a count, a sum and a largest value of the durations, as the listener's state `GCInspector.State`, `src/java/org/apache/cassandra/service/GCInspector.java:83`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, does among its other fields. That class cannot be used from the project's package: it, its constructors and its fields are package private, and its one public way in, `getTotalSinceLastCheck`, is the reset of `nodetool gcstats`. Sharing it would need a refactor that makes it public, with its sum of squares and bytes, which the table does not show. The interval takes the duration the listener computed, so the part of the logic that decides what a pause is and how long it lasted is not copied. What it keeps of its own is three sums over `long` values, which give the same count, total and largest value as the listener's state for the same durations: the listener holds them as `double` values, which are exact for whole milliseconds below 2 to the power 53. REQ-PAUSE-009 and the test of section 14 that compares the table with `getAndResetStats` after the same notifications prove it.
+
+No code default of a class of Apache Cassandra changes. No setting is added. The feature is present from the first release of the line that holds it. It adds nothing nodes share, so the edge of [PRINCIPLE-018](../../process/principles.md#principle-018) does not turn it off on a line whose first release is already out. A feature with no switch counts as off when nothing uses it ([PRINCIPLE-020](../../process/principles.md#principle-020)). This one does one thing while nobody reads the table: the hook adds each duration to the interval, which holds four numbers. The feature is built in this one item, so the item that adds the hooks delivers the table whole, with its tests and its documentation.
 
 ### Apache Cassandra hook points
 
-{Each stock Apache Cassandra file this item makes import ChronitonDB code, with its hook point in the feature spec (section 2.7) and its delta entry. Write "None." when there are none. A hook point not in the spec needs the spec changed first.}
+There is no feature spec for a one-item feature, so the two hook points are listed here with their delta entry, `docs/delta/gc-pauses-view.md`, and its row in the index of `docs/delta/README.md`.
+
+1. `src/java/org/apache/cassandra/db/virtual/SystemViewsKeyspace.java`: one import of `org.chronitondb.virtual.JvmGcPausesTable`, and one line in the list of the constructor, `.add(new JvmGcPausesTable(VIRTUAL_VIEWS))`, after the line of the data directories table at line 63. A table is in `system_views` only when it is in that list, so the table needs this hook. Every table of Apache Cassandra stays in the list as it was. The delta entry states the import and the added line, and that the list of the tables of `system_views`, which `system_virtual_schema.tables` and `DESCRIBE` show, holds one more table.
+2. `src/java/org/apache/cassandra/service/GCInspector.java`: one import of `org.chronitondb.virtual.GcPauseInterval`, and one line in `GCInspector.handleNotification`, `GcPauseInterval.instance.add(duration);`, directly after the compare and set loop that ends at line 281. The listener is the one place where each duration is known, so the interval needs this hook (DEC-PAUSE-0001). The delta entry states the import, the added line and that the listener's state, its reset and its output stay as they are.
 
 ## 4. Prior art reviewed
+
+The three sources are kept apart. Our line is ChronitonDB chronitondb-sandbox at `f32d07feeee9`. Its base is Apache Cassandra cassandra-5.0 at `76550e931481`. Apache Cassandra now is cassandra-5.0 at `22adc0f21c31`, cassandra-6.0 at `031eb061bd74` and trunk at `afbf83d68d22`, the heads of those branches on 2026-12-29.
+
+1. **How Apache Cassandra counts garbage collection pauses.**
+   - Our line. `GCInspector.handleNotification`, `src/java/org/apache/cassandra/service/GCInspector.java:229`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, adds each collection to one immutable `GCInspector.State`, at line 83 of the same file, by a compare and set at line 279. The state holds the count, the total, the longest and the sum of squares of the durations in milliseconds, the bytes reclaimed and the time the state started. For a collector that `GCInspector.assumeGCIsPartiallyConcurrent`, `src/java/org/apache/cassandra/service/GCInspector.java:179`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, names as partly concurrent (`G1 Old Generation`, `ConcurrentMarkSweep` and every name it does not know, such as `ZGC Cycles` and `Shenandoah Cycles`), the duration is the growth of the collector's `getCollectionTime` since its last notification. `GCInspector.getTotalSinceLastCheck`, `src/java/org/apache/cassandra/service/GCInspector.java:299`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, swaps in a new state and returns the old one, and `GCInspector.getAndResetStats`, `src/java/org/apache/cassandra/service/GCInspector.java:304`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, returns its values as an array over JMX. Its one caller is `NodeProbe.getAndResetGCStats`, `src/java/org/apache/cassandra/tools/NodeProbe.java:791`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, which `GcStats.execute`, `src/java/org/apache/cassandra/tools/nodetool/GcStats.java:29`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, prints as `nodetool gcstats`, with the headers `Interval (ms)`, `Max GC Elapsed (ms)`, `Total GC Elapsed (ms)` and `Collections` at line 34. So each run of `nodetool gcstats` shows the collections since the run before it and starts a new interval. `GCInspector.register`, `src/java/org/apache/cassandra/service/GCInspector.java:161`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, builds the listener, registers it as an MBean and as the listener of each collector, and keeps no reference to it. `CassandraDaemon.setup`, `src/java/org/apache/cassandra/service/CassandraDaemon.java:229`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, calls it at line 331, and where it throws logs `Unable to start GCInspector (currently only supported on the Sun JVM)` at WARN at line 336 and goes on. It is right for this problem in what it counts and wrong in the surface: it needs JMX access to each node, and its one interval is shared by every caller.
+   - Apache base. `GCInspector.java`, `NodeProbe.java` and `GcStats.java` at Apache Cassandra cassandra-5.0 at `76550e931481` are the same files as on our line, line for line. `CassandraDaemon.java` is the same file too. The delta register lists no change to any of them.
+   - Apache now. Apache Cassandra cassandra-5.0 at `22adc0f21c31` holds the same `GCInspector.java`, and calls `GCInspector.register` at line 343 of `CassandraDaemon.setup`, `src/java/org/apache/cassandra/service/CassandraDaemon.java:241`, Apache Cassandra cassandra-5.0 at `22adc0f21c31`. `GCInspector.getTotalSinceLastCheck`, `src/java/org/apache/cassandra/service/GCInspector.java:377`, Apache Cassandra cassandra-6.0 at `031eb061bd74`, and the method of the same name at the same line in Apache Cassandra trunk at `afbf83d68d22`, keep the same state and reset. `GCInspector.isConcurrentPhase`, `src/java/org/apache/cassandra/service/GCInspector.java:359`, Apache Cassandra trunk at `afbf83d68d22`, recognises the concurrent phases of CMS, of G1 on Java 20 and later, and of ZGC and Shenandoah, and `GCInspector.handleNotification`, `src/java/org/apache/cassandra/service/GCInspector.java:269`, Apache Cassandra trunk at `afbf83d68d22`, uses it only to pick other log thresholds, at line 328: it still adds those phases to the state at line 324. Apache Cassandra cassandra-6.0 at `031eb061bd74` has both at the same lines.
+2. **No garbage collection table in CQL.** No branch of Apache Cassandra has a virtual table of garbage collection: the directory `src/java/org/apache/cassandra/db/virtual` holds none at the base or at the head of cassandra-5.0, cassandra-6.0 or trunk.
+3. **What the project already shows.** The table `system_views.jvm_garbage_collectors` shows for each collector the count and the time since the JVM started, as the beans report them: `JvmGarbageCollectorsTable.data`, `src/java/org/chronitondb/virtual/JvmGarbageCollectorsTable.java:77`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`. It is code of the project, so the base and Apache Cassandra now cannot hold it. An operator can subtract two reads of it to get a count and a time over an interval, but it shows no longest pause, and its time for a partly concurrent collector is the collector's whole time, not the stopped time that `nodetool gcstats` estimates.
+4. **A virtual table that answers a read of its data lazily.** `AbstractVirtualTable.DataSet`, `src/java/org/apache/cassandra/db/virtual/AbstractVirtualTable.java:143`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, and `AbstractVirtualTable.Partition` at line 150 of the same file are public interfaces, and `AbstractVirtualTable.AbstractDataSet` at line 160 is the one implementation in the file: it holds every partition in a map built before the read. The base and Apache Cassandra cassandra-5.0 at `22adc0f21c31` hold the same file. `AbstractVirtualTable.select`, `src/java/org/apache/cassandra/db/virtual/AbstractVirtualTable.java:93`, Apache Cassandra cassandra-6.0 at `031eb061bd74`, and the method of the same name at the same line in Apache Cassandra trunk at `afbf83d68d22`, take a row filter and limits as well, and still call `data()` at line 95. So a table of those branches would answer the same way, and a port would be read again then.
+5. **Apache JIRA, read with every comment.**
+   - CASSANDRA-18454, Enhance nodetool gcstats, open. A committer suggested on 2024-07-31 that such data go to CQL, for example a table such as `system_views.runtime_stats`, and on 2024-07-30 that `getAndResetStats` stay as it is for backward compatibility. Nothing was built. This record keeps `getAndResetStats` as it is, as that comment asks.
+   - CASSANDRA-17751, Better Behavior for GCInspector with Low Pause Time GCs, open. With Shenandoah or ZGC the listener treats concurrent cycles as pauses. A committer answered on 2022-07-13 that the operator should decide, by the log threshold.
+   - CASSANDRA-20980, GCInspector should use different thresholds on GC events for warning messages, fixed in 6.0. It added `isConcurrentPhase` for the log thresholds only.
+   - CASSANDRA-19022 and CASSANDRA-19771, fixed in 6.0, change the output formats of `nodetool gcstats`, not what it counts.
+   - CASSANDRA-1621, 2010, closed: the totals are already exposed by the collectors' `CollectionTime` attributes.
+   - CASSANDRA-7638, 2014: the listener moved to the notifications of the JVM, which give each collection with its duration.
+6. **Other systems.** No comparable database that shows garbage collection pauses through its query language was found in this work. This is unverified beyond the search made: no other project derived from Apache Cassandra was read. The JVM's own beans give totals since start and no longest pause, and an interval since the last read is the form `nodetool gcstats` gives, which the table follows.
 
 These rules apply to every source:
 
@@ -129,178 +263,318 @@ These rules apply to every source:
 2. Code or text under an incompatible licence, for example the Elastic License, SSPL, BUSL or a proprietary licence, MUST NOT be copied. The behaviour of such a system is taken only from its public documentation. Code under a compatible licence MAY be used only with credit. See [conventions.md](../../process/conventions.md#code-from-elsewhere).
 3. Contributors working on the project's behalf MUST NOT search for or read patents for design work. Any patent concern goes to the maintainers.
 
-**How Apache Cassandra counts garbage collection pauses.**
-
-- Our line. `GCInspector.handleNotification`, `src/java/org/apache/cassandra/service/GCInspector.java:229`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, receives one notification of the JVM for each collection and adds it to one immutable `GCInspector.State`, `src/java/org/apache/cassandra/service/GCInspector.java:83`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, by a compare and set at `src/java/org/apache/cassandra/service/GCInspector.java:279`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`. The state holds the count, the total, the longest and the sum of squares of the durations in milliseconds, the bytes reclaimed and the time the state started. For a collector that `GCInspector.assumeGCIsPartiallyConcurrent`, `src/java/org/apache/cassandra/service/GCInspector.java:179`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, names as partly concurrent (`G1 Old Generation`, `ConcurrentMarkSweep` and every name it does not know, such as `ZGC Cycles` and `Shenandoah Cycles`), the duration is the growth of the collector's `getCollectionTime` since its last notification, in place of the duration of the notification. `GCInspector.getTotalSinceLastCheck`, `src/java/org/apache/cassandra/service/GCInspector.java:299`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, swaps in a new state and returns the old one, and `GCInspector.getAndResetStats`, `src/java/org/apache/cassandra/service/GCInspector.java:304`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, returns its values as an array over JMX. Its one caller is `NodeProbe.getAndResetGCStats`, `src/java/org/apache/cassandra/tools/NodeProbe.java:791`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, which `GcStats.execute`, `src/java/org/apache/cassandra/tools/nodetool/GcStats.java:31`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, prints as `nodetool gcstats`. So each run of `nodetool gcstats` shows the collections since the run before it and starts a new interval. The node keeps no reference to its inspector: `GCInspector.register`, `src/java/org/apache/cassandra/service/GCInspector.java:161`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, builds one, registers it as an MBean and as the listener of each collector, and `CassandraDaemon.setup`, `src/java/org/apache/cassandra/service/CassandraDaemon.java:331`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, logs a warning and goes on when that fails.
-- Apache base. `GCInspector.java` at Apache Cassandra cassandra-5.0 at `76550e931481` is the same file as on our line, line for line. The delta register lists no change to it.
-- Apache now. Apache Cassandra cassandra-5.0 at `22adc0f21c31` holds the same file. `GCInspector.getTotalSinceLastCheck`, `src/java/org/apache/cassandra/service/GCInspector.java:377`, Apache Cassandra cassandra-6.0 at `031eb061bd74` and Apache Cassandra trunk at `afbf83d68d22`, keeps the same state and reset. `GCInspector.isConcurrentPhase`, `src/java/org/apache/cassandra/service/GCInspector.java:359`, Apache Cassandra trunk at `afbf83d68d22`, recognises the concurrent phases of CMS, of G1 on Java 20 and later, and of ZGC and Shenandoah, and `GCInspector.handleNotification`, `src/java/org/apache/cassandra/service/GCInspector.java:269`, Apache Cassandra trunk at `afbf83d68d22`, uses it only to pick other log thresholds: it still adds those phases to the state at `src/java/org/apache/cassandra/service/GCInspector.java:324`, Apache Cassandra trunk at `afbf83d68d22`. No branch of Apache Cassandra has a virtual table of garbage collection: the directory `src/java/org/apache/cassandra/db/virtual` holds none at the head of cassandra-5.0, cassandra-6.0 or trunk.
-
-**What the project already shows.** The table `system_views.jvm_garbage_collectors` shows for each collector the count and the time since the JVM started, as the beans report them: `JvmGarbageCollectorsTable.data`, `src/java/org/chronitondb/virtual/JvmGarbageCollectorsTable.java:77`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`. It is fork code, so the Apache sources cannot hold it. An operator can subtract two reads of it to get a count and a time over an interval, but it shows no longest pause, and its time for a partly concurrent collector is the collector's time, not the stopped time `nodetool gcstats` estimates.
-
-**Apache JIRA, read with every comment.**
-
-- CASSANDRA-18454, Enhance nodetool gcstats, open. A committer suggested on 2024-07-31 that such data go to CQL, for example a table such as `system_views.runtime_stats`, and on 2024-07-30 that `getAndResetStats` stay as it is for backward compatibility. Nothing was built.
-- CASSANDRA-17751, Better Behavior for GCInspector with Low Pause Time GCs, open. With Shenandoah or ZGC the inspector treats concurrent cycles as pauses. A committer answered on 2022-07-13 that the operator should decide, by the log threshold.
-- CASSANDRA-20980, GCInspector should use different thresholds on GC events for warning messages, fixed in 6.0. It added `isConcurrentPhase` for the log thresholds only.
-- CASSANDRA-19022 and CASSANDRA-19771, fixed in 6.0, change the output formats of `nodetool gcstats`, not what it counts.
-- CASSANDRA-1621, 2010, closed: the totals are already exposed by the collectors' `CollectionTime` attributes.
-- CASSANDRA-7638, 2014: the inspector moved to the notifications of the JVM, which give each collection with its duration.
-
-**Other systems.** No comparable database that shows garbage collection pauses through its query language was read in this work, unverified. The JVM's own beans give totals since start and no longest pause.
-
 ## 5. Idiom and consistency
 
-{For each user visible choice: whether it matches Apache Cassandra, earlier decisions and the idiom it follows, and the reason for any deliberate difference. Then each detail of form this item settled because Apache Cassandra's convention leaves little choice, one line each, as [PRINCIPLE-057](../principles.md#principle-057) asks.}
+Each user visible choice, with what it matches ([PRINCIPLE-059](../../process/principles.md#principle-059)):
+
+1. **A virtual table in `system_views` with an interval of its own.** Decided in DEC-PAUSE-0001. It matches Apache Cassandra, which shows the state of a node in the tables of that keyspace, and the JVM tables of the line. The interval since the last read matches `nodetool gcstats`, the stock surface for these numbers. The table's interval differs from that of `nodetool gcstats` on purpose, so that neither ends the other's ([PRINCIPLE-002](../../process/principles.md#principle-002)).
+2. **What a pause is.** Decided in DEC-PAUSE-0001: what the listener counts, with its durations. It matches Apache Cassandra, also where Apache Cassandra counts the concurrent cycles of ZGC and Shenandoah.
+3. **The name `jvm_gc_pauses` and its columns.** Decided in DEC-PAUSE-0002. The name matches `jvm_memory_pools`, `jvm_garbage_collectors` and `jvm_runtime`. `key` with the one value `local` matches `system.local` and `system_views.jvm_runtime`. The suffix `_millis` on a duration of type `bigint` matches `duration_millis` of `system_views.streaming`, `StreamingVirtualTable.StreamingVirtualTable`, `src/java/org/apache/cassandra/db/virtual/StreamingVirtualTable.java:44`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, and `uptime_millis` of the JVM runtime table.
+4. **No switch.** Section 2. It matches the earlier tables of the line.
+5. **A grant on the table after moving back.** The reference page names the step, as the pages of the earlier tables do, and the permission code of Apache Cassandra is unchanged. It matches [DEC-JVMEM-0006](../JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0006-a-grant-left-on-the-view-is-documented.md), which was made for the memory pools table only. The maintainers confirm it for this table by merging this record.
+6. **The closest comparable system.** None was found that shows pauses through its query language (point 6 of section 4). The nearest prior art is `nodetool gcstats`, which the table follows.
+
+Details of form that this item settled because Apache Cassandra's convention or an existing file of the line leaves little choice ([PRINCIPLE-057](../../process/principles.md#principle-057)). The maintainers' merge confirms them:
+
+- Assumed: `max_pause_millis` shows 0 for an interval with no pause, as `nodetool gcstats` shows 0 under `Max GC Elapsed (ms)` for such an interval, since `GCInspector.State` starts its largest value at 0 at line 104 of its file.
+- Assumed: the columns are whole milliseconds of type `bigint`, as the listener passes the duration as a `long` of milliseconds.
+- Assumed: the class names `JvmGcPausesTable`, after `JvmMemoryPoolsTable` and `JvmGarbageCollectorsTable`, and `GcPauseInterval` for the class that keeps the interval.
+- Assumed: the file name of the reference page, `jvm-gc-pauses.md`, after `jvm-memory-pools.md` and `jvm-garbage-collectors.md`.
+- Assumed: the entries in `NEWS-chronitondb.txt` follow those of the earlier tables, in the sections for new features, upgrading and moving back.
+- Assumed: the example on the reference page shows the columns in the order `cqlsh` prints them, the partition key first and then the other columns by name.
+- Assumed: the title of the delta entry, `GC pauses view in system_views`, after the entries of the earlier tables.
+- Assumed: the reference page points to the page of the memory pools table for what holds for every table alike: what a grant left behind does and what a node without the table does with a prepared statement on it.
 
 ## 6. Quality requirements
 
-{For a one-item change, the checklist table from [quality-requirements.md](../quality-requirements.md), each line answered with REQ ids or a reason it does not apply. For an item of a feature, cite the feature spec lines this item delivers.}
+| ISO/IEC 25010 characteristic | Line | Requirements, or the reason it does not apply |
+|---|---|---|
+| Performance efficiency | On a request path, or a background path that competes with requests, the fastest correct design known, argued by its mechanism and proved by comparing benchmarks | Does not apply, because the change touches no such path. Section 7 says why a read of the table and the hook in the listener are none. |
+| Performance efficiency | Memory of a feature that adds work to a shared path bounded on every node role that does the work | The interval holds one value of four numbers, replaced at each collection and each read. Section 7. |
+| Reliability | A feature that adds work to a shared path cannot starve the rest of the node: threads and work per operation bounded, load shed, run time limited and a way for an operator to turn it off, each bound settable by an operator and visible in a metric, on every node role that does the work | The Isolation levers of section 7: the hook adds a fixed amount of work to each collection, on the thread of the JVM that delivers the notification, and REQ-PAUSE-015 keeps the feature from running a thread or a task. |
+| Reliability | Automatic behaviour that changes results, cost or plan opt in, a fallback allowed by an option on the schema object and turned off by a node control that always wins, each use counted and logged without flooding | Does not apply, because the feature has no automatic behaviour that changes results, cost or plan, and no fallback. |
+| Reliability | A TLA+ model where the maintainers asked for one, or one line on why the design needs none | The design needs none: see the line under this table. |
+| Compatibility | An application behaves as it did on Apache Cassandra, a change to what it sees from a stock feature is behind a switch that is off by default, and a user can move back to Apache Cassandra by the release's steps, with everything the feature writes to shared state removable by a named step | Section 3 says why what an application sees is unchanged, and REQ-PAUSE-018 and REQ-PAUSE-019 keep the other tables of `system_views`. REQ-PAUSE-025 and REQ-PAUSE-026 for the step for moving back. The feature writes nothing to shared state. |
+| Compatibility | What operators see stays as stock where that is reasonable, and each difference is recorded in the delta register and the release notes | REQ-PAUSE-013 and REQ-PAUSE-027 keep `nodetool gcstats`, its MBean and the listener's log lines as they are. The two hooks have their delta entry (REQ-PAUSE-028), and `NEWS-chronitondb.txt` names the table. |
+| Compatibility | Stock behaviour unchanged with the feature off | Does not apply as written, because the feature has no switch. REQ-PAUSE-013, REQ-PAUSE-018 and REQ-PAUSE-019, and the suites of section 14 run unchanged, the listener's own test among them. |
+| Compatibility | Mixed-version cluster, upgrade and rollback (see the Compatibility section) | REQ-PAUSE-024, REQ-PAUSE-025 and section 9. |
+| Functional suitability | A feature adds no dependence on topology: statement validity and the rows returned for the same data at a consistency level that can be met are the same at any replication factor, data centre count and replica count, and where Apache Cassandra depends on topology the feature matches it | REQ-PAUSE-014: each node answers from its own listener and no replica takes part, so no replication factor and no data centre has a part in the answer. |
+| Flexibility | Data dependent settings on the schema object that owns the data, any configured default resolved and stored when the object is created, and a lever over several objects in one of the global, include and exclude modes | Does not apply, because the feature has no setting. |
+| Interaction capability | A runtime command changes the in-memory value only, the node's configuration at startup holds the starting value | Does not apply, because the feature has no command and no setting. |
+| Interaction capability | A refusal on a coordinator names what the user or operator can change to lift it, where there is such a thing | REQ-PAUSE-017. The feature adds no refusal of its own: a write, a truncation and a read without a grant are refused by Apache Cassandra with its own texts. |
+| Maintainability | Observability: metrics, traces and diagnostics as a gate item | Section 8. |
+| Security | Threat model answered (see the Threat model section) | Section 10, REQ-PAUSE-011, REQ-PAUSE-016 and REQ-PAUSE-017. |
+| Safety | Any risk of data loss or corruption named, with its mitigation | The feature reads no data file and writes nothing, so it can lose or corrupt no data. Problems 1 to 3 name what it can do wrong. |
 
-{A design whose correctness depends on ordering, concurrency or shared state, across nodes or within one node across a crash and restart, says here why a TLA+ model is believed to be needed, and gives the maintainers' answer. A model they asked for is named here: the model files in the item's design directory and the model checker's result. A design with no such dependence says in one line why it needs none. See [quality-requirements.md](../quality-requirements.md#a-tla-model-where-the-maintainers-ask-for-one).}
+A TLA+ model is not needed ([PRINCIPLE-068](../../process/principles.md#principle-068)): the one state that two threads share is a single atomic reference to an immutable value, which each writer replaces whole by compare and set and the reader by `getAndSet`, as the listener's own state is kept, so there is no ordering between two pieces of state, no message and nothing read back after a crash.
 
 ## 7. Performance
 
 ### Hot path statement
 
-{Which request types touch the new code, and where: coordinator, replica read, memtable write, flush, compaction, streaming, repair. One line each.}
+The change touches no request path of [PRINCIPLE-050](../../process/principles.md#principle-050), and no background path that competes with requests.
+
+1. A read of the table runs only when a statement reads the table, on the node that receives the statement, with no message to a replica: `PartitionRangeReadCommand.VirtualTablePartitionRangeReadCommand`, `src/java/org/apache/cassandra/db/PartitionRangeReadCommand.java:529`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, and `SinglePartitionReadCommand.VirtualTableSinglePartitionReadCommand`, `src/java/org/apache/cassandra/db/SinglePartitionReadCommand.java:1386`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`. Its cost grows neither with the data a node holds nor with the traffic it serves. This is the reasoning of [DEC-JVMEM-0011](../JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0011-a-read-of-the-view-is-no-request-path.md) for the memory pools table, which was made for that table only. The maintainers confirm it for this table by merging this record.
+2. The hook runs once for each collection, on the thread of the JVM that delivers the notifications of the garbage collectors to the listener. Its rate is the rate of collections, which the JVM decides, and it adds one compare and set and one small object to work the listener already does there: it builds a log text for each collection and walks the memory pools of the notification, at lines 256 to 274 of `GCInspector.java`.
 
 ### Expected cost
 
 | Path | Metric | Apache Cassandra today | Expected with the change | Why (mechanism) |
 |---|---|---|---|---|
-
-{Mechanism means the data structure and the count of operations.}
+| One collection, in the listener | Atomic operations and objects allocated | One compare and set loop and one `GCInspector.State` | Those, and one more compare and set loop and one value of four `long` fields | `GcPauseInterval.add`, which retries only when a read swapped the value at the same moment |
+| One read that selects the row | Calls, swaps and rows built | No such table | One read of the clock, one `getAndSet` and one row | `GcPauseInterval.take` and one row in one `SimpleDataSet` |
+| One read that does not select the row | Calls and rows built | No such table | No swap and no row | One comparison of the key or the range, or one call of `ClusteringIndexFilter.selects` (REQ-PAUSE-012) |
+| Every other statement | Work added | None | None | The table code runs only in a read of the table |
+| Node startup | Objects built | The tables of `system_views` | One more table object and one interval | The constructor builds the table's metadata, and the interval one value |
 
 ### Isolation levers
 
-{For a change that adds work to a shared path: what bounds its threads, its memory and its work per operation, how it sheds load, how long it may run and how an operator turns it off, on every node role that does the work. For each bound, how an operator sets it, at which scope, and the metric that shows it. Why this level of isolation is what the change needs. A change that adds no work to a shared path says so in one line. See [PRINCIPLE-051](../principles.md#principle-051).}
+The feature adds a fixed amount of work to one shared path, the listener, and none to any other ([PRINCIPLE-051](../../process/principles.md#principle-051)). It has no thread, no pool, no cache and no task (REQ-PAUSE-015). Its memory is one value of four numbers, whatever the node does. Its work per collection is one compare and set loop, which a read can make repeat once at most for each swap it makes, and a client makes at most one swap for each read that selects the row. No bound needs a setting, so none is given one, and no way to turn the work off is given, since it is smaller than the work the listener does for the same collection in building its log text. This level is what the change needs, because the work does not grow with data, requests or time.
 
 ### Benchmarks that prove it
 
+Does not apply, because the change touches no request path and no background path that competes with requests, so [PRINCIPLE-050](../../process/principles.md#principle-050) asks for no benchmark. The claim that the feature runs no thread and no task is proven by a test and not by a timing: REQ-PAUSE-015.
+
 | Claim | Benchmark | Command | Pairs | Compared against |
 |---|---|---|---|---|
+| None | None | None | None | None |
 
 ### Regression gate
 
-{Which benchmarks gate the pull request. A counted value gates at the limit the design argues from its mechanism. Pull request gates block only on counted values and on benchmarks that fail to run, never on timing.}
+Does not apply, because no benchmark gates this change.
 
 ### Apache Cassandra guard
 
-{The stock runs the change is compared against: with the feature off, and with it on but unused. A measured slowdown of operations that do not use the feature is reported here with its numbers and what causes it, for the maintainers to decide. See [PRINCIPLE-052](../principles.md#principle-052).}
+The one stock path that runs code of the change is the listener, once for each collection, with the work the table above counts. The line in `SystemViewsKeyspace` runs once at startup, and the table code runs only in a read of the table ([PRINCIPLE-052](../../process/principles.md#principle-052)). No run against stock is planned, because the added work is one compare and set and one small object for each collection, against the log text and the walk of the memory pools that the listener already makes for it.
 
 ### What was not measured
 
-{With the reason and the follow-up issue.}
+The time of one `add` and of one read was not measured. Each is a few operations on one atomic reference, and no follow-up issue is planned for it.
 
 ## 8. Observability
 
-{Counted, timed, logged, traced, exposed, toggled, audited, released on drop, documented, tested. Every outcome has a counter. Every limit has limit, used and tripped. Every runtime change logs old and new at INFO. No log line the change adds carries user data or a secret, at any log level, and no trace line it adds carries user data. Nothing is logged once per request or per element, such as a row, a partition, a file or a message, and the start and end lines of a background task follow [PRINCIPLE-036](../principles.md#principle-036). The stock log lines the change's input reaches, in one line. The startup line of each switch and the WARN line of each degraded state. An ERROR line for each failing request is for an unexpected server error only, and is assessed here: why the error is unexpected, what bounds how often it can fire, and what the log holds if it fires on every request. See [quality-requirements.md](../quality-requirements.md#observability).}
+The change adds no metric, no trace line, no log line, no setting and no command ([PRINCIPLE-033](../../process/principles.md#principle-033)). It takes no decision, has no limit, no fallback and no background task, so it has no outcome to count. The table is itself a surface for operators: it holds four numbers about the node's collections and no user data ([PRINCIPLE-039](../../process/principles.md#principle-039)). An operator sees the feature work by reading it.
+
+No log line of the change exists, so none carries user data or a secret ([PRINCIPLE-035](../../process/principles.md#principle-035)). The stock log lines the change's input reaches: the listener's own lines for each collection, which the hook does not change, and those of a failed request.
+
+ERROR entries for each failing request ([PRINCIPLE-036](../../process/principles.md#principle-036)). The code of the table calls no bean and nothing that names an exception: it reads the clock, swaps one reference and builds one row of five `long` and text values. So the change adds no path on which a read fails and is logged at ERROR, and no assessment of such a line is owed. A read can still fail as any read can, for example where the JVM has no memory left, and then Apache Cassandra's handling of a failed request answers and logs it as it does for any table.
+
+One case is the operator's to watch for. Where the listener fails to register, at the start of a node, the node logs `Unable to start GCInspector (currently only supported on the Sun JVM)` at WARN and nothing adds to the interval, so the table shows 0 pauses for every interval. The listener's MBean and `nodetool gcstats` are then missing too. The reference page states it. The JVMs of the line are OpenJDK builds, which have the notifications the listener needs.
 
 ## 9. Compatibility
 
-{For a one-item change, the feature spec's Compatibility headings in small form: on-disk format changes with version markers, mixed-version behaviour, upgrade path and prerequisites, rollback path, runbook entries. Also: surfaces touched, the version bump per surface or the Apache test that passes unchanged, what the change writes to shared state, for a change with a switch when off and when on, and the impact on the other line. For each form the change stores or sends: the version it records and, for a sent form, how the receiver knows it. For each value a reader can meet that another release or node wrote: the reader's answer, passed over or refused, and the step that avoids a node that does not start. For each file a node reads back: what the node does when it is absent after a crash, and for an appended file how the reader finds the last complete record. For state kept when a write is applied: each route a write arrives by and data that arrives as files, or one line that no state is kept. What a client sees while nodes differ in a setting. How the feature is removed, and what is removed when an object stops using it. See [PRINCIPLE-084](../principles.md#principle-084) to [PRINCIPLE-088](../principles.md#principle-088), [PRINCIPLE-019](../principles.md#principle-019), [PRINCIPLE-024](../principles.md#principle-024) and [PRINCIPLE-089](../principles.md#principle-089). Or "does not apply, because".}
+1. **Surfaces touched.** Virtual tables: one new table of `system_views`. No on-disk format, no message between nodes, no schema table, no gossip state, no setting, no JMX MBean, no metric and no nodetool command changes. No version number that Apache Cassandra owns is touched ([PRINCIPLE-006](../../process/principles.md#principle-006)).
+2. **What the change writes to shared state.** Nothing. The definition of the table and the interval live in the memory of each node. Neither is written to the schema tables, to a data file or to the commit log, and no node sends either to another. A grant an operator gives on the table by name is a row that Apache Cassandra writes to its auth tables in its own form.
+3. **Stored and sent forms.** None. The change stores no form and sends none, so no version is recorded ([PRINCIPLE-084](../../process/principles.md#principle-084)), no reader meets a value another release wrote ([PRINCIPLE-085](../../process/principles.md#principle-085)), no file is read back after a crash ([PRINCIPLE-086](../../process/principles.md#principle-086), [PRINCIPLE-087](../../process/principles.md#principle-087)), and no state is kept when a write is applied ([PRINCIPLE-088](../../process/principles.md#principle-088)). A restart of the node starts a new interval, and the pauses of the interval that was open are not kept.
+4. **Mixed-version cluster.** The feature is not held back, by the exception of section 2. A node without the table refuses a read of it with `table jvm_gc_pauses does not exist`, as it refuses a read of any table it does not have: `Schema.validateTable`, `src/java/org/apache/cassandra/schema/Schema.java:429`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, throws that text at line 440. The base, Apache Cassandra cassandra-5.0 at `76550e931481`, has the same text at the same line. During a rolling upgrade a client sees the row or the refusal by the node its driver sends the statement to. No state of the table passes between nodes (REQ-PAUSE-014, REQ-PAUSE-024).
+5. **Upgrade.** No step and no prerequisite. A node holds the table from the moment it runs a release with it.
+6. **Rollback and moving back to Apache Cassandra.** One step, and only where a grant names the table: before the last node that has the table moves back, an operator lists the grants on the table and revokes every permission of each, as a superuser, on a node that has the table. The table leaves no file, no schema row and no setting behind. The reference page and `NEWS-chronitondb.txt` name the step (REQ-PAUSE-025, REQ-PAUSE-026). A node without the table refuses a `GRANT` or a `REVOKE` that names it with `Resource <table system_views.jvm_gc_pauses> doesn't exist`: `PermissionsManagementStatement.validate`, `src/java/org/apache/cassandra/cql3/statements/PermissionsManagementStatement.java:45`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, throws that text at line 58, and the base has the same text at the same line. A prepared statement on the table needs no step: a node without the table logs one WARN that starts with `Prepared statement recreation error, removing statement` at its start for each such statement that its preload reaches, and removes it, in `QueryProcessor.preloadPreparedStatements`, `src/java/org/apache/cassandra/cql3/QueryProcessor.java:171`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, at line 192, as the page of the memory pools table states for that table. `JvmGcPausesUpgradeTest` shows the refusal of a read on nodes of Apache Cassandra 5.0.9.
+7. **Runbook entries.** The step of item 6 in `NEWS-chronitondb.txt`, under moving back, and the line on a rolling upgrade under upgrading.
+8. **How the feature is removed.** It has no switch and no object that uses it. A release without the table does not have it, and the step of item 6 removes the one thing an operator may have added for it.
+9. **Schema state.** The table is a definition the project adds to a keyspace that Apache Cassandra defines in code, on every node. That is the exception to [PRINCIPLE-003](../../process/principles.md#principle-003) and to the edge of [PRINCIPLE-089](../../process/principles.md#principle-089) that section 2 states.
+10. **Names.** The table name and the five column names are kept for the whole line once a release ships them ([PRINCIPLE-082](../../process/principles.md#principle-082)). DEC-PAUSE-0002 fixed them with that in view.
+11. **A setting that differs between nodes.** None exists, so [PRINCIPLE-024](../../process/principles.md#principle-024) has nothing to answer.
+12. **The other lines.** The issue carries the one line label `chronitondb-sandbox`. No other line is changed. An import from Apache Cassandra that changes the loop of the listener at line 276 to 281 conflicts with the hook, and an import that brings a table named `jvm_gc_pauses` into `system_views` would stop a node at startup, which problem 1 names.
 
 ## 10. Threat model and security
 
-{For a one-item change, every new entry point checked with STRIDE, each mitigation a REQ, or "no new entry point" with the reason. For any change: the input it parses, the bound on each input, any code it loads by a name a client supplies with the allow list entry that permits it, the permissions it needs with a negative test per permission, the audit entries, the limits and what happens as each is approached and reached, for example warn and fail thresholds, and how errors map to client errors.}
+The one new entry point is a CQL statement on the table ([PRINCIPLE-041](../../process/principles.md#principle-041)). It is a statement of Apache Cassandra on a new table, and the change adds no syntax, no setting, no command, no file and no network listener. The hook in the listener takes input from the JVM only.
+
+| STRIDE | Answer |
+|---|---|
+| Spoofing | No new identity and no new way to log in. The statement runs as the role of its connection. |
+| Tampering | The table is read only. A plain write reaches `AbstractVirtualTable.apply`, `src/java/org/apache/cassandra/db/virtual/AbstractVirtualTable.java:126`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, which throws at line 128, and a truncation reaches `AbstractVirtualTable.truncate`, at line 132 of the same file, which throws at line 134. The change adds no code to these paths (REQ-PAUSE-017). A read does change one thing: it ends the interval for every reader. A role that may read the table can so cut the interval that another tool sees short, which problem 5 names. It changes no value a pause has, and touches nothing of `nodetool gcstats` (REQ-PAUSE-013). |
+| Repudiation | A read of the table is a statement like any other, so the audit log of Apache Cassandra records it where an operator has turned that log on. The change adds no audit entry. |
+| Information disclosure | The row holds four numbers about the node's collections. A role learns nothing about data it cannot read ([PRINCIPLE-045](../../process/principles.md#principle-045)). Who may read the row is set by the permission check of a table of `system_views`: REQ-PAUSE-016. The same numbers are already open to a role with JMX access, through `nodetool gcstats`. |
+| Denial of service | A read that selects the row costs one read of the clock, one swap and one row. A read that does not select it costs one comparison and no swap (REQ-PAUSE-012). A client with a grant can send statements at the rate it can send any request, and each swap it makes can make one `add` of the listener repeat its compare and set once. |
+| Elevation of privilege | The change adds no permission, no new kind of resource and no role. The table is a data resource, as every table is, and a grant can name it (section 9, items 2 and 6). |
+
+1. **Input it parses, and its bound.** None of its own. Apache Cassandra parses the statement. The one value a client supplies for the table is a key in the `WHERE` clause, or a range of tokens. The table bounds its own work on that value before the work ([PRINCIPLE-043](../../process/principles.md#principle-043)): it compares the key or the range with `local` and builds the row only for that key (REQ-PAUSE-011, REQ-PAUSE-012). A list of keys with `IN` cannot make the table swap more than once for one page, because Apache Cassandra builds the keys of a statement as a sorted set, which holds no key twice, as the [design record of the JVM runtime table](../JVMRT-jvm-runtime-view/design-record.md#10-threat-model-and-security) shows in the code.
+2. **Code loaded by a name a client supplies.** None ([PRINCIPLE-042](../../process/principles.md#principle-042)).
+3. **Permissions.** A superuser may read the table. Another role needs `SELECT` on the table or on the keyspace `system_views`. A grant of `SELECT` on all keyspaces does not let a role read it. This is Apache Cassandra's check for a system keyspace: `ClientState.ensurePermission`, `src/java/org/apache/cassandra/service/ClientState.java:475`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, asks for the permission on the table or on its keyspace and leaves a grant on all keyspaces out, at line 495, for every keyspace that `SchemaConstants.isSystemKeyspace`, `src/java/org/apache/cassandra/schema/SchemaConstants.java:144`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, names, the virtual keyspaces among them. On a node whose authorizer requires none, every client reads the table, as it reads every table. That is the default, since `AuthConfig.applyAuth`, `src/java/org/apache/cassandra/auth/AuthConfig.java:41`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, takes `AllowAllAuthorizer` at line 73 where no authorizer is set. The tests of REQ-PAUSE-016 prove each grant and each refusal for this table, the refusals as negative tests. The check is Apache Cassandra's own, in the statement's authorise step ([PRINCIPLE-090](../../process/principles.md#principle-090)).
+4. **Limits.** The change adds none.
+5. **How errors map to client errors.** A write or a truncation: the request error that Apache Cassandra gives that statement on a read only virtual table. A read without a grant: Apache Cassandra's unauthorized error.
 
 ## 11. Dependencies
 
-{Each new library or version change with version, ASF category, NOTICE and credit lines, known vulnerabilities and why it is needed, one library per line or table row. Name a library by its Maven `group:artifact` or artifact, its pip name, its file name under `lib/` without the version, or `accord` for the Accord submodule, and give the exact version, or the commit for Accord. A check reads the library and the version from the same line. Or "No new dependency".}
+No new dependency. The interval uses `java.util.concurrent.atomic` of the JDK and Apache Cassandra's `Clock`.
 
 ## 12. Compliance impact
 
-{Copies of data and what deletes each, with the stock copies that also hold the value, erasure, minimisation, masking, access control, audit, logging, cryptography, data residency, backups and snapshots, supply chain, secure defaults, retention, and one paragraph for operators naming the settings.}
+The table holds four numbers about the node's collections and no user data, so the change makes no copy of user data and nothing has a lifetime to state ([PRINCIPLE-047](../../process/principles.md#principle-047)). It adds no log line, no metric label and no audit event, calls no hash, cipher or random API, stores nothing, and adds no dependency. Access control is that of a table of `system_views` (section 10). Data residency, backups, snapshots, erasure, masking and retention have nothing of the change to cover, since it writes no file. For operators: the feature has no setting, and a role reads the table with `SELECT` on it or on `system_views`.
 
 ## 13. Documentation
 
-{The pages this change adds or edits. Every new yaml key, option, metric, virtual table, nodetool command and error string by exact name. Failure behaviour for each way the change can fail, for example a timeout, a failed coordinator, a missing replica, a limit hit, a full disk or a node restart in the middle of the operation. Known limitations.}
+The change adds or edits these pages, in the pull request of the code ([PRINCIPLE-077](../../process/principles.md#principle-077)):
+
+1. `docs/reference/virtual-tables/jvm-gc-pauses.md`, new, from the skeleton [page-jvm-gc-pauses.md](page-jvm-gc-pauses.md). It names the table `system_views.jvm_gc_pauses` and the columns `key`, `interval_millis`, `pause_count`, `total_pause_millis` and `max_pause_millis` with their types and meanings (REQ-PAUSE-020). It says that a read that selects the row ends the interval and starts the next one, that every reader shares that one interval, so two tools that read it split the pauses between them (REQ-PAUSE-021), that a read whose filter on a column leaves the row out still ends the interval (REQ-PAUSE-022), and that a later page of a paged read does not end it. It says that the table counts the collections `nodetool gcstats` counts, with the same durations, so that on ZGC and Shenandoah it counts concurrent cycles too, and that each keeps its own interval (REQ-PAUSE-023). It says when the first interval starts, that a restart starts a new one, that a pause counts in the interval in which the node receives the JVM's notification of it, and that an interval ended by a read whose answer the client never received is gone. It says what the table shows where the listener failed to start. It says who may read the table, and gives the error texts `Modification is not supported by table system_views.jvm_gc_pauses` and `Truncation is not supported by table system_views.jvm_gc_pauses` (REQ-PAUSE-017), and `table jvm_gc_pauses does not exist` (REQ-PAUSE-024). It names the step for moving back (REQ-PAUSE-025).
+2. `NEWS-chronitondb.txt`, edited: one entry under new features, one under upgrading and one under moving back, which names the step (REQ-PAUSE-026).
+3. `docs/delta/gc-pauses-view.md`, new, and its row in the index of `docs/delta/README.md` (REQ-PAUSE-028).
+
+Failure behaviour, as the reference page states it: a read on a node without the table is refused, a write or a truncation is refused, and a read without a grant is refused. A node that is down answers nothing, as for any statement. A node that restarts starts a new interval, and the pauses of the interval that was open before are not shown. A read that ends the interval and whose answer is lost on the way to the client, for example by a timeout of the client or a closed connection, ends that interval all the same.
+
+Known limitations. Each node shows its own pauses only, and the row does not name the node, so a tool sends the read to each node in turn. Every reader shares one interval. The table counts concurrent cycles of ZGC and Shenandoah as pauses, as `nodetool gcstats` does.
 
 ## 14. Testing
 
-{The test levels required. RF 1 and RF 3 on the same data for anything that runs across nodes, and two data centres where a data centre aware consistency level or replication strategy is involved. Both sstable formats, and every test configuration [testing.md](../testing.md#test-levels) asks for, for anything that reads a setting the test configurations set differently, for example anything touching compaction, an on-disk format or the memtable. What the parity suite will check. A changed assertion, expected value or error text of a merged test of the project's own is named here: which one, from what to what, and why the old expectation is no longer right, see [PRINCIPLE-065](../principles.md#principle-065). See [testing.md](../testing.md).}
+The levels follow [testing.md](../../process/testing.md#test-depth). The change is one a client and an operator can observe, so it is proven through running nodes and, beside that, by unit tests. Every unit test class runs on the options of `test-latest`, and every in-JVM distributed test on the latest configuration, on the Java version of the line.
 
-{For an item of a fork feature: the scenarios this pull request adds under `test/bdd/`, tagged `@wip` and with their requirement tags. See [testing.md](../testing.md#scenarios).}
+Nothing of the feature runs across nodes: each node answers from its own listener and no replica takes part (REQ-PAUSE-014). So a run at replication factor 1 and 3 on the same data and a run across two data centres do not apply, because the table holds no replicated data ([PRINCIPLE-061](../../process/principles.md#principle-061)). The in-JVM cluster tests run on two nodes and read the table on each.
 
-Scenario runner: {the command that runs the scenarios, with {tags} once}
+The nodes of an in-JVM cluster and the node of `CQLTester` register no listener: only `CassandraDaemon.setup` calls `GCInspector.register` on a node, at line 331 of its file. So nothing adds to their intervals but the test, and each unit test class runs in a JVM of its own, as the line's build runs them. The tests on those nodes give each node's interval its durations by hand, on that node. The unit test of the hook drives the real listener, and the Python test reads real node processes, whose listeners the JVM feeds.
 
-Scenario tags: {the tag expression for this item's scenarios}
+This item adds no scenario, under waiver 1 of [Waivers](#waivers). Every requirement has one row in `ac-coverage.md` that names its JUnit test or the reason it is deliberately not tested.
 
-{Keep the names of these two lines and write each on one line, since a check may read them. The runner is `ant` or a script under `tools/chronitondb/`, and it runs as plain words, never through a shell. Without the tags line, the item's scenarios are those tagged with the requirement ids this record defines. An item with no scenarios leaves out both lines.}
+Merged tests of the project whose expected value changes ([PRINCIPLE-065](../../process/principles.md#principle-065)). Three merged tests pin the complete list of the tables of `system_views`. The old expectation is no longer right in each, because the node now holds one more table and each test fails on any list that differs. Each gains one line and loses none:
 
-{For each stock test file or stock test data file that pins a complete listing this item extends, such as the stored help text of a command, the options a DESCRIBE prints, a golden file or a class list: one line in this form, and under it in words the lines the change adds. The file also stands in the Planned file list as `test`. The change only adds lines to the file, in the forms [testing.md](../testing.md#policy) gives: no existing line is removed or altered but the one line it allows, and in a file that is not plain data, such as a test class, each added line is a whole line of the listing. Keep the line's name and write the path alone on it, since a check may read the line. An item that extends no such listing leaves the line out. See [PRINCIPLE-013](../principles.md#principle-013).}
+1. `JvmMemoryPoolsTableTest.testSystemViewsListsEveryStockTableAndTheView`, `test/unit/org/chronitondb/virtual/JvmMemoryPoolsTableTest.java:207`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, of the class `org.chronitondb.virtual.JvmMemoryPoolsTableTest`: its expected list changes from the stock tables, `jvm_memory_pools`, `jvm_garbage_collectors` and `data_directories` to those and `jvm_gc_pauses`, by the added line `expected.add(JvmGcPausesTable.TABLE_NAME)` after line 216.
+2. `JvmGarbageCollectorsTableTest.testSystemViewsListsEveryEarlierTableAndTheView`, `test/unit/org/chronitondb/virtual/JvmGarbageCollectorsTableTest.java:167`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, of the class `org.chronitondb.virtual.JvmGarbageCollectorsTableTest`: its expected list changes from the tables before the garbage collectors table, that table and `data_directories` to those and `jvm_gc_pauses`, by the added line `expected.add("jvm_gc_pauses")` after line 175. That file names the later tables by their text, so the added line does too.
+3. `JvmViewsDriverTest.expectedSystemViews`, `test/distributed/org/chronitondb/virtual/test/JvmViewsDriverTest.java:349`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, of the class `org.chronitondb.virtual.test.JvmViewsDriverTest`: the set it returns changes from the stock tables and the three tables of the line to those and `jvm_gc_pauses`, by the added line `expected.add(JvmGcPausesTable.TABLE_NAME)` after line 355. The assertions that compare with that set stand in the same file and in `JvmViewsStandInBeansTest` and `JvmViewsRestartTest`. No line of those two other files changes.
 
-Pinned listing: {the file's path from the repository root}
+No other assertion, expected value or error text of a merged test changes. No pre-existing test file of Apache Cassandra changes: no test file and no test data file of Apache Cassandra pins the complete list of the tables of `system_views`, so no Pinned listing line stands here.
 
-{Then these five lists. Keep the headings exact, since a check may read the lists. One fully qualified test class per line. Write `none` under a heading that has no entry.}
+Merged tests prove REQ-PAUSE-018 and REQ-PAUSE-019, with the one line each of the three gains. REQ-PAUSE-018: the two unit tests pin the list on a unit test node, and `JvmViewsDriverTest.testEveryOtherTableOfSystemViewsIsListedAndAnswers` pins it through the driver on each node of a cluster. A breach is a table missing from the list. REQ-PAUSE-019: that test and `JvmViewsOnTheRealJvmTest.testTheTablesThatNeedTheCidrAuthorizerAnswerBesideBothViews` read every table of Apache Cassandra in `system_views` on each node of an in-JVM cluster whose nodes go through the startup of the server, the two CIDR tables among them. A breach is a read that fails.
+
+What each new test reads and what a breach looks like there:
+
+1. `org.chronitondb.virtual.JvmGcPausesTableTest`, a unit test on a node of `CQLTester` with the native protocol. `testNodeHoldsTheTableAndAnswersARead` starts the node and reads the table through the driver: a breach is a node that does not start or a read that fails (REQ-PAUSE-001, problem 1). `testTableHasTheKeyAndTheFourColumns` reads `system_virtual_schema.columns`: a breach is a column that is missing, extra, of another type or of another kind (REQ-PAUSE-002). `testReadGivesOneRowWithTheKeyLocal` reads all rows, and the key `local`: a breach is no row, a second row or another key (REQ-PAUSE-003). `testReadOfAnotherKeyGivesNoRowAndEndsNothing` adds durations to the node's interval, reads another key alone and a list of keys with `local` among them, then reads all rows: a breach is a row for the other key, anything but the one row for the list, or a last read that does not show the durations added after the list was read (REQ-PAUSE-011, REQ-PAUSE-012). `testPagedReadEndsTheIntervalOnce` adds durations, reads all rows and then the key `local` at a page size of 1, each as one statement, with durations added between them, and reads once more: a breach is a statement that shows other durations than those added before it, or a last read that does not show what was added after the paged read (REQ-PAUSE-012, problem 4). `testFilterThatLeavesTheRowOutStillEndsTheInterval` reads with `WHERE pause_count > ` a number above the count: a breach is a row, or a next read that still shows the durations, since the page states that this read ends the interval (REQ-PAUSE-022, problem 5). `testWritesAndTruncationAreRefused` sends an insert, an update, a delete and a truncation: a breach is one that is accepted, or refused with another text than the two of Apache Cassandra (REQ-PAUSE-017).
+2. `org.chronitondb.virtual.JvmGcPausesRowsTest`, a unit test with no node, on a table built on an interval of the test's own. `testRowShowsTheDurationsAdded` adds 3, 5 and 2 and reads: a breach is a count other than 3, a total other than 10 or a largest other than 5 (REQ-PAUSE-004, REQ-PAUSE-005, REQ-PAUSE-006, problem 2). `testIntervalWithNoPauseShowsZero` reads twice: a breach is a second row with a count, total or largest other than 0 (REQ-PAUSE-006). `testIntervalMillisAndTheNextIntervalMeet` reads the interval on a clock the test sets, at three times: a breach is an `interval_millis` other than the time between two reads, or a gap or overlap between two intervals (REQ-PAUSE-007, REQ-PAUSE-008). `testEachDurationLandsInExactlyOneInterval` runs eight threads that each add one duration of 1 millisecond 100000 times while another thread reads without pause, then reads once more: a breach is a sum of the counts or of the totals of all reads other than 800000 (REQ-PAUSE-010, problem 2). `testNoThreadAndNoTaskWhileNoReadRuns` makes the three checks `JvmGarbageCollectorsRowsTest.assertNoThreadOfTheView`, `test/unit/org/chronitondb/virtual/JvmGarbageCollectorsRowsTest.java:220`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, makes, on both classes: a breach is a thread of the JVM that runs their code, a thread left after reads made in a thread group of their own, or a class file that names a class of the fixed list that starts a thread or schedules a task (REQ-PAUSE-015). `testBuildingTheTableTakesNothing` builds the table on an interval with durations: a breach is a constructor that ends the interval (REQ-PAUSE-001).
+3. `org.chronitondb.virtual.JvmGcPausesListenerTest`, a unit test with no node, on the real listener. It builds a `GCInspector`, takes the last collection that a collector of the test JVM reports after `System.gc()`, and builds from it notifications in the JVM's own form, `GarbageCollectionNotificationInfo`, which it hands to `GCInspector.handleNotification`, once for a collector that the listener treats as partly concurrent where the JVM has one and once for one that it does not. Nothing else feeds that listener or, in that JVM, the interval. `testTableCountsWhatGcstatsCounts`: after both are reset, a breach is a count, total or largest of a read of the table that differs from what `GCInspector.getAndResetStats` returns for the same notifications (REQ-PAUSE-009, problem 2). `testReadOfTheTableLeavesGcstatsAsItIs`: after notifications, a read of the table, and more notifications, a breach is a `getAndResetStats` that does not count every notification since its own reset (REQ-PAUSE-013, problem 6). `testGcstatsLeavesTheTableAsItIs`: the same the other way round, a breach is a read of the table that does not count every notification since the last read of the table (REQ-PAUSE-013).
+4. `org.chronitondb.virtual.JvmGcPausesPermissionsTest`, a unit test on a node with authentication and authorisation on. `testReadNeedsTheGrantsOfATableOfSystemViews`: a breach is a role that reads the table with no grant, with a grant on all keyspaces or with a grant on another table of `system_views`, or a role that cannot read it with a grant on the table or on `system_views` (REQ-PAUSE-016).
+5. `org.chronitondb.virtual.JvmGcPausesPageTest`, a unit test that reads the reference page, `NEWS-chronitondb.txt` and the delta entry as text from the project root, and the columns from a node. `testPageNamesTheTableAndEachColumnWithItsTypeAndMeaning`: a breach is a column of the node that the page does not name with its type, a column of the page that the node does not have, or a column whose meaning on the page is empty (REQ-PAUSE-020, problem 7). `testExampleStatementsRunAndTheSampleShowsTheColumnsInTheirOrder` runs each `SELECT` of the page's Example section on the node and compares the sample's header with a read: a breach is a statement the node refuses, or a header with other columns or another order (problem 7). `testPageSaysEveryReaderSharesTheInterval`, `testPageSaysAFilteredReadEndsTheInterval` and `testPageSaysTheTableCountsWhatGcstatsCounts`: a breach is a page without the sentence each names in [section 13](#13-documentation), found by its fixed words in the skeleton (REQ-PAUSE-021, REQ-PAUSE-022, REQ-PAUSE-023). `testPageSaysWhatANodeWithoutTheTableAnswers`: a breach is a page without `table jvm_gc_pauses does not exist` (REQ-PAUSE-024). `testPageNamesTheStepForMovingBack` and `testNewsNamesTheStepForMovingBack`: a breach is a file without `LIST ALL PERMISSIONS ON system_views.jvm_gc_pauses NORECURSIVE` and `REVOKE ALL PERMISSIONS ON system_views.jvm_gc_pauses FROM` (REQ-PAUSE-025, REQ-PAUSE-026). `testDeltaEntryNamesTheHooksAndTheListing`: a breach is a delta entry without `GCInspector.java`, `SystemViewsKeyspace.java`, `GcPauseInterval`, `JvmGcPausesTable` or `system_virtual_schema.tables` (REQ-PAUSE-028).
+6. `org.chronitondb.virtual.test.JvmGcPausesNodesTest`, an in-JVM distributed test on two nodes, through the Java driver, each session bound to one node. `testEachNodeAnswersThroughTheDriver` reads the table on each node as a simple and as a prepared statement and at a page size of one, and reads `DESCRIBE` and the driver's schema metadata: a breach is a node that does not answer, a second row, or a definition that differs between the nodes (REQ-PAUSE-001, REQ-PAUSE-002, REQ-PAUSE-003). `testDurationsGivenToOneNodeShowOnThatNodeOnly` adds durations to the interval of node 1 on that node and reads both: a breach is the durations on node 2, or node 1 without them (REQ-PAUSE-014). `testPagedReadOnANodeEndsTheIntervalOnce` repeats the paged case of test 1 through the driver: a breach is the same.
+7. `org.chronitondb.virtual.test.JvmGcPausesAuthTest`, an in-JVM distributed test on two nodes with `PasswordAuthenticator` and `CassandraAuthorizer`. `testGrantsAndRefusalsOnEachNode`: a breach is the same as in test 4, on either node, or a `GRANT` or a `REVOKE` on the table by name that fails (REQ-PAUSE-016). `testTheStepForMovingBackRemovesEveryGrantOnTheTable` grants a role `SELECT` on the table and runs the two statements of the step as a superuser: a breach is a listing that does not show the role before the `REVOKE`, a statement that fails, or a listing that still shows it after (REQ-PAUSE-025, problem 8).
+8. `org.chronitondb.virtual.upgrade.JvmGcPausesUpgradeTest`, an in-JVM upgrade test on two nodes, from Apache Cassandra 5.0.9, the release that `JvmViewsUpgradeTest` starts from, to the change and back. `testTableOnEachNodeThroughUpgradeAndRollback`: a breach is a node of 5.0.9 that answers a read of the table with anything but `table jvm_gc_pauses does not exist`, a node of the change that does not answer, a mixed cluster that fails a read or a write of a user table, or a row of a user table that is not read back after the rollback (REQ-PAUSE-024, problem 8).
+9. `test/distributed/org/chronitondb/virtual/python/jvm_gc_pauses_test.py`, a Python distributed test on two real node processes on one host, which [testing.md](../../process/testing.md#test-depth) asks for where `cqlsh`, `nodetool` and real processes are concerned. It is no class, so it stands in no list below, and the Planned file list names it. `test_cqlsh_reads_and_describes_the_table_on_each_node`: a breach is a `cqlsh` read or a `DESCRIBE` that fails on a node. `test_a_read_of_the_table_leaves_the_gcstats_interval`: it runs `nodetool gcstats`, waits ten seconds, reads the table, and runs `nodetool gcstats` again: a breach is an `Interval (ms)` of the second run below 10000 (REQ-PAUSE-013). `test_gcstats_leaves_the_interval_of_the_table`: the same the other way round, a breach is an `interval_millis` below 10000. `test_a_restarted_node_starts_a_new_interval`: a breach is an `interval_millis` after a restart that is longer than the time since the restart.
+
+The code review reads what no test shows: that the hook is the one added line directly after the loop of the listener and passes `duration` as it is, that the class of the interval and the table read no setting and no system property, and that the change adds no command and no MBean (REQ-PAUSE-027).
+
+The parity suite does not exist on this line yet. Until it exists, the stock suites named below pass unchanged, as exit criterion 4 of [testing.md](../../process/testing.md#exit-criteria) says.
 
 ### Tests for this change
 
-{The new and changed tests that prove each requirement.}
+org.chronitondb.virtual.JvmGcPausesTableTest
+org.chronitondb.virtual.JvmGcPausesRowsTest
+org.chronitondb.virtual.JvmGcPausesListenerTest
+org.chronitondb.virtual.JvmGcPausesPermissionsTest
+org.chronitondb.virtual.JvmGcPausesPageTest
+org.chronitondb.virtual.test.JvmGcPausesNodesTest
+org.chronitondb.virtual.test.JvmGcPausesAuthTest
+org.chronitondb.virtual.upgrade.JvmGcPausesUpgradeTest
+org.chronitondb.virtual.JvmMemoryPoolsTableTest
+org.chronitondb.virtual.JvmGarbageCollectorsTableTest
+org.chronitondb.virtual.test.JvmViewsDriverTest
+org.chronitondb.virtual.test.JvmViewsOnTheRealJvmTest
 
 ### Existing suites at risk
 
-{Unit test suites and in-JVM distributed test suites this change could break.}
+org.chronitondb.virtual.JvmMemoryPoolsTableTest
+org.chronitondb.virtual.JvmGarbageCollectorsTableTest
+org.chronitondb.virtual.test.JvmViewsDriverTest
+org.chronitondb.virtual.test.JvmViewsStandInBeansTest
+org.chronitondb.virtual.test.JvmViewsRestartTest
+org.chronitondb.virtual.test.JvmViewsOnTheRealJvmTest
+org.chronitondb.virtual.upgrade.JvmViewsUpgradeTest
+org.apache.cassandra.service.GCInspectorTest
+org.apache.cassandra.cql3.statements.DescribeStatementTest
+org.apache.cassandra.auth.GrantAndRevokeTest
 
 ### Apache Cassandra suites run unchanged
 
-{Apache Cassandra's own suites that MUST pass without modification.}
+org.apache.cassandra.service.GCInspectorTest
+org.apache.cassandra.cql3.statements.DescribeStatementTest
+org.apache.cassandra.auth.GrantAndRevokeTest
+org.apache.cassandra.db.virtual.SettingsTableTest
+org.apache.cassandra.db.virtual.GossipInfoTableTest
+org.apache.cassandra.distributed.test.VirtualTableLogsTest
 
 ### Tracing test
 
-{The test that shows the change in query tracing, for a change on a traced request. A change with other signals names their tests here too, for example the test of a new metric or log line of a compaction change. Or "does not apply, because" with the reason.}
+does not apply, because a read of the table takes no decision and no fallback and adds no step of its own to a request, so the change adds no trace event and Apache Cassandra's tracing of the read is unchanged
 
 ### Formats and configurations
 
-{`yes` when the change reads a setting the test configurations set differently, for example when it touches compaction, an on-disk format or the memtable, so the tests also run with both sstable formats and in every test configuration [testing.md](../testing.md#test-levels) asks for. Otherwise `no`.}
+no
 
 ## 15. Not covered and follow-ups
 
-{What stays out, each with the decision that put it out, stated cleanly. Candidate issues for anything found on the way.}
+1. **A cluster wide view.** The table shows the node that is read. One statement that lists the pauses of every node is not part of this item: DEC-PAUSE-0001 chose a table each node answers for itself.
+2. **An interval for each reader.** Every reader shares one interval (DEC-PAUSE-0001). Totals since the start of the node, which each tool could subtract for its own interval, are not part of this item.
+3. **Concurrent cycles of ZGC and Shenandoah.** DEC-PAUSE-0001 counts them as Apache Cassandra does. CASSANDRA-17751 is open on this in Apache Cassandra.
+4. **A switch.** Section 2 gives none. A switch would need the project's own configuration file, which no line has yet ([PRINCIPLE-026](../../process/principles.md#principle-026)).
+5. **The JVM runtime table.** Its record is merged and its code is not on the line yet. Its code item adds a line to `SystemViewsKeyspace.java` and to the three merged tests of section 14 too, so whichever merges second adds its line beside the other's.
+
+No fault and no gap in Apache Cassandra's code was met on the way.
 
 ## New terms
 
-{Terms this item needs that are not in the feature spec's glossary, each with a one line definition and its name in code, CQL and docs. The architect adds them to the glossary. Write "None." when there are none.}
+1. **Interval.** The time from one read of the table that selects its row to the next, or from the start of the node to the first such read. In code `GcPauseInterval`, in CQL the column `interval_millis`, in the docs "interval".
+2. **Pause.** One collection that the listener counts, with the duration it computes, as `nodetool gcstats` counts it. In CQL the columns `pause_count`, `total_pause_millis` and `max_pause_millis`, in the docs "pause".
 
 ## Where problems could occur
 
-{Where the change could go wrong if it is wrong, worst case first: what a user or an operator would see (a wrong result, an error, a crash, a slow request, a changed file on disk), on which request path, and from which part of the change. Never "None" or "Low", and never an argument that the change is safe. After the "Where problems could occur" section of Ubuntu's stable release update template. An item of a feature whose feature spec the References row links, as a Markdown link to its `feature-spec.md`, MAY write the one line `Not applicable: <reason>` here, the reason naming the spec's section 4 that covers it. Every other design record fills it. See [classification.md](../classification.md).}
+Worst case first.
+
+1. **A node does not start.** Every node of a release with the table exits during its start if the constructor or the static initialiser of `JvmGcPausesTable` or `GcPauseInterval` throws, since the node builds the tables of `system_views` once at startup: `CassandraDaemon.setupVirtualKeyspaces`, `src/java/org/apache/cassandra/service/CassandraDaemon.java:534`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, registers `SystemViewsKeyspace.instance` at line 537. An import from Apache Cassandra that adds a table named `jvm_gc_pauses` to `system_views` stops the start the same way, since a keyspace refuses two tables of one name.
+2. **The listener stops doing its work.** If the hook threw, the rest of `handleNotification` would not run for that collection: the log line of a long pause, the status log and the rescheduled deletions after an old generation collection. It would come from a fault in `GcPauseInterval.add`.
+3. **The table shows a wrong value.** An operator reads a count, a total, a largest or an interval that is not what the listener counted for that interval: a pause lost or counted twice when a read and a collection meet, the values of another node, or a value in another unit. An operator could then miss a node that pauses long, or chase one that does not. It would come from `GcPauseInterval` or from the hook.
+4. **A paged read loses an interval.** A read that returns nothing still ends the interval, so the pauses of the interval it ended are shown to nobody. It would come from a table that takes the interval before it knows that the read selects the row.
+5. **Readers take pauses from each other.** Two tools that read the table on one node each see only the pauses since the other's last read, and a read whose filter leaves the row out shows nothing and ends the interval. This is how the design works (DEC-PAUSE-0001), and an operator who does not know it reads the numbers wrong.
+6. **`nodetool gcstats` changes.** An operator sees shorter intervals or fewer collections in `nodetool gcstats` once a tool reads the table. It would come from a table that reads or resets the listener's state.
+7. **The reference page names the table or a column wrongly.** An operator copies a statement from the page and it fails, or reads a column for something else.
+8. **A read is refused during a rolling upgrade, or a grant cannot be revoked after moving back.** A tool whose driver sends the read to a node without the table sees `table jvm_gc_pauses does not exist` until every node has it, and a grant not revoked before moving back stays in the auth tables.
+9. **The feature does work when nobody reads it.** An operator sees a thread or a task of the feature on a node.
 
 ### Test plan
 
-{For each problem above, the test that would catch it and what it checks. A problem no test covers says why, and how it is watched instead. Left out when the section above says Not applicable.}
+1. Problem 1: `JvmGcPausesTableTest.testNodeHoldsTheTableAndAnswersARead` starts a node with the table and reads it, and `JvmGcPausesRowsTest.testBuildingTheTableTakesNothing` builds the table. Every test that starts a node catches a name that an import brings twice. These tests run in the developer's test run before each commit, in the tester's run, in the tests of the changed areas on the pull request, and in the full test suites before an import merges and before a release candidate is promoted ([testing.md](../../process/testing.md#when-each-test-runs)).
+2. Problem 2: every test of `JvmGcPausesListenerTest` calls the real `handleNotification` with the hook in place. The method catches nothing, so a hook that throws fails each of those tests. The code review reads that `add` calls nothing that can throw but an allocation. `GCInspectorTest` runs unchanged.
+3. Problem 3: `JvmGcPausesRowsTest.testRowShowsTheDurationsAdded`, `testIntervalMillisAndTheNextIntervalMeet` and `testEachDurationLandsInExactlyOneInterval`, `JvmGcPausesListenerTest.testTableCountsWhatGcstatsCounts`, and `JvmGcPausesNodesTest.testDurationsGivenToOneNodeShowOnThatNodeOnly`.
+4. Problem 4: `JvmGcPausesTableTest.testPagedReadEndsTheIntervalOnce` and `testReadOfAnotherKeyGivesNoRowAndEndsNothing`, and `JvmGcPausesNodesTest.testPagedReadOnANodeEndsTheIntervalOnce`.
+5. Problem 5: no test can make an operator read the page. `JvmGcPausesPageTest` finds the sentences on the shared interval and on a filtered read, and `JvmGcPausesTableTest.testFilterThatLeavesTheRowOutStillEndsTheInterval` shows the filtered read does what the page says. The review of the page reads both sentences.
+6. Problem 6: `JvmGcPausesListenerTest.testReadOfTheTableLeavesGcstatsAsItIs` and `testGcstatsLeavesTheTableAsItIs`, and the two Python tests that run `nodetool gcstats` beside the table on a real node.
+7. Problem 7: `JvmGcPausesPageTest.testPageNamesTheTableAndEachColumnWithItsTypeAndMeaning` and `testExampleStatementsRunAndTheSampleShowsTheColumnsInTheirOrder`.
+8. Problem 8: `JvmGcPausesUpgradeTest` shows the refusal on a node without the table, `JvmGcPausesPageTest.testPageSaysWhatANodeWithoutTheTableAnswers` shows the page states it, and `JvmGcPausesAuthTest.testTheStepForMovingBackRemovesEveryGrantOnTheTable` runs the step.
+9. Problem 9: `JvmGcPausesRowsTest.testNoThreadAndNoTaskWhileNoReadRuns`, and the code review of both classes.
 
 ## Planned file list
 
-{One file per line: the exact path from the repository root, a space, then one word: `new`, `edit`, `test` or `stock`. No wildcards. The developer edits only these files. The reviewer holds the developer to this list. Keep its form exact, since a check may read it.}
-
-The four words:
-
-1. `new`: a file the line does not have yet that is not a test.
-2. `edit`: an existing ChronitonDB file.
-3. `stock`: an existing Apache Cassandra file that is not a test.
-4. `test`: any test file, new or existing. A pre-existing stock test file is listed only in three cases: a fix to stock the maintainers approved, a complete listing the file pins that this record names in a Pinned listing line with the lines added, or a decision record that names the file and the issue and explains in writing why the change to the test is needed, on the line `Approved stock test change: <path> for #<issue>, because <explanation>` that a check reads. See [PRINCIPLE-013](../principles.md#principle-013) and [testing.md](../testing.md#policy).
-
 ```
-src/java/org/apache/cassandra/example/Example.java stock
-test/unit/org/chronitondb/example/ExampleTest.java test
+src/java/org/chronitondb/virtual/JvmGcPausesTable.java new
+src/java/org/chronitondb/virtual/GcPauseInterval.java new
+src/java/org/apache/cassandra/db/virtual/SystemViewsKeyspace.java stock
+src/java/org/apache/cassandra/service/GCInspector.java stock
+test/unit/org/chronitondb/virtual/JvmGcPausesTableTest.java test
+test/unit/org/chronitondb/virtual/JvmGcPausesRowsTest.java test
+test/unit/org/chronitondb/virtual/JvmGcPausesListenerTest.java test
+test/unit/org/chronitondb/virtual/JvmGcPausesPermissionsTest.java test
+test/unit/org/chronitondb/virtual/JvmGcPausesPageTest.java test
+test/distributed/org/chronitondb/virtual/test/JvmGcPausesNodesTest.java test
+test/distributed/org/chronitondb/virtual/test/JvmGcPausesAuthTest.java test
+test/distributed/org/chronitondb/virtual/upgrade/JvmGcPausesUpgradeTest.java test
+test/distributed/org/chronitondb/virtual/python/jvm_gc_pauses_test.py test
+test/unit/org/chronitondb/virtual/JvmMemoryPoolsTableTest.java test
+test/unit/org/chronitondb/virtual/JvmGarbageCollectorsTableTest.java test
+test/distributed/org/chronitondb/virtual/test/JvmViewsDriverTest.java test
+docs/reference/virtual-tables/jvm-gc-pauses.md new
+docs/delta/gc-pauses-view.md new
+docs/delta/README.md edit
+NEWS-chronitondb.txt edit
 ```
+
+The three merged test files of the project are listed for the one line each gains, which section 14 names. The coverage file and the page skeleton next to this record are not in the list: they change only with this record.
 
 ### Shared with open items
 
-{One row per open item whose pull request changes a file in the list above. The designer checks the open pull requests for changes to the planned files. The kind is `soft` when the open item changes other lines of the same file, and `hard` when it changes the same lines. A hard overlap stops the work, and the maintainers decide which item goes first. Write "None." in place of the table when no open item shares a file. Keep its columns exact, since a check may read the table.}
-
-| Item | Shared file | Kind |
-|---|---|---|
-| {#issue of the open item} | {path} | {soft or hard} |
+None.
 
 ### Waivers
 
-{Any waiver of a shape limit, with the method, the rule and the reason. Write "None." when there are none.}
+1. [testing.md, Scenarios](../../process/testing.md#scenarios), item 6: the designer writes the scenarios of a feature item in the design record's pull request, tagged `@wip`. Waived because nothing that runs a scenario exists on this line: [testing.md, Test levels](../../process/testing.md#test-levels) says that the scenario module `test/bdd/` and its shared step library are not built yet, and the test framework they need is a dependency that only an item of its own adds ([PRINCIPLE-049](../../process/principles.md#principle-049)). A scenario written now could not fail before the code and pass after it. Every requirement is proven instead by a JUnit test with one row in `ac-coverage.md` ([PRINCIPLE-063](../../process/principles.md#principle-063)). The maintainers approve the waiver with this record.
 
 ## Requirement quality checklist (ISO/IEC/IEEE 29148)
 
-Check every requirement against these seven qualities before asking for approval. The reviewer judges against the same list.
+Every requirement was checked against these seven qualities before the reviews. The reviewer judges against the same list.
 
 1. **Necessary:** it traces to an acceptance criterion, a named risk, a decision record or a principle by its id. Removing it would lose something the issue asks for.
 2. **Unambiguous:** it has one reading. No "large" without a number and a unit, and no "fast", "quickly" or "efficient" without a number or the mechanism that makes it so.

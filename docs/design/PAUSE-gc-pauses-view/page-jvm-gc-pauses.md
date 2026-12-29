@@ -1,0 +1,123 @@
+<!--
+Copyright 2026 AxonOps Limited
+SPDX-License-Identifier: Apache-2.0
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+# system_views.jvm_gc_pauses
+
+Skeleton of the reference page `docs/reference/virtual-tables/jvm-gc-pauses.md`. The developer fills each placeholder in angle brackets, takes this paragraph out and moves the file to that path in the code pull request. The page is a reference page: facts only, no steps but the one for moving back, no background. Its links to the page of the memory pools view are written from this directory, and the developer writes them from that path.
+
+The virtual table `system_views.jvm_gc_pauses` shows the garbage collection pauses of the node that answers the read since the table was last read on that node: how long that interval lasted, how many pauses it held, their total time and the longest of them. It has one row. It is read only, and it is present on every node of a release that has it, whatever the node's configuration. It has no setting.
+
+The table counts the collections that `nodetool gcstats` counts, with the same durations. Each keeps its own interval: a read of the table does not end the interval of `nodetool gcstats`, and a run of `nodetool gcstats` does not end the interval of the table. A node reports its own pauses only, and sends no message to another node to answer.
+
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in all capitals, as shown here.
+
+## Contents
+
+- [Columns](#columns)
+- [Example](#example)
+- [The interval](#the-interval)
+- [What counts as a pause](#what-counts-as-a-pause)
+- [Who may read the table](#who-may-read-the-table)
+- [Nodes without the table](#nodes-without-the-table)
+- [Moving back](#moving-back)
+
+## Columns
+
+| Column | Type | Kind | Meaning |
+|---|---|---|---|
+| `key` | `text` | partition key | The key of the one row, which is `local`. |
+| `interval_millis` | `bigint` | regular | How long the interval that the read ended lasted, in milliseconds. |
+| `pause_count` | `bigint` | regular | How many pauses the interval held. |
+| `total_pause_millis` | `bigint` | regular | The sum of the durations of those pauses, in milliseconds. |
+| `max_pause_millis` | `bigint` | regular | The longest of those pauses, in milliseconds, or 0 where the interval held no pause. |
+
+The three pause columns match the columns `Collections`, `Total GC Elapsed (ms)` and `Max GC Elapsed (ms)` of `nodetool gcstats` for the same collections, and `interval_millis` matches `Interval (ms)`.
+
+A read with a key other than `local` returns no row.
+
+## Example
+
+A sample of a read. It shows the shape of the answer: the columns in the order `cqlsh` prints them, and the form of each value. The values differ from node to node and from read to read:
+
+```
+cqlsh> SELECT * FROM system_views.jvm_gc_pauses;
+
+ key   | interval_millis   | max_pause_millis   | pause_count   | total_pause_millis
+-------+-------------------+--------------------+---------------+--------------------
+ local | <interval_millis> | <max_pause_millis> | <pause_count> | <total_pause_millis>
+```
+
+Each node shows its own pauses only, and the row does not name the node. A tool sends the read to the node it asks about. A client whose driver picks the node by itself does not know whose row it got.
+
+## The interval
+
+A read that returns the row ends the interval the row shows and starts the next one at the same instant. The next read that returns the row shows the pauses since then.
+
+Every reader of the table shares one interval. Two tools that read the table on the same node each see only the pauses since the other's last read, and a person who reads it with `cqlsh` takes the pauses out of the interval of a tool that polls it. A tool that needs every pause is the one reader of the table on that node.
+
+A read whose filter on a column leaves the row out still ends the interval. For example `SELECT * FROM system_views.jvm_gc_pauses WHERE pause_count > 10` returns no row where the interval held 10 pauses or fewer, and those pauses are shown to no reader.
+
+A read that does not reach the row ends nothing: a read of another key, and the later pages of a statement that a client fetches over more than one page. So a statement returns the row once, and ends the interval once, at any page size.
+
+The interval ends when the node builds the row, and not when the client receives it. Where the answer does not reach the client, for example after a timeout of the client or a closed connection, the interval it showed is gone.
+
+The first interval starts while the node starts, at the first collection after the node registered its garbage collection listener or when the node built the table, whichever came first. A restart of the node starts a new interval, and the pauses of the interval that was open are not kept.
+
+## What counts as a pause
+
+A pause is a collection that the node's garbage collection listener counts, with the duration it gives that collection. These are the collections and durations of `nodetool gcstats`:
+
+1. For a collector that the listener treats as stopping the application for the whole collection, such as `G1 Young Generation`, the duration is that of the collection as the JVM reports it.
+2. For a collector that the listener treats as partly concurrent, such as `G1 Old Generation` and every collector it does not know, among them `ZGC Cycles` and `Shenandoah Cycles`, the duration is the growth of the collector's collection time since its last collection. On ZGC and Shenandoah the table so counts concurrent cycles as pauses, as `nodetool gcstats` does.
+
+A pause counts in the interval in which the node receives the JVM's notification of it, which comes after the collection ends.
+
+Where the node could not start its garbage collection listener, it logs `Unable to start GCInspector (currently only supported on the Sun JVM)` at WARN when it starts, and the table shows 0 pauses for every interval. `nodetool gcstats` then fails too.
+
+## Who may read the table
+
+The table follows the permission check that every table of `system_views` has. On a node whose authorizer requires no authorization, which is the default, every client may read the table. On a node whose authorizer requires authorization, a superuser may read it. Another role needs `SELECT` on the table or on the keyspace `system_views`. A grant of `SELECT` on all keyspaces does not let a role read it, and nor does a grant on another table of `system_views`. A role that may read the table can end its interval, as the section on the interval says. An `INSERT`, an `UPDATE` or a `DELETE` on the table is refused with `Modification is not supported by table system_views.jvm_gc_pauses`, and `TRUNCATE` with `Truncation is not supported by table system_views.jvm_gc_pauses`.
+
+The row holds four numbers about the node's collections and no user data.
+
+## Nodes without the table
+
+A node of a release without the table, such as a node of an earlier release of the line or of Apache Cassandra 5.0, refuses a read of it with `table jvm_gc_pauses does not exist`, as it refuses a read of any table it does not have. During a rolling upgrade a client sees the row or the refusal by the node its driver sends the statement to. The tables that list what a node holds, such as `system_virtual_schema.tables`, differ in the same way.
+
+A node without the table also refuses a `GRANT` or a `REVOKE` that names it, with `Resource <table system_views.jvm_gc_pauses> doesn't exist`.
+
+## Moving back
+
+Moving back to an earlier release or to Apache Cassandra needs one step for this table, and only where a grant names it. The table leaves no file, no schema row and no setting behind.
+
+**The step.** Before the last node that has the table moves back, an operator lists the grants that name the table and revokes every permission of each. The operator MUST send both statements as a superuser, to a node that has the table (REQ-PAUSE-025):
+
+1. List the grants of every role on the table:
+
+   ```
+   LIST ALL PERMISSIONS ON system_views.jvm_gc_pauses NORECURSIVE;
+   ```
+
+2. For each role the listing shows, revoke every permission:
+
+   ```
+   REVOKE ALL PERMISSIONS ON system_views.jvm_gc_pauses FROM <role>;
+   ```
+
+3. Run the listing of step 1 again. It shows no row once every grant on the table is revoked.
+
+A grant on the keyspace `system_views` or on all keyspaces names no table of this feature and needs no step. What a grant left behind does, and what a node without the table does at its start with a prepared statement on the table, is what the [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#moving-back) says for that table.

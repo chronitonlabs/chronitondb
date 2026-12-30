@@ -517,7 +517,6 @@ org.chronitondb.virtual.upgrade.JvmGcPausesUpgradeTest
 org.chronitondb.virtual.JvmMemoryPoolsTableTest
 org.chronitondb.virtual.JvmGarbageCollectorsTableTest
 org.chronitondb.virtual.test.JvmViewsDriverTest
-org.chronitondb.virtual.test.JvmViewsOnTheRealJvmTest
 
 ### Existing suites at risk
 

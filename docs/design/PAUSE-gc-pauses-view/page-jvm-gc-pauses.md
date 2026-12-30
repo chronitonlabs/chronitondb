@@ -89,6 +89,7 @@ A pause is a collection that the node's garbage collection listener counts, with
 
 1. For a collector that the listener treats as stopping the application for the whole collection, such as `G1 Young Generation`, the duration is that of the collection as the JVM reports it.
 2. For a collector that the listener treats as partly concurrent, such as `G1 Old Generation` and every collector it does not know, among them `ZGC Cycles` and `Shenandoah Cycles`, the duration is the growth of the collector's collection time since its last collection. On ZGC and Shenandoah the table so counts concurrent cycles as pauses, as `nodetool gcstats` does.
+3. On ZGC and Shenandoah the JVM of the line reports two collectors, one for the cycles and one for the pauses, such as `ZGC Cycles` and `ZGC Pauses`, and the listener counts both. So the time the application stopped inside a cycle is counted twice, once in the cycle and once as a pause, as in `nodetool gcstats`.
 
 Where the node could not start its garbage collection listener, it logs `Unable to start GCInspector (currently only supported on the Sun JVM)` at WARN when it starts. The listener may have been added to some collectors before the failure: the table then counts the collections of those collectors only, as `nodetool gcstats` does where it answers. Where it was added to none, the table shows 0 pauses for every interval, as on a node with no pause, and that log line tells the two apart.
 

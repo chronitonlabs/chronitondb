@@ -148,7 +148,7 @@ Moving back to an earlier release or to Apache Cassandra needs one step for this
 
 3. Run the listing of step 1 again. It shows no row once every grant on the table is revoked.
 
-Once no node has the table, no node accepts a `REVOKE` that names it, and a node without it refuses the listing too, with `Resource <table system_views.jvm_gc_pauses> doesn't exist`. So the step is done before the last node that has the table moves back. A grant on the keyspace `system_views`, on all tables of that keyspace or on all keyspaces names no table of this feature and needs no step.
+Once no node has the table, no node accepts a `REVOKE` that names it. A node without the table refuses the `REVOKE` of step 2 with `Resource <table system_views.jvm_gc_pauses> doesn't exist`, and the listing of step 1 with `<table system_views.jvm_gc_pauses> doesn't exist`. So the step is done before the last node that has the table moves back. A grant on the keyspace `system_views`, on all tables of that keyspace or on all keyspaces names no table of this feature and needs no step.
 
 **A grant left behind.** A grant that the operator did not revoke stays as a row of the auth tables. Nothing removes it by itself. Such a row does this on a node without the table:
 

@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: design record of #237 Let operators see a node's garbage collection pauses from CQL |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Closed |
+| Status | Open |
 | Work product | Design record: `docs/design/PAUSE-gc-pauses-view/design-record.md` |
 | Pull request | #238 |
-| Version reviewed | `87b0ae5ea2` |
+| Version reviewed | `e65746ae15` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -53,6 +53,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | 1 | 2026-12-30 | `80d5f7f3be` | The whole change | Changes requested | 0 | 8 | 20 | 5 |
 | 2 | 2026-12-30 | `5559600140` | The whole change | Changes requested | 0 | 1 | 12 | 2 |
 | 3 | 2026-12-30 | `87b0ae5ea2` | The whole change | Changes requested | 0 | 1 | 7 | 0 |
+| W3 | 2026-12-30 | `e65746ae15` | The waiver pass of the commits since `87b0ae5ea2` | Changes requested | 0 | 5 | 0 | 0 |
 
 ## 2. Anomaly list
 
@@ -116,6 +117,11 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R3-6 | `Frontmatter description`, `docs/design/PAUSE-gc-pauses-view/page-jvm-gc-pauses.md:3` at `87b0ae5ea2` | Has a colon and a space in an unquoted value, which YAML does not parse. Use a comma, as the sibling pages do, and keep it under 155 characters. | docs | Minor | Waived by the maintainers: fixed in `e095abecd3`. |
 | R3-7 | `NotificationEmitterSupport citation`, `docs/design/PAUSE-gc-pauses-view/design-record.md:405` at `87b0ae5ea2` | `NotificationEmitterSupport.java:157` names a JDK build but no project, branch and commit, so it does not resolve. Cite the OpenJDK source at a commit, or say the claim is unverified. | correctness | Minor | Waived by the maintainers: fixed in `90e150c38f`. |
 | R3-8 | `GarbageCollectionNotifInfoCompositeData citation`, `docs/design/PAUSE-gc-pauses-view/design-record.md:496` at `87b0ae5ea2` | `GarbageCollectionNotifInfoCompositeData.java:88` has the same gap as R3-7. | correctness | Minor | Waived by the maintainers: fixed in `17993efa0f`. |
+| W3-1 | `MBean registration off`, `docs/design/PAUSE-gc-pauses-view/page-jvm-gc-pauses.md:101` at `e65746ae15` | Page lines 101 and 119, record line 405 ("in neither case"), REQ-PAUSE-040 and DEC-PAUSE-0004 say a node started in the background logs or shows nothing. Line 405 leaves open the ERROR line of `JVMStabilityInspector.uncaughtException`, `JVMStabilityInspector.java:70`, installed at `CassandraDaemon.java:273` (PRINCIPLE-002). | correctness, docs, compatibility | Major | Open: to fix in this round |
+| W3-2 | `test_mbean_registration_off_on_real_nodes`, `docs/design/PAUSE-gc-pauses-view/design-record.md:502` at `e65746ae15` | Node 2 breaches on no stack trace after the mark, but a collection made at the start writes the trace before the mark. If the notifying thread then dies, the test fails on behaviour the record leaves open. The paragraph it calls section 9 is section 8. Needs verification: whether an ERROR line trips the Python framework's log check. | tests, correctness | Major | Open: to fix in this round |
+| W3-3 | `Standard error`, `docs/design/PAUSE-gc-pauses-view/page-jvm-gc-pauses.md:101` at `e65746ae15` | `CassandraDaemon.activate`, `CassandraDaemon.java:736`, closes standard error when the system property `cassandra-foreground` is unset. Starting in the background does not decide it, and the record's own node 2 is started in the background and keeps it open. Name the property, with `-f` as the usual way to set it. | compatibility | Major | Open: to fix in this round |
+| W3-4 | `ccm citation`, `docs/design/PAUSE-gc-pauses-view/design-record.md:502` at `e65746ae15` | Cites `Node.start` at ccm release 3.1.6 with no commit. The runner pins `CCM_COMMIT` `18b4dcffdced`, `.github/workflows/chronitondb-changed-tests.yml:83`. Cite that commit and check the lines there, or mark the claim unverified. | correctness | Major | Open: to fix in this round |
+| W3-5 | `testPageSaysWhatTheTableShowsWithMBeanRegistrationOff`, `docs/design/PAUSE-gc-pauses-view/design-record.md:498` at `e65746ae15` | Its breach leaves out the sentence "logs no WARN line at its start" of REQ-PAUSE-040, so a page without that sentence passes. | tests | Major | Open: to fix in this round |
 
 ## 3. Decisions
 
@@ -133,4 +139,4 @@ None.
 
 ## 5. Exit decision
 
-Accept: round 3 on `87b0ae5ea2` was not clean, and the maintainers waived its findings. The maintainers decide by merging.
+Open.

@@ -21,7 +21,7 @@ limitations under the License.
 
 # system_views.jvm_gc_pauses
 
-Skeleton of the reference page `docs/reference/virtual-tables/jvm-gc-pauses.md`. The developer fills each placeholder in angle brackets, takes this paragraph out and moves the file to that path in the code pull request. The page is a reference page: facts only, no steps but the one for moving back, no background. Its links to the page of the memory pools view are written from this directory, and the developer writes them from that path.
+Skeleton of the reference page `docs/reference/virtual-tables/jvm-gc-pauses.md`. The developer fills each placeholder in angle brackets, takes this paragraph out and moves the file to that path in the code pull request. The page is a reference page: facts only, no steps but the one for moving back, no background.
 
 The virtual table `system_views.jvm_gc_pauses` shows the garbage collection pauses of the node that answers the read since the table was last read on that node: how long that interval lasted, how many pauses it held, their total time and the longest of them. It has one row. It is read only, and it is present on every node of a release that has it, whatever the node's configuration. It has no setting.
 

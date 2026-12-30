@@ -46,7 +46,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 2. **`SELECT key`** returns `local` and no count of pauses.
 3. **A condition on `key` other than equality or `IN`**, such as `WHERE key > 'm'`. It needs filtering, `PartitionKeySingleRestrictionSet.needFiltering`, `src/java/org/apache/cassandra/cql3/restrictions/PartitionKeySingleRestrictionSet.java:145`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, at line 151, so the read covers every key and the condition is applied after the row is built, as for the filtered read of DEC-PAUSE-0004.
 
-`AbstractVirtualTable.select`, `src/java/org/apache/cassandra/db/virtual/AbstractVirtualTable.java:78`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, receives the read's column list and passes it on at line 86, so a table could tell the first two reads from one that selects a count. The table never sees the condition of the third. The base of the line, Apache Cassandra® cassandra-5.0 at `76550e931481`, holds the same code at the same lines.
+`SELECT COUNT(*)` and `SELECT key` name no key, so they are range reads. The range read of `AbstractVirtualTable.select`, `src/java/org/apache/cassandra/db/virtual/AbstractVirtualTable.java:91`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, receives the read's column list and passes it on at line 108, so a table could tell the first two reads from one that selects a count. The table never sees the condition of the third. The base of the line, Apache Cassandra® cassandra-5.0 at `76550e931481`, holds the same code at the same lines.
 
 ## Considered options
 

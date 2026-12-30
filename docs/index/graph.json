@@ -1171,6 +1171,23 @@
    "type": "Decision record"
   },
   {
+   "@id": "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0005-reads-that-show-no-count-end-the-interval.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability"
+   ],
+   "date": "2026-12-30",
+   "identifier": "DEC-PAUSE-0005",
+   "isPartOf": [
+    "../design/PAUSE-gc-pauses-view/"
+   ],
+   "status": "Accepted",
+   "title": "Reads that show no count end the interval",
+   "type": "Decision record"
+  },
+  {
    "@id": "../design/PAUSE-gc-pauses-view/design-record.md",
    "@type": [
     "schema:DigitalDocument"
@@ -1187,7 +1204,8 @@
     "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0001-the-table-keeps-its-own-interval-fed-by-the-stock-garbage-collection-listener.md",
     "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0002-the-table-is-named-jvm-gc-pauses.md",
     "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0003-the-gc-pauses-table-stays-at-normal-risk.md",
-    "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0004-the-reference-page-names-the-cases-the-table-cannot-count.md"
+    "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0004-the-reference-page-names-the-cases-the-table-cannot-count.md",
+    "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0005-reads-that-show-no-count-end-the-interval.md"
    ],
    "status": "Draft",
    "title": "#237 Let operators see a node's garbage collection pauses from CQL",

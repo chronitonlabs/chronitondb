@@ -127,6 +127,7 @@ None.
 | [DEC-PAUSE-0002. The table is named jvm_gc_pauses](../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0002-the-table-is-named-jvm-gc-pauses.md) | Decision record | Accepted |  |
 | [DEC-PAUSE-0003. The GC pauses table stays at Normal risk](../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0003-the-gc-pauses-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
 | [DEC-PAUSE-0004. The reference page names the cases the table cannot count](../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0004-the-reference-page-names-the-cases-the-table-cannot-count.md) | Decision record | Accepted |  |
+| [DEC-PAUSE-0005. Reads that show no count end the interval](../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0005-reads-that-show-no-count-end-the-interval.md) | Decision record | Accepted |  |
 | [DEC-SNTCH-0001. nodetool gains the command dynamicsnitchscores](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0001-nodetool-gains-the-command-dynamicsnitchscores.md) | Decision record | Accepted |  |
 | [DEC-SNTCH-0002. The command lists the nodes the snitch holds a score for, lowest score first](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0002-the-command-lists-the-nodes-the-snitch-holds-a-score-for.md) | Decision record | Accepted |  |
 | [DEC-SNTCH-0003. A node with the dynamic snitch off answers in one line, with exit status 0](../design/SNTCH-dynamic-snitch-scores/decisions/DEC-SNTCH-0003-a-node-with-the-dynamic-snitch-off-answers-in-one-line.md) | Decision record | Accepted |  |

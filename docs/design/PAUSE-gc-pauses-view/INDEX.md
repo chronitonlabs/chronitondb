@@ -32,3 +32,4 @@ The documents of the feature `PAUSE`: those of this directory, and the design re
 | [DEC-PAUSE-0001](decisions/DEC-PAUSE-0001-the-table-keeps-its-own-interval-fed-by-the-stock-garbage-collection-listener.md) | The table keeps its own interval, fed by the stock garbage collection listener | Accepted | 2026-12-29 | `observability` | None |
 | [DEC-PAUSE-0002](decisions/DEC-PAUSE-0002-the-table-is-named-jvm-gc-pauses.md) | The table is named jvm_gc_pauses | Accepted | 2026-12-29 | `observability` | None |
 | [DEC-PAUSE-0003](decisions/DEC-PAUSE-0003-the-gc-pauses-table-stays-at-normal-risk.md) | The GC pauses table stays at Normal risk | Accepted | 2026-12-29 | `observability` | None |
+| [DEC-PAUSE-0004](decisions/DEC-PAUSE-0004-the-reference-page-names-the-cases-the-table-cannot-count.md) | The reference page names the cases the table cannot count | Accepted | 2026-12-30 | `observability` | None |

@@ -75,7 +75,9 @@ A read that does not reach the row ends nothing: a read of another key, and the 
 
 The interval ends when the node builds the row, and not when the client receives it. Where the answer does not reach the client, for example after a timeout of the client or a closed connection, the interval it showed is gone.
 
-The first interval starts while the node starts, at the first collection after the node registered its garbage collection listener or when the node built the table, whichever came first. A restart of the node starts a new interval, and the pauses of the interval that was open are not kept.
+The first interval starts while the node starts, when the node builds the table, which comes before the node registers its garbage collection listener. So the first row after a start leaves out the collections the node made before it registered the listener, while `interval_millis` includes that time. In the same interval, the first collection of each collector that the listener treats as partly concurrent can show as one pause that collector's whole collection time since the JVM started, as in the first run of `nodetool gcstats` after a start.
+
+A restart of the node discards the interval that was open and starts a new one.
 
 ## What counts as a pause
 
@@ -84,9 +86,7 @@ A pause is a collection that the node's garbage collection listener counts, with
 1. For a collector that the listener treats as stopping the application for the whole collection, such as `G1 Young Generation`, the duration is that of the collection as the JVM reports it.
 2. For a collector that the listener treats as partly concurrent, such as `G1 Old Generation` and every collector it does not know, among them `ZGC Cycles` and `Shenandoah Cycles`, the duration is the growth of the collector's collection time since its last collection. On ZGC and Shenandoah the table so counts concurrent cycles as pauses, as `nodetool gcstats` does.
 
-A pause counts in the interval in which the node receives the JVM's notification of it, which comes after the collection ends.
-
-Where the node could not start its garbage collection listener, it logs `Unable to start GCInspector (currently only supported on the Sun JVM)` at WARN when it starts, and the table shows 0 pauses for every interval. `nodetool gcstats` then fails too.
+Where the node could not start its garbage collection listener, it logs `Unable to start GCInspector (currently only supported on the Sun JVM)` at WARN when it starts, and the table shows 0 pauses for every interval, as on a node with no pause. That log line tells the two apart. `nodetool gcstats` then fails too.
 
 ## Who may read the table
 

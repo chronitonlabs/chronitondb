@@ -21,7 +21,7 @@ Skeleton of the reference page `docs/reference/virtual-tables/jvm-gc-pauses.md`.
 
 The virtual table `system_views.jvm_gc_pauses` shows the garbage collection pauses of the node that answers the read since the table was last read on that node: how long that interval lasted, how many pauses it held, their total time and the longest of them. It has one row. It is read only, and it is present on every node of a release that has it, whatever the node's configuration. It has no setting.
 
-The table counts the collections that `nodetool gcstats` counts, with the same durations. Each keeps its own interval: a read of the table does not end the interval of `nodetool gcstats`, and a run of `nodetool gcstats` does not end the interval of the table. A node reports its own pauses only, and sends no message to another node to answer.
+The table counts the collections that `nodetool gcstats` counts, with the same durations. One collection can be counted by `nodetool gcstats` and not by the table: one whose handling by the listener fails after the listener counted it for `nodetool gcstats`, such as where the status log the listener triggers fails. Each keeps its own interval: a read of the table does not end the interval of `nodetool gcstats`, and a run of `nodetool gcstats` does not end the interval of the table. A node reports its own pauses only, and sends no message to another node to answer.
 
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 (RFC 2119, RFC 8174) when, and only when, they appear in all capitals, as shown here.
 

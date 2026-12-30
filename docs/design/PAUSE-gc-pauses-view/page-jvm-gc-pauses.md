@@ -108,7 +108,7 @@ The row holds four numbers about the node's collections and no user data.
 
 ## Failures
 
-Each failure, and what the table shows or the client gets. The table adds no log line of its own, so where the node logs something, it is what Apache Cassandra logs for that case on any node.
+Each failure, and what the table shows or the client gets. The table adds no log line of its own, so where the node logs something, it is what Apache Cassandra® logs for that case on any node.
 
 | Failure | What the table shows or the client gets | What the node logs |
 |---|---|---|

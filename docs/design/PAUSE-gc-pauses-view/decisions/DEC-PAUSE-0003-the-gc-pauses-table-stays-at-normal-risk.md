@@ -39,7 +39,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## Context and problem statement
 
-[DEC-PAUSE-0001](DEC-PAUSE-0001-the-table-keeps-its-own-interval-fed-by-the-stock-garbage-collection-listener.md) adds the read only virtual table `system_views.jvm_gc_pauses` and one line in the garbage collection listener of Apache Cassandra. Issue #237 carries the label `risk:normal`.
+[DEC-PAUSE-0001](DEC-PAUSE-0001-the-table-keeps-its-own-interval-fed-by-the-stock-garbage-collection-listener.md) adds the read only virtual table `system_views.jvm_gc_pauses` and one line in the garbage collection listener of Apache Cassandra®. Issue #237 carries the label `risk:normal`.
 
 The risk of a change is the worst it could cause if it were wrong ([PRINCIPLE-069](../../../process/principles.md#principle-069)). The design record names faults that the class table of [classification.md](../../../process/classification.md#risk) rates Critical: a wrong value in the table, which is an incorrect response, and a node that does not start because of the table, which is an unavailable node. The memory pools, JVM runtime, startup checks and data directories tables have the same two faults, and DEC-JVMEM-0013, DEC-JVMRT-0004, DEC-STCHK-0003 and DEC-DIRSP-0003 keep each of them at Normal risk, each for its own table only. So the question had to be answered for this table.
 

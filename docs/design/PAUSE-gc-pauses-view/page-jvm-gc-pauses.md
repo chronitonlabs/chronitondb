@@ -36,6 +36,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 - [The interval](#the-interval)
 - [What counts as a pause](#what-counts-as-a-pause)
 - [Who may read the table](#who-may-read-the-table)
+- [Failures](#failures)
 - [Nodes without the table](#nodes-without-the-table)
 - [Moving back](#moving-back)
 
@@ -104,6 +105,22 @@ A node started with the system property `org.apache.cassandra.disable_mbean_regi
 The table follows the permission check that every table of `system_views` has. On a node whose authorizer requires no authorization, which is the default, every client may read the table. On a node whose authorizer requires authorization, a superuser may read it. Another role needs `SELECT` on the table, on all tables of the keyspace `system_views` (`GRANT SELECT ON ALL TABLES IN KEYSPACE system_views TO <role>`), or on that keyspace. A grant of `SELECT` on all keyspaces does not let a role read it, and nor does a grant on another table of `system_views`. A role that may read the table can end its interval, as the section on the interval says. An `INSERT`, an `UPDATE` or a `DELETE` on the table is refused with `Modification is not supported by table system_views.jvm_gc_pauses`, and `TRUNCATE` with `Truncation is not supported by table system_views.jvm_gc_pauses`.
 
 The row holds four numbers about the node's collections and no user data.
+
+## Failures
+
+Each failure, and what the table shows or the client gets. The table adds no log line of its own, so where the node logs something, it is what Apache Cassandra logs for that case on any node.
+
+| Failure | What the table shows or the client gets | What the node logs |
+|---|---|---|
+| A read on a node without the table, such as a node of an earlier release during a rolling upgrade | The refusal `table jvm_gc_pauses does not exist`, see [Nodes without the table](#nodes-without-the-table) | What it logs for a read of any table it does not have |
+| An `INSERT`, an `UPDATE`, a `DELETE` or a `TRUNCATE` on the table | The refusal `Modification is not supported by table system_views.jvm_gc_pauses` or `Truncation is not supported by table system_views.jvm_gc_pauses`, see [Who may read the table](#who-may-read-the-table) | What it logs for that refusal on any read only virtual table |
+| A read by a role that may not read the table | Apache Cassandra's unauthorized error, see [Who may read the table](#who-may-read-the-table) | What it logs for that refusal on any table |
+| The node could not start its garbage collection listener | The collections of the collectors the listener was added to before the failure, which can be none, see [What counts as a pause](#what-counts-as-a-pause) | `Unable to start GCInspector (currently only supported on the Sun JVM)` at WARN, once, when it starts |
+| The node runs with the system property `org.apache.cassandra.disable_mbean_registration` set to true | 0 pauses for every interval, see [What counts as a pause](#what-counts-as-a-pause) | No line that tells it from a node with no pause |
+| The listener's handling of a collection fails after it counted the collection for `nodetool gcstats` | A row without that collection, while `nodetool gcstats` counts it, see the top of this page | What the failing step logs |
+| The answer of a read does not reach the client, such as after a timeout of the client or a closed connection | Nothing, and the interval that read ended is gone, see [The interval](#the-interval) | Nothing of the table's own |
+| The node is down | Nothing, as for any statement sent to a node that is down | Nothing of the table's own |
+| The node restarts | A new interval, which leaves out the pauses of the interval that was open, see [The interval](#the-interval) | Nothing of the table's own |
 
 ## Nodes without the table
 

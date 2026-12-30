@@ -126,4 +126,17 @@ Moving back to an earlier release or to Apache Cassandra needs one step for this
 
 3. Run the listing of step 1 again. It shows no row once every grant on the table is revoked.
 
-A grant on the keyspace `system_views` or on all keyspaces names no table of this feature and needs no step. What a grant left behind does, and what a node without the table does at its start with a prepared statement on the table, is what the [page of the memory pools view](../../reference/virtual-tables/jvm-memory-pools.md#moving-back) says for that table.
+Once no node has the table, no node accepts a `REVOKE` that names it, and a node without it refuses the listing too, with `Resource <table system_views.jvm_gc_pauses> doesn't exist`. So the step is done before the last node that has the table moves back. A grant on the keyspace `system_views`, on all tables of that keyspace or on all keyspaces names no table of this feature and needs no step.
+
+**A grant left behind.** A grant that the operator did not revoke stays as a row of the auth tables. Nothing removes it by itself. Such a row does this on a node without the table:
+
+1. It gives its role nothing. A permission check reads only the row of the resource a statement names, and no statement on such a node can name the table.
+2. `LIST ALL PERMISSIONS` and `LIST ALL PERMISSIONS OF <role>` still list it.
+3. The warm-up of the permissions cache at the start of a node, which runs only where the setting `auth_cache_warming_enabled` is on, reads it and goes on.
+4. It gives its role its permissions on the table again when a node gets the table back.
+
+It is removed by `DROP ROLE` of its role, which removes every grant row of the role, or by a `REVOKE` on a node that has the table.
+
+**A prepared statement on the table.** A node without the table removes it at its start: for each such statement that the preload of prepared statements reaches, it logs one WARN line that starts with `Prepared statement recreation error, removing statement` and removes the statement.
+
+What a grant left behind and a prepared statement do was read in the code of three commits: ChronitonDB `chronitondb-sandbox` at `f32d07feee`, its base, Apache Cassandra `cassandra-5.0` at `76550e9314`, and Apache Cassandra `cassandra-5.0` at `22adc0f21c`. None of the three commits is a release. This page says what they do for the code of those three commits, and for no other code. An operator who moves back to an earlier release of the line or to a release of Apache Cassandra has the step above and no statement on a grant left behind.

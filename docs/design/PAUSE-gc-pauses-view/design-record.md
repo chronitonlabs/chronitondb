@@ -37,7 +37,7 @@ Revision history, one row for each version:
 
 | Version | Date | Change | Decision record |
 |---|---|---|---|
-| 1 | 2026-12-29 | First version | DEC-PAUSE-0001, DEC-PAUSE-0002, DEC-PAUSE-0003, DEC-PAUSE-0004 |
+| 1 | 2026-12-30 | First version | DEC-PAUSE-0001, DEC-PAUSE-0002, DEC-PAUSE-0003, DEC-PAUSE-0004 |
 
 Full history in git: [commits of this file](https://github.com/chronitonlabs/chronitondb/commits/chronitondb-sandbox/docs/design/PAUSE-gc-pauses-view/design-record.md)
 

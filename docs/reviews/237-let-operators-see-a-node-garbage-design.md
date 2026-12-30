@@ -21,7 +21,7 @@ limitations under the License.
 |---|---|
 | Title | Review record: design record of #237 Let operators see a node's garbage collection pauses from CQL |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Design record: `docs/design/PAUSE-gc-pauses-view/design-record.md` |
 | Pull request | #238 |
 | Version reviewed | `87b0ae5ea2` |
@@ -108,14 +108,14 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R2-13 | `Frontmatter description`, `docs/design/PAUSE-gc-pauses-view/page-jvm-gc-pauses.md:3` at `5559600140` | About 185 characters, over the 155 the shipped sibling pages keep. Shorten it. | docs | Minor | Fixed in `74c40a9070` |
 | R2-14 | `Skeleton paragraph`, `docs/design/PAUSE-gc-pauses-view/page-jvm-gc-pauses.md:24` at `5559600140` | Still says the page links to the memory pools page, which it no longer does since R1-13. Take the sentence out. | docs | Nit | Fixed in `736b6c0809` |
 | R2-15 | `First use of Apache Cassandra`, `docs/design/PAUSE-gc-pauses-view/ac-coverage.md:34` at `5559600140` | Lacks the registered mark, left over from R1-29. | docs | Nit | Fixed in `dabdea9e92` |
-| R3-1 | `MBean registration off`, `docs/design/PAUSE-gc-pauses-view/design-record.md:405` at `87b0ae5ea2` | A node started in the background closes standard error after startup, `CassandraDaemon.activate`, `CassandraDaemon.java:736` to 740 at `f32d07feeee9`, so no trace shows at each collection. Only a node started with `-f` shows one. State both cases everywhere (PRINCIPLE-002). | correctness, compatibility | Major | Open: to fix in this round |
-| R3-2 | `JvmGcPausesNodesTest.testMBeanRegistrationOffCountsNothing`, `docs/design/PAUSE-gc-pauses-view/design-record.md:499` at `87b0ae5ea2` | The reason for leaving standard error out of every test holds for the in-JVM test JVM only, and the Python test runs real nodes (testing.md rule 9). Needs verification: whether the notification thread survives the `AssertionError`. | tests | Minor | Open: to fix in this round |
-| R3-3 | `JvmGcPausesNodesTest.testAListenerOnSomeCollectorsCountsOnlyTheirCollections`, `docs/design/PAUSE-gc-pauses-view/design-record.md:499` at `87b0ae5ea2` | The read loop can stop at the first old generation notification, before the forced young collection reaches any listener, so a table that counted it would pass. Wait on a test listener for that collection first. | tests | Minor | Open: to fix in this round |
-| R3-4 | `Context`, `docs/design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0005-reads-that-show-no-count-end-the-interval.md:49` at `87b0ae5ea2` | `SELECT COUNT(*)` and `SELECT key` are range reads, so they reach `AbstractVirtualTable.select` at line 91, which passes the column list at line 108, not lines 78 and 86. | correctness | Minor | Open: to fix in this round |
-| R3-5 | `Section 13 item 1`, `docs/design/PAUSE-gc-pauses-view/design-record.md:453` at `87b0ae5ea2` | Still gives the old REQ-PAUSE-040, "0 pauses with no such line". Align it with the requirement once R3-1 is fixed. | correctness | Minor | Open: to fix in this round |
-| R3-6 | `Frontmatter description`, `docs/design/PAUSE-gc-pauses-view/page-jvm-gc-pauses.md:3` at `87b0ae5ea2` | Has a colon and a space in an unquoted value, which YAML does not parse. Use a comma, as the sibling pages do, and keep it under 155 characters. | docs | Minor | Open: to fix in this round |
-| R3-7 | `NotificationEmitterSupport citation`, `docs/design/PAUSE-gc-pauses-view/design-record.md:405` at `87b0ae5ea2` | `NotificationEmitterSupport.java:157` names a JDK build but no project, branch and commit, so it does not resolve. Cite the OpenJDK source at a commit, or say the claim is unverified. | correctness | Minor | Open: to fix in this round |
-| R3-8 | `GarbageCollectionNotifInfoCompositeData citation`, `docs/design/PAUSE-gc-pauses-view/design-record.md:496` at `87b0ae5ea2` | `GarbageCollectionNotifInfoCompositeData.java:88` has the same gap as R3-7. | correctness | Minor | Open: to fix in this round |
+| R3-1 | `MBean registration off`, `docs/design/PAUSE-gc-pauses-view/design-record.md:405` at `87b0ae5ea2` | A node started in the background closes standard error after startup, `CassandraDaemon.activate`, `CassandraDaemon.java:736` to 740 at `f32d07feeee9`, so no trace shows at each collection. Only a node started with `-f` shows one. State both cases everywhere (PRINCIPLE-002). | correctness, compatibility | Major | Waived by the maintainers: fixed in `868247b0da`. |
+| R3-2 | `JvmGcPausesNodesTest.testMBeanRegistrationOffCountsNothing`, `docs/design/PAUSE-gc-pauses-view/design-record.md:499` at `87b0ae5ea2` | The reason for leaving standard error out of every test holds for the in-JVM test JVM only, and the Python test runs real nodes (testing.md rule 9). Needs verification: whether the notification thread survives the `AssertionError`. | tests | Minor | Waived by the maintainers: fixed in `e97cfd6c0f`. |
+| R3-3 | `JvmGcPausesNodesTest.testAListenerOnSomeCollectorsCountsOnlyTheirCollections`, `docs/design/PAUSE-gc-pauses-view/design-record.md:499` at `87b0ae5ea2` | The read loop can stop at the first old generation notification, before the forced young collection reaches any listener, so a table that counted it would pass. Wait on a test listener for that collection first. | tests | Minor | Waived by the maintainers: fixed in `ca6753d7b6`. |
+| R3-4 | `Context`, `docs/design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0005-reads-that-show-no-count-end-the-interval.md:49` at `87b0ae5ea2` | `SELECT COUNT(*)` and `SELECT key` are range reads, so they reach `AbstractVirtualTable.select` at line 91, which passes the column list at line 108, not lines 78 and 86. | correctness | Minor | Waived by the maintainers: fixed in `96960c1b39`. |
+| R3-5 | `Section 13 item 1`, `docs/design/PAUSE-gc-pauses-view/design-record.md:453` at `87b0ae5ea2` | Still gives the old REQ-PAUSE-040, "0 pauses with no such line". Align it with the requirement once R3-1 is fixed. | correctness | Minor | Waived by the maintainers: fixed in `a7c21ca355`. |
+| R3-6 | `Frontmatter description`, `docs/design/PAUSE-gc-pauses-view/page-jvm-gc-pauses.md:3` at `87b0ae5ea2` | Has a colon and a space in an unquoted value, which YAML does not parse. Use a comma, as the sibling pages do, and keep it under 155 characters. | docs | Minor | Waived by the maintainers: fixed in `e095abecd3`. |
+| R3-7 | `NotificationEmitterSupport citation`, `docs/design/PAUSE-gc-pauses-view/design-record.md:405` at `87b0ae5ea2` | `NotificationEmitterSupport.java:157` names a JDK build but no project, branch and commit, so it does not resolve. Cite the OpenJDK source at a commit, or say the claim is unverified. | correctness | Minor | Waived by the maintainers: fixed in `90e150c38f`. |
+| R3-8 | `GarbageCollectionNotifInfoCompositeData citation`, `docs/design/PAUSE-gc-pauses-view/design-record.md:496` at `87b0ae5ea2` | `GarbageCollectionNotifInfoCompositeData.java:88` has the same gap as R3-7. | correctness | Minor | Waived by the maintainers: fixed in `17993efa0f`. |
 
 ## 3. Decisions
 
@@ -133,4 +133,4 @@ None.
 
 ## 5. Exit decision
 
-Open.
+Accept: round 3 on `87b0ae5ea2` was not clean, and the maintainers waived its findings. The maintainers decide by merging.

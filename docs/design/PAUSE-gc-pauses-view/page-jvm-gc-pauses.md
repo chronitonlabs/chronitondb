@@ -74,9 +74,9 @@ A read that returns the row ends the interval the row shows and starts the next 
 
 Every reader of the table shares one interval. Two tools that read the table on the same node each see only the pauses since the other's last read, and a person who reads it with `cqlsh` takes the pauses out of the interval of a tool that polls it. A tool that needs every pause is the one reader of the table on that node.
 
-A read whose filter on a column leaves the row out still ends the interval. For example `SELECT * FROM system_views.jvm_gc_pauses WHERE pause_count > 10` returns no row where the interval held 10 pauses or fewer, and those pauses are shown to no reader. The same holds for a condition on `key` other than equality or `IN`: `SELECT * FROM system_views.jvm_gc_pauses WHERE key > 'm'` returns no row and ends the interval.
+A read whose filter on a column leaves the row out still ends the interval. For example `SELECT * FROM system_views.jvm_gc_pauses WHERE pause_count > 10` returns no row where the interval held 10 pauses or fewer, and those pauses are shown to no reader.
 
-`SELECT COUNT(*) FROM system_views.jvm_gc_pauses` and `SELECT key FROM system_views.jvm_gc_pauses` also end the interval, and show none of its counts.
+Three more reads end the interval and show none of its counts: `SELECT COUNT(*) FROM system_views.jvm_gc_pauses`, `SELECT key FROM system_views.jvm_gc_pauses` and a read with a condition on `key` other than equality or `IN`, such as `SELECT * FROM system_views.jvm_gc_pauses WHERE key > 'm'`, which returns no row.
 
 A read that does not reach the row ends nothing: a read of another key, and the later pages of a statement that a client fetches over more than one page. So a statement returns the row once, and ends the interval once, at any page size.
 

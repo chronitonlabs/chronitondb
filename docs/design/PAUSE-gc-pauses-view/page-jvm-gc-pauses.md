@@ -75,7 +75,9 @@ A read that does not reach the row ends nothing: a read of another key, and the 
 
 The interval ends when the node builds the row, and not when the client receives it. Where the answer does not reach the client, for example after a timeout of the client or a closed connection, the interval it showed is gone.
 
-The first interval starts while the node starts, when the node builds the table, which comes before the node registers its garbage collection listener. So the first row after a start leaves out the collections the node made before it registered the listener, while `interval_millis` includes that time. In the same interval, the first collection of each collector that the listener treats as partly concurrent can show as one pause that collector's whole collection time since the JVM started, as in the first run of `nodetool gcstats` after a start.
+The first interval starts while the node starts, when the node builds the table, which comes before the node registers its garbage collection listener. So the first row after a start leaves out the collections the node made before it registered the listener, while `interval_millis` includes that time.
+
+After a start, the first collection of each collector that the listener treats as partly concurrent can show as one pause that collector's whole collection time since the JVM started, as `nodetool gcstats` counts it. That collection can fall in any interval, not only the first: a collector such as `G1 Old Generation` may first collect long after the start, and the interval that holds that collection shows the inflated pause.
 
 A restart of the node discards the interval that was open and starts a new one.
 

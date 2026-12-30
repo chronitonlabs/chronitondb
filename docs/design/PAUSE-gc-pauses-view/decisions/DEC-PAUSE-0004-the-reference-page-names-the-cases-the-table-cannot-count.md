@@ -43,7 +43,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 1. **A read whose filter on a regular column leaves the row out**, such as `SELECT * FROM system_views.jvm_gc_pauses WHERE pause_count > 10`. A virtual table adds `ALLOW FILTERING` to such a read by itself, `VirtualTable.allowFilteringImplicitly`, `src/java/org/apache/cassandra/db/virtual/VirtualTable.java:86`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, and the filter is applied after the table built the row, so the read ends the interval and returns nothing.
 2. **A node whose listener did not start.** `CassandraDaemon.setup`, `src/java/org/apache/cassandra/service/CassandraDaemon.java:229`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, logs `Unable to start GCInspector (currently only supported on the Sun JVM)` at WARN at line 336 where the registration throws, and goes on. Nothing then adds to the interval.
-3. **The first interval after a node starts.** The node builds the table, and with it the interval, at line 291 of `CassandraDaemon.setup`, before it registers the listener at line 331, so the collections between the two are not counted. And `GCInspector.GCState.lastGcTotalDuration`, `src/java/org/apache/cassandra/service/GCInspector.java:115`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, starts at 0, so the first collection of each collector that the listener treats as partly concurrent gives as its duration the collector's whole collection time since the JVM started, at lines 250 to 253 of the same file. `nodetool gcstats` counts that duration the same way.
+3. **The first row after a node starts, and the first collection of each partly concurrent collector.** The node builds the table, and with it the interval, at line 291 of `CassandraDaemon.setup`, before it registers the listener at line 331, so the collections between the two are not counted. And `GCInspector.GCState.lastGcTotalDuration`, `src/java/org/apache/cassandra/service/GCInspector.java:115`, ChronitonDB chronitondb-sandbox at `f32d07feeee9`, starts at 0, so the first collection of each collector that the listener treats as partly concurrent gives as its duration the collector's whole collection time since the JVM started, at lines 250 to 253 of the same file. That collection is the collector's first after the start, so it can fall in any interval: `G1 Old Generation` may first collect long after the start. `nodetool gcstats` counts that duration the same way.
 
 The base of the line, Apache Cassandra cassandra-5.0 at `76550e931481`, holds the same code at the same lines.
 
@@ -51,7 +51,7 @@ The base of the line, Apache Cassandra cassandra-5.0 at `76550e931481`, holds th
 
 1. For the filtered read: the read still ends the interval and the reference page says so, or the table learns of the filter, which changes how every virtual table of the line is read.
 2. For a listener that did not start: the table shows 0 pauses and the reference page names the startup warning, or the table shows empty counts, which needs one more hook in a file of Apache Cassandra to know that the listener registered.
-3. For the first interval: the table shows what the listener reports and the reference page names the gaps, or the interval starts when the listener registers and leaves out the first duration of each collector, which needs a second hook in the listener and makes the first row differ from `nodetool gcstats`.
+3. For the first row and the first collection of each partly concurrent collector: the table shows what the listener reports and the reference page names the gaps, or the interval starts when the listener registers and leaves out the first duration of each collector, which needs a second hook in the listener and makes the first row differ from `nodetool gcstats`.
 
 ## Decision outcome
 
@@ -59,7 +59,7 @@ Chosen option in each case: the table behaves as the listener and the read path 
 
 1. A read whose filter on a regular column leaves the row out ends the interval, and the pauses of that interval are shown to no reader. The reference page says so.
 2. Where the listener did not start, the table shows 0 pauses for every interval. The reference page says so and names the WARN line the node logs at its start.
-3. The first row after a node starts shows what the listener reported. The reference page says that it leaves out the collections made before the listener registered, that the first collection of each partly concurrent collector can show that collector's whole time since the JVM started as one pause, and that a restart starts a new interval and does not keep the one that was open.
+3. The table shows what the listener reported, in the first row after a start and later. The reference page says that the first row leaves out the collections made before the listener registered, that the first collection of each partly concurrent collector after a start, in whichever interval it falls, can show that collector's whole time since the JVM started as one pause, and that a restart starts a new interval and does not keep the one that was open.
 
 ### Consequences
 
@@ -67,7 +67,7 @@ Chosen option in each case: the table behaves as the listener and the read path 
 - Good: the first row counts the same durations as the first run of `nodetool gcstats` after a start.
 - Bad: a filtered read that returns no row loses the pauses of the interval it ends.
 - Bad: on a node whose listener did not start, the row looks like that of a node with no pause. Only the startup log tells them apart.
-- Bad: the first row after a start can mislead, in its count and in its longest pause, and the reader must know the page to read it right.
+- Bad: the first row after a start can mislead in its count, and the row of the interval that holds a partly concurrent collector's first collection after a start can mislead in its total and its longest pause. The reader must know the page to read them right.
 
 ## More information
 

@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Design record: `docs/design/PAUSE-gc-pauses-view/design-record.md` |
 | Pull request | #238 |
-| Version reviewed | `80d5f7f3be` |
+| Version reviewed | `5559600140` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -50,6 +50,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-30 | `80d5f7f3be` | The whole change | Changes requested | 0 | 8 | 20 | 5 |
+| 2 | 2026-12-30 | `5559600140` | The whole change | Changes requested | 0 | 1 | 12 | 2 |
 
 ## 2. Anomaly list
 
@@ -90,6 +91,21 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-31 | `REQ-PAUSE-001 row`, `docs/design/PAUSE-gc-pauses-view/ac-coverage.md:40` at `80d5f7f3be` | testBuildingTheTableTakesNothing cannot prove REQ-PAUSE-001. Map it to its own requirement or problem 1 only. | correctness | Nit | Fixed in `e4e9a7bd51` |
 | R1-32 | `Prior art point 1`, `docs/design/PAUSE-gc-pauses-view/design-record.md:272` at `80d5f7f3be` | Trunk's assumeGCIsOldGen returns false for ZGC Minor Cycles, and isConcurrentPhase also picks the status log threshold. | correctness | Nit | Fixed in `db2cd9d75c` |
 | R1-33 | `StreamingVirtualTable citation`, `docs/design/PAUSE-gc-pauses-view/design-record.md:297` at `80d5f7f3be` | `duration_millis bigint` is at line 45, not 44. | correctness | Nit | Fixed in `701950f69f` |
+| R2-1 | `Correctness area`, `docs/design/PAUSE-gc-pauses-view/design-record.md:1` at `5559600140` | The correctness checklist refused the round with only minor findings, R2-2, R2-3 and R2-5 to R2-7. The reviewer read its area and found no further point. Fixing those rows answers this one. | correctness | Major | Open: to fix in this round |
+| R2-2 | `REQ-PAUSE-012`, `docs/design/PAUSE-gc-pauses-view/design-record.md:174` at `5559600140` | Says a read whose key leaves the row out MUST NOT end the interval, but line 146 and REQ-PAUSE-039 say `WHERE key > 'm'` ends it. Limit it to equality, `IN`, a token range or a clustering filter (PRINCIPLE-063). | correctness | Minor | Open: to fix in this round |
+| R2-3 | `REQ-PAUSE-040`, `docs/design/PAUSE-gc-pauses-view/design-record.md:230` at `5559600140` | "Logs no line" with MBean registration off is not shown: `GCInspector.handleNotification` throws at `GCInspector.java:248` at `f32d07feeee9` on each collection, which the JVM may print to standard error. Needs verification. | correctness | Minor | Open: to fix in this round |
+| R2-4 | `Moving back`, `docs/design/PAUSE-gc-pauses-view/page-jvm-gc-pauses.md:151` at `5559600140` | The listing on a node without the table refuses with `<table system_views.jvm_gc_pauses> doesn't exist`, with no `Resource ` prefix: `ListPermissionsStatement.execute`, `ListPermissionsStatement.java:101` at `f32d07feeee9`. Name the two texts apart (PRINCIPLE-003). | compatibility | Minor | Open: to fix in this round |
+| R2-5 | `Section 2 item 4`, `docs/design/PAUSE-gc-pauses-view/design-record.md:243` at `5559600140` | Still says a node whose listener did not start shows 0 pauses and only the first row shows what the listener reports. Align it with DEC-PAUSE-0004 items 2 and 3, left over from R1-12 and R1-1. | correctness, compatibility | Minor | Open: to fix in this round |
+| R2-6 | `REQ-PAUSE-039`, `docs/design/PAUSE-gc-pauses-view/design-record.md:228` at `5559600140` | Its source, DEC-PAUSE-0004, names only a filter on a regular column, not `SELECT COUNT(*)`, `SELECT key` or a key slice. Cite a source that covers them, or ask the maintainers (PRINCIPLE-057). | correctness | Minor | Open: to fix in this round |
+| R2-7 | `JvmGcPausesPageTest.testPageSaysWhichReadsShowNoCountAndEndTheInterval`, `docs/design/PAUSE-gc-pauses-view/design-record.md:497` at `5559600140` | The plan looks for one sentence with all three reads, but the skeleton splits them over page lines 77 and 79. Name both sentences or join them. | correctness | Minor | Open: to fix in this round |
+| R2-8 | `JvmGcPausesNodesTest.testANodeDownLeavesTheOtherNodeAnswering`, `docs/design/PAUSE-gc-pauses-view/design-record.md:498` at `5559600140` | Says an in-JVM node keeps its class loader on restart. `AbstractCluster.Wrapper.shutdown` nulls the delegate, `AbstractCluster.java:446`, and startup builds a new `InstanceClassLoader`, line 303, at `f32d07feeee9`. Correct it. The test could then show REQ-PAUSE-034. | tests | Minor | Open: to fix in this round |
+| R2-9 | `JvmGcPausesTableTest.testReadsThatShowNoCountStillEndTheInterval`, `docs/design/PAUSE-gc-pauses-view/design-record.md:493` at `5559600140` | Its breach would pass if the durations never reached the interval. Add a control read and assert `COUNT(*)` is 1, `SELECT key` is `local` and the slice returns no row, also on each node (testing.md rule 3 row 1). | tests | Minor | Open: to fix in this round |
+| R2-10 | `REQ-PAUSE-040, REQ-PAUSE-031 and the REQ-PAUSE-009 condition`, `docs/design/PAUSE-gc-pauses-view/ac-coverage.md:79` at `5559600140` | Three listener failure cases have page tests only. Plan a behaviour test for each, such as an in-JVM node on its no-op MBean wrapper or a thrown status log, or state why it cannot run (testing.md rule 5). | tests | Minor | Open: to fix in this round |
+| R2-11 | `JvmGcPausesListenerTest, set durations`, `docs/design/PAUSE-gc-pauses-view/design-record.md:495` at `5559600140` | A `GcInfo` from `GcInfo.from` may carry no builder, so `toCompositeData` may throw before the listener runs. Needs verification: read the JDK 17 source or run the construction once. | tests | Minor | Open: to fix in this round |
+| R2-12 | `JvmGcPausesNodesTest.testARealCollectionReachesTheRow`, `docs/design/PAUSE-gc-pauses-view/design-record.md:498` at `5559600140` | Cleanup leaves node 1's `MBeanWrapper` delegate on the platform server, `DelegatingMbeanWrapper.setDelegate`, `MBeanWrapper.java:306` at `f32d07feeee9`, where `IsolatedJmx.stopJmx` resets it at line 162. Needs verification: whether later methods or shutdown are affected. | tests | Minor | Open: to fix in this round |
+| R2-13 | `Frontmatter description`, `docs/design/PAUSE-gc-pauses-view/page-jvm-gc-pauses.md:3` at `5559600140` | About 185 characters, over the 155 the shipped sibling pages keep. Shorten it. | docs | Minor | Open: to fix in this round |
+| R2-14 | `Skeleton paragraph`, `docs/design/PAUSE-gc-pauses-view/page-jvm-gc-pauses.md:24` at `5559600140` | Still says the page links to the memory pools page, which it no longer does since R1-13. Take the sentence out. | docs | Nit | Open: to fix in this round |
+| R2-15 | `First use of Apache Cassandra`, `docs/design/PAUSE-gc-pauses-view/ac-coverage.md:34` at `5559600140` | Lacks the registered mark, left over from R1-29. | docs | Nit | Open: to fix in this round |
 
 ## 3. Decisions
 

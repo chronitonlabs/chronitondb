@@ -1,6 +1,6 @@
 ---
 title: GC pauses view
-description: The virtual table system_views.jvm_gc_pauses, its columns, the interval it shows, what counts as a pause, who may read it, what each failure shows, and the step before moving back.
+description: The virtual table system_views.jvm_gc_pauses: its columns, the interval it shows, what counts as a pause, who may read it and the step before moving back.
 ---
 <!--
 Copyright 2026 AxonOps Limited

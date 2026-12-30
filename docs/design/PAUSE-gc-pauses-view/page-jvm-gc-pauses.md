@@ -90,7 +90,9 @@ A pause is a collection that the node's garbage collection listener counts, with
 1. For a collector that the listener treats as stopping the application for the whole collection, such as `G1 Young Generation`, the duration is that of the collection as the JVM reports it.
 2. For a collector that the listener treats as partly concurrent, such as `G1 Old Generation` and every collector it does not know, among them `ZGC Cycles` and `Shenandoah Cycles`, the duration is the growth of the collector's collection time since its last collection. On ZGC and Shenandoah the table so counts concurrent cycles as pauses, as `nodetool gcstats` does.
 
-Where the node could not start its garbage collection listener, it logs `Unable to start GCInspector (currently only supported on the Sun JVM)` at WARN when it starts, and the table shows 0 pauses for every interval, as on a node with no pause. That log line tells the two apart. `nodetool gcstats` then fails too.
+Where the node could not start its garbage collection listener, it logs `Unable to start GCInspector (currently only supported on the Sun JVM)` at WARN when it starts. The listener may have been added to some collectors before the failure: the table then counts the collections of those collectors only, as `nodetool gcstats` does where it answers. Where it was added to none, the table shows 0 pauses for every interval, as on a node with no pause, and that log line tells the two apart.
+
+A node started with the system property `org.apache.cassandra.disable_mbean_registration` set to true shows 0 pauses for every interval, and logs no line that tells it from a node with no pause. Its listener knows no collector, so it counts no collection, and `nodetool gcstats` fails on such a node.
 
 ## Who may read the table
 

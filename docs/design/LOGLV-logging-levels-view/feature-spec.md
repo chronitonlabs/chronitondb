@@ -146,7 +146,7 @@ This is the list of points that were read, and not the whole list: any other poi
 
 The planned way to take the copy is to read each logger's own level once the apply has finished. That gives the levels the configuration gives where the apply starts from a reset of the logger context, as it does at point 3 (fact 2). Whether the file check of point 2 resets the context too is logback's behaviour, which is not verified here (risk R1). Where it does not, a level someone set at runtime is still held when the apply finishes, and the design record then takes the levels the configuration gives in another way, or brings the point back to this spec through change control.
 
-The copy could not be taken where the code that takes it throws, at the start or at a later apply. The start and the apply then go on as they do on the line without the feature, and every read fails until a later apply gives a copy (FREQ-LOGLV-017), because a mark against an older copy could be wrong.
+The copy could not be taken where the code that takes it throws, at the start or at a later apply. The same holds where any other code of the feature that runs inside logback's apply throws, such as the code that marks the start of a reload. The start and the apply then go on as they do on the line without the feature, and every read fails until a later apply gives a copy (FREQ-LOGLV-017), because a mark against an older copy could be wrong.
 
 How the view class learns that logback finished applying a configuration is the design record's (section 11). Logback's code is not among the sources this spec was read in, so the notice the design uses is not verified here, and section 9 names that risk.
 
@@ -266,7 +266,7 @@ FREQ-LOGLV-015 (ubiquitous): The feature MUST NOT start a thread or a scheduled 
 
 FREQ-LOGLV-016 (unwanted behaviour): If a reload as section 2.2 defines it is under way at any moment from the start to the end of a read, then the read MUST fail with the error of FREQ-LOGLV-012, return no row and not wait for the reload to end. Source: stakeholder need, [PRINCIPLE-030](../../process/principles.md#principle-030), decision record [DEC-LOGLV-0006](decisions/DEC-LOGLV-0006-a-read-of-the-logging-levels-view-reads-afresh-and-fails-as-a-server-error.md).
 
-FREQ-LOGLV-017 (unwanted behaviour): If the code of the feature that takes a copy of the configured levels throws, then the feature MUST let the start of the node or the apply of the logging configuration go on as it does on the line without the feature. Until a later apply gives a copy, a read fails as FREQ-LOGLV-012 says. Source: [PRINCIPLE-030](../../process/principles.md#principle-030), [PRINCIPLE-001](../../process/principles.md#principle-001).
+FREQ-LOGLV-017 (unwanted behaviour): If code of the feature that runs while the node builds the tables of `system_views` or while logback applies a logging configuration throws, as the code that takes a copy of the configured levels or the code that marks the start of a reload, then the feature MUST let the start of the node or the apply of the logging configuration go on as it does on the line without the feature. Until a later apply gives a copy, a read fails as FREQ-LOGLV-012 says. Source: [PRINCIPLE-030](../../process/principles.md#principle-030), [PRINCIPLE-001](../../process/principles.md#principle-001).
 
 ## 4. Where problems could occur
 

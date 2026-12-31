@@ -1210,7 +1210,7 @@
    "status": "Draft",
    "title": "#237 Let operators see a node's garbage collection pauses from CQL",
    "type": "Design record",
-   "version": "1"
+   "version": "2"
   },
   {
    "@id": "../design/SNTCH-dynamic-snitch-scores/",

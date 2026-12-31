@@ -58,7 +58,7 @@ The fields follow Debian's [DEP-3 patch header convention](https://dep-team.page
 | Forwarded | Not needed. It is a feature of ChronitonDB, and features are offered to Apache Cassandra only when the maintainers decide. |
 | Added | 2026-12-31 |
 | Last-Update | 2026-12-31 |
-| Pull requests | `chronitondb-sandbox`: [#239](https://github.com/chronitonlabs/chronitondb/pull/239), not merged yet. |
+| Pull requests | `chronitondb-sandbox`: [#240](https://github.com/chronitonlabs/chronitondb/pull/240), not merged yet. |
 
 ## What
 

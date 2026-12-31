@@ -70,12 +70,12 @@ Chosen options: "1", "3" and "6".
 
 Option 1, because Apache Cassandra gives a virtual table no sign of which reads belong to one statement, so option 2 would need state kept between reads with no clear end, and each read is complete in itself ([PRINCIPLE-054](../../../process/principles.md#principle-054)). The decision is the same as that of the JVM memory pools view of the line ([DEC-JVMEM-0008](../../JVMEM-jvm-memory-pools-view/decisions/DEC-JVMEM-0008-each-page-of-a-read-is-read-afresh.md)).
 
-Option 3, because a read during the window would compare cleared levels with the old copy and show wrong marks, and waiting would hold a request thread on the logging library, whose reload can be started by its file check or by `nodetool setlogginglevel` at any time. The window is short and comes only with a reload, and a failed read can be sent again.
+Option 3, because a read during the window would compare cleared levels with the old copy and show wrong marks, and so would a read that took the old copy before the window and still runs when it starts, and waiting would hold a request thread on the logging library, whose reload can be started by its file check or by `nodetool setlogginglevel` at any time. The window is short and comes only with a reload, and a failed read can be sent again.
 
 Option 6, because a read of the view that fails is a fault of the node or of its logging setup, not of the client's statement, and an operator finds it in the node's log with its cause. The maintainers accept that the node logs one ERROR line with a stack trace for each read that fails, also where a monitoring tool polls a node whose logging library is not logback, which [PRINCIPLE-036](../../../process/principles.md#principle-036) would otherwise keep out of the log as an expected failure.
 
 1. Each read MUST list the loggers and their levels afresh, and the documentation MUST say that the rows of a statement answered from more than one read can belong to different moments.
-2. While the node applies a logging configuration, a read MUST fail at once with the view's error, and MUST NOT wait for the apply to end.
+2. A read that overlaps at any moment, from its start to its end, the window in which the node applies a logging configuration MUST fail with the view's error, and MUST NOT wait for the apply to end.
 3. A read that fails MUST fail with an exception that Apache Cassandra returns as a server error and logs at ERROR, with a message that says the view cannot list the node's logging levels.
 
 ### Consequences

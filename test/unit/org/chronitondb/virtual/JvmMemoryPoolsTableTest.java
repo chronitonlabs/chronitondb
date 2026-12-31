@@ -214,6 +214,7 @@ public class JvmMemoryPoolsTableTest extends CQLTester
         expected.add(JvmMemoryPoolsTable.TABLE_NAME);
         expected.add(JvmGarbageCollectorsTable.TABLE_NAME);
         expected.add(DataDirectoriesTable.TABLE_NAME);
+        expected.add(JvmGcPausesTable.TABLE_NAME);
         assertThat(names).containsExactlyInAnyOrderElementsOf(expected);
 
         for (String table : STOCK_SYSTEM_VIEWS)

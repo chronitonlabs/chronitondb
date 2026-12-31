@@ -76,6 +76,7 @@ None.
 | Document | Kind | Status | Version |
 |---|---|---|---|
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/feature-spec.md) | Feature spec | Draft | 1 |
+| [logging levels view in CQL](../design/LOGLV-logging-levels-view/feature-spec.md) | Feature spec | Draft | 1 |
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/plan.md) | Plan | Draft | 1 |
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/delivery-plan.md) | Delivery plan | Draft | 1 |
 | [#220 Let operators monitor how long compactions take through metrics](../design/CMPTM-compaction-timing/design-record.md) | Design record | Draft | 1 |
@@ -123,6 +124,11 @@ None.
 | [DEC-JVMRT-0002. The table is named jvm_runtime, with the columns key, started_at and uptime_millis](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0002-the-table-is-named-jvm-runtime.md) | Decision record | Accepted |  |
 | [DEC-JVMRT-0003. The jvm_runtime table has no switch and is not held back](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0003-the-jvm-runtime-table-has-no-switch.md) | Decision record | Accepted |  |
 | [DEC-JVMRT-0004. The jvm_runtime table stays at Normal risk](../design/JVMRT-jvm-runtime-view/decisions/DEC-JVMRT-0004-the-jvm-runtime-table-stays-at-normal-risk.md) | Decision record | Accepted |  |
+| [DEC-LOGLV-0001. A read only view shows the logging levels of a node](../design/LOGLV-logging-levels-view/decisions/DEC-LOGLV-0001-a-read-only-view-shows-the-logging-levels-of-a-node.md) | Decision record | Accepted |  |
+| [DEC-LOGLV-0002. The view is named logging_levels](../design/LOGLV-logging-levels-view/decisions/DEC-LOGLV-0002-the-view-is-named-logging-levels.md) | Decision record | Accepted |  |
+| [DEC-LOGLV-0003. The configured level is taken when the node applies its logging configuration](../design/LOGLV-logging-levels-view/decisions/DEC-LOGLV-0003-the-configured-level-is-taken-when-the-node-applies-its-logging-configuration.md) | Decision record | Accepted |  |
+| [DEC-LOGLV-0004. The logging levels view has no switch and is not held back](../design/LOGLV-logging-levels-view/decisions/DEC-LOGLV-0004-the-logging-levels-view-has-no-switch.md) | Decision record | Accepted |  |
+| [DEC-LOGLV-0005. The logging levels view stays at Normal risk](../design/LOGLV-logging-levels-view/decisions/DEC-LOGLV-0005-the-logging-levels-view-stays-at-normal-risk.md) | Decision record | Accepted |  |
 | [DEC-PAUSE-0001. The table keeps its own interval, fed by the stock garbage collection listener](../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0001-the-table-keeps-its-own-interval-fed-by-the-stock-garbage-collection-listener.md) | Decision record | Accepted |  |
 | [DEC-PAUSE-0002. The table is named jvm_gc_pauses](../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0002-the-table-is-named-jvm-gc-pauses.md) | Decision record | Accepted |  |
 | [DEC-PAUSE-0003. The GC pauses table stays at Normal risk](../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0003-the-gc-pauses-table-stays-at-normal-risk.md) | Decision record | Accepted |  |

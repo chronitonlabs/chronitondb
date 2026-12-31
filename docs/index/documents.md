@@ -26,6 +26,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | Document | Status | Version | Areas |
 |---|---|---|---|
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/feature-spec.md) | Draft | 1 | `observability` |
+| [logging levels view in CQL](../design/LOGLV-logging-levels-view/feature-spec.md) | Draft | 1 | `observability` |
 
 ## Plan
 

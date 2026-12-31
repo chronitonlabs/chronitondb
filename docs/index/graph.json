@@ -1096,6 +1096,117 @@
    "version": "1"
   },
   {
+   "@id": "../design/LOGLV-logging-levels-view/",
+   "@type": [
+    "Feature"
+   ],
+   "identifier": "LOGLV"
+  },
+  {
+   "@id": "../design/LOGLV-logging-levels-view/decisions/DEC-LOGLV-0001-a-read-only-view-shows-the-logging-levels-of-a-node.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability"
+   ],
+   "date": "2026-12-31",
+   "identifier": "DEC-LOGLV-0001",
+   "isPartOf": [
+    "../design/LOGLV-logging-levels-view/"
+   ],
+   "status": "Accepted",
+   "title": "A read only view shows the logging levels of a node",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/LOGLV-logging-levels-view/decisions/DEC-LOGLV-0002-the-view-is-named-logging-levels.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability"
+   ],
+   "date": "2026-12-31",
+   "identifier": "DEC-LOGLV-0002",
+   "isPartOf": [
+    "../design/LOGLV-logging-levels-view/"
+   ],
+   "status": "Accepted",
+   "title": "The view is named logging_levels",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/LOGLV-logging-levels-view/decisions/DEC-LOGLV-0003-the-configured-level-is-taken-when-the-node-applies-its-logging-configuration.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability"
+   ],
+   "date": "2026-12-31",
+   "identifier": "DEC-LOGLV-0003",
+   "isPartOf": [
+    "../design/LOGLV-logging-levels-view/"
+   ],
+   "status": "Accepted",
+   "title": "The configured level is taken when the node applies its logging configuration",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/LOGLV-logging-levels-view/decisions/DEC-LOGLV-0004-the-logging-levels-view-has-no-switch.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability"
+   ],
+   "date": "2026-12-31",
+   "identifier": "DEC-LOGLV-0004",
+   "isPartOf": [
+    "../design/LOGLV-logging-levels-view/"
+   ],
+   "status": "Accepted",
+   "title": "The logging levels view has no switch and is not held back",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/LOGLV-logging-levels-view/decisions/DEC-LOGLV-0005-the-logging-levels-view-stays-at-normal-risk.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability"
+   ],
+   "date": "2026-12-31",
+   "identifier": "DEC-LOGLV-0005",
+   "isPartOf": [
+    "../design/LOGLV-logging-levels-view/"
+   ],
+   "status": "Accepted",
+   "title": "The logging levels view stays at Normal risk",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/LOGLV-logging-levels-view/feature-spec.md",
+   "@type": [
+    "oslc_rm:RequirementCollection",
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability"
+   ],
+   "identifier": "docs/design/LOGLV-logging-levels-view/feature-spec.md",
+   "isPartOf": [
+    "../design/LOGLV-logging-levels-view/"
+   ],
+   "line": "chronitondb-sandbox",
+   "status": "Draft",
+   "title": "logging levels view in CQL",
+   "type": "Feature spec",
+   "version": "1"
+  },
+  {
    "@id": "../design/PAUSE-gc-pauses-view/",
    "@type": [
     "Feature"

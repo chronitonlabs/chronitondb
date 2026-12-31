@@ -129,6 +129,17 @@
    "version": "1"
   },
   {
+   "@id": "../delta/gc-pauses-view.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/delta/gc-pauses-view.md",
+   "status": "Current",
+   "title": "GC pauses view in system_views",
+   "type": "Delta entry",
+   "version": "1"
+  },
+  {
    "@id": "../delta/github-actions-pinned.md",
    "@type": [
     "schema:DigitalDocument"
@@ -1657,6 +1668,16 @@
    "identifier": "docs/reviews/237-let-operators-see-a-node-garbage-design.md",
    "status": "Closed",
    "title": "design record of #237 Let operators see a node's garbage collection pauses from CQL",
+   "type": "Review record"
+  },
+  {
+   "@id": "../reviews/237-let-operators-see-a-node-garbage.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/reviews/237-let-operators-see-a-node-garbage.md",
+   "status": "Open",
+   "title": "code change of #237 Let operators see a node's garbage collection pauses from CQL",
    "type": "Review record"
   }
  ],

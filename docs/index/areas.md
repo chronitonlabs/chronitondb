@@ -192,6 +192,7 @@ Documents of a kind that has no `Areas` row, and documents merged before the row
 | [Compaction time metrics](../delta/compaction-timing.md) | Delta entry | Current | 1 |
 | [Data directories view in system_views](../delta/data-directories-view.md) | Delta entry | Current | 1 |
 | [nodetool command dynamicsnitchscores](../delta/dynamic-snitch-scores-command.md) | Delta entry | Current | 1 |
+| [GC pauses view in system_views](../delta/gc-pauses-view.md) | Delta entry | Current | 1 |
 | [Apache workflow actions pinned to commits](../delta/github-actions-pinned.md) | Delta entry | Current | 3 |
 | [Apache GitHub checks run on pull requests to the lines](../delta/github-checks-on-pull-requests.md) | Delta entry | Current | 4 |
 | [Apache's pull request template removed](../delta/github-pull-request-template-removed.md) | Delta entry | Current | 1 |
@@ -216,6 +217,7 @@ Documents of a kind that has no `Areas` row, and documents merged before the row
 | [design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design.md) | Review record | Closed |  |
 | [code change of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic.md) | Review record | Closed |  |
 | [design record of #237 Let operators see a node's garbage collection pauses from CQL](../reviews/237-let-operators-see-a-node-garbage-design.md) | Review record | Closed |  |
+| [code change of #237 Let operators see a node's garbage collection pauses from CQL](../reviews/237-let-operators-see-a-node-garbage.md) | Review record | Open |  |
 | [0001. The first maintainers](../decisions/0001-initial-maintainers.md) | Decision record | Accepted |  |
 | [0002. What nodetool version prints on a ChronitonDB node](../decisions/0002-nodetool-version-output-on-a-chronitondb-node.md) | Decision record | Accepted |  |
 | [0003. Where the tests prove the release version before a package exists](../decisions/0003-release-version-tests-before-a-package-exists.md) | Decision record | Accepted |  |

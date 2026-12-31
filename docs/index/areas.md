@@ -81,7 +81,7 @@ None.
 | [#220 Let operators monitor how long compactions take through metrics](../design/CMPTM-compaction-timing/design-record.md) | Design record | Draft | 1 |
 | [#219 Let operators see each data directory's free space from CQL](../design/DIRSP-directory-space-view/design-record.md) | Design record | Draft | 2 |
 | [#211 Let operators see how long a node has been up from CQL](../design/JVMRT-jvm-runtime-view/design-record.md) | Design record | Draft | 1 |
-| [#237 Let operators see a node's garbage collection pauses from CQL](../design/PAUSE-gc-pauses-view/design-record.md) | Design record | Draft | 1 |
+| [#237 Let operators see a node's garbage collection pauses from CQL](../design/PAUSE-gc-pauses-view/design-record.md) | Design record | Draft | 2 |
 | [#221 Let operators see a node's dynamic snitch scores with nodetool](../design/SNTCH-dynamic-snitch-scores/design-record.md) | Design record | Draft | 3 |
 | [#217 Let operators see which startup checks are enabled from CQL](../design/STCHK-startup-checks-view/design-record.md) | Design record | Draft | 1 |
 | [#161 Let operators see a node's JVM memory pools from CQL](../design/161-let-operators-see-a-node-s-jvm-memory/short-record.md) | Short record | Draft | 1 |

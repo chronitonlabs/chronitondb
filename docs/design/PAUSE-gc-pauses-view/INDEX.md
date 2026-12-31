@@ -23,7 +23,7 @@ The documents of the feature `PAUSE`: those of this directory, and the design re
 
 | Document | Kind | Status | Version | Areas |
 |---|---|---|---|---|
-| [#237 Let operators see a node's garbage collection pauses from CQL](design-record.md) | Design record | Draft | 1 | `observability` |
+| [#237 Let operators see a node's garbage collection pauses from CQL](design-record.md) | Design record | Draft | 2 | `observability` |
 
 ## Decision records
 

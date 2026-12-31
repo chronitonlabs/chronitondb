@@ -43,7 +43,7 @@ The view lists each logger with its level and a mark, and a read gives the whole
 
 1. Apache Cassandra builds the rows of a virtual table again for each read it makes: `AbstractVirtualTable.select`, `src/java/org/apache/cassandra/db/virtual/AbstractVirtualTable.java:91`, and `AbstractQueryPager.fetchPage`, `src/java/org/apache/cassandra/service/pager/AbstractQueryPager.java:63`, which builds a new read for each page at line 70. So a statement fetched over several pages is answered from several reads, and a level can change between them.
 2. A reload of the logging configuration starts from a reset of the logger context: `LogbackLoggingSupport.setLoggingLevel`, `src/java/org/apache/cassandra/utils/logging/LogbackLoggingSupport.java:96`, resets it at line 104 before it loads the configuration again. A read during that window sees levels already cleared while the copy of the configured levels is still the old one.
-3. A failed read reaches the client as an error, and which kind decides whether the node logs it. `QueryMessage.execute`, `src/java/org/apache/cassandra/transport/messages/QueryMessage.java:102`, logs at line 130 at ERROR every exception that is not a request error, and `ErrorMessage.fromException`, `src/java/org/apache/cassandra/transport/messages/ErrorMessage.java:437`, logs it at line 473 and returns a server error. A request error, such as an invalid request, is returned and not logged.
+3. A failed read reaches the client as an error, and which kind decides whether the node logs it. `QueryMessage.execute`, `src/java/org/apache/cassandra/transport/messages/QueryMessage.java:102`, logs at line 130 at ERROR every exception that is not a request error, and `ErrorMessage.fromException`, `src/java/org/apache/cassandra/transport/messages/ErrorMessage.java:437`, logs it again at line 473 and returns a server error, so a statement that is not prepared logs two ERROR lines. For a prepared statement `ExecuteMessage.execute`, `src/java/org/apache/cassandra/transport/messages/ExecuteMessage.java:131`, logs nothing in its catch at line 205, so only the line of `ErrorMessage.fromException` is written. The server error carries the text of the exception, its class name and message: `ServerError.ServerError`, `src/java/org/apache/cassandra/transport/ServerError.java:28`, at line 30. A request error, such as an invalid request, is returned and not logged.
 
 All of these were read at ChronitonDB chronitondb-sandbox at `349c4b53235b`. The base of the line, Apache Cassandra cassandra-5.0 at `76550e931481`, has the same lines, and so has Apache Cassandra cassandra-5.0 at `22adc0f21c31` for the files of item 3.
 
@@ -62,7 +62,7 @@ For a read during a reload:
 For the kind of error of a failed read:
 
 5. An invalid request error, which the node does not log.
-6. A server error, which the node logs at ERROR with its stack trace.
+6. A server error, which the node logs at ERROR with its stack trace, twice for a statement that is not prepared and once for a prepared one.
 
 ## Decision outcome
 
@@ -72,7 +72,7 @@ Option 1, because Apache Cassandra gives a virtual table no sign of which reads 
 
 Option 3, because a read during the window would compare cleared levels with the old copy and show wrong marks, and so would a read that took the old copy before the window and still runs when it starts, and waiting would hold a request thread on the logging library, whose reload can be started by its file check or by `nodetool setlogginglevel` at any time. The window is short and comes only with a reload, and a failed read can be sent again.
 
-Option 6, because a read of the view that fails is a fault of the node or of its logging setup, not of the client's statement, and an operator finds it in the node's log with its cause. The maintainers accept that the node logs one ERROR line with a stack trace for each read that fails, also where a monitoring tool polls a node whose logging library is not logback, which [PRINCIPLE-036](../../../process/principles.md#principle-036) would otherwise keep out of the log as an expected failure.
+Option 6, because a read of the view that fails is a fault of the node or of its logging setup, not of the client's statement, and an operator finds it in the node's log with its cause. The maintainers accept that the node logs ERROR lines with a stack trace for each read that fails, two for a statement that is not prepared and one for a prepared one, also where a monitoring tool polls a node whose logging library is not logback, which [PRINCIPLE-036](../../../process/principles.md#principle-036) would otherwise keep out of the log as an expected failure.
 
 1. Each read MUST list the loggers and their levels afresh, and the documentation MUST say that the rows of a statement answered from more than one read can belong to different moments.
 2. A read that overlaps at any moment, from its start to its end, the window in which the node applies a logging configuration MUST fail with the view's error, and MUST NOT wait for the apply to end.
@@ -83,7 +83,7 @@ Option 6, because a read of the view that fails is a fault of the node or of its
 - Good: the view keeps no state between reads, and no read ever shows a mark computed against a copy that the reload is about to replace.
 - Good: a failed read shows in the node's log with its cause, where an operator looks first.
 - Bad: two pages of one statement can disagree on a level that changed between them.
-- Bad: a client that polls during a reload, or polls a node whose logging library is not logback, gets an error and writes an ERROR line with a stack trace in the node's log at each poll.
+- Bad: a client that polls during a reload, or polls a node whose logging library is not logback, gets an error and writes one or two ERROR lines with a stack trace in the node's log at each poll.
 - Bad: how the view class knows that a reload has started and ended rests on notices of the logging library, which the design record reads in its code (risk R1 of the feature spec).
 
 ## More information

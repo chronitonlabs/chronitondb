@@ -244,7 +244,7 @@ FREQ-LOGLV-004 (ubiquitous): The `level` column MUST hold the logger's own level
 
 FREQ-LOGLV-005 (ubiquitous): The `differs_from_configuration` column MUST be true where the row's level differs from the logger's configured level, a level of none counting as a value, and false where they are the same. Source: stakeholder need, decision record [DEC-LOGLV-0001](decisions/DEC-LOGLV-0001-a-read-only-view-shows-the-logging-levels-of-a-node.md).
 
-FREQ-LOGLV-006 (event driven): When the node finishes applying a logging configuration, the feature MUST replace the configured levels with the levels that configuration gives the loggers. Source: stakeholder need, decision record [DEC-LOGLV-0003](decisions/DEC-LOGLV-0003-the-configured-level-is-taken-when-the-node-applies-its-logging-configuration.md).
+FREQ-LOGLV-006 (event driven): When the node finishes applying a logging configuration, the feature MUST replace its copy with the configured level of each logger under that configuration, as section 2.2 defines the configured level, the rule for `ROOT` included. Source: stakeholder need, decision record [DEC-LOGLV-0003](decisions/DEC-LOGLV-0003-the-configured-level-is-taken-when-the-node-applies-its-logging-configuration.md).
 
 FREQ-LOGLV-007 (complex): Where the node's logging library is logback, when the node builds the tables of `system_views` during its start, the feature MUST take its first configured levels from the level of its own that each logger holds then. A reload under way at that moment replaces them when it ends, as FREQ-LOGLV-006 says. Source: decision record [DEC-LOGLV-0003](decisions/DEC-LOGLV-0003-the-configured-level-is-taken-when-the-node-applies-its-logging-configuration.md).
 

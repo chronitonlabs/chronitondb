@@ -23,7 +23,7 @@ limitations under the License.
 | Document type | Record (ISO/IEC/IEEE 15289) |
 | Status | Open |
 | Work product | Code change: `agent/237-let-operators-see-a-node-garbage/chronitondb-sandbox` |
-| Pull request | #239 |
+| Pull request | #240 |
 | Version reviewed | Not reviewed yet |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |

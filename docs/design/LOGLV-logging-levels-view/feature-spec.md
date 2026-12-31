@@ -337,6 +337,12 @@ No schema object uses the feature, so nothing is removed when an object stops us
 
 The line has no runbook pages yet. The reference page of the view carries the entries: what a read answers on a node without the view and the step of section 7.4 (FREQ-LOGLV-014).
 
+`NEWS-chronitondb.txt` carries three entries, as it does for the line's other views, added by the item that adds the hook:
+
+1. Under New features: the view `system_views.logging_levels` and what it shows.
+2. Under Upgrading: that a node without the view refuses a read of it with `table logging_levels does not exist` until every node runs a release with the view (section 7.2).
+3. Under Moving back: the step of section 7.4, with the statements that list and revoke the grants that name the view.
+
 ## 8. Dependencies
 
 Not applicable: the feature adds no library and changes no version. It uses logback and SLF4J, which the line already ships (fact 3), and classes Apache Cassandra already has.
@@ -359,7 +365,7 @@ Not applicable: the feature adds no library and changes no version. It uses logb
 
 ## 11. Milestones outline
 
-1. **Milestone 1: the view.** The view class, the hook with its delta entry, the unit tests and the documentation, in one build item, and one validation item with the end to end tests. It makes every requirement of section 3 testable. The feature has no second milestone, for the reason of section 2.8.
+1. **Milestone 1: the view.** The view class, the hook with its delta entry, the unit tests, the documentation and the entries of `NEWS-chronitondb.txt` of section 7.5, in one build item, and one validation item with the end to end tests. It makes every requirement of section 3 testable. The feature has no second milestone, for the reason of section 2.8.
 
 - For the design record: which notice of logback tells the view class that a configuration was applied, read in logback's code, and that it survives the reset before each reload (risk R1).
 - For the design record: the view takes its decision that the node's logging library is logback from `LoggingSupportFactory.getLoggingSupport`, as `nodetool getlogginglevels` does, so the two agree on every node (fact 3).

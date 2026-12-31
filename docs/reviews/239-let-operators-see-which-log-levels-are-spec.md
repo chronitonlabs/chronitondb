@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: feature spec of #239 Let operators see which log levels are active on a node from CQL |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Feature spec: `docs/design/LOGLV-logging-levels-view/feature-spec.md` |
 | Pull request | #241 |
-| Version reviewed | `93d7fa0a88` |
+| Version reviewed | `534c39a31a` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Architect: chronitondb-agent |
@@ -50,6 +50,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2026-12-31 | `93d7fa0a88` | The whole change | Changes requested | 0 | 4 | 11 | 0 |
+| 2 | 2026-12-31 | `534c39a31a` | The whole change | Clean | 0 | 0 | 13 | 1 |
 
 ## 2. Anomaly list
 
@@ -72,6 +73,20 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-13 | Risk R2 of `9. Risks`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:329` at `93d7fa0a88` | A table of the same name from Apache Cassandra can merge with no git conflict. The duplicate name check in `Tables.Builder.add` stops the start instead. Name that guard and its test. | compatibility | Minor | Fixed in `24c49de53a` |
 | R1-14 | `7.5 Runbook entries`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:318` at `93d7fa0a88` | The New features, Upgrading and Moving back entries in `NEWS-chronitondb.txt` that earlier views have are not planned. | compatibility | Minor | Fixed in `3dedc145e9` |
 | R1-15 | Code facts of `12. Prior art`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:381` at `93d7fa0a88` | Citations: imports cited by class name, two symbols on one line in DEC-LOGLV-0002, commits apart from file and line in facts 1 to 16 and two decision records, no symbol for `conf/logback.xml:25`, no files in the column of newer branches. | correctness | Minor | Fixed in `d6a41c1c95` |
+| R2-1 | FREQ-LOGLV-017 of `3. Feature requirements`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:269` at `534c39a31a` | Covers only the code that takes the copy. Feature code at the start of the reload window also runs inside the stock reset. Needs verification: widen it to every hook on the apply of logback. | compatibility | Minor | Fixed in `1ad53cd399` |
+| R2-2 | Problem 4 of `4.1 Test plan`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:292` at `534c39a31a` | No test that a copy which throws during a reload by the file check leaves the file check working. Needs verification: whether logback survives a listener that throws. | compatibility | Minor | Fixed in `a7f4fe3352` |
+| R2-3 | Item 7 of `2.5 Cross cutting concepts` and FREQ-LOGLV-011, `docs/design/LOGLV-logging-levels-view/feature-spec.md:193` at `534c39a31a` | The closed list misses the row a prepared statement writes to `system.prepared_statements` and the session of a traced statement in `system_traces`. Item 7 cites fact 17 for DESCRIBE, which it lacks. Gap of R1-1. | correctness | Minor | Fixed in `4492cd7789` |
+| R2-4 | Item 2 of `Decision outcome`, `docs/design/LOGLV-logging-levels-view/decisions/DEC-LOGLV-0006-a-read-of-the-logging-levels-view-reads-afresh-and-fails-as-a-server-error.md:78` at `534c39a31a` | The decision ends the window when the apply ends. The spec ends it when the copy is replaced. Use the definition of the spec. | correctness | Minor | Fixed in `5795ab133b` |
+| R2-5 | FREQ-LOGLV-006 of `3. Feature requirements`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:247` at `534c39a31a` | Still says the copy takes the levels the configuration gives, so read literally ROOT is always marked. Point it at the configured level of section 2.2. Gap of R1-5. | correctness | Minor | Fixed in `0a4b90b804` |
+| R2-6 | Problem 2 of `4.1 Test plan`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:290` at `534c39a31a` | The overlap test passes a build that only checks for a reload under way at listing time. Add a reload that starts and ends while the read is held. Gap of R1-3. | correctness | Minor | Fixed in `f9e7cfef30` |
+| R2-7 | FREQ-LOGLV-017 and problem 4 of `4.1 Test plan`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:292` at `534c39a31a` | No test that a read fails, rather than marks against the old copy, after a later apply could not take its copy. Gap of R1-6. | correctness | Minor | Fixed in `312954b083` |
+| R2-8 | The reload of `2.2 Building blocks`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:155` at `534c39a31a` | A reload that starts and never finishes, as from a broken file, leaves every read failing. Not stated, tested or in the failure table. Needs verification of the behaviour of logback. | correctness | Minor | Fixed in `455edfd9ab` |
+| R2-9 | When it fires of `2.8 Feature class and switches` and item 5 of `2.5 Cross cutting concepts`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:223` at `534c39a31a` | Calls a copy that throws an expected failure, though it is a defect of the node. Only the two other cases need the exception to PRINCIPLE-036. | docs | Minor | Fixed in `e971a83128` |
+| R2-10 | FREQ-LOGLV-014 of `3. Feature requirements`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:263` at `534c39a31a` | The page and the Moving back note leave out the WARN lines a node writes at start for prepared statements on the view, and that a grant left behind applies again if a node gets the view back. | docs | Minor | Fixed in `b0a00e99f1` |
+| R2-11 | The configured levels of `2.2 Building blocks`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:136` at `534c39a31a` | The ROOT rule cites risk R1, which does not name it. Section 11 and FREQ-LOGLV-013 leave it out, so the page never states it. | docs | Minor | Fixed in `563233bd2f` |
+| R2-12 | Code facts of `12. Prior art`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:404` at `534c39a31a` | Fact 9 cites the check with no symbol, which is `ClientState.ensurePermission`. Fact 5 gives trunk with no project. The cells of facts 13, 15, 16, 17 and 19 for cassandra-6.0 and trunk put the tree first. Gap of R1-15. | correctness | Minor | Fixed in `570a9f574c` |
+| R2-13 | Fact 14 of `12. Prior art`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:409` at `534c39a31a` | For cassandra-6.0 and trunk, `StorageService.registerMBeans` is public with no caller in its file, so registration after the views are built is not shown. Limit the claim to the line and cassandra-5.0. | correctness | Minor | Fixed in `c6432e7d2e` |
+| R2-14 | FREQ-LOGLV-007 and FREQ-LOGLV-017 of `3. Feature requirements`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:249` at `534c39a31a` | Each second sentence repeats another requirement, so each id states two behaviours (PRINCIPLE-063). Point to the other id. | correctness | Nit | Fixed in `c2b0400d82` |
 
 ## 3. Decisions
 
@@ -79,8 +94,10 @@ No decisions.
 
 ## 4. Limits
 
-Round 1 did not read the claims on the newer Apache Cassandra branches or the claims of the same lines at the base: those trees were not readable in the review tree.
+Round 1 did not read the claims on the newer Apache Cassandra branches or the claims of the same lines at the base: those trees were not readable in the review tree. Round 2 read them, and read the whole change.
 
 ## 5. Exit decision
 
-Open.
+Accept: round 2 on `534c39a31a` found no blocker and no major, and every finding has a disposition. The maintainers decide by merging.
+
+Confirmation: the commits after `534c39a31a` fix R2-1, R2-2, R2-3, R2-4, R2-5, R2-6, R2-7, R2-8, R2-9, R2-10, R2-11, R2-12, R2-13 and R2-14 and close this record.

@@ -155,7 +155,9 @@ REQ-PAUSE-001 (ubiquitous): The node MUST hold the virtual table `system_views.j
 
 REQ-PAUSE-002 (ubiquitous): The table MUST have the partition key `key` of type `text`, the regular columns `interval_millis`, `pause_count`, `total_pause_millis` and `max_pause_millis`, each of type `bigint`, and no other column. Source: DEC-PAUSE-0002.
 
-REQ-PAUSE-003 (event driven): When a statement with no condition on a regular column reads all rows of the table or the key `local`, the node MUST return exactly one row, whose `key` is the text `local`. Source: DEC-PAUSE-0002.
+REQ-PAUSE-003 (event driven): When a statement whose selection holds the column `key` reads the table with no `WHERE` clause, or with only a condition on `key` by equality or `IN` whose every key is `local`, the node MUST return exactly one row, whose `key` is the text `local`. Source: DEC-PAUSE-0002.
+
+REQ-PAUSE-003 leaves out `SELECT COUNT(*)`, whose selection holds no column of the table and which returns the count 1, and a condition on `key` other than equality or `IN`, such as `WHERE key > 'm'`, which returns no row. Both end the interval by REQ-PAUSE-042, as DEC-PAUSE-0005 decided.
 
 REQ-PAUSE-004 (event driven): When a read builds the row, the `pause_count` column MUST hold the number of durations added to the interval that the read ends. Source: acceptance criterion 2.
 

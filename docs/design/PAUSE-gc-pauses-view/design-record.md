@@ -38,7 +38,7 @@ Revision history, one row for each version:
 | Version | Date | Change | Decision record |
 |---|---|---|---|
 | 1 | 2026-12-30 | First version | DEC-PAUSE-0001, DEC-PAUSE-0002, DEC-PAUSE-0003, DEC-PAUSE-0004, DEC-PAUSE-0005 |
-| 2 | 2026-12-31 | Adds the planned test `JvmGcPausesReadFormsTest`, which reads a filter on a count, a repeated key in an `IN` list and `SELECT DISTINCT key` on each node of a cluster, and the requirements REQ-PAUSE-042 and REQ-PAUSE-043 for the behaviour it checks | None |
+| 2 | 2026-12-31 | Adds the planned test `JvmGcPausesReadFormsTest`, which reads a filter on a count, a repeated key in an `IN` list and `SELECT DISTINCT key` on each node of a cluster, and the requirements REQ-PAUSE-042 and REQ-PAUSE-043 for the behaviour it checks. Fixes points on the text of version 1: the place of the hook, the reset kept as it is with no swap method, the type `take` returns, where the table and `nodetool gcstats` end an interval, the first use of the clock, the import of the driver test, a new listener for each test method, the setup of the benchmark, the scope of REQ-PAUSE-003 and REQ-PAUSE-027, REQ-PAUSE-032 joined to REQ-PAUSE-033, REQ-PAUSE-040 split into REQ-PAUSE-040 and REQ-PAUSE-044 to REQ-PAUSE-046, the log pattern of the real node test, the moving back step, the key of the partition, the thread checks and citations | None |
 
 Full history in git: [commits of this file](https://github.com/chronitonlabs/chronitondb/commits/chronitondb-sandbox/docs/design/PAUSE-gc-pauses-view/design-record.md)
 
@@ -157,7 +157,7 @@ REQ-PAUSE-002 (ubiquitous): The table MUST have the partition key `key` of type 
 
 REQ-PAUSE-003 (event driven): When a statement whose selection holds the column `key` reads the table with no `WHERE` clause, or with only a condition on `key` by equality or `IN` whose every key is `local`, the node MUST return exactly one row, whose `key` is the text `local`. Source: DEC-PAUSE-0002.
 
-REQ-PAUSE-003 leaves out `SELECT COUNT(*)`, whose selection holds no column of the table and which returns the count 1, and a condition on `key` other than equality or `IN`, such as `WHERE key > 'm'`, which returns no row. Both end the interval by REQ-PAUSE-042, as DEC-PAUSE-0005 decided.
+The requirement REQ-PAUSE-003 leaves out `SELECT COUNT(*)`, whose selection holds no column of the table and which returns the count 1, and a condition on `key` other than equality or `IN`, such as `WHERE key > 'm'`, which returns no row. Both end the interval by REQ-PAUSE-042, as DEC-PAUSE-0005 decided.
 
 REQ-PAUSE-004 (event driven): When a read builds the row, the `pause_count` column MUST hold the number of durations added to the interval that the read ends. Source: acceptance criterion 2.
 
@@ -247,7 +247,7 @@ REQ-PAUSE-046 (ubiquitous): The reference page MUST say that on a node started w
 
 A node that went through the startup of the server is named in REQ-PAUSE-019, which on an in-JVM node is `Instance.startup` of the in-JVM class `Instance`, which section 14 names and which runs `DatabaseDescriptor.daemonInitialization`, because two tables of Apache Cassandra in `system_views`, `cidr_filtering_metrics_counts` and `cidr_filtering_metrics_latencies`, answer only where the node set up its CIDR authorizer, as the [design record of the JVM runtime table](../JVMRT-jvm-runtime-view/design-record.md#requirements) shows in the code. [Section 14](#14-testing) says which test reads which table.
 
-REQ-PAUSE-027 covers the code written in the two classes, which their class files hold. A class of Apache Cassandra that they call, such as `GCInspector` or `Clock`, may read a setting or a system property in its own code, as the static initialiser of `Clock.Global` reads `cassandra.clock`, and that read is no call of the two classes, since it is code of Apache Cassandra that the change leaves as it is.
+The requirement REQ-PAUSE-027 covers the code written in the two classes, which their class files hold. A class of Apache Cassandra that they call, such as `GCInspector` or `Clock`, may read a setting or a system property in its own code, as the static initialiser of `Clock.Global` reads `cassandra.clock`, and that read is no call of the two classes, since it is code of Apache Cassandra that the change leaves as it is.
 
 ## 2. Decisions implemented
 

@@ -43,25 +43,27 @@ The mark of [DEC-LOGLV-0001](DEC-LOGLV-0001-a-read-only-view-shows-the-logging-l
 
 ## Considered options
 
-1. The level each logger held when the node last finished applying a logging configuration, kept as a copy that is replaced each time the node applies one.
+1. The levels the logging configuration gives, as the node last applied it, kept as a copy that is replaced each time the node applies one.
 2. The levels the file gives as it is on disk at the read, parsed at each read.
 
 ## Decision outcome
 
 Chosen option: "1", because the mark is for a level someone changed after the node set it from its configuration, and an edit of the file that the node has not applied yet is no change to how the node logs. Option 2 would mark a level as changed when only the file changed, and it would have to work out what the file gives without applying it.
 
-1. The configured level of a logger MUST be the level of its own that it held when the node last finished applying a logging configuration, or none where it held none then.
-2. The copy MUST be replaced each time the node finishes applying a logging configuration, whatever started it.
-3. The first copy MUST be taken when the node builds the tables of `system_views` during its start. A level that someone changed during the start, before that point, then counts as configured.
-4. The documentation MUST say that the mark compares with the configuration as the node last applied it, and not with the file on disk, and MUST name the case of item 3 ([PRINCIPLE-077](../../../process/principles.md#principle-077)).
+The planned way to take the copy is to read each logger's own level once the apply has finished. Where the apply starts from a reset of the logger context, those are the levels the configuration gives. `LogbackLoggingSupport.setLoggingLevel`, `src/java/org/apache/cassandra/utils/logging/LogbackLoggingSupport.java:96`, ChronitonDB chronitondb-sandbox at `349c4b53235b`, resets the context at line 104 before it loads the configuration again. Whether logback's own file check resets it too was not read, since logback's code is not among the sources read. The design record reads it, and where there is no reset it takes the levels the configuration gives in another way.
 
-The node applies its configuration during its start, before any code of the feature runs, so item 3 takes the first copy at the first point at which the feature exists. `CassandraDaemon.setup`, `src/java/org/apache/cassandra/service/CassandraDaemon.java:229`, ChronitonDB chronitondb-sandbox at `349c4b53235b`, builds the tables at line 291, after it sets up its JMX server, where one is set up, at line 246. The base of the line has the same lines.
+1. The configured level of a logger MUST be the level that the logging configuration the node last applied gives it, or none where that configuration gives it none.
+2. The copy MUST be replaced each time the node finishes applying a logging configuration, whatever started it.
+3. The first copy MUST be taken when the node builds the tables of `system_views` during its start.
+4. The documentation MUST say that the mark compares with the configuration as the node last applied it, and not with the file on disk, and MUST say when the first copy is taken ([PRINCIPLE-077](../../../process/principles.md#principle-077)).
+
+The node applies its configuration during its start, before any code of the feature runs, so item 3 takes the first copy at the first point at which the feature exists. `CassandraDaemon.setup`, `src/java/org/apache/cassandra/service/CassandraDaemon.java:229`, ChronitonDB chronitondb-sandbox at `349c4b53235b`, builds the tables at line 291. No command of Apache Cassandra can change a level before that: the MBean behind `nodetool setlogginglevel` is registered by `StorageService.registerMBeans`, `src/java/org/apache/cassandra/service/StorageService.java:560`, which `StorageService.initServer` calls at line 1018, and `CassandraDaemon.setup` calls `initServer` at line 383, after line 291. All ChronitonDB chronitondb-sandbox at `349c4b53235b`. The base of the line has the same lines. So the first copy holds the levels the startup configuration gives.
 
 ### Consequences
 
 - Good: an edit of the file on disk marks nothing until the node applies it, and after it the marks follow what the node applied.
-- Good: the copy is the levels the loggers held, so the view never has to read the configuration file itself.
-- Bad: a level changed over JMX during a start, before the node builds its virtual tables, is shown as configured until the node next applies its configuration.
+- Good: where the apply starts from a reset, the copy is the levels the loggers hold when it ends, so the view never has to read the configuration file itself.
+- Bad: whether the file check of logback starts from a reset is not verified, so the way the copy is taken can still change in the design record.
 - Bad: the view depends on a notice from the logging library that a configuration was applied, which the design record reads in the library's code.
 
 ## More information

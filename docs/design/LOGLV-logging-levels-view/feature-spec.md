@@ -246,7 +246,7 @@ FREQ-LOGLV-005 (ubiquitous): The `differs_from_configuration` column MUST be tru
 
 FREQ-LOGLV-006 (event driven): When the node finishes applying a logging configuration, the feature MUST replace its copy with the configured level of each logger under that configuration, as section 2.2 defines the configured level, the rule for `ROOT` included. Source: stakeholder need, decision record [DEC-LOGLV-0003](decisions/DEC-LOGLV-0003-the-configured-level-is-taken-when-the-node-applies-its-logging-configuration.md).
 
-FREQ-LOGLV-007 (complex): Where the node's logging library is logback, when the node builds the tables of `system_views` during its start, the feature MUST take its first configured levels from the level of its own that each logger holds then. A reload under way at that moment replaces them when it ends, as FREQ-LOGLV-006 says. Source: decision record [DEC-LOGLV-0003](decisions/DEC-LOGLV-0003-the-configured-level-is-taken-when-the-node-applies-its-logging-configuration.md).
+FREQ-LOGLV-007 (complex): Where the node's logging library is logback, when the node builds the tables of `system_views` during its start, the feature MUST take its first configured levels from the level of its own that each logger holds then. Source: decision record [DEC-LOGLV-0003](decisions/DEC-LOGLV-0003-the-configured-level-is-taken-when-the-node-applies-its-logging-configuration.md). See FREQ-LOGLV-006 and FREQ-LOGLV-016 for a reload under way at that moment.
 
 FREQ-LOGLV-008 (ubiquitous): The node MUST take every row from its own logback logger context and its own configured levels during the read, with no message to another node. Source: stakeholder need.
 
@@ -266,7 +266,7 @@ FREQ-LOGLV-015 (ubiquitous): The feature MUST NOT start a thread or a scheduled 
 
 FREQ-LOGLV-016 (unwanted behaviour): If a reload as section 2.2 defines it is under way at any moment from the start to the end of a read, then the read MUST fail with the error of FREQ-LOGLV-012, return no row and not wait for the reload to end. Source: stakeholder need, [PRINCIPLE-030](../../process/principles.md#principle-030), decision record [DEC-LOGLV-0006](decisions/DEC-LOGLV-0006-a-read-of-the-logging-levels-view-reads-afresh-and-fails-as-a-server-error.md).
 
-FREQ-LOGLV-017 (unwanted behaviour): If code of the feature that runs while the node builds the tables of `system_views` or while logback applies a logging configuration throws, as the code that takes a copy of the configured levels or the code that marks the start of a reload, then the feature MUST let the start of the node or the apply of the logging configuration go on as it does on the line without the feature. Until a later apply gives a copy, a read fails as FREQ-LOGLV-012 says. Source: [PRINCIPLE-030](../../process/principles.md#principle-030), [PRINCIPLE-001](../../process/principles.md#principle-001).
+FREQ-LOGLV-017 (unwanted behaviour): If code of the feature that runs while the node builds the tables of `system_views` or while logback applies a logging configuration throws, as the code that takes a copy of the configured levels or the code that marks the start of a reload, then the feature MUST let the start of the node or the apply of the logging configuration go on as it does on the line without the feature. Source: [PRINCIPLE-030](../../process/principles.md#principle-030), [PRINCIPLE-001](../../process/principles.md#principle-001). See FREQ-LOGLV-012 for a read until a later apply gives a copy.
 
 ## 4. Where problems could occur
 

@@ -34,3 +34,4 @@ The documents of the feature `LOGLV`: those of this directory, and the design re
 | [DEC-LOGLV-0003](decisions/DEC-LOGLV-0003-the-configured-level-is-taken-when-the-node-applies-its-logging-configuration.md) | The configured level is taken when the node applies its logging configuration | Accepted | 2026-12-31 | `observability` | None |
 | [DEC-LOGLV-0004](decisions/DEC-LOGLV-0004-the-logging-levels-view-has-no-switch.md) | The logging levels view has no switch and is not held back | Accepted | 2026-12-31 | `observability` | None |
 | [DEC-LOGLV-0005](decisions/DEC-LOGLV-0005-the-logging-levels-view-stays-at-normal-risk.md) | The logging levels view stays at Normal risk | Accepted | 2026-12-31 | `observability` | None |
+| [DEC-LOGLV-0006](decisions/DEC-LOGLV-0006-a-read-of-the-logging-levels-view-reads-afresh-and-fails-as-a-server-error.md) | A read of the logging levels view reads afresh and fails as a server error | Accepted | 2026-12-31 | `observability` | None |

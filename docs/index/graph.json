@@ -1188,6 +1188,23 @@
    "type": "Decision record"
   },
   {
+   "@id": "../design/LOGLV-logging-levels-view/decisions/DEC-LOGLV-0006-a-read-of-the-logging-levels-view-reads-afresh-and-fails-as-a-server-error.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability"
+   ],
+   "date": "2026-12-31",
+   "identifier": "DEC-LOGLV-0006",
+   "isPartOf": [
+    "../design/LOGLV-logging-levels-view/"
+   ],
+   "status": "Accepted",
+   "title": "A read of the logging levels view reads afresh and fails as a server error",
+   "type": "Decision record"
+  },
+  {
    "@id": "../design/LOGLV-logging-levels-view/feature-spec.md",
    "@type": [
     "oslc_rm:RequirementCollection",

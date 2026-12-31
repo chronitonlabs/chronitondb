@@ -22,6 +22,7 @@ import com.google.common.collect.ImmutableList;
 import org.apache.cassandra.index.sai.virtual.StorageAttachedIndexTables;
 import org.chronitondb.virtual.DataDirectoriesTable;
 import org.chronitondb.virtual.JvmGarbageCollectorsTable;
+import org.chronitondb.virtual.JvmGcPausesTable;
 import org.chronitondb.virtual.JvmMemoryPoolsTable;
 
 import static org.apache.cassandra.schema.SchemaConstants.VIRTUAL_VIEWS;
@@ -61,6 +62,7 @@ public final class SystemViewsKeyspace extends VirtualKeyspace
                     .add(new JvmMemoryPoolsTable(VIRTUAL_VIEWS))
                     .add(new JvmGarbageCollectorsTable(VIRTUAL_VIEWS))
                     .add(new DataDirectoriesTable(VIRTUAL_VIEWS))
+                    .add(new JvmGcPausesTable(VIRTUAL_VIEWS))
                     .build());
     }
 }

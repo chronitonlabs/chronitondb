@@ -68,6 +68,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [Compaction time metrics](../delta/compaction-timing.md) | Current | 1 |  |
 | [Data directories view in system_views](../delta/data-directories-view.md) | Current | 1 |  |
 | [nodetool command dynamicsnitchscores](../delta/dynamic-snitch-scores-command.md) | Current | 1 |  |
+| [GC pauses view in system_views](../delta/gc-pauses-view.md) | Current | 1 |  |
 | [Apache workflow actions pinned to commits](../delta/github-actions-pinned.md) | Current | 3 |  |
 | [Apache GitHub checks run on pull requests to the lines](../delta/github-checks-on-pull-requests.md) | Current | 4 |  |
 | [Apache's pull request template removed](../delta/github-pull-request-template-removed.md) | Current | 1 |  |
@@ -97,6 +98,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design.md) | Closed |  |  |
 | [code change of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic.md) | Closed |  |  |
 | [design record of #237 Let operators see a node's garbage collection pauses from CQL](../reviews/237-let-operators-see-a-node-garbage-design.md) | Closed |  |  |
+| [code change of #237 Let operators see a node's garbage collection pauses from CQL](../reviews/237-let-operators-see-a-node-garbage.md) | Open |  |  |
 
 ## Exceptions to principles
 

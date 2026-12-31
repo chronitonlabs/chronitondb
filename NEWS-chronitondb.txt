@@ -52,6 +52,14 @@ New features
    *:keyspace=<keyspace>,*, once the pattern matches one of the new MBeans. A grant of
    DESCRIBE on the MBeans org.chronitondb.metrics:* lets the role make that query again,
    and a grant of SELECT on them lets it also read their values.
+ - The virtual table system_views.jvm_gc_pauses shows the garbage collection pauses of the
+   node that answers the read since the table was last read on that node: how long that
+   interval lasted, how many pauses it held, their total time and the longest of them, in
+   milliseconds. A read that returns the row ends the interval and starts the next one,
+   and every reader of the table shares that interval. It counts the collections and
+   durations that nodetool gcstats counts, and keeps an interval of its own, so neither
+   ends the interval of the other. It is read only and has no setting. See
+   docs/reference/virtual-tables/jvm-gc-pauses.md.
 
 Upgrading
 ---------
@@ -69,6 +77,8 @@ Upgrading
    Run the statements as a superuser through a node that has the metrics: a node without
    them refuses a grant on that domain with an error that says the resource does not
    exist.
+ - During a rolling upgrade, a node that does not have the table yet refuses a read of
+   system_views.jvm_gc_pauses with "table jvm_gc_pauses does not exist".
 
 Moving back
 -----------
@@ -106,3 +116,9 @@ Moving back
    grant on the name or the pattern of its MBeans in place, and that grant covers one
    created again under the same name, so revoke it before the drop. A grant left behind stays in place and gives its role its permissions on the
    MBeans it matches again once a node has the metrics again.
+ - Before the last node that has system_views.jvm_gc_pauses moves back to a release
+   without it, an operator sends two statements as a superuser, to a node that has the
+   table: LIST ALL PERMISSIONS ON system_views.jvm_gc_pauses NORECURSIVE, and for each role
+   listed REVOKE ALL PERMISSIONS ON system_views.jvm_gc_pauses FROM <role>. A node without
+   the table refuses both statements. The table leaves no file, no schema row and no
+   setting behind.

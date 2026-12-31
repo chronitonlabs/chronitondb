@@ -72,5 +72,6 @@ Ordered by area, then by name.
 | [Compaction time metrics](compaction-timing.md) | Metrics and compaction | sandbox | Not needed | 2026-12-23 | 2026-12-25 | [#220](https://github.com/chronitonlabs/chronitondb/issues/220) |
 | [nodetool command dynamicsnitchscores](dynamic-snitch-scores-command.md) | Tools | sandbox | Not needed | 2026-12-17 | 2026-12-17 | [#221](https://github.com/chronitonlabs/chronitondb/issues/221) |
 | [Data directories view in system_views](data-directories-view.md) | Virtual tables | sandbox | Not needed | 2026-12-17 | 2026-12-17 | [#219](https://github.com/chronitonlabs/chronitondb/issues/219) |
+| [GC pauses view in system_views](gc-pauses-view.md) | Virtual tables | sandbox | Not needed | 2026-12-31 | 2026-12-31 | [#237](https://github.com/chronitonlabs/chronitondb/issues/237) |
 | [JVM garbage collectors view in system_views](jvm-garbage-collectors-view.md) | Virtual tables | sandbox | Not needed | 2026-11-27 | 2026-11-27 | [#172](https://github.com/chronitonlabs/chronitondb/issues/172) |
 | [JVM memory pools view in system_views](jvm-memory-pools-view.md) | Virtual tables | sandbox | Not needed | 2026-11-25 | 2026-11-25 | [#161](https://github.com/chronitonlabs/chronitondb/issues/161) |

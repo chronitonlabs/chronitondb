@@ -47,6 +47,7 @@ import org.apache.cassandra.config.DatabaseDescriptor;
 import org.apache.cassandra.db.lifecycle.LifecycleTransaction;
 import org.apache.cassandra.utils.MBeanWrapper;
 import org.apache.cassandra.utils.StatusLogger;
+import org.chronitondb.virtual.GcPauseInterval;
 
 import static org.apache.cassandra.utils.Clock.Global.nanoTime;
 
@@ -80,14 +81,14 @@ public class GCInspector implements NotificationListener, GCInspectorMXBean
             BITS_TOTAL_CAPACITY = null;
     }
 
-    static final class State
+    public static final class State
     {
-        final double maxRealTimeElapsed;
-        final double totalRealTimeElapsed;
+        public final double maxRealTimeElapsed;
+        public final double totalRealTimeElapsed;
         final double sumSquaresRealTimeElapsed;
         final double totalBytesReclaimed;
-        final double count;
-        final long startNanos;
+        public final double count;
+        public final long startNanos;
 
         State(double extraElapsed, double extraBytes, State prev)
         {
@@ -99,7 +100,7 @@ public class GCInspector implements NotificationListener, GCInspectorMXBean
             this.maxRealTimeElapsed = Math.max(prev.maxRealTimeElapsed, extraElapsed);
         }
 
-        State()
+        public State()
         {
             count = maxRealTimeElapsed = sumSquaresRealTimeElapsed = totalRealTimeElapsed = totalBytesReclaimed = 0;
             startNanos = nanoTime();
@@ -273,13 +274,8 @@ public class GCInspector implements NotificationListener, GCInspectorMXBean
                 }
             }
 
-            while (true)
-            {
-                State prev = state.get();
-                if (state.compareAndSet(prev, new State(duration, bytes, prev)))
-                    break;
-            }
-            
+            addToState(state, duration, bytes);
+
             if (getGcWarnThresholdInMs() != 0 && duration > getGcWarnThresholdInMs())
                 logger.warn(sb.toString());
             else if (duration > getGcLogThresholdInMs())
@@ -293,12 +289,29 @@ public class GCInspector implements NotificationListener, GCInspectorMXBean
             // if we just finished an old gen collection and we're still using a lot of memory, try to reduce the pressure
             if (gcState.assumeGCIsOldGen)
                 LifecycleTransaction.rescheduleFailedDeletions();
+
+            GcPauseInterval.instance.add(duration);
         }
+    }
+
+    public static void addToState(AtomicReference<State> state, double extraElapsed, double extraBytes)
+    {
+        while (true)
+        {
+            State prev = state.get();
+            if (state.compareAndSet(prev, new State(extraElapsed, extraBytes, prev)))
+                break;
+        }
+    }
+
+    public static State swapState(AtomicReference<State> state, State next)
+    {
+        return state.getAndSet(next);
     }
 
     public State getTotalSinceLastCheck()
     {
-        return state.getAndSet(new State());
+        return swapState(state, new State());
     }
 
     public double[] getAndResetStats()

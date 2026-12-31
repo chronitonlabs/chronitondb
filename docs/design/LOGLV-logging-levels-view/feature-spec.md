@@ -255,7 +255,7 @@ FREQ-LOGLV-015 (ubiquitous): The feature MUST NOT start a thread or a scheduled 
 
 FREQ-LOGLV-016 (state driven): While a reload as section 2.2 defines it is under way, a read MUST fail at once with the error of FREQ-LOGLV-012 and return no row. Source: stakeholder need, [PRINCIPLE-030](../../process/principles.md#principle-030), decision record [DEC-LOGLV-0006](decisions/DEC-LOGLV-0006-a-read-of-the-logging-levels-view-reads-afresh-and-fails-as-a-server-error.md).
 
-FREQ-LOGLV-017 (unwanted behaviour): If the code of the feature that takes a copy of the configured levels throws, then the feature MUST let the start of the node or the apply of the logging configuration go on as it does on the line without the feature, and every read MUST fail as FREQ-LOGLV-012 says until the feature takes a copy at a later apply. Source: [PRINCIPLE-030](../../process/principles.md#principle-030), [PRINCIPLE-001](../../process/principles.md#principle-001).
+FREQ-LOGLV-017 (unwanted behaviour): If the code of the feature that takes a copy of the configured levels throws, then the feature MUST let the start of the node or the apply of the logging configuration go on as it does on the line without the feature. Until a later apply gives a copy, a read fails as FREQ-LOGLV-012 says. Source: [PRINCIPLE-030](../../process/principles.md#principle-030), [PRINCIPLE-001](../../process/principles.md#principle-001).
 
 ## 4. Where problems could occur
 

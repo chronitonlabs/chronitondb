@@ -56,7 +56,7 @@ Chosen option: "1", because a boolean is the mark itself: an operator sees it in
 2. Its columns MUST be named `logger`, a text that is the partition key, `level`, a text, and `differs_from_configuration`, a boolean.
 3. The view MUST NOT carry the configured level as a column.
 
-The columns `logger` and `level` carry the names that `system_views.system_logs` gives the same two values: `LogMessagesTable.LOGGER_COLUMN_NAME` and `LogMessagesTable.LEVEL_COLUMN_NAME`, `src/java/org/apache/cassandra/db/virtual/LogMessagesTable.java:65` and line 67, ChronitonDB chronitondb-sandbox at `349c4b53235b`, and the same lines in Apache Cassandra cassandra-5.0 at `76550e931481`, the base of the line. The name of the mark says what it compares with, as [PRINCIPLE-079](../../../process/principles.md#principle-079) asks of a name.
+The columns `logger` and `level` carry the names that `system_views.system_logs` gives the same two values: `LogMessagesTable.LOGGER_COLUMN_NAME`, `src/java/org/apache/cassandra/db/virtual/LogMessagesTable.java:65`, ChronitonDB chronitondb-sandbox at `349c4b53235b`, and `LogMessagesTable.LEVEL_COLUMN_NAME`, `src/java/org/apache/cassandra/db/virtual/LogMessagesTable.java:67`, ChronitonDB chronitondb-sandbox at `349c4b53235b`. The base of the line, Apache Cassandra cassandra-5.0 at `76550e931481`, has the same lines. The name of the mark says what it compares with, as [PRINCIPLE-079](../../../process/principles.md#principle-079) asks of a name.
 
 ### Consequences
 

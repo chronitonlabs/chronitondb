@@ -52,7 +52,7 @@ Chosen option: "1", because the mark is for a level someone changed after the no
 
 The planned way to take the copy is to read each logger's own level once the apply has finished. Where the apply starts from a reset of the logger context, those are the levels the configuration gives. `LogbackLoggingSupport.setLoggingLevel`, `src/java/org/apache/cassandra/utils/logging/LogbackLoggingSupport.java:96`, ChronitonDB chronitondb-sandbox at `349c4b53235b`, resets the context at line 104 before it loads the configuration again. Whether logback's own file check resets it too was not read, since logback's code is not among the sources read. The design record reads it, and where there is no reset it takes the levels the configuration gives in another way.
 
-1. The configured level of a logger MUST be the level that the logging configuration the node last applied gives it, or none where that configuration gives it none.
+1. The configured level of a logger MUST be the level that the logging configuration the node last applied gives it, or none where that configuration gives it none. For the root logger, which logback holds a level for at all times, it is the level it holds once the apply has finished where the configuration gives it none.
 2. The copy MUST be replaced each time the node finishes applying a logging configuration, whatever started it.
 3. The first copy MUST be taken when the node builds the tables of `system_views` during its start.
 4. The documentation MUST say that the mark compares with the configuration as the node last applied it, and not with the file on disk, and MUST say when the first copy is taken ([PRINCIPLE-077](../../../process/principles.md#principle-077)).

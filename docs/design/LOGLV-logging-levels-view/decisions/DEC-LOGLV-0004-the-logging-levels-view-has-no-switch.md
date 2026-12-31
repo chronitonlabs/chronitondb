@@ -48,7 +48,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 ## Decision outcome
 
-Chosen option: "No switch", as an exception to [PRINCIPLE-003](../../../process/principles.md#principle-003) and to the edge of [PRINCIPLE-089](../../../process/principles.md#principle-089), because nodes share nothing of the table. A hold back protects a node from state it cannot read, and the table gives no node such state. The table starts no thread and no task, and its one copy holds an entry for each logger with a level of its own, which only a configuration applied again replaces. So nothing needs it turned off. The choice matches what was decided for the tables before it ([PRINCIPLE-059](../../../process/principles.md#principle-059)).
+Chosen option: "No switch", as an exception to [PRINCIPLE-003](../../../process/principles.md#principle-003) and to the edge of [PRINCIPLE-089](../../../process/principles.md#principle-089), because nodes share nothing of the table. A hold back protects a node from state it cannot read, and the table gives no node such state. The table starts no thread and no task, and its one copy holds an entry for each logger the logging configuration gives a level, and one for the root logger, which only a configuration applied again replaces. So nothing needs it turned off. The choice matches what was decided for the tables before it ([PRINCIPLE-059](../../../process/principles.md#principle-059)).
 
 1. The table is present on every node that runs a release with the feature, from startup.
 2. The feature adds no setting, no system property, no command, no JMX MBean and no other switch for the table.

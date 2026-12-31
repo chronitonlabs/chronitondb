@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Feature spec: `docs/design/LOGLV-logging-levels-view/feature-spec.md` |
 | Pull request | #241 |
-| Version reviewed | Not reviewed yet |
+| Version reviewed | `93d7fa0a88` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Architect: chronitondb-agent |
@@ -49,6 +49,7 @@ Only the project's own automation keeps this record: it is the committed record 
 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
+| 1 | 2026-12-31 | `93d7fa0a88` | The whole change | Changes requested | 0 | 4 | 11 | 0 |
 
 ## 2. Anomaly list
 
@@ -56,6 +57,21 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 | Id | Location | Description | Source | Classification | Disposition |
 |---|---|---|---|---|---|
+| R1-1 | FREQ-LOGLV-011 of `3. Feature requirements`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:243` at `93d7fa0a88` | The closed list of exceptions cannot hold: each read counts in the statement metrics and the queries view, and an enabled log table appender stores the ERROR line. Name them, and add tests. | correctness, compatibility | Minor | Open: to fix in this round |
+| R1-2 | Problem 4 of `4.1 Test plan`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:276` at `93d7fa0a88` | No test shows that `nodetool setlogginglevel` with no arguments returns as before when the view cannot take its copy during that reload. | compatibility | Minor | Open: to fix in this round |
+| R1-3 | FREQ-LOGLV-016 of `3. Feature requirements`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:253` at `93d7fa0a88` | A read that took the old copy and still runs when the reset starts marks cleared levels wrongly. The spec must say that a read overlapping the window fails, with a test. | correctness | Major | Open: to fix in this round |
+| R1-4 | FREQ-LOGLV-007 of `3. Feature requirements`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:138` at `93d7fa0a88` | The file check can reload before or during the first copy, and a jmxConfigurator element can set levels earlier. The spec must say what the first copy does then, and correct point 1. | correctness | Major | Open: to fix in this round |
+| R1-5 | The configured levels of `2.2 Building blocks`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:136` at `93d7fa0a88` | A reset of the logger context may give ROOT a level the file does not give. DEC-LOGLV-0004 line 51 and section 2.5 item 1 disagree on what the copy holds. | correctness | Minor | Open: to fix in this round |
+| R1-6 | FREQ-LOGLV-012 of `3. Feature requirements`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:245` at `93d7fa0a88` | "First copy could not be taken" has no defined trigger and no test, and nothing requires that it leaves the start running. | correctness | Minor | Open: to fix in this round |
+| R1-7 | The reload of `2.2 Building blocks`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:150` at `93d7fa0a88` | The start of the window is defined only for the reload by nodetool, so FREQ-LOGLV-016 cannot be checked for the file check. Bound it, or leave it to the design record. | correctness | Minor | Open: to fix in this round |
+| R1-8 | Option 6 of `Considered options`, `docs/design/LOGLV-logging-levels-view/decisions/DEC-LOGLV-0006-a-read-of-the-logging-levels-view-reads-afresh-and-fails-as-a-server-error.md:75` at `93d7fa0a88` | Expected failures logged at ERROR on each read depart from the edge of PRINCIPLE-036. State the exception with its bound and log content in sections 2.8 and 11 and the description. Section 2.5 item 5 calls them unexpected. | correctness, docs | Major | Open: to fix in this round |
+| R1-9 | Item 5 of `2.5 Cross cutting concepts`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:186` at `93d7fa0a88` | A failed unprepared read logs two ERROR lines, from `QueryMessage.execute` and `ErrorMessage.fromException`, and a prepared one logs one. The client message starts with the class name. Fix 2.5, 4.1, fact 16 and DEC-LOGLV-0006. | correctness | Major | Open: to fix in this round |
+| R1-10 | FREQ-LOGLV-013 of `3. Feature requirements`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:247` at `93d7fa0a88` | The page need not say that each failed read writes ERROR lines, also for a polling client, though section 2.5 item 5 says it will. | docs | Minor | Open: to fix in this round |
+| R1-11 | FREQ-LOGLV-013 and FREQ-LOGLV-014 of `3. Feature requirements`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:247` at `93d7fa0a88` | The page requirements lack a table of each failure with its error, the grant a reader needs, and whether rollback has a point of no return. | docs | Minor | Open: to fix in this round |
+| R1-12 | `7.4 Rollback path`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:312` at `93d7fa0a88` | Rollback omits that a node without the view warns at start for each prepared statement on it and removes it, `QueryProcessor.preloadPreparedStatements`. | compatibility | Minor | Open: to fix in this round |
+| R1-13 | Risk R2 of `9. Risks`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:329` at `93d7fa0a88` | A table of the same name from Apache Cassandra can merge with no git conflict. The duplicate name check in `Tables.Builder.add` stops the start instead. Name that guard and its test. | compatibility | Minor | Open: to fix in this round |
+| R1-14 | `7.5 Runbook entries`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:318` at `93d7fa0a88` | The New features, Upgrading and Moving back entries in `NEWS-chronitondb.txt` that earlier views have are not planned. | compatibility | Minor | Open: to fix in this round |
+| R1-15 | Code facts of `12. Prior art`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:381` at `93d7fa0a88` | Citations: imports cited by class name, two symbols on one line in DEC-LOGLV-0002, commits apart from file and line in facts 1 to 16 and two decision records, no symbol for `conf/logback.xml:25`, no files in the column of newer branches. | correctness | Minor | Open: to fix in this round |
 
 ## 3. Decisions
 
@@ -63,7 +79,7 @@ No decisions.
 
 ## 4. Limits
 
-None.
+Round 1 did not read the claims on the newer Apache Cassandra branches or the claims of the same lines at the base: those trees were not readable in the review tree.
 
 ## 5. Exit decision
 

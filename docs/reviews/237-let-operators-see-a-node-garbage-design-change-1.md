@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: design record change 1 of #237 Let operators see a node's garbage collection pauses from CQL |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Design record: `docs/design/PAUSE-gc-pauses-view/design-record.md` |
 | Pull request | #242 |
-| Version reviewed | `0fc8286a63` |
+| Version reviewed | `f4cadc12d5` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -50,6 +50,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2027-01-01 | `0fc8286a63` | The whole change | Changes requested | 0 | 2 | 10 | 0 |
+| 2 | 2027-01-01 | `f4cadc12d5` | The whole change | Clean | 0 | 0 | 6 | 0 |
 
 ## 2. Anomaly list
 
@@ -69,6 +70,12 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R1-10 | `fixture_dtest_setup`, `docs/design/PAUSE-gc-pauses-view/design-record.md:523` at `0fc8286a63` | `conftest.py:368` does not resolve: it names no branch. | correctness | Minor | Fixed in `23399bda40` |
 | R1-11 | `_filter_errors`, `docs/design/PAUSE-gc-pauses-view/design-record.md:523` at `0fc8286a63` | `conftest.py:233` does not resolve: it names no branch, and its commit follows a second range. | correctness | Minor | Fixed in `17986299a8` |
 | R1-12 | `_grep_log_for_errors`, `docs/design/PAUSE-gc-pauses-view/design-record.md:523` at `0fc8286a63` | `ccmlib/node.py:2373` does not resolve: it names no branch. `Node.start` on the same line also has no line after its file. Write apache/cassandra-ccm trunk at `18b4dcffdced`. | correctness | Minor | Fixed in `6f5785314e` |
+| R2-1 | `REQ-PAUSE-039`, `docs/design/PAUSE-gc-pauses-view/page-jvm-gc-pauses.md:79` at `f4cadc12d5` | Record line 160 names `SELECT count(key)` as ending the interval. The page's "Three more reads", REQ-PAUSE-039 at record line 232 and the page test at line 516 keep a closed list of three. Widen them or make them examples (PRINCIPLE-058). | correctness | Minor | Fixed in `56a83dd021` |
+| R2-2 | `test_mbean_registration_off_on_real_nodes`, `docs/design/PAUSE-gc-pauses-view/design-record.md:523` at `f4cadc12d5` | Traces are counted from the mark to the wait's end, growth from the base read to the last read. An extra trace can offset a missed delivery. Bound both ends, or narrow "each" in REQ-PAUSE-047, DEC-PAUSE-0006 (PRINCIPLE-063), from R1-4. | correctness, tests | Minor | Fixed in `05d91df6d0` |
+| R2-3 | `REQ-PAUSE-044 row`, `docs/design/PAUSE-gc-pauses-view/ac-coverage.md:83` at `f4cadc12d5` | Requirement and page line 101 say no WARN line at start, but the Python check finds only `Unable to start GCInspector`. Narrow the wording to that line, or compare with a node started without the property. Left from R1-6. | tests | Minor | Fixed in `9eeaa6f39c` |
+| R2-4 | `Consequences`, `docs/design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0004-the-reference-page-names-the-cases-the-table-cannot-count.md:70` at `f4cadc12d5` | Still says the first row misleads only in its count. Since R1-1 the record and page say it also leaves out time, so total and longest pause too. Sibling of R1-1. | docs | Minor | Fixed in `c83da8460f` |
+| R2-5 | `JvmGcPausesPageTest.testPageSaysTheFirstIntervalLeavesOutCollectionsBeforeTheListener`, `docs/design/PAUSE-gc-pauses-view/design-record.md:519` at `f4cadc12d5` | Needs verification: names the sentence by its opening, which the false text of R1-1 shared. Settled if the test matches the whole sentence or names "which can fall in the first row or in a later one". | tests | Minor | Fixed in `8d4df69360` |
+| R2-6 | `Citations`, `docs/design/PAUSE-gc-pauses-view/design-record.md:160` at `f4cadc12d5` | The citation check lists `SelectStatement.java:716` and five ccm and dtest citations as bare, those five also unresolved. A second read found each complete at the pinned commits. Use the form the check reads, or accept with that reason. | correctness | Minor | Fixed in `17cdf48ceb` |
 
 ## 3. Decisions
 
@@ -78,6 +85,10 @@ No decisions.
 
 Round 1 did not check the lines of the citations of apache/cassandra-dtest and apache/cassandra-ccm in item 9 of section 14 of the design record: no copy of either repository could be read, so those lines are unchecked.
 
+Round 2 checked those lines on copies of apache/cassandra-ccm at `18b4dcffdced` and apache/cassandra-dtest at `7d8aaaace311`, and each holds. Round 2 left nothing unreviewed.
+
 ## 5. Exit decision
 
-Open.
+Accept: round 2 on `f4cadc12d5` found no blocker and no major, and every finding has a disposition.
+
+Confirmation: the commits after `f4cadc12d5` fix R2-1, R2-2, R2-3, R2-4, R2-5 and R2-6 and close this record.

@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: design record change 1 of #237 Let operators see a node's garbage collection pauses from CQL |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Closed |
+| Status | Open |
 | Work product | Design record: `docs/design/PAUSE-gc-pauses-view/design-record.md` |
 | Pull request | #242 |
-| Version reviewed | `f4cadc12d5` |
+| Version reviewed | `4488963f30` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -51,6 +51,7 @@ Only the project's own automation keeps this record: it is the committed record 
 |---|---|---|---|---|---|---|---|---|
 | 1 | 2027-01-01 | `0fc8286a63` | The whole change | Changes requested | 0 | 2 | 10 | 0 |
 | 2 | 2027-01-01 | `f4cadc12d5` | The whole change | Clean | 0 | 0 | 6 | 0 |
+| 3 | 2027-01-01 | `4488963f30` | The whole change | Changes requested | 0 | 1 | 5 | 0 |
 
 ## 2. Anomaly list
 
@@ -76,6 +77,12 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R2-4 | `Consequences`, `docs/design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0004-the-reference-page-names-the-cases-the-table-cannot-count.md:70` at `f4cadc12d5` | Still says the first row misleads only in its count. Since R1-1 the record and page say it also leaves out time, so total and longest pause too. Sibling of R1-1. | docs | Minor | Fixed in `c83da8460f` |
 | R2-5 | `JvmGcPausesPageTest.testPageSaysTheFirstIntervalLeavesOutCollectionsBeforeTheListener`, `docs/design/PAUSE-gc-pauses-view/design-record.md:519` at `f4cadc12d5` | Needs verification: names the sentence by its opening, which the false text of R1-1 shared. Settled if the test matches the whole sentence or names "which can fall in the first row or in a later one". | tests | Minor | Fixed in `8d4df69360` |
 | R2-6 | `Citations`, `docs/design/PAUSE-gc-pauses-view/design-record.md:160` at `f4cadc12d5` | The citation check lists `SelectStatement.java:716` and five ccm and dtest citations as bare, those five also unresolved. A second read found each complete at the pinned commits. Use the form the check reads, or accept with that reason. | correctness | Minor | Fixed in `17cdf48ceb` |
+| R3-1 | `Context item 2, Decision outcome item 2 and Consequences`, `docs/design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0004-the-reference-page-names-the-cases-the-table-cannot-count.md:45` at `4488963f30` | `9eeaa6f39c` and `c83da8460f` edit lines 45, 61 and 70 of this merged, Accepted record, where docs/decisions/README.md rules 2 and 6 allow only a status change (PRINCIPLE-057). Restore the merged text, keep the narrower wording in the versioned record. | correctness, docs | Major | Open: to fix in this round |
+| R3-2 | `test_mbean_registration_off_on_real_nodes`, `docs/design/PAUSE-gc-pauses-view/design-record.md:523` at `4488963f30` | The base notes the standard error size before its 5 second wait, so the stated reason fails. A late base trace can fail a healthy run or offset a missed delivery. Note it after the wait (PRINCIPLE-066), from R2-2. | tests, correctness | Minor | Open: to fix in this round |
+| R3-3 | `test_mbean_registration_off_on_real_nodes, settled end`, `docs/design/PAUSE-gc-pauses-view/design-record.md:523` at `4488963f30` | Needs verification: node 1 closes standard error, so each try at its end waits the full 30 seconds for traces that cannot come and needs 30 quiet seconds. Settle node 1 as its base, or show it settles (PRINCIPLE-066). | correctness | Minor | Open: to fix in this round |
+| R3-4 | `Failures table`, `docs/design/PAUSE-gc-pauses-view/page-jvm-gc-pauses.md:119` at `4488963f30` | Still says "No WARN line at the start", wider than REQ-PAUSE-044 and page line 101, which no planned test can fail on (PRINCIPLE-063). Left from R2-3. | tests | Minor | Open: to fix in this round |
+| R3-5 | `Verification`, the pull request body at `4488963f30` | Says no copy of the dtest and ccm repositories could be read, while round 2 checked those lines. It also names no change to DEC-PAUSE-0004, which the commits carry. | docs | Minor | Open: to fix in this round |
+| R3-6 | `R2-6 row`, `docs/reviews/237-let-operators-see-a-node-garbage-design-change-1.md:78` at `4488963f30` | Says Fixed, but `17cdf48ceb` changed one of six citations. Record the five ccm and dtest citations as accepted, round 2 having read each at its pinned commit. | correctness | Minor | Open: to fix in this round |
 
 ## 3. Decisions
 
@@ -89,6 +96,4 @@ Round 2 checked those lines on copies of apache/cassandra-ccm at `18b4dcffdced` 
 
 ## 5. Exit decision
 
-Accept: round 2 on `f4cadc12d5` found no blocker and no major, and every finding has a disposition.
-
-Confirmation: the commits after `f4cadc12d5` fix R2-1, R2-2, R2-3, R2-4, R2-5 and R2-6 and close this record.
+Open.

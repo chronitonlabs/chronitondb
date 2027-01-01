@@ -21,7 +21,7 @@ limitations under the License.
 |---|---|
 | Title | Review record: feature spec of #239 Let operators see which log levels are active on a node from CQL |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Open |
+| Status | Closed |
 | Work product | Feature spec: `docs/design/LOGLV-logging-levels-view/feature-spec.md` |
 | Pull request | #241 |
 | Version reviewed | `ef99209a11` |
@@ -88,8 +88,8 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R2-12 | Code facts of `12. Prior art`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:404` at `534c39a31a` | Fact 9 cites the check with no symbol, which is `ClientState.ensurePermission`. Fact 5 gives trunk with no project. The cells of facts 13, 15, 16, 17 and 19 for cassandra-6.0 and trunk put the tree first. Gap of R1-15. | correctness | Minor | Fixed in `570a9f574c` |
 | R2-13 | Fact 14 of `12. Prior art`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:409` at `534c39a31a` | For cassandra-6.0 and trunk, `StorageService.registerMBeans` is public with no caller in its file, so registration after the views are built is not shown. Limit the claim to the line and cassandra-5.0. | correctness | Minor | Fixed in `c6432e7d2e` |
 | R2-14 | FREQ-LOGLV-007 and FREQ-LOGLV-017 of `3. Feature requirements`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:249` at `534c39a31a` | Each second sentence repeats another requirement, so each id states two behaviours (PRINCIPLE-063). Point to the other id. | correctness | Nit | Fixed in `c2b0400d82` |
-| R3-1 | Problem 2 of `4.1 Test plan`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:290` at `ef99209a11` | The test of a start hook that throws sets no runtime level first, so it passes a build whose throw stops the apply. Problem 4 runs the nodetool and file check paths only for the copy code. | compatibility | Major | Open: to fix in this round |
-| R3-2 | A copy that could not be taken of `2.2 Building blocks`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:149` at `ef99209a11` | A read still running during an apply whose start hook threw can end before that apply ends and mark against the old copy, against FREQ-LOGLV-016 and DEC-LOGLV-0006. | correctness | Minor | Open: to fix in this round |
+| R3-1 | Problem 2 of `4.1 Test plan`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:290` at `ef99209a11` | The test of a start hook that throws sets no runtime level first, so it passes a build whose throw stops the apply. Problem 4 runs the nodetool and file check paths only for the copy code. | compatibility | Major | Waived by the maintainers: fixed in `3dcc591d14`. |
+| R3-2 | A copy that could not be taken of `2.2 Building blocks`, `docs/design/LOGLV-logging-levels-view/feature-spec.md:149` at `ef99209a11` | A read still running during an apply whose start hook threw can end before that apply ends and mark against the old copy, against FREQ-LOGLV-016 and DEC-LOGLV-0006. | correctness | Minor | Waived by the maintainers: fixed in `0c03e436de`. |
 
 ## 3. Decisions
 
@@ -101,4 +101,4 @@ Round 1 did not read the claims on the newer Apache Cassandra branches or the cl
 
 ## 5. Exit decision
 
-Open.
+Accept: round 3 on `ef99209a11` was not clean, and the maintainers waived its findings. The maintainers decide by merging.

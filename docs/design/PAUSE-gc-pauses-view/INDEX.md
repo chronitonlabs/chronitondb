@@ -34,3 +34,5 @@ The documents of the feature `PAUSE`: those of this directory, and the design re
 | [DEC-PAUSE-0003](decisions/DEC-PAUSE-0003-the-gc-pauses-table-stays-at-normal-risk.md) | The GC pauses table stays at Normal risk | Accepted | 2026-12-29 | `observability` | None |
 | [DEC-PAUSE-0004](decisions/DEC-PAUSE-0004-the-reference-page-names-the-cases-the-table-cannot-count.md) | The reference page names the cases the table cannot count | Accepted | 2026-12-30 | `observability` | None |
 | [DEC-PAUSE-0005](decisions/DEC-PAUSE-0005-reads-that-show-no-count-end-the-interval.md) | Reads that show no count end the interval | Accepted | 2026-12-30 | `observability` | None |
+| [DEC-PAUSE-0006](decisions/DEC-PAUSE-0006-the-hook-catches-nothing-and-later-collections-still-count.md) | The hook catches nothing, and later collections still count | Accepted | 2027-01-01 | `observability` | None |
+| [DEC-PAUSE-0007](decisions/DEC-PAUSE-0007-the-switch-question-waits-for-the-project-configuration-file.md) | The switch question waits for the project configuration file | Accepted | 2027-01-01 | `observability` | None |

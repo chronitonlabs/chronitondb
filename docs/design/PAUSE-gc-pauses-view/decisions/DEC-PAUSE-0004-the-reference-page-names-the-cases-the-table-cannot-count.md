@@ -67,7 +67,7 @@ Chosen option in each case: the table behaves as the listener and the read path 
 - Good: the first row counts the same durations as the first run of `nodetool gcstats` after a start.
 - Bad: a filtered read that returns no row loses the pauses of the interval it ends.
 - Bad: on a node whose listener did not start, the row looks like that of a node with no pause. The startup log tells them apart, except on a node with MBean registration turned off, where a failing `nodetool gcstats` does, and on a node started with the system property `cassandra-foreground` set, as `bin/cassandra -f` starts it, the stack traces on standard error too.
-- Bad: the first row after a start can mislead in its count, and the row of the interval that holds a partly concurrent collector's first collection after a start can mislead in its total and its longest pause. The reader must know the page to read them right.
+- Bad: the first row after a start can mislead in its count, its total and its longest pause, since it leaves out the collections made before the listener registered, and the row of the interval that holds a partly concurrent collector's first collection after a start can mislead in its total and its longest pause. The reader must know the page to read them right.
 
 ## More information
 

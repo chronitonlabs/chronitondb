@@ -76,7 +76,7 @@ Every reader of the table shares one interval. Two tools that read the table on 
 
 A read whose filter on a column leaves the row out still ends the interval. For example `SELECT * FROM system_views.jvm_gc_pauses WHERE pause_count > 10` returns no row where the interval held 10 pauses or fewer, and those pauses are shown to no reader.
 
-Three more reads end the interval and show none of its counts: `SELECT COUNT(*) FROM system_views.jvm_gc_pauses`, `SELECT key FROM system_views.jvm_gc_pauses` and a read with a condition on `key` other than equality or `IN`, such as `SELECT * FROM system_views.jvm_gc_pauses WHERE key > 'm'`, which returns no row.
+Any other read that builds the row ends the interval too, also where it shows none of its counts, for example `SELECT COUNT(*) FROM system_views.jvm_gc_pauses`, `SELECT key FROM system_views.jvm_gc_pauses` and a read with a condition on `key` other than equality or `IN`, such as `SELECT * FROM system_views.jvm_gc_pauses WHERE key > 'm'`, which returns no row.
 
 A read that does not reach the row ends nothing: a read of another key, and the later pages of a statement that a client fetches over more than one page. So a statement returns the row once, and ends the interval once, at any page size.
 

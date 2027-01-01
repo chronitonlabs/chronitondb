@@ -24,7 +24,7 @@ limitations under the License.
 | Status | Open |
 | Work product | Design record: `docs/design/PAUSE-gc-pauses-view/design-record.md` |
 | Pull request | #242 |
-| Version reviewed | Not reviewed yet |
+| Version reviewed | `0fc8286a63` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -49,6 +49,7 @@ Only the project's own automation keeps this record: it is the committed record 
 
 | Round | Date | Version reviewed | Scope | Verdict | Blockers | Majors | Minors | Nits |
 |---|---|---|---|---|---|---|---|---|
+| 1 | 2027-01-01 | `0fc8286a63` | The whole change | Changes requested | 0 | 2 | 10 | 0 |
 
 ## 2. Anomaly list
 
@@ -56,6 +57,18 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 
 | Id | Location | Description | Source | Classification | Disposition |
 |---|---|---|---|---|---|
+| R1-1 | `REQ-PAUSE-032`, `docs/design/PAUSE-gc-pauses-view/design-record.md:218` at `0fc8286a63` | The added "only their count" is false when a partly concurrent collector first pauses after the first interval: its time lands later (REQ-PAUSE-033, `GCInspector.handleNotification`, GCInspector.java:248 to 253 at 349c4b53235b). Fix page line 85, record line 474, ac-coverage.md:71 too. | correctness | Major | Open: to fix in this round |
+| R1-2 | `REQ-PAUSE-003`, `docs/design/PAUSE-gc-pauses-view/design-record.md:158` at `0fc8286a63` | `WHERE key IN ()` meets "every key is `local`", but `SelectStatement.getSliceCommands`, SelectStatement.java:717 at 0fc8286a63, reads nothing. Limit it to a list that is not empty, and plan an `IN ()` read with a control read (testing.md rule 5). | tests | Major | Open: to fix in this round |
+| R1-3 | `REQ-PAUSE-047 row`, `docs/design/PAUSE-gc-pauses-view/ac-coverage.md:86` at `0fc8286a63` | The row names the Python test, while lines 30 and 32, record line 501 and section 14 item 9 at line 523 say that test stands in no row. Bring them in line, or state the one exception. | docs, correctness, tests | Minor | Open: to fix in this round |
+| R1-4 | `REQ-PAUSE-047`, `docs/design/PAUSE-gc-pauses-view/design-record.md:248` at `0fc8286a63` | REQ-PAUSE-046, REQ-PAUSE-047 and DEC-PAUSE-0006 say "each" later collection, but the planned check at line 523 shows one later delivery. Compare the traces after the mark with the growth of `collection_count`, or narrow the wording. | docs, tests, correctness | Minor | Open: to fix in this round |
+| R1-5 | `test_mbean_registration_off_on_real_nodes`, `docs/design/PAUSE-gc-pauses-view/design-record.md:523` at `0fc8286a63` | Needs verification: the JVM prints the trace when it delivers the notification, after `collection_count` grows, and the check names no wait for it. Add a bounded wait on the trace count (PRINCIPLE-066). | tests | Minor | Open: to fix in this round |
+| R1-6 | `REQ-PAUSE-044 row`, `docs/design/PAUSE-gc-pauses-view/ac-coverage.md:83` at `0fc8286a63` | Names an in-JVM check of a WARN line that record line 520 says no test node can log. Name the Python test's `Unable to start GCInspector` check, which can fail. | tests | Minor | Open: to fix in this round |
+| R1-7 | `REQ-PAUSE-003`, `docs/design/PAUSE-gc-pauses-view/design-record.md:158` at `0fc8286a63` | "Selection holds the column `key`" also fits `SELECT count(key)`, which returns the count 1 and no `local`. Say a plain column, or leave out aggregates and functions. | correctness | Minor | Open: to fix in this round |
+| R1-8 | `Revision history`, `docs/design/PAUSE-gc-pauses-view/design-record.md:41` at `0fc8286a63` | Version 2 is dated 2026-12-31, but it names DEC-PAUSE-0006 and DEC-PAUSE-0007, both of 2027-01-01. | correctness, docs | Minor | Open: to fix in this round |
+| R1-9 | `check_logs_for_errors`, `docs/design/PAUSE-gc-pauses-view/design-record.md:523` at `0fc8286a63` | `conftest.py:244` does not resolve: it gives no branch, and its project and commit come only after the next citation. Write apache/cassandra-dtest trunk at `7d8aaaace311`. | correctness | Minor | Open: to fix in this round |
+| R1-10 | `fixture_dtest_setup`, `docs/design/PAUSE-gc-pauses-view/design-record.md:523` at `0fc8286a63` | `conftest.py:368` does not resolve: it names no branch. | correctness | Minor | Open: to fix in this round |
+| R1-11 | `_filter_errors`, `docs/design/PAUSE-gc-pauses-view/design-record.md:523` at `0fc8286a63` | `conftest.py:233` does not resolve: it names no branch, and its commit follows a second range. | correctness | Minor | Open: to fix in this round |
+| R1-12 | `_grep_log_for_errors`, `docs/design/PAUSE-gc-pauses-view/design-record.md:523` at `0fc8286a63` | `ccmlib/node.py:2373` does not resolve: it names no branch. `Node.start` on the same line also has no line after its file. Write apache/cassandra-ccm trunk at `18b4dcffdced`. | correctness | Minor | Open: to fix in this round |
 
 ## 3. Decisions
 

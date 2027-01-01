@@ -21,10 +21,10 @@ limitations under the License.
 |---|---|
 | Title | Review record: design record change 1 of #237 Let operators see a node's garbage collection pauses from CQL |
 | Document type | Record (ISO/IEC/IEEE 15289) |
-| Status | Closed |
+| Status | Open |
 | Work product | Design record: `docs/design/PAUSE-gc-pauses-view/design-record.md` |
 | Pull request | #242 |
-| Version reviewed | `4488963f30` |
+| Version reviewed | `326e711616` |
 | Review type | Technical review (ISO/IEC 20246) |
 | Reviewer | The project's review App |
 | Author | Designer: chronitondb-agent |
@@ -52,6 +52,7 @@ Only the project's own automation keeps this record: it is the committed record 
 | 1 | 2027-01-01 | `0fc8286a63` | The whole change | Changes requested | 0 | 2 | 10 | 0 |
 | 2 | 2027-01-01 | `f4cadc12d5` | The whole change | Clean | 0 | 0 | 6 | 0 |
 | 3 | 2027-01-01 | `4488963f30` | The whole change | Changes requested | 0 | 1 | 5 | 0 |
+| W3 | 2027-01-01 | `326e711616` | The waiver pass of the commits since `4488963f30` | Changes requested | 0 | 2 | 0 | 0 |
 
 ## 2. Anomaly list
 
@@ -83,6 +84,8 @@ One row per finding, in the reviewer's order. The id is `R<round>-<number>`. A f
 | R3-4 | `Failures table`, `docs/design/PAUSE-gc-pauses-view/page-jvm-gc-pauses.md:119` at `4488963f30` | Still says "No WARN line at the start", wider than REQ-PAUSE-044 and page line 101, which no planned test can fail on (PRINCIPLE-063). Left from R2-3. | tests | Minor | Waived by the maintainers: fixed in `5afe6a88eb`. |
 | R3-5 | `Verification`, the pull request body at `4488963f30` | Says no copy of the dtest and ccm repositories could be read, while round 2 checked those lines. It also names no change to DEC-PAUSE-0004, which the commits carry. | docs | Minor | Waived by the maintainers: fixed in the pull request body. |
 | R3-6 | `R2-6 row`, `docs/reviews/237-let-operators-see-a-node-garbage-design-change-1.md:78` at `4488963f30` | Says Fixed, but `17cdf48ceb` changed one of six citations. Record the five ccm and dtest citations as accepted, round 2 having read each at its pinned commit. | correctness | Minor | Waived by the maintainers: fixed in `7601525ba7`. |
+| W3-1 | `Anomaly list row R2-4`, `docs/reviews/237-let-operators-see-a-node-garbage-design-change-1.md:77` at `326e711616` | Says `Fixed in c83da8460f`, but `62e4cb66b8`, the R3-1 fix, reverted that change: DEC-PAUSE-0004 line 70 matches the merged line again. Give R2-4 a disposition that holds, as R3-6 did for R2-6. | correctness | Major | Open: to fix in this round |
+| W3-2 | `Decisions item 4`, `docs/design/PAUSE-gc-pauses-view/design-record.md:261` at `326e711616` | Says the record states two points "more narrowly" than DEC-PAUSE-0004. The second, total and longest pause as well as count (REQ-PAUSE-032), says more, not less. Also in the pull request body. | correctness | Major | Open: to fix in this round |
 
 ## 3. Decisions
 
@@ -96,4 +99,4 @@ Round 2 checked those lines on copies of apache/cassandra-ccm at `18b4dcffdced` 
 
 ## 5. Exit decision
 
-Accept: round 3 on `4488963f30` was not clean, and the maintainers waived its findings. The maintainers decide by merging.
+Open.

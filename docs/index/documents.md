@@ -26,6 +26,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | Document | Status | Version | Areas |
 |---|---|---|---|
 | [JVM memory pools view in CQL](../design/JVMEM-jvm-memory-pools-view/feature-spec.md) | Draft | 1 | `observability` |
+| [logging levels view in CQL](../design/LOGLV-logging-levels-view/feature-spec.md) | Draft | 1 | `observability` |
 
 ## Plan
 
@@ -97,6 +98,7 @@ Every document under `docs/` that carries the common header, by kind. The decisi
 | [design record of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic-design.md) | Closed |  |  |
 | [code change of #221 Let operators see a node's dynamic snitch scores with nodetool](../reviews/221-let-operators-see-a-node-s-dynamic.md) | Closed |  |  |
 | [design record of #237 Let operators see a node's garbage collection pauses from CQL](../reviews/237-let-operators-see-a-node-garbage-design.md) | Closed |  |  |
+| [feature spec of #239 Let operators see which log levels are active on a node from CQL](../reviews/239-let-operators-see-which-log-levels-are-spec.md) | Closed |  |  |
 
 ## Exceptions to principles
 

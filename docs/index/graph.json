@@ -1793,7 +1793,7 @@
     "schema:DigitalDocument"
    ],
    "identifier": "docs/reviews/239-let-operators-see-which-log-levels-are-spec.md",
-   "status": "Open",
+   "status": "Closed",
    "title": "feature spec of #239 Let operators see which log levels are active on a node from CQL",
    "type": "Review record"
   }

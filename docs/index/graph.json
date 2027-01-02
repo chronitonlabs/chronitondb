@@ -1188,6 +1188,40 @@
    "type": "Decision record"
   },
   {
+   "@id": "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0006-the-hook-catches-nothing-and-later-collections-still-count.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability"
+   ],
+   "date": "2027-01-01",
+   "identifier": "DEC-PAUSE-0006",
+   "isPartOf": [
+    "../design/PAUSE-gc-pauses-view/"
+   ],
+   "status": "Accepted",
+   "title": "The hook catches nothing, and later collections still count",
+   "type": "Decision record"
+  },
+  {
+   "@id": "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0007-the-switch-question-waits-for-the-project-configuration-file.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "areas": [
+    "../process/areas.md#observability"
+   ],
+   "date": "2027-01-01",
+   "identifier": "DEC-PAUSE-0007",
+   "isPartOf": [
+    "../design/PAUSE-gc-pauses-view/"
+   ],
+   "status": "Accepted",
+   "title": "The switch question waits for the project configuration file",
+   "type": "Decision record"
+  },
+  {
    "@id": "../design/PAUSE-gc-pauses-view/design-record.md",
    "@type": [
     "schema:DigitalDocument"
@@ -1205,12 +1239,14 @@
     "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0002-the-table-is-named-jvm-gc-pauses.md",
     "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0003-the-gc-pauses-table-stays-at-normal-risk.md",
     "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0004-the-reference-page-names-the-cases-the-table-cannot-count.md",
-    "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0005-reads-that-show-no-count-end-the-interval.md"
+    "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0005-reads-that-show-no-count-end-the-interval.md",
+    "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0006-the-hook-catches-nothing-and-later-collections-still-count.md",
+    "../design/PAUSE-gc-pauses-view/decisions/DEC-PAUSE-0007-the-switch-question-waits-for-the-project-configuration-file.md"
    ],
    "status": "Draft",
    "title": "#237 Let operators see a node's garbage collection pauses from CQL",
    "type": "Design record",
-   "version": "1"
+   "version": "2"
   },
   {
    "@id": "../design/SNTCH-dynamic-snitch-scores/",
@@ -1647,6 +1683,16 @@
    "identifier": "docs/reviews/221-let-operators-see-a-node-s-dynamic.md",
    "status": "Closed",
    "title": "code change of #221 Let operators see a node's dynamic snitch scores with nodetool",
+   "type": "Review record"
+  },
+  {
+   "@id": "../reviews/237-let-operators-see-a-node-garbage-design-change-1.md",
+   "@type": [
+    "schema:DigitalDocument"
+   ],
+   "identifier": "docs/reviews/237-let-operators-see-a-node-garbage-design-change-1.md",
+   "status": "Closed",
+   "title": "design record change 1 of #237 Let operators see a node's garbage collection pauses from CQL",
    "type": "Review record"
   },
   {
